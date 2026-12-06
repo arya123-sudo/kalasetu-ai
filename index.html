@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>KalaSetu AI — Voice-First Booking for Folk Artists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF9EE; --surface:#FFFFFF; --surface2:#FFF3D6; --ink:#1C1917; --muted:#6B5E52; --line:#EADFC8;
+  --maroon:#8B1E1E; --maroon2:#6D1515; --saffron:#E67E00; --turmeric:#F5B301; --teal:#0F766E; --teal-light:#CCFBF1; --green:#15803D;
+  --radius:18px; --shadow:0 8px 30px rgba(60,30,0,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#171210; --surface:#241D19; --surface2:#2E251E; --ink:#FFF7ED; --muted:#CBBBA8; --line:#3D3229; --teal-light:#134E4A; --shadow:0 8px 30px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box} body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--maroon)} button,input,select,textarea{font:inherit}
+button{min-height:44px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;background:var(--maroon);color:#FFD166;display:grid;place-items:center;border-radius:12px;font-family:"Baloo 2";font-weight:800;font-size:22px}
+.brand b{font-family:"Baloo 2";font-size:22px;line-height:1} .brand span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.badge{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+@media(prefers-color-scheme:dark){.badge{background:#451A03;color:#FCD34D;border-color:#78350F}}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+.hero{background:var(--maroon);color:white;border-radius:24px;padding:22px;overflow:hidden;position:relative}
+.hero h1{font-family:"Baloo 2";font-size:36px;line-height:.95;margin:6px 0 10px;letter-spacing:-.02em}
+.hero h1 em{color:#FFD166;font-style:normal}
+.hero p{color:#FDE8C8;max-width:640px;margin:0}
+.hero-grid{display:grid;gap:16px}
+@media(min-width:760px){.hero-grid{grid-template-columns:1.4fr .9fr}.hero h1{font-size:52px}.hero{padding:28px}}
+.hero-card{background:white;color:#1C1917;border-radius:18px;padding:16px}
+.hero-card h3{margin:0 0 8px} .mini-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #E7DDD0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat b{font-size:20px;display:block} .stat span{font-size:12px;color:var(--muted);font-weight:600}
+.agents{display:flex;gap:8px;overflow:auto;padding:4px 0 8px;scrollbar-width:none}
+.agent{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}
+.agent i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:block}
+.agent.dim i{background:#D6C7B2}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;position:sticky;top:67px;z-index:15;background:var(--bg);padding:6px 0}
+.nav button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 6px;font-weight:800;font-size:13px;cursor:pointer}
+.nav button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view{display:none} .view.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:18px 0 12px;flex-wrap:wrap}
+.section-head h2{font-family:"Baloo 2";font-size:28px;margin:0;line-height:1} .section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
+@media(min-width:760px){.filters{grid-template-columns:1.2fr 1fr 1fr auto}}
+input,select,textarea{width:100%;padding:12px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:44px}
+label{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.btn{border:none;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:var(--maroon);color:white} .btn-saffron{background:var(--saffron);color:white} .btn-teal{background:var(--teal);color:white} .btn-outline{background:transparent;border:1.5px solid var(--line);color:var(--ink)} .btn-dark{background:var(--ink);color:var(--bg)}
+.grid{display:grid;gap:14px;margin-top:14px} @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}} @media(min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.card-top{display:flex;gap:12px}
+.avatar{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:20px;color:white;flex-shrink:0}
+.card h3{margin:0;font-size:17px;line-height:1.2} .meta{font-size:13px;color:var(--muted)}
+.pill{display:inline-flex;padding:4px 8px;border-radius:999px;background:var(--surface2);font-size:12px;font-weight:700;margin:2px 2px 2px 0}
+.verified{color:var(--teal);font-weight:800;font-size:12px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.price b{font-size:20px} .price span{font-size:12px;color:var(--muted)}
+.match-box{background:#F0FDF9;border:1px solid #99F6E4;border-radius:14px;padding:12px;margin-top:12px;font-size:13px}
+@media(prefers-color-scheme:dark){.match-box{background:#042F2E;border-color:#115E59}}
+.match-box b{color:var(--teal)}
+.two{display:grid;gap:14px} @media(min-width:820px){.two{grid-template-columns:1fr 1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel h3{margin:0 0 6px;font-size:19px} .panel p{color:var(--muted);font-size:14px}
+.mic-wrap{text-align:center;padding:18px 10px}
+.mic{width:96px;height:96px;border-radius:50%;border:none;background:var(--maroon);color:white;font-size:36px;cursor:pointer;box-shadow:0 0 0 10px #FDE8C8, 0 0 0 20px #FFF3D6;display:grid;place-items:center;margin:14px auto}
+.mic.listening{background:var(--teal);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.langs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.langs button{border-radius:999px;border:1.5px solid var(--line);background:var(--surface);padding:9px 14px;font-weight:800;cursor:pointer}
+.langs button.active{background:#FFD166;border-color:#FFD166;color:#451A03}
+.transcript{background:var(--surface2);border-radius:14px;padding:14px;min-height:70px;font-size:15px}
+.fee-box{background:var(--surface2);border-radius:16px;padding:16px}
+.fee-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)} .fee-line.total{border:none;font-size:18px;font-weight:800}
+.progress{display:flex;gap:6px;margin:14px 0} .progress div{flex:1;height:6px;border-radius:999px;background:var(--line)} .progress div.on{background:var(--saffron)}
+.upi-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .upi-apps button{padding:12px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;cursor:pointer} .upi-apps button.sel{border-color:var(--teal);background:var(--teal-light)}
+.receipt{border:2px dashed var(--teal);border-radius:18px;padding:18px;background:#F0FDF9;color:#111} @media(prefers-color-scheme:dark){.receipt{background:#ECFDF5}}
+.table{width:100%;border-collapse:collapse;font-size:14px} .table th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:10px 8px} .table td{padding:12px 8px;border-top:1px solid var(--line);vertical-align:top}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px} @media(min-width:700px){.kpi{grid-template-columns:repeat(4,1fr)}}
+.kpi div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px} .kpi b{font-size:24px;display:block}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;background:#111827;color:white;padding:14px 16px;border-radius:14px;z-index:50;display:none;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3)} .toast.show{display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:flex-end;justify-content:center;padding:0} .modal.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px} @media(min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:24px}}
+footer{padding:28px 16px 40px;text-align:center;color:var(--muted);font-size:13px;max-width:700px;margin:0 auto}
+.hidden{display:none!important}
+.demo-phrases{display:flex;flex-wrap:wrap;gap:8px} .demo-phrases button{font-size:13px;padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><div class="brand"><div class="logo">ಕ</div><div><b>KalaSetu AI</b><span>Setu = Bridge • Karnataka Folk</span></div></div><span class="badge">● PROTOTYPE • GAVS • Due 13 Dec</span></div></header>
+
+<div class="wrap">
+  <!-- HERO -->
+  <section class="hero"><div class="hero-grid"><div><span style="background:#FFD166;color:#451A03;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800">VOICE-FIRST • KANNADA / HINDI / ENGLISH • NO TYPING NEEDED</span><h1>Book a folk artist<br>with just <em>your voice.</em></h1><p>Artists who earn ₹500–₹2,000 per programme wait up to 73 days to get paid and lose ~40% to middlemen. KalaSetu removes the middleman — voice onboarding, transparent matching, and instant UPI payment. Buyer pays the 5% fee, artist keeps 100%.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn" style="background:#FFD166;color:#451A03" onclick="showView('artists')">🎤 Find an Artist</button><button class="btn" style="background:white;color:#8B1E1E" onclick="showView('join')">I am an Artist →</button></div></div>
+  <div class="hero-card"><h3>How the 6 agents work</h3><div class="mini-row"><span>🎙️ Voice Agent</span><b>Listens & transcribes</b></div><div class="mini-row"><span>👤 Profile Agent</span><b>Builds artist profile</b></div><div class="mini-row"><span>🔍 Matching Agent</span><b>Explains every match</b></div><div class="mini-row"><span>📅 Booking Agent</span><b>Date + programme</b></div><div class="mini-row"><span>💳 Payment Agent</span><b>UPI + receipt</b></div><div class="mini-row"><span>🤝 Saathi Agent</span><b>Human verification</b></div><p style="font-size:13px;color:#6B5E52;margin:10px 0 0">Orchestrator coordinates all 6. In this prototype all flows are live & clickable.</p></div></div></section>
+
+  <div class="stats"><div class="stat"><b>8</b><span>Seed artists live</span></div><div class="stat"><b>₹500–2,000</b><span>Per programme</span></div><div class="stat"><b>5% only</b><span>Buyer-paid fee</span></div></div>
+  <div class="agents"><span class="agent"><i></i> Orchestrator • Active</span><span class="agent"><i></i> Voice Agent</span><span class="agent"><i></i> Matching Agent</span><span class="agent"><i></i> Booking Agent</span><span class="agent"><i></i> Payment Agent</span><span class="agent"><i></i> Saathi Agent</span><span class="agent dim"><i></i> Phase 2: After 50 bookings — Reviews & Travel</span></div>
+
+  <nav class="nav"><button class="active" data-nav="artists" onclick="showView('artists')">Find Artists</button><button data-nav="join" onclick="showView('join')">Join as Artist</button><button data-nav="bookings" onclick="showView('bookings')">My Bookings <span id="bkCount"></span></button><button data-nav="saathi" onclick="showView('saathi')">Saathi Desk</button></nav>
+
+  <!-- VIEW: ARTISTS + MATCHING -->
+  <section id="view-artists" class="view active">
+    <div class="panel" style="margin-bottom:14px"><h3>✨ Tell us your event — get matched artists with reasons</h3><p>Matching Agent scores art form, district, budget, troupe size & rating — and tells you <b>why</b> each artist fits. No black box.</p>
+    <div style="display:grid;gap:10px;grid-template-columns:1fr" id="matchForm">
+      <div style="display:grid;gap:10px" class="match-grid"><div><label>Event type</label><select id="mEvent"><option>College Festival</option><option>School Annual Day</option><option>Temple / Village Festival</option><option>Corporate Cultural Day</option><option>Tourism / Hotel Show</option></select></div><div><label>Art form wanted</label><select id="mForm"><option value="">Any art form</option><option>Dollu Kunitha</option><option>Yakshagana</option><option>Veeragase</option><option>Pata Kunitha</option><option>Karaga</option><option>Kamsale</option></select></div><div><label>Your district</label><select id="mDistrict"><option>Bengaluru Urban</option><option>Mysuru</option><option>Udupi</option><option>Shivamogga</option><option>Dharwad</option><option>Chitradurga</option><option>Belagavi</option></select></div><div><label>Max budget (₹)</label><select id="mBudget"><option value="2000">₹2,000</option><option value="1500">₹1,500</option><option value="1200">₹1,200</option><option value="1000">₹1,000</option></select></div></div>
+      <button class="btn btn-saffron" onclick="runMatch()">🔍 Find My Matches</button><div id="matchNote" style="font-size:13px;color:var(--muted)"></div>
+    </div></div>
+
+    <div class="filters"><div><label>Search</label><input id="q" placeholder="Search name, art form, village…" oninput="renderArtists()"></div><div><label>Art form</label><select id="fForm" onchange="renderArtists()"><option value="">All forms</option><option>Dollu Kunitha</option><option>Yakshagana</option><option>Veeragase</option><option>Pata Kunitha</option><option>Karaga</option><option>Kamsale</option></select></div><div><label>Sort</label><select id="fSort" onchange="renderArtists()"><option value="match">Best match</option><option value="priceLow">Price: Low to High</option><option value="rating">Top rated</option></select></div><button class="btn btn-outline" onclick="clearFilters()">Reset</button></div>
+    <div id="artistGrid" class="grid"></div>
+  </section>
+
+  <!-- VIEW: JOIN -->
+  <section id="view-join" class="view">
+    <div class="section-head"><div><h2>Artist onboarding — bolke, type karke nahi</h2><p>Speak in Kannada, Hindi or English. Voice Agent listens, Profile Agent fills your profile live.</p></div></div>
+    <div class="two">
+      <div class="panel"><h3>1. Choose language & speak</h3><div class="langs" id="langs"><button class="active" data-lang="kn-IN" onclick="setLang(this,'kn-IN')">🇮🇳 ಕನ್ನಡ</button><button data-lang="hi-IN" onclick="setLang(this,'hi-IN')">हिन्दी</button><button data-lang="en-IN" onclick="setLang(this,'en-IN')">English</button></div>
+      <div class="mic-wrap"><button class="mic" id="micBtn" onclick="toggleMic()">🎤</button><p id="micStatus" style="font-weight:700;margin:0">Tap mic and say: “My name is…, I perform Dollu Kunitha from Shivamogga, my price is 1500 rupees”</p><p style="font-size:12px;color:var(--muted)">Uses your browser mic (Web Speech API). No audio is sent to any server in this prototype.</p></div>
+      <label>Live transcript — Voice Agent</label><div class="transcript" id="transcript">Your speech will appear here… Try a demo phrase below if mic is not available.</div>
+      <div style="margin-top:12px"><label>Demo phrases (for judges — tap to simulate voice)</label><div class="demo-phrases"><button onclick="simulateVoice('My name is Kempanna, I perform Veeragase from Mysuru, my price is 1400 rupees, troupe of 8 people')">▶ Kempanna • Veeragase • ₹1,400</button><button onclick="simulateVoice('Nanna hesaru Sunita, naanu Pata Kunitha maaduttene, Chitradurga inda, bele 1100 rupees')">▶ Sunita • Pata Kunitha • ₹1,100</button><button onclick="simulateVoice('Mera naam Arjun hai, main Yakshagana karta hoon Udupi se, meri keemat 1900 rupees hai')">▶ Arjun • Yakshagana • ₹1,900</button></div></div>
+      </div>
+      <div class="panel"><h3>2. Your profile — auto-filled by Profile Agent</h3><p>Check and edit anything. Saathi will verify in person before your first payout.</p>
+      <div style="display:grid;gap:12px"><div><label>Artist / Troupe name</label><input id="pName" placeholder="e.g. Basavaraj Hadapad"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Art form</label><select id="pForm"><option>Dollu Kunitha</option><option>Yakshagana</option><option>Veeragase</option><option>Pata Kunitha</option><option>Karaga</option><option>Kamsale</option></select></div><div><label>District</label><input id="pDistrict" placeholder="District"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Price per programme (₹)</label><input id="pPrice" type="number" min="500" max="2000" placeholder="500 – 2000"></div><div><label>Troupe size</label><input id="pTroupe" type="number" placeholder="e.g. 10"></div></div><div><label>Phone / UPI ID for payment</label><input id="pUpi" placeholder="name@okhdfc / 98xxxxxx"></div><button class="btn btn-teal" onclick="submitArtist()">✓ Submit for Saathi Verification</button><div id="joinMsg"></div></div></div>
+    </div>
+    <div class="panel" style="margin-top:14px"><h3>Why Saathi verification matters</h3><p style="margin:0">Many folk artists have no smartphone or documents in one place. A local <b>Saathi (facilitator)</b> visits, confirms identity, art form and UPI, and only then the badge turns <span class="verified">✓ Saathi Verified</span>. Buyers trust it. Artists are protected from fake bookings.</p></div>
+  </section>
+
+  <!-- VIEW: BOOKINGS -->
+  <section id="view-bookings" class="view"><div class="section-head"><div><h2>My bookings</h2><p>Every booking shows the full fee split. Artist always gets 100% of their price.</p></div><button class="btn btn-outline" onclick="showView('artists')">+ New Booking</button></div><div id="bookingList"></div><div id="emptyBookings" class="panel" style="text-align:center;padding:32px"><div style="font-size:36px">📅</div><h3>No bookings yet</h3><p>Pick an artist from Find Artists and tap Book Now — your receipt will appear here.</p></div></section>
+
+  <!-- VIEW: SAATHI -->
+  <section id="view-saathi" class="view"><div class="section-head"><div><h2>Saathi Dashboard — Human verification desk</h2><p>Facilitator view for pioneer pixels demo. Verify artists, track payouts, flag issues.</p></div><span class="pill" style="background:#CCFBF1">Saathi: Ravi Kumar • Shivamogga Cluster</span></div>
+  <div class="kpi"><div><span style="color:var(--muted);font-size:12px;font-weight:800">TOTAL ARTISTS</span><b id="kTotal">8</b><span>2 new this week</span></div><div><span style="color:var(--muted);font-size:12px;font-weight:800">VERIFIED</span><b id="kVerified">6</b><span>Ready to book</span></div><div><span style="color:var(--muted);font-size:12px;font-weight:800">PENDING CHECKS</span><b id="kPending">2</b><span>Visit scheduled</span></div><div><span style="color:var(--muted);font-size:12px;font-weight:800">PAID TO ARTISTS</span><b id="kPaid">₹0</b><span>0% cut from artist</span></div></div>
+  <div class="panel" style="margin-top:14px;overflow:auto"><h3>Verification queue</h3><table class="table"><thead><tr><th>Artist</th><th>Art Form / Place</th><th>Checks</th><th>Status</th><th>Action</th></tr></thead><tbody id="saathiBody"></tbody></table></div>
+  <div class="two" style="margin-top:14px"><div class="panel"><h3>Today's visits</h3><p>📍 10 AM — Kempanna, Mysuru — ID + UPI check<br>📍 2 PM — Sunita, Chitradurga — Troupe photo & video<br>📍 4 PM — Phone call — Arjun, Udupi — Confirm availability</p></div><div class="panel"><h3>Trust & safety</h3><p>• No advance taken from artist, ever<br>• Payment only via UPI to verified ID<br>• Buyer fee (5%) shown before payment — no hidden charges<br>• Fake booking? Saathi can block buyer in 1 tap</p></div></div>
+  </section>
+</div>
+
+<footer><b>KalaSetu AI</b> — Built by Team <b>pioneer pixels</b> (Arya, Sanjana T D, G Vajresh Shenoy, Sanika) for GAVS • Mentor: Archana J R • Prototype for demo only — payments are simulated, no real money moves.<br>Unit economics from deck: On a ₹15,000 booking, buyer pays ₹750 fee (5%) — artist receives full ₹15,000. On this prototype's ₹500–₹2,000 programmes, fee is ₹25–₹100.</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal" id="modal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-family:'Baloo 2';font-size:24px" id="modalTitle">Book Artist</h3><button class="btn btn-outline" style="padding:8px 12px" onclick="closeModal()">✕</button></div><div class="progress"><div id="s1" class="on"></div><div id="s2"></div><div id="s3"></div></div>
+<div id="step1"><div id="modalArtist"></div><div style="display:grid;gap:12px;margin-top:14px"><div><label>Event date</label><input type="date" id="bDate" value="2026-12-20"></div><div><label>Event name & venue</label><input id="bVenue" value="College Festival, Bengaluru" placeholder="e.g. Acharya Habba, Bengaluru"></div><div><label>Your name (buyer)</label><input id="bBuyer" value="College Cultural Committee" placeholder="Your name / organisation"></div><div><label>Programme duration</label><select id="bDuration"><option>45 minutes</option><option>1 hour</option><option>90 minutes</option><option>Half day (3 hours)</option></select></div></div><div class="fee-box" style="margin-top:14px" id="feeBox"></div><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="goPay()">Continue to UPI Payment →</button><p style="font-size:12px;color:var(--muted);text-align:center">Free cancellation up to 48 hours before event • Artist is paid after performance confirmation</p></div>
+<div id="step2" class="hidden"><h4>Pay securely via UPI (Simulated)</h4><p style="color:var(--muted);font-size:14px">This is a demo payment — no real money moves. In production this opens your UPI app.</p><label>Choose UPI app</label><div class="upi-apps" id="upiApps"><button class="sel" onclick="selUpi(this)">GPay</button><button onclick="selUpi(this)">PhonePe</button><button onclick="selUpi(this)">Paytm</button></div><div style="margin-top:12px"><label>Your UPI ID</label><input id="upiId" value="buyer@okaxis" placeholder="yourname@okhdfc"></div><div class="fee-box" style="margin-top:12px" id="feeBox2"></div><button class="btn btn-teal" style="width:100%;margin-top:14px" id="payBtn" onclick="processPay()">Pay <span id="payAmt"></span> via UPI</button><button class="btn btn-outline" style="width:100%;margin-top:8px" onclick="backToStep1()">← Back</button></div>
+<div id="step3" class="hidden"><div class="receipt" id="receipt"></div><div style="display:grid;gap:8px;margin-top:12px"><button class="btn btn-dark" onclick="downloadReceipt()">⬇ Download Receipt (Text)</button><button class="btn btn-outline" onclick="closeModal();showView('bookings')">View My Bookings</button></div></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var artists=[
+ {id:1,name:"Basavaraj Hadapad",form:"Dollu Kunitha",district:"Shivamogga",price:1800,rating:4.9,troupe:14,exp:18,lang:"Kannada, Hindi",verified:true,color:"#8B1E1E",desc:"Powerful Dollu drumming troupe, famous for high-energy festival openings.",tags:["Festival favourite","Large troupe"]},
+ {id:2,name:"Manjunath Shetty",form:"Yakshagana",district:"Udupi",price:2000,rating:4.8,troupe:10,exp:22,lang:"Kannada, Tulu",verified:true,color:"#7C2D12",desc:"Traditional Bayalata Yakshagana with full costume, make-up & live music.",tags:["Full costume","Night show"]},
+ {id:3,name:"Shivaraj Kumar",form:"Veeragase",district:"Mysuru",price:1500,rating:4.7,troupe:8,exp:12,lang:"Kannada",verified:true,color:"#9A3412",desc:"Fierce Veeragase dance narrating Veerabhadra stories — crowd favourite.",tags:["High energy"]},
+ {id:4,name:"Lakshmamma Bai",form:"Pata Kunitha",district:"Chitradurga",price:1200,rating:4.9,troupe:6,exp:15,lang:"Kannada",verified:true,color:"#0F766E",desc:"Graceful Pata Kunitha with 10-ft bamboo poles — stunning visual for stage.",tags:["Women-led troupe","Visual spectacle"]},
+ {id:5,name:"Ramesh Gowda",form:"Karaga",district:"Bengaluru Urban",price:1700,rating:4.6,troupe:9,exp:20,lang:"Kannada, Tamil",verified:true,color:"#854D0E",desc:"Bengaluru Karaga tradition bearer, temple & city festival specialist.",tags:["Karaga expert"]},
+ {id:6,name:"Yallappa Chalwadi",form:"Dollu Kunitha",district:"Dharwad",price:900,rating:4.5,troupe:8,exp:9,lang:"Kannada, Marathi",verified:false,color:"#365314",desc:"Young, affordable Dollu troupe — perfect for schools & small events.",tags:["Budget friendly","School shows"]},
+ {id:7,name:"Kavitha Hegde",form:"Yakshagana",district:"Belagavi",price:1600,rating:4.8,troupe:7,exp:11,lang:"Kannada, English",verified:true,color:"#831843",desc:"Women Yakshagana artist, English narration available for tourism shows.",tags:["English narration","Tourism ready"]},
+ {id:8,name:"Mallappa Gorava",form:"Kamsale",district:"Mysuru",price:1000,rating:4.6,troupe:5,exp:14,lang:"Kannada",verified:false,color:"#1E3A5F",desc:"Kamsale dance with brass cymbals dedicated to Mahadeshwara — devotional & rhythmic.",tags:["Devotional","Compact troupe"]}
+];
+var bookings=[]; var currentArtist=null; var lastReceipt=null; var currentLang='kn-IN'; var recognition=null; var listening=false;
+var matchScores={};
+function initials(n){return n.split(' ').map(function(x){return x[0]}).slice(0,2).join('')}
+function money(n){return '₹'+n.toLocaleString('en-IN')}
+function showView(v){document.querySelectorAll('.view').forEach(function(e){e.classList.remove('active')});document.getElementById('view-'+v).classList.add('active');document.querySelectorAll('[data-nav]').forEach(function(b){b.classList.toggle('active',b.dataset.nav===v)});window.scrollTo({top:320,behavior:'smooth'})}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3200)}
+function renderArtists(){
+ var q=document.getElementById('q').value.toLowerCase(); var f=document.getElementById('fForm').value; var sort=document.getElementById('fSort').value;
+ var list=artists.filter(function(a){return (!f||a.form===f)&&(!q||(a.name+' '+a.form+' '+a.district).toLowerCase().includes(q))});
+ if(sort==='priceLow')list.sort(function(a,b){return a.price-b.price}); if(sort==='rating')list.sort(function(a,b){return b.rating-a.rating}); if(sort==='match')list.sort(function(a,b){return (matchScores[b.id]||0)-(matchScores[a.id]||0)});
+ document.getElementById('artistGrid').innerHTML=list.map(function(a){
+   var score=matchScores[a.id]; var reasons=matchReasons[a.id]||[];
+   return '<article class="card"><div class="card-top"><div class="avatar" style="background:'+a.color+'">'+initials(a.name)+'</div><div><h3>'+a.name+' '+(a.verified?'<span class="verified">✓ Verified</span>':'<span style="color:#B45309;font-size:12px;font-weight:800">⏳ Verification pending</span>')+'</h3><div class="meta">'+a.form+' • '+a.district+'<br>⭐ '+a.rating+' • '+a.exp+' yrs • Troupe of '+a.troupe+' • '+a.lang+'</div></div></div><p style="font-size:14px;margin:10px 0">'+a.desc+'</p><div>'+a.tags.map(function(t){return '<span class="pill">'+t+'</span>'}).join('')+'</div>'+(score?'<div class="match-box"><b>'+score+'% Match</b> — Why this artist?<ul style="margin:6px 0 0 16px;padding:0">'+reasons.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>':'')+'<div class="price-row"><div class="price"><b>'+money(a.price)+'</b> <span>/ programme</span><div style="font-size:12px;color:var(--muted)">+ '+money(Math.round(a.price*0.05))+' buyer fee (5%) = <b>'+money(a.price+Math.round(a.price*0.05))+'</b> total</div></div><button class="btn btn-primary" onclick="openBooking('+a.id+')">Book Now</button></div></article>'}).join('')||'<div class="panel">No artists match. Try clearing filters.</div>';
+}
+var matchReasons={};
+function runMatch(){
+ var form=document.getElementById('mForm').value; var dist=document.getElementById('mDistrict').value; var budget=parseInt(document.getElementById('mBudget').value);
+ matchScores={}; matchReasons={};
+ artists.forEach(function(a){var s=55; var r=[];
+  if(form&&a.form===form){s+=25;r.push('Exact art form match: '+a.form)}else if(!form){s+=10;r.push('Open to any form — highly rated in '+a.form)}
+  if(a.district===dist){s+=12;r.push('Same district ('+dist+') — no travel cost')}else{r.push('Travels to '+dist+' (based in '+a.district+')')}
+  if(a.price<=budget){s+=10;r.push('Within budget: '+money(a.price)+' ≤ '+money(budget))}else{s-=18;r.push('Slightly above budget by '+money(a.price-budget))}
+  if(a.rating>=4.8){s+=6;r.push('Top rated '+a.rating+'★ by past buyers')}
+  if(a.verified){s+=5;r.push('Saathi Verified — ID & UPI checked')} 
+  s=Math.max(42,Math.min(98,s)); matchScores[a.id]=s; matchReasons[a.id]=r;
+ });
+ document.getElementById('fSort').value='match'; renderArtists();
+ document.getElementById('matchNote').innerHTML='✅ Matching Agent found <b>'+artists.length+' artists</b> for '+document.getElementById('mEvent').value+' in '+dist+'. Sorted by match score below.';
+ toast('Matching done — best matches on top with reasons');
+ document.getElementById('artistGrid').scrollIntoView({behavior:'smooth'});
+}
+function clearFilters(){document.getElementById('q').value='';document.getElementById('fForm').value='';matchScores={};matchReasons={};renderArtists()}
+function feeHTML(a){var fee=Math.round(a.price*0.05);var total=a.price+fee;return '<div class="fee-line"><span>Artist fee (goes 100% to '+a.name+')</span><b>'+money(a.price)+'</b></div><div class="fee-line"><span>KalaSetu fee — paid by buyer (5%)</span><b>'+money(fee)+'</b></div><div class="fee-line"><span>Travel / GST</span><b>₹0 — Included</b></div><div class="fee-line total"><span>You pay total</span><span>'+money(total)+'</span></div><p style="font-size:12px;margin:8px 0 0;color:var(--muted)">Artist receives full '+money(a.price)+'. No cut from artist — ever. That is the KalaSetu promise.</p>'}
+function openBooking(id){currentArtist=artists.find(function(x){return x.id===id});document.getElementById('modalTitle').textContent='Book '+currentArtist.name;document.getElementById('modalArtist').innerHTML='<div class="card" style="box-shadow:none"><div class="card-top"><div class="avatar" style="background:'+currentArtist.color+'">'+initials(currentArtist.name)+'</div><div><h3>'+currentArtist.name+'</h3><div class="meta">'+currentArtist.form+' • '+currentArtist.district+' • ⭐ '+currentArtist.rating+'</div></div></div></div>';document.getElementById('feeBox').innerHTML=feeHTML(currentArtist);document.getElementById('feeBox2').innerHTML=feeHTML(currentArtist);document.getElementById('payAmt').textContent=money(currentArtist.price+Math.round(currentArtist.price*0.05));setStep(1);document.getElementById('modal').classList.add('open')}
+function setStep(n){[1,2,3].forEach(function(i){document.getElementById('step'+i).classList.toggle('hidden',i!==n);document.getElementById('s'+i).classList.toggle('on',i<=n)})}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function goPay(){if(!document.getElementById('bDate').value){toast('Please pick a date');return}setStep(2)}
+function backToStep1(){setStep(1)}
+function selUpi(btn){document.querySelectorAll('#upiApps button').forEach(function(b){b.classList.remove('sel')});btn.classList.add('sel')}
+function processPay(){var btn=document.getElementById('payBtn');btn.textContent='Processing UPI… ⏳';btn.disabled=true;setTimeout(function(){btn.disabled=false;btn.innerHTML='Pay <span id="payAmt"></span> via UPI';var a=currentArtist;var fee=Math.round(a.price*0.05);var total=a.price+fee;var bid='KS'+Date.now().toString().slice(-6);var txn='UPI'+Math.floor(Math.random()*9000000000+1000000000);var bk={id:bid,artist:a.name,form:a.form,date:document.getElementById('bDate').value,venue:document.getElementById('bVenue').value,buyer:document.getElementById('bBuyer').value,total:total,fee:fee,price:a.price,txn:txn};bookings.unshift(bk);lastReceipt=bk;document.getElementById('receipt').innerHTML='<div style="text-align:center"><div style="font-size:36px">✅</div><h3 style="margin:4px 0">Payment Successful!</h3><p style="margin:0;color:#065F46">Booking confirmed — artist notified by voice call + SMS</p></div><hr style="border:none;border-top:1px dashed #99F6E4;margin:14px 0"><div class="fee-line"><span>Booking ID</span><b>'+bid+'</b></div><div class="fee-line"><span>Artist</span><b>'+a.name+' ('+a.form+')</b></div><div class="fee-line"><span>Date & Venue</span><b>'+bk.date+' • '+bk.venue+'</b></div><div class="fee-line"><span>Artist fee</span><b>'+money(a.price)+'</b></div><div class="fee-line"><span>Platform fee (5%, buyer-paid)</span><b>'+money(fee)+'</b></div><div class="fee-line total"><span>Total paid via UPI</span><span>'+money(total)+'</span></div><div class="fee-line"><span>UPI Transaction ID</span><b style="font-size:13px">'+txn+'</b></div><p style="font-size:12px;text-align:center;margin:10px 0 0">Receipt sent to buyer & artist. Artist will receive '+money(a.price)+' after performance.</p>';setStep(3);renderBookings();renderSaathi();toast('Booking confirmed! '+bid)},1400)}
+function renderBookings(){var el=document.getElementById('bookingList');document.getElementById('bkCount').textContent=bookings.length?'('+bookings.length+')':'';document.getElementById('emptyBookings').style.display=bookings.length?'none':'block';el.innerHTML=bookings.map(function(b){return '<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><h3 style="margin:0">'+b.artist+' — '+b.form+'</h3><div class="meta">'+b.date+' • '+b.venue+'<br>Booking '+b.id+' • Txn '+b.txn+'</div></div><span class="pill" style="background:#DCFCE7;color:#166534;height:fit-content">✓ PAID & CONFIRMED</span></div><div class="fee-box" style="margin-top:10px"><div class="fee-line"><span>Artist fee</span><b>'+money(b.price)+'</b></div><div class="fee-line"><span>Buyer fee (5%)</span><b>'+money(b.fee)+'</b></div><div class="fee-line total"><span>Total paid</span><span>'+money(b.total)+'</span></div></div></div>'}).join('');var paid=bookings.reduce(function(s,b){return s+b.price},0);document.getElementById('kPaid').textContent=money(paid)}
+function downloadReceipt(){if(!lastReceipt)return;var txt='KalaSetu AI — Payment Receipt\nBooking ID: '+lastReceipt.id+'\nArtist: '+lastReceipt.artist+' ('+lastReceipt.form+')\nDate: '+lastReceipt.date+'\nVenue: '+lastReceipt.venue+'\nArtist Fee: '+money(lastReceipt.price)+'\nPlatform Fee (5% buyer-paid): '+money(lastReceipt.fee)+'\nTotal Paid via UPI: '+money(lastReceipt.total)+'\nUPI Txn: '+lastReceipt.txn+'\nStatus: PAID & CONFIRMED';var a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(txt);a.download='KalaSetu-'+lastReceipt.id+'.txt';a.click()}
+function setLang(btn,lang){currentLang=lang;document.querySelectorAll('#langs button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');toast('Language set: '+btn.textContent)}
+function parseVoice(text){document.getElementById('transcript').textContent='“'+text+'”';var low=text.toLowerCase();
+ var forms=['Dollu Kunitha','Yakshagana','Veeragase','Pata Kunitha','Karaga','Kamsale'];forms.forEach(function(f){if(low.includes(f.toLowerCase().split(' ')[0]))document.getElementById('pForm').value=f});
+ var price=text.match(/(\d{3,4})\s*(rupees|rs|₹)/i)||text.match(/bele\s*(\d+)/i);if(price)document.getElementById('pPrice').value=price[1];
+ var dists=['Shivamogga','Mysuru','Udupi','Chitradurga','Dharwad','Belagavi','Bengaluru'];dists.forEach(function(d){if(low.includes(d.toLowerCase()))document.getElementById('pDistrict').value=d});
+ var nameMatch=text.match(/my name is\s+([A-Za-z]+)/i)||text.match(/hesaru\s+([A-Za-z]+)/i)||text.match(/naam\s+([A-Za-z]+)/i);if(nameMatch)document.getElementById('pName').value=nameMatch[1];
+ var troupe=text.match(/troupe of\s*(\d+)/i);if(troupe)document.getElementById('pTroupe').value=troupe[1];
+ toast('Profile Agent filled your form from voice ✓ Check & submit');
+}
+function simulateVoice(text){parseVoice(text);document.getElementById('micStatus').textContent='Demo voice recognised in '+(currentLang==='kn-IN'?'Kannada':currentLang==='hi-IN'?'Hindi':'English')+' ✓'}
+function toggleMic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Mic not supported in this browser — use Demo Phrases below');document.getElementById('micStatus').textContent='Speech recognition not available here. Tap a Demo Phrase — judges can still see the full flow.';return}
+ if(listening){recognition.stop();return}
+ recognition=new SR();recognition.lang=currentLang;recognition.interimResults=false;
+ recognition.onstart=function(){listening=true;document.getElementById('micBtn').classList.add('listening');document.getElementById('micBtn').textContent='⏺';document.getElementById('micStatus').textContent='Listening… speak now in '+(currentLang==='kn-IN'?'Kannada':currentLang==='hi-IN'?'Hindi':'English')};
+ recognition.onresult=function(e){parseVoice(e.results[0][0].transcript)};
+ recognition.onend=function(){listening=false;document.getElementById('micBtn').classList.remove('listening');document.getElementById('micBtn').textContent='🎤';document.getElementById('micStatus').textContent='Tap mic to speak again, or edit the form'};
+ recognition.onerror=function(){listening=false;document.getElementById('micBtn').classList.remove('listening');document.getElementById('micBtn').textContent='🎤';toast('Mic error — try Demo Phrases')};
+ recognition.start();
+}
+function submitArtist(){var name=document.getElementById('pName').value.trim();if(!name){toast('Please add artist name — speak or type it');return}var price=parseInt(document.getElementById('pPrice').value||'1200');if(price<500||price>2000){toast('Price must be ₹500–₹2,000 for this prototype');return}
+ var na={id:Date.now(),name:name,form:document.getElementById('pForm').value,district:document.getElementById('pDistrict').value||'Karnataka',price:price,rating:5.0,troupe:parseInt(document.getElementById('pTroupe').value||'6'),exp:1,lang:'Kannada',verified:false,color:'#0F766E',desc:'New artist onboarded by voice — Saathi verification pending.',tags:['New','Voice onboarded']};artists.unshift(na);saathiQueue.unshift(na);document.getElementById('joinMsg').innerHTML='<div class="match-box"><b>✓ Submitted!</b> Your profile is live as “Verification Pending”. Saathi Ravi Kumar will visit within 2 days. You will get a voice call when verified.</div>';renderArtists();renderSaathi();toast('Artist submitted for Saathi verification');}
+var saathiQueue=[artists[5],artists[7]];
+function renderSaathi(){var allPending=artists.filter(function(a){return !a.verified});document.getElementById('kTotal').textContent=artists.length;document.getElementById('kVerified').textContent=artists.filter(function(a){return a.verified}).length;document.getElementById('kPending').textContent=allPending.length;
+ document.getElementById('saathiBody').innerHTML=artists.map(function(a){return '<tr><td><b>'+a.name+'</b><br><span style="color:var(--muted);font-size:12px">'+money(a.price)+' • Troupe '+a.troupe+'</span></td><td>'+a.form+'<br>'+a.district+'</td><td>'+(a.verified?'ID ✓ • UPI ✓ • Video ✓':'ID ⏳ • UPI ⏳')+'</td><td>'+(a.verified?'<span class="verified">✓ Verified</span>':'<span style="color:#B45309;font-weight:800">Pending visit</span>')+'</td><td>'+(a.verified?'<button class="btn btn-outline" style="padding:8px 12px" onclick="toast(\'Artist profile is live\')">View</button>':'<button class="btn btn-teal" style="padding:8px 12px" onclick="verifyArtist('+a.id+')">Verify ✓</button>')+'</td></tr>'}).join('')}
+function verifyArtist(id){var a=artists.find(function(x){return x.id===id});if(a){a.verified=true;renderArtists();renderSaathi();toast(a.name+' verified by Saathi ✓ Now bookable with badge')}}
+renderArtists();renderSaathi();renderBookings();
+</script>
+<style>@media(min-width:700px){.match-grid{grid-template-columns:1fr 1fr 1fr 1fr!important}}</style>
+</body>
+</html>
