@@ -925,7 +925,7 @@ body.adv-off .adv-only{display:none!important}
   <div class="core-steps">
     <button class="core-step" onclick="goApp('voice');scrollToPhone()"><span class="n">1</span><b>🎙 Discovered by voice</b><span>Speak Kannada (kn-IN) or type. Saathi extracts art form, place and need, then weighted matching explains every rank.</span></button>
     <button class="core-step" onclick="goApp('brief');scrollToPhone()"><span class="n">2</span><b>✓ Booked with approval</b><span>Transparent quote, consent, organiser approval and artist accept/decline. No charge before the exact total is approved.</span></button>
-    <button class="core-step" onclick="goApp('tracker');scrollToPhone()"><span class="n">3</span><b>🔒 Advance held in escrow</b><span>50% advance held in escrow (simulated here): on confirmation, 20% of the artist's advance share releases early for travel/costume; the rest releases after the organiser confirms the performance.</span></button>
+    <button class="core-step" onclick="goApp('tracker');scrollToPhone()"><span class="n">3</span><b>🔒 Advance held in escrow</b><span>50% advance held in escrow (simulated here), trust-tiered: self-declared artists get 0% early (full advance share held until performance); Saathi field-checked or above get 20% early for travel/costume on confirmation, the rest after the organiser confirms the performance.</span></button>
     <button class="core-step" onclick="goApp('tracker');scrollToPhone()"><span class="n">4</span><b>₹ Paid in full</b><span>Balance after the show; the artist receives the full fee because the 5% platform fee is paid by the buyer.</span></button>
   </div>
   <p class="core-note"><b>Honest status:</b> sample artists, simulated payments/escrow, self-declared verification today, and field validation <b>not done yet</b>. The trust ladder, unit-economics calculator and evidence kit below show exactly how each gap closes — without inventing proof.</p>
@@ -1474,7 +1474,7 @@ body.adv-off .adv-only{display:none!important}
             <tr><td>Lakshmi Folk Dance Troupe (sample)</td><td>₹15,000</td><td>₹750</td><td>₹7,875 → ₹7,500 + ₹375</td><td><span class="chip-ok">Confirmed</span></td></tr>
             <tr><td>Hampi Heritage Guides (sample)</td><td>₹2,000</td><td>₹100</td><td>₹1,050 → ₹1,000 + ₹50</td><td><span class="chip-gold">Paid in full</span></td></tr>
             <tr><td>Ramesh Folk Troupe (sample)</td><td>₹15,000</td><td>₹750</td><td>₹7,875 → ₹7,500 + ₹375</td><td><span class="chip-ok">Advance paid</span></td></tr></table><div id="sessionPayment"></div>
-            <p style="font-size:12.5px;color:var(--mut);margin:14px 0 0">Demo ledger. Each organiser tranche splits into the artist share plus the platform share shown — the balance tranche splits identically, so ₹7,500 + ₹7,500 = ₹15,000 to the artist and ₹375 + ₹375 = ₹750 platform. Worked example: advance tranche ₹7,875 = ₹7,500 artist + ₹375 platform; on booking confirmation (artist accepts + advance in escrow) 20% of the artist's advance share — <b>₹1,500</b> — releases early as a travel advance for travel/costume, and the remaining <b>₹6,000</b> artist share releases after the organiser confirms the performance (₹1,500 + ₹6,000 = ₹7,500; balance tranche unchanged). Production: 48-hour dispute window, then auto-release of the held remainder. If the organiser cancels after the travel advance has released, that ₹1,500 is non-refundable and the held remainder is refunded; an artist no-show is handled through dispute, where the travel advance is recoverable. Payments here are simulated confirmations, not real payment verification; production escrow is held by a regulated escrow partner, never by KalaSetu itself.</p>
+            <p style="font-size:12.5px;color:var(--mut);margin:14px 0 0">Demo ledger. Each organiser tranche splits into the artist share plus the platform share shown — the balance tranche splits identically, so ₹7,500 + ₹7,500 = ₹15,000 to the artist and ₹375 + ₹375 = ₹750 platform. Worked example assumes a <b>Saathi field-checked troupe</b>: advance tranche ₹7,875 = ₹7,500 artist + ₹375 platform; on booking confirmation (artist accepts + advance in escrow) 20% of the artist's advance share — <b>₹1,500</b> — releases early as a travel advance for travel/costume, and the remaining <b>₹6,000</b> artist share releases after the organiser confirms the performance (₹1,500 + ₹6,000 = ₹7,500; balance tranche unchanged). A <b>self-declared artist gets 0% early: ₹0 released + the full ₹7,500 held</b> until performance confirmed — the 20% travel advance unlocks at Saathi field-checked or above (community endorsed, document checked). Production: 48-hour dispute window, then auto-release of the still-held remainder. Cancellation refunds the still-held portion; early-released travel money follows the recovery rule — non-refundable if the organiser cancels after release, and on artist no-show recoverable from the artist's later payouts with trust level dropped and new bookings paused until recovered. Payments here are simulated confirmations, not real payment verification; production escrow is held by a regulated escrow partner, never by KalaSetu itself.</p>
           </div>
         </div>
         <div class="dash-panel" id="dp-analytics">
@@ -1554,7 +1554,7 @@ body.adv-off .adv-only{display:none!important}
   <div class="sec-head">
     <div class="kicker">Trust at Every Step</div>
     <h2>Trust you can <span class="ai">see</span></h2>
-    <p>A four-step ladder — <b>Self-declared → Saathi field-checked → Community endorsed → Document checked</b> — with gates, duplicate checks and booking limits. Every sample artist starts self-declared; badges below show the actual demo state and never claim a real check happened.</p>
+    <p>A four-step ladder — <b>Self-declared → Saathi field-checked → Community endorsed → Document checked</b> — with gates, duplicate checks and booking limits. Every sample artist starts self-declared; badges below show the actual demo state and never claim a real check happened. The ladder also gates money: <b>self-declared artists get 0% early release</b> (full advance share held until performance), while <b>Saathi field-checked or above unlock a 20% travel advance</b> on confirmation — recoverable from later payouts, with trust dropped and new bookings paused, if the artist no-shows.</p>
   </div>
   <div class="trust-grid">
     <button class="trust-card" onclick="document.getElementById('verifyPanel').scrollIntoView({behavior:'smooth'})">
@@ -1618,6 +1618,7 @@ body.adv-off .adv-only{display:none!important}
       <div id="supaMsg" class="trust-msg" aria-live="polite"></div>
       <div class="ledger" style="margin-top:16px"><b>📱 Live sync rehearsal checklist — practise the two-phone flow once before judging</b>
         <ol style="margin:8px 0 0;padding-left:20px;line-height:1.7">
+          <li><b>Wake the Supabase project that morning:</b> free projects pause after about a week of inactivity and a paused project fails silently on stage — open the Supabase dashboard early and run <b>Test connection</b> here well before judging.</li>
           <li><b>Have the publishable key ready in a note</b> (Supabase dashboard → Project Settings → API Keys) — it is never embedded in this page, so the demo cannot start without it.</li>
           <li>Open this page on <b>both phones</b> and switch on <b>Advanced / Dev</b> on each; scroll to this Supabase panel.</li>
           <li><b>Paste the key on both phones</b> (project URL is prefilled) and tap <b>Test connection</b> on each — both should show Connected.</li>
@@ -1625,7 +1626,8 @@ body.adv-off .adv-only{display:none!important}
           <li><b>Artist phone:</b> tap <b>⬇ Pull bookings to this device</b> — the same booking ID, lifecycle and escrow status should appear; open the Artist view and <b>Accept</b>.</li>
           <li><b>Artist phone:</b> tap <b>⬆ Push current booking</b> again so the acceptance is saved.</li>
           <li><b>Organiser phone:</b> tap <b>⬇ Pull bookings</b> again — the booking now shows <b>Approved</b> on both phones. That is the live moment; rehearse it end-to-end once.</li>
-          <li>Fallback if venue Wi-Fi fails: use the case link fragment / export-import JSON, and say sync was proven 12 Dec on the team project.</li>
+          <li><b>Do one rehearsal run on mobile data</b>, not only on home Wi-Fi — venue networks behave differently, and mobile data is your likely stage connection.</li>
+          <li><b>Plan B, decided in advance:</b> if sync fails on venue Wi-Fi, switch calmly to <b>Export/Import case JSON</b> (or the case link fragment) between the two phones, or show the <b>recorded 12 Dec results (push HTTP 201 → pull HTTP 200 → artist accept Approved)</b> and say sync was proven on the team project. Pick which one beforehand so there is no scramble on stage.</li>
         </ol>
       </div>
       <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;color:var(--navy2)">One-time SQL setup (run in Supabase SQL editor)</summary>
@@ -1674,7 +1676,7 @@ create policy "parties update own" on public.bookings
     <div class="ops-grid">
       <div class="ops-card" id="reconCard">
         <h3>💳 Payment reconciliation</h3>
-        <p class="sub">Every simulated transaction — advance, balance, partial, refund — with reference, status and timestamp. Totals must reconcile: quoted = advance + balance, and paid + outstanding = quoted (after an organiser cancellation post-confirmation, net = the retained 20% travel advance; otherwise net ₹0).</p>
+        <p class="sub">Every simulated transaction — advance, balance, partial, refund — with reference, status and timestamp. Totals must reconcile: quoted = advance + balance, and paid + outstanding = quoted (after an organiser cancellation post-confirmation, net = the retained travel advance — 20% only for Saathi field-checked-or-above artists, ₹0 while self-declared; otherwise net ₹0).</p>
         <div id="reconBody"></div>
       </div>
       <div class="ops-card" id="privacyCard">
@@ -1837,7 +1839,7 @@ create policy "parties update own" on public.bookings
     <div class="prod-card"><h3>🗄 Supabase / Postgres</h3>Cross-device sync proven 12 Dec on team's Supabase project — we'll demonstrate this live; key entered at runtime by the team (not embedded, so the demo database can't be spammed). Evidence: team project ‘kalasetu-ai-demo’ (Mumbai, ap-south-1), bookings table (id text PK, payload jsonb) + demo RLS — push HTTP 201 (KS-DEMO-SYNC-1, ₹15,750, Pending) → second-client pull HTTP 200 → artist-accept Approved. Until the team enters the key, this page stays browser-only. Production schema:<br><code>artists · bookings · payments · verifications · reviews · cases</code><br>Row-level security per role; the case file becomes a <code>cases</code> row agents read/write.</div>
     <div class="prod-card"><h3>🔐 Role-based auth</h3><b style="color:#fff">Artist</b> (voice-first, OTP) · <b style="color:#fff">Organiser</b> · <b style="color:#fff">Saathi facilitator</b> (verification queue) · <b style="color:#fff">Admin</b>. Each role sees only its own bookings, payments and queue.</div>
     <div class="prod-card"><h3>🤖 Secure Lyzr SuperFlow API</h3>Prototype: <a href="#lyzrConnect" style="color:var(--gold2);font-weight:600">live connector panel</a> calls SuperFlow with the team key entered at runtime (tab session only). Production: Frontend → our server → Lyzr SuperFlow, <b style="color:#fff">API keys server-side, never in the browser</b>; credits budgeted per booking; approval gates and rescue routing in the deployed workflow.</div>
-    <div class="prod-card"><h3>💳 Payment gateway</h3>Real UPI gateway with webhook verification replaces the simulated gateway: reference IDs, initiated → confirmed/failed lifecycle and ledger you saw here map 1:1 onto gateway events. The advance is held by a regulated escrow partner, never by KalaSetu itself; on confirmation 20% of the artist's advance share releases early as a travel advance, the remainder after performance confirmation.</div>
+    <div class="prod-card"><h3>💳 Payment gateway</h3>Real UPI gateway with webhook verification replaces the simulated gateway: reference IDs, initiated → confirmed/failed lifecycle and ledger you saw here map 1:1 onto gateway events. The advance is held by a regulated escrow partner, never by KalaSetu itself; early release is trust-tiered — self-declared artists 0% (full advance share held until performance), Saathi field-checked or above 20% as a travel advance on confirmation, the still-held remainder after performance confirmation. Cancellation refunds the still-held portion; early-released travel money follows the recovery rule (no-show: recoverable from later payouts, trust dropped, new bookings paused until recovered).</div>
   </div>
   <p style="text-align:center;color:var(--mut);font-size:13px;margin:20px auto 0;max-width:760px;line-height:1.65">Honest status: Cross-device sync proven 12 Dec on team's Supabase project — we'll demonstrate this live; key entered at runtime by the team (not embedded, so the demo database can't be spammed); until then this page is browser-only; production auth and real payment are not live yet. The Lyzr SuperFlow connector is built and live-capable — it executes the deployed 6-agent workflow when the team enters its API key at runtime, and honestly shows “not connected” until then. Everything else on this page executes for real in your browser.</p>
 </div></section>
@@ -1850,7 +1852,7 @@ create policy "parties update own" on public.bookings
   </div>
   <div class="biz-grid">
     <div class="biz-card"><div class="big">5<span>%</span></div><h3>Buyer-paid platform fee</h3><p>On a ₹15,000 booking the organiser pays ₹15,750 — ₹750 platform fee, and the artist receives the full ₹15,000. Never deducted from the artist.</p></div>
-    <div class="biz-card"><div class="big">50<span>/50</span></div><h3>Advance &amp; balance</h3><p>Advance held in escrow (simulated), but village artists cannot fund travel from a promise: on confirmation, <b>20% of the artist's advance share releases early</b> for travel/costume (₹1,500 of the ₹7,500 artist share on a ₹15,000 booking); the remaining ₹6,000 releases after the organiser confirms the performance, balance tranche unchanged. Travel advance is non-refundable only if the organiser cancels after release; artist no-show goes to dispute. Production: regulated escrow/payment partner, never KalaSetu itself.</p></div>
+    <div class="biz-card"><div class="big">50<span>/50</span></div><h3>Advance &amp; balance</h3><p>Advance held in escrow (simulated), but village artists cannot fund travel from a promise — so early release is <b>trust-tiered</b>: <b>self-declared artists get 0% early</b> (full advance share held until performance); <b>Saathi field-checked or above get 20% of the artist's advance share early</b> for travel/costume on confirmation. Worked example assumes a field-checked troupe on a ₹15,000 booking: ₹1,500 of the ₹7,500 artist share early + ₹6,000 after the organiser confirms the performance (self-declared: ₹0 early + ₹7,500 held), balance tranche unchanged. Cancellation refunds the still-held portion; early-released travel money follows the recovery rule — non-refundable only if the organiser cancels after release; on artist no-show it is recoverable from later payouts, trust level drops and new bookings pause until recovered. Production: regulated escrow/payment partner, never KalaSetu itself.</p></div>
     <div class="biz-card"><div class="big">30–50</div><h3>Artists · 25 bookings / 60 days</h3><p>First-season target, onboarded village by village with Saathi facilitators who assist artists with limited literacy or connectivity.</p></div>
     <div class="biz-card"><div class="big">Scale</div><h3>Heritage jobs, district by district</h3><p>Each new district adds artists, guides and facilitator roles — growing the local economy while keeping folk art forms booked, paid and alive.</p></div>
   </div>
@@ -1919,7 +1921,7 @@ create policy "parties update own" on public.bookings
       <ol>
         <li><span class="kn">ನಿಮಗೆ ಕಾರ್ಯಕ್ರಮಗಳು ಈಗ ಹೇಗೆ ಸಿಗುತ್ತವೆ? ಮಧ್ಯವರ್ತಿಗೆ ಎಷ್ಟು ಕೊಡುತ್ತೀರಿ?</span><br>How do programmes reach you today, and what does a middleman take?</li>
         <li><span class="kn">ಮೊಬೈಲ್‌ನಲ್ಲಿ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ನಿಮ್ಮ ಕಲೆಯನ್ನು ನೋಂದಾಯಿಸಲು ಸಾಧ್ಯವಾದರೆ ಬಳಸುತ್ತೀರಾ?</span><br>If you could register by speaking Kannada on a phone, would you use it? What would stop you?</li>
-        <li><span class="kn">ಕಾರ್ಯಕ್ರಮ ಖಚಿತವಾದಾಗ ಪ್ರಯಾಣ ಮತ್ತು ವೇಷಕ್ಕೆ ಮುಂಗಡದ 20% ಮೊದಲು ಕೊಟ್ಟು, ಉಳಿದ ಹಣ ಕಾರ್ಯಕ್ರಮದ ನಂತರ ಕೊಟ್ಟರೆ ನಂಬಿಕೆ ಬರುತ್ತದೆಯೇ?</span><br>If 20% of the advance released on confirmation for travel/costume and the rest after performance, would you trust a new organiser? Is 20% enough to reach the venue?</li>
+        <li><span class="kn">ಕಾರ್ಯಕ್ರಮ ಖಚಿತವಾದಾಗ (Saathi field-checked ಆದ ನಂತರ ಮಾತ್ರ) ಪ್ರಯಾಣ ಮತ್ತು ವೇಷಕ್ಕೆ ಮುಂಗಡದ 20% ಮೊದಲು ಕೊಟ್ಟು, ಉಳಿದ ಹಣ ಕಾರ್ಯಕ್ರಮದ ನಂತರ ಕೊಟ್ಟರೆ ನಂಬಿಕೆ ಬರುತ್ತದೆಯೇ?</span><br>Once Saathi field-checked, if 20% of your advance share released on confirmation for travel/costume (0% while self-declared) and the rest after performance, would you trust a new organiser? Is 20% enough to reach the venue, and is it fair that the early money is recoverable from later payouts if an artist no-shows?</li>
         <li><span class="kn">ನಿಮ್ಮ ಗುರುತು ಮತ್ತು ಕಲೆಯನ್ನು ಯಾರು ಪರಿಶೀಲಿಸಿದರೆ ಸರಿ ಅನಿಸುತ್ತದೆ?</span><br>Who should verify your identity and art form for it to feel fair — Saathi facilitator, peers, documents?</li>
         <li><span class="kn">ಈ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ ನಿಮಗೆ ಅತ್ಯಂತ ಭಯ ಅಥವಾ ಅನುಮಾನ ಯಾವುದು?</span><br>What is your biggest fear or doubt about such a system?</li>
       </ol>
@@ -1927,7 +1929,7 @@ create policy "parties update own" on public.bookings
       <ol>
         <li><span class="kn">ಜಾನಪದ ಕಲಾವಿದರನ್ನು ಈಗ ಹೇಗೆ ಹುಡುಕುತ್ತೀರಿ? ಎಷ್ಟು ಸಮಯ ಹಿಡಿಯುತ್ತದೆ?</span><br>How do you find folk artists today, and how long does it take?</li>
         <li><span class="kn">ಕಲಾವಿದ ನಿಜವಾಗಿಯೂ ಬರುತ್ತಾರೆ ಎಂದು ಯಾವ ಪುರಾವೆ ಬೇಕು?</span><br>What proof would you need that the artist will actually arrive and perform?</li>
-        <li><span class="kn">ಒಟ್ಟು ಬೆಲೆ ಸ್ಪಷ್ಟವಾಗಿ ತೋರಿಸಿ ಅರ್ಧ ಮುಂಗಡ ಇಟ್ಟರೆ ಒಪ್ಪುತ್ತೀರಾ?</span><br>Would you accept a transparent total with 50% held in escrow until performance?</li>
+        <li><span class="kn">ಒಟ್ಟು ಬೆಲೆ ಸ್ಪಷ್ಟವಾಗಿ ತೋರಿಸಿ ಅರ್ಧ ಮುಂಗಡ ಇಟ್ಟರೆ ಒಪ್ಪುತ್ತೀರಾ?</span><br>Would you accept a transparent total with the 50% advance in escrow — 0% released early while the artist is self-declared, 20% travel advance only once Saathi field-checked, the still-held portion refunded to you on cancellation/no-show?</li>
         <li><span class="kn">ಕಲಾವಿದರ ಜೊತೆ ಮಾರ್ಗದರ್ಶಿ, ಊಟ, ವಸತಿ ವ್ಯವಸ್ಥೆ ಬೇಕಾಗುತ್ತದೆಯೇ?</span><br>Would a heritage guide arranging food, stay and sightseeing help your event?</li>
         <li><span class="kn">ಈ ಸೇವೆಗೆ ನೀವು ಯಾವುದಕ್ಕೆ ಹಣ ಕೊಡಲು ಸಿದ್ಧರು?</span><br>What, if anything, would you pay extra for — priority matching, event support, curation?</li>
       </ol>
@@ -2099,45 +2101,80 @@ function paymentDue(b,mode,payments){
   var due=mode==="advance"?r.advanceDue-r.advancePaid:r.balanceDue-r.balancePaid-r.partialPaid;
   return Math.max(0,Math.min(due,r.outstanding));
 }
+/* Trust-tiered early release: the verification ladder gates money.
+   Self-declared (level 0) = 0% early — the full artist advance share
+   is held until the performance is confirmed. Saathi field-checked
+   or above (levels 1-3: field-checked, community endorsed, document
+   checked) = 20% of the artist advance share releases on booking
+   confirmation as a travel advance. Worked example assumes a
+   field-checked troupe: ₹1,500 early + ₹6,000 held = ₹7,500.
+   Self-declared on the same booking: ₹0 early + ₹7,500 held.
+   No-show rule: the organiser is refunded the still-held portion;
+   early-released travel money is recoverable from the artist's
+   later payouts, the trust level drops, and new bookings are
+   paused until it is recovered. */
+var EARLY_TIER_LABELS=["Self-declared","Saathi field-checked","Community endorsed","Document checked"];
+function earlyReleaseLevel(x){
+  if(typeof x==="number")return Math.max(0,Math.min(3,Math.round(x)||0));
+  if(x&&typeof x.id==="number"&&state.verifications&&typeof verifyLevel==="function")return verifyLevel(x);
+  return 0;
+}
+function earlyReleaseInfo(x){
+  var lvl=earlyReleaseLevel(x),rate=lvl>=1?0.2:0;
+  return{level:lvl,rate:rate,pct:Math.round(rate*100),eligible:rate>0,
+    tierLabel:EARLY_TIER_LABELS[lvl],
+    rule:lvl>=1?"20% early release (Saathi field-checked or above)":"0% early release (self-declared)"};
+}
+function earlyReleaseText(x){
+  var er=earlyReleaseInfo(x);
+  return er.eligible?
+    "Early travel release: 20% of the artist advance share on confirmation — Saathi field-checked or above (this artist: "+er.tierLabel+")":
+    "Early travel release: 0% — self-declared, so the full artist advance share is held until the performance is confirmed; 20% travel advance unlocks at Saathi field-checked or above";
+}
+var NO_SHOW_RULE="Artist no-show: the organiser is refunded the still-held portion; early-released travel money follows the recovery rule — it is recoverable from the artist's later payouts, the artist's trust level drops, and new bookings are paused until it is recovered.";
 /* Three-party ledger: every organiser tranche splits exactly into
    artist (+ guide) + platform shares, so no rupee vanishes.
    ₹15,000 fee example: organiser pays ₹7,875 advance and ₹7,875
    balance; the artist receives ₹7,500 and the platform ₹375 from
-   each tranche (totals ₹15,000 / ₹750 / ₹15,750). Partial release:
-   on booking confirmation (artist accepts + advance in escrow),
-   20% of the artist's advance share releases early as a travel
-   advance for travel/costume (₹1,500 of ₹7,500); the remaining
-   ₹6,000 artist share releases after performance confirmation.
-   ₹1,500 + ₹6,000 = ₹7,500 — balance tranche unchanged. */
-function ledgerSplit(q){
+   each tranche (totals ₹15,000 / ₹750 / ₹15,750). The artist
+   advance share then splits by trust tier (see above) and always
+   reconciles: travelRelease + artistHeld = artist advance share.
+   Balance tranche unchanged. Callers pass the artist (or a ladder
+   level for worked examples); no artist = self-declared default. */
+function ledgerSplit(q,artistOrLevel){
   var fee=q.fee||0,guideFee=q.guideFee||0,plat=q.plat||0,total=q.total||(fee+guideFee+plat);
+  var er=earlyReleaseInfo(artistOrLevel);
   var artistAdv=Math.round(fee/2*100)/100,guideAdv=Math.round(guideFee/2*100)/100;
   var platAdv=Math.round((total/2-artistAdv-guideAdv)*100)/100;
-  var travelRelease=Math.round(artistAdv*0.2*100)/100;
+  var travelRelease=Math.round(artistAdv*er.rate*100)/100;
   var adv={organiser:total/2,artist:artistAdv,guide:guideAdv,platform:platAdv,
-    travelRelease:travelRelease,artistHeld:Math.round((artistAdv-travelRelease)*100)/100};
+    travelRelease:travelRelease,artistHeld:Math.round((artistAdv-travelRelease)*100)/100,
+    earlyReleaseRate:er.rate,earlyReleasePct:er.pct,earlyReleaseEligible:er.eligible,
+    trustLevel:er.level,trustTier:er.tierLabel};
   var bal={organiser:total/2,artist:fee-artistAdv,guide:guideFee-guideAdv,platform:plat-platAdv};
   return{advance:adv,balance:bal,totals:{organiser:total,artist:fee,guide:guideFee,platform:plat},
+    earlyRelease:er,
     reconciles:Math.abs(adv.travelRelease+adv.artistHeld-adv.artist)<0.01&&
       Math.abs(adv.artist+adv.guide+adv.platform-adv.organiser)<0.01&&
       Math.abs(bal.artist+bal.guide+bal.platform-bal.organiser)<0.01&&
       Math.abs(fee+guideFee+plat-total)<0.01};
 }
-function ledgerSplitHTML(q){
-  var L=ledgerSplit(q);
+function ledgerSplitHTML(q,artistOrLevel){
+  var L=ledgerSplit(q,artistOrLevel),er=L.earlyRelease;
   function row(label,t,isAdvance){
     return '<div class="earn-row"><span>'+label+': organiser pays</span><b>'+fmtINR(t.organiser)+'</b></div>'+
       '<div class="earn-row"><span>&nbsp;&nbsp;→ artist share</span><span>'+fmtINR(t.artist)+'</span></div>'+
-      (isAdvance?'<div class="earn-row"><span>&nbsp;&nbsp;&nbsp;&nbsp;→ travel advance on confirmation (20% of artist share, for travel/costume)</span><span>'+fmtINR(t.travelRelease)+'</span></div>'+
-      '<div class="earn-row"><span>&nbsp;&nbsp;&nbsp;&nbsp;→ remaining artist share after performance confirmed</span><span>'+fmtINR(t.artistHeld)+'</span></div>':"")+
+      (isAdvance?'<div class="earn-row"><span>&nbsp;&nbsp;&nbsp;&nbsp;→ travel advance on confirmation ('+er.pct+'% of artist share'+(er.eligible?", Saathi field-checked or above, for travel/costume":" — self-declared, nothing releases early")+')</span><span>'+fmtINR(t.travelRelease)+'</span></div>'+
+      '<div class="earn-row"><span>&nbsp;&nbsp;&nbsp;&nbsp;→ '+(er.eligible?"remaining artist share after performance confirmed":"full artist share held until performance confirmed")+'</span><span>'+fmtINR(t.artistHeld)+'</span></div>':"")+
       (t.guide?'<div class="earn-row"><span>&nbsp;&nbsp;→ heritage guide receives on release</span><span>'+fmtINR(t.guide)+'</span></div>':"")+
       '<div class="earn-row"><span>&nbsp;&nbsp;→ platform fee share (buyer-paid)</span><span>'+fmtINR(t.platform)+'</span></div>';
   }
   return '<div class="ledger" style="margin-top:12px"><b>Three-party ledger — every rupee accounted for</b>'+
+    '<div style="font-size:12px;color:var(--mut);margin:4px 0 6px">'+esc(earlyReleaseText(artistOrLevel))+'.</div>'+
     row("Advance tranche (50%)",L.advance,true)+row("Balance tranche (50%, unchanged)",L.balance,false)+
     '<div class="earn-row"><span><b>Totals</b></span><span>organiser '+fmtINR(L.totals.organiser)+' = artist '+fmtINR(L.totals.artist)+(L.totals.guide?' + guide '+fmtINR(L.totals.guide):"")+' + platform '+fmtINR(L.totals.platform)+' '+(L.reconciles?"✓":"⚠")+'</span></div></div>';
 }
-var ESCROW_RULES="Release rule: on booking confirmation (artist accepts + advance in escrow), <b>20% of the artist's advance share releases early as a travel advance</b> so a village artist can fund travel/costume before the show — on a ₹15,000 booking the advance tranche is ₹7,875 = ₹7,500 artist + ₹375 platform, so <b>₹1,500 releases on confirmation and the remaining ₹6,000 artist share releases after the organiser confirms the performance</b> (₹1,500 + ₹6,000 = ₹7,500; balance tranche unchanged). In production, after a 48-hour dispute window, the held remainder auto-releases if no dispute is raised. Cancellation: if the organiser cancels <b>after</b> the travel advance has released, that travel advance is <b>non-refundable</b> (the artist may already have spent it on travel/costume) and the held remainder, including its platform share, is refunded; cancelling before confirmation/release refunds the advance in full. An artist no-show is handled through <b>dispute</b> — the held remainder is refunded and the travel advance is recoverable through that dispute, not automatically kept. If the performance happened but confirmation is withheld, the dispute window decides release vs refund before the held money moves.";
+var ESCROW_RULES="Release rule — <b>trust-tiered early release</b>: <b>self-declared artists get 0% early release</b> (the full artist advance share is held until the organiser confirms the performance); <b>Saathi field-checked or above</b> (community endorsed, document checked) <b>get 20% of the artist's advance share early as a travel advance</b> on booking confirmation (artist accepts + advance in escrow), so a field-checked village artist can fund travel/costume before the show. Worked example assumes a <b>field-checked troupe</b> on a ₹15,000 booking: the advance tranche is ₹7,875 = ₹7,500 artist + ₹375 platform, so <b>₹1,500 releases on confirmation and the remaining ₹6,000 artist share releases after the organiser confirms the performance</b> (₹1,500 + ₹6,000 = ₹7,500; balance tranche unchanged). The same booking for a <b>self-declared artist: ₹0 early + ₹7,500 held</b> until performance confirmed. In production, after a 48-hour dispute window, the still-held remainder auto-releases if no dispute is raised. Cancellation <b>refunds the still-held portion; early-released travel money follows the recovery rule</b>: if the organiser cancels <b>after</b> the travel advance has released, that travel advance is <b>non-refundable</b> (the artist may already have spent it on travel/costume) and the still-held portion, including its platform share, is refunded; cancelling before confirmation/release — including every self-declared booking, where nothing has released — refunds the still-held portion, which is then the whole advance. <b>Artist no-show:</b> the organiser is refunded the still-held portion, and the early-released travel money is <b>recoverable from the artist's later payouts, the artist's trust level drops, and new bookings are paused until it is recovered</b> (settled through dispute, never automatically kept). If the performance happened but confirmation is withheld, the dispute window decides release vs refund before the held money moves.";
 function escrowRulesHTML(){return '<p style="font-size:12px;line-height:1.65;margin:10px 0 0">'+ESCROW_RULES+'</p>';}
 /* ---------- booking IDs, lifecycle, audit, duplicates, availability ---------- */
 function newBookingId(){return "KS-"+new Date().getFullYear()+"-"+Math.floor(100000+Math.random()*900000);}
@@ -2177,7 +2214,7 @@ function snapshotQuote(b){
   if(!b||!ARTISTS[b.artistId])return null;
   var prev=state.booking;state.booking=b;
   var q=quote(ARTISTS[b.artistId]);state.booking=prev;
-  var L=ledgerSplit(q);b.quoteSnapshot={artistId:b.artistId,registryId:registryId(ARTISTS[b.artistId]),fee:q.fee,guideFee:q.guideFee,platformFee:q.plat,total:q.total,advance:q.half,balance:q.half,artistReceives:q.fee,ledger:{advance:L.advance,balance:L.balance,totals:L.totals},quotedAt:new Date().toISOString()};
+  var L=ledgerSplit(q,ARTISTS[b.artistId]);b.quoteSnapshot={artistId:b.artistId,registryId:registryId(ARTISTS[b.artistId]),fee:q.fee,guideFee:q.guideFee,platformFee:q.plat,total:q.total,advance:q.half,balance:q.half,artistReceives:q.fee,ledger:{advance:L.advance,balance:L.balance,totals:L.totals},earlyTravelRelease:earlyReleaseInfo(ARTISTS[b.artistId]),quotedAt:new Date().toISOString()};
   return b.quoteSnapshot;
 }
 function bookingConfirmation(b){
@@ -2731,12 +2768,18 @@ var ESCROW_LABEL={pending:"Escrow: advance held on payment (simulated)",held:"�
 function escrowChip(b){var st=escrowState(b);return '<span class="escrow-chip escrow-'+st+'">'+ESCROW_LABEL[st]+'</span>';}
 function escrowNoteHTML(b,q){
   var st=escrowState(b);
-  var line=st==="held"?"Advance held in escrow (simulated) — 20% of the artist's advance share releases on confirmation as a travel advance; the remainder releases after the organiser confirms the performance.":
+  var a=(b&&typeof b.artistId==="number")?ARTISTS[b.artistId]:null;
+  var er=earlyReleaseInfo(a);
+  var line=st==="held"?(er.eligible?
+      "Advance held in escrow (simulated) — 20% of the artist's advance share releases on confirmation as a travel advance (Saathi field-checked or above); the still-held remainder releases after the organiser confirms the performance.":
+      "Advance held in escrow (simulated) — 0% early release while self-declared, so the full artist advance share is held until the organiser confirms the performance; a 20% travel advance unlocks at Saathi field-checked or above."):
     st==="released"?"Advance released from escrow (simulated) after the organiser confirmed the performance.":
-    st==="refunded"?"Escrow settled on cancellation (simulated) — the held remainder returns to the organiser; a travel advance already released is non-refundable when the organiser cancelled after release (artist no-show is settled through dispute).":
-    "Advance held in escrow (simulated) once paid — 20% of the artist's advance share releases on confirmation as a travel advance, the remainder after performance confirmation; held remainder refunded on cancellation (travel advance non-refundable only if the organiser cancels after release; no-show via dispute).";
-  var split=q?ledgerSplit(q):null;
-  return '<div class="escrow-note">🔒 <b>'+line+'</b> '+(q?"Organiser advance tranche "+fmtINR(split.advance.organiser)+" splits into artist "+fmtINR(split.advance.artist)+" ("+fmtINR(split.advance.travelRelease)+" travel advance on confirmation + "+fmtINR(split.advance.artistHeld)+" after performance confirmed)"+(split.advance.guide?" + guide "+fmtINR(split.advance.guide):"")+" + platform "+fmtINR(split.advance.platform)+"; the balance tranche splits the same way, so the artist receives the full "+fmtINR(q.fee)+" fee and the platform "+fmtINR(q.plat)+" in total. ":"")+'<span style="color:var(--mut)">Simulated escrow in this prototype — in production the advance is held by a regulated escrow partner, never by KalaSetu itself.</span>'+escrowRulesHTML()+'<br>'+escrowChip(b)+'</div>';
+    st==="refunded"?"Escrow settled on cancellation (simulated) — refunds the still-held portion to the organiser; early-released travel money follows the recovery rule (non-refundable only if the organiser cancelled after release; artist no-show: recoverable from the artist's later payouts, trust level drops, new bookings paused until recovered).":
+    (er.eligible?
+      "Advance held in escrow (simulated) once paid — 20% of the artist's advance share releases on confirmation as a travel advance (Saathi field-checked or above), the still-held remainder after performance confirmation; cancellation refunds the still-held portion and early-released travel money follows the recovery rule.":
+      "Advance held in escrow (simulated) once paid — 0% early release while self-declared, so the full artist advance share is held until performance confirmation (20% travel advance unlocks at Saathi field-checked or above); cancellation refunds the still-held portion.");
+  var split=q?ledgerSplit(q,a):null;
+  return '<div class="escrow-note">🔒 <b>'+line+'</b> '+(q?"Organiser advance tranche "+fmtINR(split.advance.organiser)+" splits into artist "+fmtINR(split.advance.artist)+" ("+fmtINR(split.advance.travelRelease)+" travel advance on confirmation at "+er.pct+"% early release — "+er.tierLabel+" + "+fmtINR(split.advance.artistHeld)+" held until performance confirmed)"+(split.advance.guide?" + guide "+fmtINR(split.advance.guide):"")+" + platform "+fmtINR(split.advance.platform)+"; the balance tranche splits the same way, so the artist receives the full "+fmtINR(q.fee)+" fee and the platform "+fmtINR(q.plat)+" in total. ":"")+'<span style="color:var(--mut)">Simulated escrow in this prototype — in production the advance is held by a regulated escrow partner, never by KalaSetu itself.</span>'+escrowRulesHTML()+'<br>'+escrowChip(b)+'</div>';
 }
 
 function artistEventLabel(b){
@@ -2752,11 +2795,15 @@ function renderArtist(){
   }
   var a=ARTISTS[b.artistId],q=quote(a),lc=lifecycleOf(b),dec=b.artistDecision||"pending";
   var statusLine=dec==="accepted"?"✅ You accepted this booking":dec==="declined"?"✕ You declined — rescue re-match offered to organiser":lc==="cancelled"?"Booking cancelled":lc==="completed"?"✅ Completed — paid in full":"⏳ New booking request — please respond";
-  var L=ledgerSplit(q);
+  var L=ledgerSplit(q,a),er=earlyReleaseInfo(a);
   var payLine=b.stage>=8?"Paid in full — "+fmtINR(q.fee)+" received (full fee, no deduction)":
     b.stage>=7?"Performance confirmed — your "+fmtINR(L.advance.artist)+" advance share released; balance tranche "+fmtINR(L.balance.organiser)+" due from organiser, of which "+fmtINR(L.balance.artist)+" is yours":
-    b.stage>=5?"Organiser advance tranche "+fmtINR(L.advance.organiser)+" in escrow (simulated) — your "+fmtINR(L.advance.travelRelease)+" travel advance (20% of your "+fmtINR(L.advance.artist)+" advance share) releases on confirmation for travel/costume; the remaining "+fmtINR(L.advance.artistHeld)+" releases after the organiser confirms the performance":
-    "Organiser advance tranche "+fmtINR(L.advance.organiser)+" will be held in escrow (simulated) once paid — on confirmation your "+fmtINR(L.advance.travelRelease)+" travel advance (20% of your advance share) releases early for travel/costume, and the remaining "+fmtINR(L.advance.artistHeld)+" after the organiser confirms the performance";
+    b.stage>=5?(er.eligible?
+      "Organiser advance tranche "+fmtINR(L.advance.organiser)+" in escrow (simulated) — your "+fmtINR(L.advance.travelRelease)+" travel advance (20% of your "+fmtINR(L.advance.artist)+" advance share, Saathi field-checked or above) releases on confirmation for travel/costume; the remaining "+fmtINR(L.advance.artistHeld)+" releases after the organiser confirms the performance. If you no-show, the travel advance is recoverable from your later payouts, your trust level drops and new bookings pause until it is recovered":
+      "Organiser advance tranche "+fmtINR(L.advance.organiser)+" in escrow (simulated) — 0% early release while you are self-declared, so your full "+fmtINR(L.advance.artist)+" advance share is held until the organiser confirms the performance; a 20% travel advance unlocks once you are Saathi field-checked"):
+    (er.eligible?
+      "Organiser advance tranche "+fmtINR(L.advance.organiser)+" will be held in escrow (simulated) once paid — on confirmation your "+fmtINR(L.advance.travelRelease)+" travel advance (20% of your advance share, Saathi field-checked or above) releases early for travel/costume, and the remaining "+fmtINR(L.advance.artistHeld)+" after the organiser confirms the performance":
+      "Organiser advance tranche "+fmtINR(L.advance.organiser)+" will be held in escrow (simulated) once paid — 0% early release while you are self-declared, so your full "+fmtINR(L.advance.artist)+" advance share is held until the organiser confirms the performance; a 20% travel advance unlocks once you are Saathi field-checked");
   var actions="";
   if(dec!=="accepted"&&dec!=="declined"&&lc!=="cancelled"&&lc!=="completed"&&lc!=="rejected"){
     actions='<div style="display:flex;gap:10px;margin-top:14px"><button class="btn-gold-full" style="flex:1" onclick="artistAccept()">✓ Accept booking</button><button class="btn-outline" style="flex:1;width:auto" onclick="artistDecline()">✕ Decline</button></div>'+
@@ -2775,7 +2822,7 @@ function renderArtist(){
     '<div class="earn-row"><span>Platform fee (5%, paid by buyer)</span><span>'+fmtINR(q.plat)+' — not deducted from you</span></div>'+
     '<div class="earn-row"><span>Advance tranche — organiser pays into escrow</span><b>'+fmtINR(L.advance.organiser)+'</b></div>'+
     '<div class="earn-row"><span>&nbsp;&nbsp;→ your advance share</span><b>'+fmtINR(L.advance.artist)+'</b></div>'+
-    '<div class="earn-row"><span>&nbsp;&nbsp;&nbsp;&nbsp;→ travel advance on confirmation (20%, travel/costume)</span><b>'+fmtINR(L.advance.travelRelease)+'</b></div>'+
+    '<div class="earn-row"><span>&nbsp;&nbsp;&nbsp;&nbsp;→ travel advance on confirmation ('+er.pct+'% early release — '+er.tierLabel+(er.eligible?', travel/costume':', full share held')+')</span><b>'+fmtINR(L.advance.travelRelease)+'</b></div>'+
     '<div class="earn-row"><span>&nbsp;&nbsp;&nbsp;&nbsp;→ remaining after performance confirmed</span><b>'+fmtINR(L.advance.artistHeld)+'</b></div>'+
     '<div class="earn-row"><span>&nbsp;&nbsp;→ platform share of advance tranche</span><span>'+fmtINR(L.advance.platform)+'</span></div>'+
     '<div class="earn-row"><span>Balance tranche — organiser pays after performance</span><b>'+fmtINR(L.balance.organiser)+'</b></div>'+
@@ -2785,7 +2832,7 @@ function renderArtist(){
     '<div class="earn-row"><span>Payment status</span><span style="text-align:right">'+payLine+'</span></div>'+
     escrowNoteHTML(b,q)+'</div>'+
     '<div class="artist-req"><h4>Your verification ladder</h4><div class="meta"><b>'+esc(verifyLabel(a))+'</b> · trust '+trustScore(a)+'/100<br>Inputs: '+esc(trustInputs(a).text)+'<br>'+
-    (verifyLevel(a)===0?'New-profile limit: 1 active booking until Saathi field check. Advance stays in escrow except the 20% travel advance on confirmation; the remainder releases after the organiser confirms your first performance.':canAdvanceVerify(a).ok?'Next gate evidence is complete — Saathi can advance you to '+esc(canAdvanceVerify(a).next)+'.':'Next gate: '+esc(canAdvanceVerify(a).reason))+
+    (verifyLevel(a)===0?'New-profile limit: 1 active booking until Saathi field check. Early travel release is 0% while self-declared — your full advance share stays in escrow until the organiser confirms your first performance; the 20% travel advance unlocks at Saathi field-checked or above.':canAdvanceVerify(a).ok?'Early travel release: 20% (Saathi field-checked or above). Next gate evidence is complete — Saathi can advance you to '+esc(canAdvanceVerify(a).next)+'.':'Next gate: '+esc(canAdvanceVerify(a).reason))+
     '</div><button class="mini-btn gold" style="margin-top:11px" onclick="document.getElementById(\'verifyPanel\').scrollIntoView({behavior:\'smooth\'})">Open Saathi verification queue →</button></div>'+guideProviderHTML();
 }
 function artistAccept(){
@@ -3284,7 +3331,7 @@ function openProfile(id){
     '<h5>Availability</h5><div class="date-chips">'+a.availOff.map(function(off,i){
       var st=slotState(a.id,off,state.booking&&state.booking.artistId===a.id?state.booking.id:null);
       return '<button class="date-chip'+(state.dateOff===off?" sel":"")+'" onclick="pickDate(this,'+off+')">📅 '+futureLabel(off)+(st==="booked"?" · booked":"")+'</button>';}).join("")+'</div>'+calendarHTML(a)+
-    '<div class="ledger"><b>Trust:</b> '+esc(verifyLabel(a))+' · '+trustScore(a)+'/100<br><span style="color:var(--mut)">Inputs: '+esc(trustInputs(a).text)+'. '+(verifyLevel(a)===0?'Self-declared limit: 1 active booking; advance held in escrow until first performance is confirmed, except the 20% travel advance released on confirmation.':'Ladder evidence recorded in the Saathi queue (demo workflow).')+'</span><br><button class="mini-btn" style="margin-top:9px" onclick="reportArtist('+a.id+');openProfile('+a.id+')">⚑ Report this profile</button></div>'+
+    '<div class="ledger"><b>Trust:</b> '+esc(verifyLabel(a))+' · '+trustScore(a)+'/100<br><span style="color:var(--mut)">Inputs: '+esc(trustInputs(a).text)+'. '+(verifyLevel(a)===0?'Self-declared limit: 1 active booking; early travel release 0% — full advance share held in escrow until first performance is confirmed; 20% travel advance unlocks at Saathi field-checked or above.':'Early travel release: 20% on confirmation (Saathi field-checked or above), recoverable from later payouts on no-show. Ladder evidence recorded in the Saathi queue (demo workflow).')+'</span><br><button class="mini-btn" style="margin-top:9px" onclick="reportArtist('+a.id+');openProfile('+a.id+')">⚑ Report this profile</button></div>'+
     '<p style="font-size:13px;margin-top:14px;line-height:1.6">'+contactHTML(a)+'</p>'+
     '<div class="book-bar"><div class="p"><b>'+fmtINR(a.fee)+'</b><span>Travel &amp; food included within fee</span></div>'+
     '<button class="btn-navy" style="width:auto;padding:14px 26px" onclick="bookNow()">Book Now</button></div></div>';
@@ -3331,9 +3378,9 @@ function renderQuote(){
     '<p style="font-size:11.5px;color:var(--mut);margin:2px 0 4px">Travel &amp; food are covered within the artist fee above — they are not added on top of the total.</p>'+
     '<div class="qrow"><span>Platform Fee (5%) ⓘ<br><small>(Paid by Buyer'+(q.guideFee?" · "+fmtINR(q.artistPlat)+" artist + "+fmtINR(q.guidePlat)+" guide":"")+')</small></span><b>'+fmtINR(q.plat)+'</b></div>'+
     '<div class="qrow total"><span style="color:var(--navy2)">Total Amount</span><span>'+fmtINR(q.total)+'</span></div>'+
-    '<div class="artist-gets"><span style="font-size:22px">✅</span><div><b>Artist receives full '+fmtINR(q.fee)+'</b><span>Advance is held in escrow (simulated) until you confirm the performance. The 5% fee is paid by the buyer, never deducted from the artist.</span></div></div>'+
+    '<div class="artist-gets"><span style="font-size:22px">✅</span><div><b>Artist receives full '+fmtINR(q.fee)+'</b><span>Advance is held in escrow (simulated). '+esc(earlyReleaseText(a))+'. Cancellation refunds the still-held portion; early-released travel money follows the recovery rule. The 5% fee is paid by the buyer, never deducted from the artist.</span></div></div>'+
     '<div class="split-row"><span>50% Advance tranche (you pay)</span><b>'+fmtINR(q.half)+'</b></div>'+
-    '<div class="split-row"><span>50% Balance tranche (you pay after performance)</span><b>'+fmtINR(q.half)+'</b></div>'+ledgerSplitHTML(q)+escrowNoteHTML(state.booking,q)+guidePanelHTML()+val+
+    '<div class="split-row"><span>50% Balance tranche (you pay after performance)</span><b>'+fmtINR(q.half)+'</b></div>'+ledgerSplitHTML(q,a)+escrowNoteHTML(state.booking,q)+guidePanelHTML()+val+
     '</div>'+
     '<div class="approval-note">🛡 <b>Human approval gate · lifecycle Pending → Approved:</b> the workflow is paused here. Nothing is charged until you approve this exact total of <b>'+fmtINR(q.total)+'</b> — the same gate the Lyzr SuperFlow workflow holds before any money action. Contact details stay masked until approval.</div>'+
     '<label class="consent-row"><input type="checkbox" id="bookingConsent" '+(state.booking&&state.booking.consent?"checked":"")+' onchange="setBookingConsent(this.checked)"/><span><b>Consent (required):</b> I agree KalaSetu may use my event details to run matching/quotation, and share my contact with the artist <b>only after I approve</b> this booking. Demo data stays in this browser; I can delete it anytime (Privacy panel).</span></label>'+
@@ -3378,19 +3425,21 @@ function cancelBooking(reason,actor){
   var b=state.booking;if(!b)return false;
   reason=reason||"Cancelled by organiser";
   var paidBefore=(typeof reconciliationCalc==="function")?reconciliationCalc(b,state.payments).grossPaid:0;
-  /* Travel advance: non-refundable only when the organiser cancels after
-     confirmation (artist accepted + advance in escrow, stage>=5). */
+  /* Travel advance (20% only for Saathi field-checked-or-above artists;
+     ₹0 while self-declared): non-refundable only when the organiser
+     cancels after confirmation (artist accepted + advance in escrow,
+     stage>=5). Cancellation refunds the still-held portion. */
   var travelKept=((actor||"user")==="user"&&b.artistDecision==="accepted"&&b.stage>=5&&paidBefore>0)
-    ?Math.min(paidBefore,ledgerSplit(quote(ARTISTS[b.artistId])).advance.travelRelease):0;
+    ?Math.min(paidBefore,ledgerSplit(quote(ARTISTS[b.artistId]),ARTISTS[b.artistId]).advance.travelRelease):0;
   var refundAmt=Math.max(0,paidBefore-travelKept);
   if(!transitionBooking(b,"cancelled",actor||"user",reason))return false;
   if(refundAmt>0&&typeof ledgerAdd==="function"){
     var ref="REF-"+Date.now().toString(36).toUpperCase()+"-"+Math.floor(1000+Math.random()*9000);
     ledgerAdd(ref,"refund",refundAmt,state.payMethod,"Refunded (simulated gateway)");
-    auditLog("system","Escrow refunded (simulated)","Cancellation of "+b.id+" after payment: held remainder "+fmtINR(refundAmt)+" refunded via simulated gateway ("+ref+")"+(travelKept>0?"; "+fmtINR(travelKept)+" travel advance already released is non-refundable because the organiser cancelled after confirmation":"; net paid reconciles to ₹0")+".",b.id);
+    auditLog("system","Escrow refunded (simulated)","Cancellation of "+b.id+" after payment: still-held portion "+fmtINR(refundAmt)+" refunded via simulated gateway ("+ref+")"+(travelKept>0?"; "+fmtINR(travelKept)+" travel advance already released is non-refundable because the organiser cancelled after confirmation":"; net paid reconciles to ₹0")+".",b.id);
   }
-  if(typeof logAgent==="function")logAgent("execution","wait","Booking "+b.id+" CANCELLED — "+reason+"."+(paidBefore>0?" Refund of held remainder "+fmtINR(refundAmt)+" issued (simulated)"+(travelKept>0?"; "+fmtINR(travelKept)+" travel advance retained by artist (organiser cancelled after confirmation)":"")+"; artist date released on the calendar.":" No payment had been taken; nothing to refund."));
-  wfCancelDraft="Namaste, booking "+b.id+" ("+ARTISTS[b.artistId].name+", "+futureLabel(b.dateOff)+") has been cancelled. Reason: "+reason+"."+(paidBefore>0?" A refund of the held remainder "+fmtINR(refundAmt)+" has been issued (simulated)"+(travelKept>0?"; the "+fmtINR(travelKept)+" travel advance already released is non-refundable under the agreed terms":"")+".":" No payment was taken.")+" — KalaSetu AI (demo draft, simulated)";
+  if(typeof logAgent==="function")logAgent("execution","wait","Booking "+b.id+" CANCELLED — "+reason+"."+(paidBefore>0?" Refund of the still-held portion "+fmtINR(refundAmt)+" issued (simulated)"+(travelKept>0?"; "+fmtINR(travelKept)+" travel advance retained by artist (organiser cancelled after confirmation)":"")+"; artist date released on the calendar.":" No payment had been taken; nothing to refund."));
+  wfCancelDraft="Namaste, booking "+b.id+" ("+ARTISTS[b.artistId].name+", "+futureLabel(b.dateOff)+") has been cancelled. Reason: "+reason+"."+(paidBefore>0?" A refund of the still-held portion "+fmtINR(refundAmt)+" has been issued (simulated)"+(travelKept>0?"; the "+fmtINR(travelKept)+" travel advance already released is non-refundable under the agreed terms":"")+".":" No payment was taken.")+" — KalaSetu AI (demo draft, simulated)";
   saveDemo();
   if(typeof renderWorkflow==="function")renderWorkflow();
   if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();
@@ -3411,12 +3460,12 @@ function renderPay(){
   document.getElementById("payTitle").textContent=isAdv?"Pay Advance (50%)":"Pay Balance (50%)";
   document.getElementById("payBox").innerHTML=
     '<p style="font-size:13px;margin:0 0 12px">Booking <span class="bid">'+esc(state.booking?state.booking.id:"—")+'</span> '+lifeChip(state.booking)+'</p>'+
-    '<div class="upi-card"><span>'+(isAdv?"Advance tranche for":"Balance tranche for")+' '+esc(a.name)+'</span><div class="amt">'+fmtINR(due)+'</div><span>'+(due<q.half?"remaining on this tranche after partial payment · ":"")+'of '+fmtINR(q.total)+' total · this tranche splits artist '+fmtINR(ledgerSplit(q)[isAdv?"advance":"balance"].artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q)[isAdv?"advance":"balance"].guide):"")+' + platform '+fmtINR(ledgerSplit(q)[isAdv?"advance":"balance"].platform)+' · artist receives full '+fmtINR(q.fee)+' across both tranches</span></div>'+ledgerSplitHTML(q)+escrowNoteHTML(state.booking,q)+
+    '<div class="upi-card"><span>'+(isAdv?"Advance tranche for":"Balance tranche for")+' '+esc(a.name)+'</span><div class="amt">'+fmtINR(due)+'</div><span>'+(due<q.half?"remaining on this tranche after partial payment · ":"")+'of '+fmtINR(q.total)+' total · this tranche splits artist '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].guide):"")+' + platform '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].platform)+' · artist receives full '+fmtINR(q.fee)+' across both tranches</span></div>'+ledgerSplitHTML(q,a)+escrowNoteHTML(state.booking,q)+
     '<div class="field"><label>Pay via (simulated)</label><div class="pay-methods">'+
     ['UPI','Card','NetBanking'].map(function(m){return '<button class="pay-m'+(state.payMethod===m?' sel':'')+'" onclick="pickPay(this,\''+m+'\')">'+m+'</button>';}).join("")+'</div></div>'+
     '<div id="payFields"></div><div class="field-error" id="payError" role="alert"></div>'+
     '<button class="btn-gold-full" id="payBtn" style="margin-top:20px" onclick="doPay()">Pay '+fmtINR(due)+' · Simulated</button>'+
-    '<p style="font-size:12px;color:var(--mut);text-align:center;line-height:1.6;margin-top:14px">Simulated gateway — no real money moves. Production verifies via a real UPI gateway webhook.<br>Advance held in escrow (simulated) — 20% of the artist advance share releases on confirmation as a travel advance, the remainder after the organiser confirms the performance. (Simulated escrow — production: regulated escrow/payment partner, never KalaSetu itself.)</p>'+
+    '<p style="font-size:12px;color:var(--mut);text-align:center;line-height:1.6;margin-top:14px">Simulated gateway — no real money moves. Production verifies via a real UPI gateway webhook.<br>Advance held in escrow (simulated) — '+esc(earlyReleaseText(a))+'; the still-held remainder releases after the organiser confirms the performance. Cancellation refunds the still-held portion; early-released travel money follows the recovery rule. (Simulated escrow — production: regulated escrow/payment partner, never KalaSetu itself.)</p>'+
     '<button class="btn-outline" style="margin-top:6px" onclick="state.failNextPay=true;toast(\'Next payment attempt will fail at the simulated gateway — then retry\')">Simulate gateway failure on next attempt</button>'+
     (typeof ledgerHTML==="function"?ledgerHTML():"");
   renderPayFields();
@@ -3464,7 +3513,7 @@ function doPay(){
     paying=false;
     if(state.failNextPay){state.failNextPay=false;if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Failed — gateway timeout (simulated)");if(typeof logAgent==="function")logAgent("execution","wait","Payment "+ref+" FAILED at simulated gateway — booking NOT confirmed, no money moved. Organiser can retry safely; matching untouched.");saveDemo();renderPay();toast("Payment failed (simulated) — please retry");return;}
     if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Confirmed (simulated gateway)");
-    if(state.payMode==="advance"){state.booking.stage=5;auditLog("system","Escrow: advance held (simulated)","Advance "+fmtINR(amt)+" for "+state.booking.id+" held in escrow (simulated) — 20% of the artist advance share releases on confirmation as a travel advance, remainder after performance confirmation; held remainder refunded on cancellation (travel advance non-refundable only on organiser cancellation after release; no-show via dispute).",state.booking.id);toast("Advance paid ✓ Held in escrow (simulated) — travel advance releases on confirmation");}
+    if(state.payMode==="advance"){state.booking.stage=5;auditLog("system","Escrow: advance held (simulated)","Advance "+fmtINR(amt)+" for "+state.booking.id+" held in escrow (simulated) — "+earlyReleaseText(ARTISTS[state.booking.artistId])+"; still-held remainder after performance confirmation; cancellation refunds the still-held portion, early-released travel money follows the recovery rule (non-refundable only on organiser cancellation after release; artist no-show: recoverable from later payouts, trust drops, new bookings paused until recovered).",state.booking.id);toast(earlyReleaseInfo(ARTISTS[state.booking.artistId]).eligible?"Advance paid ✓ Held in escrow (simulated) — 20% travel advance releases on confirmation (field-checked or above)":"Advance paid ✓ Held in escrow (simulated) — 0% early release while self-declared, full share held until performance");}
     else{state.booking.stage=8;state.booking.partial=false;transitionBooking(state.booking,"completed","system","Balance confirmed — artist paid in full");toast("Balance paid ✓ Artist paid in full — Completed!");}
     if(typeof onPayment==="function")onPayment(state.payMode);
     saveDemo();goApp("tracker");
@@ -3552,13 +3601,13 @@ function receiptText(b){
     (q.guideFee?"Heritage Guide: "+activeGuide(bk).guide.name+" (sample guide) · "+bk.guide.days+" day(s) · group of "+bk.guide.groupSize+"\nGuide services: "+bk.guide.services.join(", ")+" (arrangement requests to guide; no real hotel/food booking)\nGuide fee     : "+fmtINR(q.guideFee)+"  (guide receives this in full)\n":"")+
     "Platform fee  : "+fmtINR(q.plat)+"  (5%, paid by buyer"+(q.guideFee?" · "+fmtINR(q.artistPlat)+" artist + "+fmtINR(q.guidePlat)+" guide":"")+")\n"+
     "Total         : "+fmtINR(q.total)+"\n"+
-    "Advance tranche: organiser pays "+fmtINR(ledgerSplit(q).advance.organiser)+" → artist "+fmtINR(ledgerSplit(q).advance.artist)+" ("+fmtINR(ledgerSplit(q).advance.travelRelease)+" travel advance on confirmation + "+fmtINR(ledgerSplit(q).advance.artistHeld)+" after performance confirmed)"+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q).advance.guide):"")+" + platform "+fmtINR(ledgerSplit(q).advance.platform)+"\n"+
-    "Balance tranche: organiser pays "+fmtINR(ledgerSplit(q).balance.organiser)+" → artist "+fmtINR(ledgerSplit(q).balance.artist)+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q).balance.guide):"")+" + platform "+fmtINR(ledgerSplit(q).balance.platform)+"\n"+
+    "Advance tranche: organiser pays "+fmtINR(ledgerSplit(q,a).advance.organiser)+" → artist "+fmtINR(ledgerSplit(q,a).advance.artist)+" ("+fmtINR(ledgerSplit(q,a).advance.travelRelease)+" travel advance on confirmation at "+earlyReleaseInfo(a).pct+"% early release — "+earlyReleaseInfo(a).tierLabel+" + "+fmtINR(ledgerSplit(q,a).advance.artistHeld)+" held until performance confirmed)"+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q,a).advance.guide):"")+" + platform "+fmtINR(ledgerSplit(q,a).advance.platform)+"\n"+
+    "Balance tranche: organiser pays "+fmtINR(ledgerSplit(q,a).balance.organiser)+" → artist "+fmtINR(ledgerSplit(q,a).balance.artist)+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q,a).balance.guide):"")+" + platform "+fmtINR(ledgerSplit(q,a).balance.platform)+"\n"+
     "Check         : artist "+fmtINR(q.fee)+(q.guideFee?" + guide "+fmtINR(q.guideFee):"")+" + platform "+fmtINR(q.plat)+" = organiser "+fmtINR(q.total)+"\n"+
-    "Escrow rules  : advance held by a regulated escrow partner in production (simulated here), never by KalaSetu itself; on confirmation 20% of the artist advance share releases early as a travel advance, the remainder when the organiser confirms the performance (production auto-release after a 48-hour dispute window); travel advance non-refundable only if the organiser cancels after release (held remainder refunded), artist no-show handled through dispute with the travel advance recoverable.\n"+
+    "Escrow rules  : advance held by a regulated escrow partner in production (simulated here), never by KalaSetu itself; "+earlyReleaseText(a)+"; the still-held remainder releases when the organiser confirms the performance (production auto-release after a 48-hour dispute window); cancellation refunds the still-held portion and early-released travel money follows the recovery rule (non-refundable only if the organiser cancels after release; artist no-show: recoverable from the artist's later payouts, trust level drops, new bookings paused until recovered).\n"+
     "Paid so far   : "+fmtINR(paid)+"\n"+
     "Stage         : "+STAGES[bk.stage]+"\n"+
-    "Lifecycle     : "+LIFE_LABEL[lifecycleOf(bk)]+"\n"+"Escrow        : "+ESCROW_LABEL[escrowState(bk)]+" — advance in escrow (simulated); 20% of artist advance share as travel advance on confirmation, remainder after performance confirmation; held remainder refunded on cancellation. Production: regulated escrow/payment partner, never KalaSetu itself.\n"+
+    "Lifecycle     : "+LIFE_LABEL[lifecycleOf(bk)]+"\n"+"Escrow        : "+ESCROW_LABEL[escrowState(bk)]+" — advance in escrow (simulated); "+earlyReleaseText(a)+"; cancellation refunds the still-held portion, early-released travel money follows the recovery rule. Production: regulated escrow/payment partner, never KalaSetu itself.\n"+
     (typeof reconciliationText==="function"?reconciliationText(bk):"")+
     "Audit trail   : "+state.audit.filter(function(x){return x.bookingId===bk.id;}).length+" recorded actions for this booking (see Audit panel)\n"+
     "Case          : "+(bk.id||"—")+" (demo)\n"+
@@ -4022,7 +4071,7 @@ function renderMatches(){
       '<div class="match-head"><img src="'+esc(a.img)+'" alt=""/><div><b style="color:var(--navy2)">'+(i===0?"🏆 ":"#"+(i+1)+" ")+esc(a.name)+'</b><div style="font-size:12px;color:var(--mut)">'+esc(a.cat)+' · 📍 '+esc(a.loc)+' · '+fmtINR(a.fee)+' · '+(a.rating?"★"+a.rating:"New")+' · '+esc(verifyLabel(a))+' · trust '+trustScore(a)+'/100</div></div>'+
       '<div class="score-badge"><b>'+fmtScore(rec.total)+'</b><span>/ 100</span></div></div>'+
       '<div style="margin-top:10px"><span class="life-chip '+(m.tier==="exact"?"life-approved":m.tier==="alternative"?"life-rejected":"life-pending")+'">'+(m.tier==="exact"?"✓ Exact match":m.tier==="nearby"?"Nearby fallback":m.tier==="statewide"?"Karnataka-wide":"Alternative — not an exact match")+'</span> <span style="font-size:11.5px;color:var(--mut)">'+registryId(a)+'</span>'+(m.fails&&m.fails.length?'<div style="font-size:12px;color:#b42318;margin-top:7px;line-height:1.55"><b>Fails:</b> '+esc(m.fails.join(" · "))+'</div>':"")+'</div>'+
-      '<div class="crit">'+bars+'</div>'+scoreCheck+'<div class="why"><b>Trust inputs:</b> '+esc(trustInputs(a).text)+' · '+esc(verifyLabel(a))+(trustMeta(a).blocked?' · <b style="color:#b42318">BLOCKED — booking paused</b>':"")+'<br>'+esc(m.why)+'<br><b>Why not higher?</b> '+esc((m.whyNot||"").replace(/^Why not higher: /,""))+'</div>'+
+      '<div class="crit">'+bars+'</div>'+scoreCheck+'<div class="why"><b>Trust inputs:</b> '+esc(trustInputs(a).text)+' · '+esc(verifyLabel(a))+(trustMeta(a).blocked?' · <b style="color:#b42318">BLOCKED — booking paused</b>':"")+'<br><b>Early travel release:</b> '+esc(earlyReleaseText(a))+'<br>'+esc(m.why)+'<br><b>Why not higher?</b> '+esc((m.whyNot||"").replace(/^Why not higher: /,""))+'</div>'+
       '<div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap">'+(hardFail?'<button class="btn-navy" style="flex:1;padding:12px;opacity:.55" disabled aria-disabled="true" title="Fails a hard constraint for this brief">Quote gated — fails hard constraint</button>':'<button class="btn-navy" style="flex:1;padding:12px" onclick="selectMatch('+a.id+')">Select → Get Quote</button>')+
       '<button class="btn-outline" style="width:auto;padding:12px 18px" onclick="openProfile('+a.id+')">Profile</button></div>'+(hardFail?'<p style="font-size:12px;color:var(--mut);margin:9px 0 0;line-height:1.55">To book this artist, edit the brief so it no longer fails (e.g. change art form/city/budget) and re-run matching — we will not quote a non-match under this brief.</p>':"")+'</div>';
   });
@@ -4058,7 +4107,7 @@ function selectMatch(id){
   toast("Quote ready — approval gate next");
 }
 function artistRecord(a){
-  return{registryId:registryId(a),name:a.name,artForm:a.cat,specialisation:SPECS[a.id]||a.cat,groupSize:a.group,duration:a.dur,location:a.loc,languages:a.langs,fee:a.fee,travelIncluded:"≈"+fmtINR(a.travel)+" within fee",foodIncluded:"≈"+fmtINR(a.food)+" within fee",availability:availLabels(a),rating:a.rating||"New",verification:verifyLabel(a)+" · trust "+trustScore(a)+"/100 (demo ladder; sample artist)",sampleArtist:true};
+  return{registryId:registryId(a),name:a.name,artForm:a.cat,specialisation:SPECS[a.id]||a.cat,groupSize:a.group,duration:a.dur,location:a.loc,languages:a.langs,fee:a.fee,travelIncluded:"≈"+fmtINR(a.travel)+" within fee",foodIncluded:"≈"+fmtINR(a.food)+" within fee",availability:availLabels(a),rating:a.rating||"New",verification:verifyLabel(a)+" · trust "+trustScore(a)+"/100 (demo ladder; sample artist)",earlyTravelRelease:earlyReleaseText(a),sampleArtist:true};
 }
 function ensureCase(src){
   if(!state.caseFile){
@@ -4072,7 +4121,7 @@ function ensureCase(src){
   if(state.booking){
     var a=ARTISTS[state.booking.artistId],q=quote(a);
     c.selectedArtist=artistRecord(a);
-    c.quotation={artistFee:q.fee,guideFee:q.guideFee,platformFee5pctBuyerPaid:q.plat,total:q.total,advanceTranche:ledgerSplit(q).advance,balanceTranche:ledgerSplit(q).balance,artistReceives:q.fee,escrow:'simulated; production regulated escrow partner, never KalaSetu itself; 20% of artist advance share releases on confirmation as travel advance, remainder after performance confirmation; travel advance non-refundable only on organiser cancellation after release, no-show via dispute'};
+    c.quotation={artistFee:q.fee,guideFee:q.guideFee,platformFee5pctBuyerPaid:q.plat,total:q.total,advanceTranche:ledgerSplit(q,a).advance,balanceTranche:ledgerSplit(q,a).balance,artistReceives:q.fee,earlyTravelRelease:earlyReleaseInfo(a),escrow:'simulated; production regulated escrow partner, never KalaSetu itself; '+earlyReleaseText(a)+'; still-held remainder after performance confirmation; cancellation refunds the still-held portion, early-released travel money follows the recovery rule (non-refundable only on organiser cancellation after release; artist no-show: recoverable from later payouts, trust level drops, new bookings paused until recovered)'};
     c.execution={bookingId:state.booking.id,lifecycle:LIFE_LABEL[lifecycleOf(state.booking)],stage:STAGES[state.booking.stage],advancePaid:state.booking.stage>=5,balancePaid:state.booking.stage>=8,payment:"simulated",duplicateProtection:"unique ID + artist/date/organiser conflict check"};
     c.impact={artistIncome:q.fee,platformFee:q.plat,status:STAGES[state.booking.stage]};
     c.approval={approved:state.booking.stage>=4,consent:!!state.booking.consent,gate:"organiser must approve exact total before payment; contact shared only after approval"};
@@ -4094,7 +4143,7 @@ function quoteContextHTML(a){
     '<div class="detail-row"><span>📅 Event date</span><b>'+bookingDate()+'</b></div>'+
     '<div class="detail-row"><span>📍 Venue / city</span><b>'+(bookingBrief(state.booking)?esc(bookingBrief(state.booking).city)+" · "+esc(bookingBrief(state.booking).eventType):b?esc(b.city)+" · "+esc(b.eventType):a.loc)+'</b></div>'+
     '<div class="detail-row"><span>🗣 Languages</span><b>'+a.langs.join(", ")+'</b></div>'+
-    '<div class="detail-row"><span>🛡 Verification</span><b style="text-align:right">'+esc(a.badge)+'<br><small style="color:var(--mut)">self-declared in prototype</small></b></div>'+
+        '<div class="detail-row"><span>🛡 Verification</span><b style="text-align:right">'+esc(verifyLabel(a))+'<br><small style="color:var(--mut)">'+esc(earlyReleaseText(a))+'</small></b></div>'+
     (m?'<div class="detail-row"><span>🧠 Match score</span><b>'+m.total+' / 100</b></div>':"")+
     (b?'<div class="detail-row"><span>💰 Your budget</span><b>'+fmtINR(b.budget)+'</b></div>':"");
   return '<p style="font-size:12px;color:var(--mut);margin:14px 0 2px"><b style="color:var(--navy2)">Quotation received the complete case:</b> artist record + '+(b?"your event brief":"booking details")+' — nothing re-typed, nothing missing.</p>'+rows;
@@ -4364,7 +4413,7 @@ var WF_NODES={
  guide:{ic:"🧭",t:"Heritage Guide Booking",sub:"Parallel branch after quotation — food · stay · transport · sightseeing",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Alongside the artist, the organiser can book a heritage guide/host who arranges the remaining things: food arrangements, accommodation, local transport and showing places with an itinerary. Guide fee is a separate transparent line item (5% buyer-paid platform fee applies to it too; artist fee unchanged), the guide accepts/declines in the Provider view, and the guide advance is held in escrow (simulated) with the booking advance. Sample guides; arrangements are requests to the guide — no real hotel/food booking is claimed.",inp:["{guide_id, services[food|stay|sightseeing|transport], group_size, days}"],out:["{guide_fee, guide_decision, escrow_status} → Quotation + Tracker + Receipt"],prod:"Guide registry + availability in Supabase; Matching also matches guides; regulated escrow partner holds the advance.",action:["Add a guide at the quote ↑","goApp('quote');scrollToPhone()"]},
  rescueDecline:{ic:"🎭",t:"Artist Declines → Re-match Loop",sub:"Matching re-runs on the same case",badge:["live","● Executed in this prototype (in-browser)"],purpose:"If the confirmed artist declines, Matching re-runs on the unchanged brief and offers a real replacement from the registry. Quotation, tracker and dashboard switch together; no payment escalation, no dead end. Try it in the tracker after confirming.",inp:["{booking_id, decline}","{original brief}"],out:["replacement artist → Quotation + tracker"],prod:"rescue routing designed into the Lyzr SuperFlow workflow.",action:["Try it in the tracker ↑","goApp('tracker');scrollToPhone()"]},
  rescuePartial:{ic:"⚠",t:"Partial Payment → Escalation",sub:"Exact outstanding, both sides informed",badge:["live","● Executed in this prototype (in-browser)"],purpose:"A partial balance is flagged with the exact outstanding amount for organiser and artist, recorded in the ledger — and matching is never restarted by mistake. Over-payments are clamped and called out the same way.",inp:["{payment_ref, amount_paid, amount_due}"],out:["{outstanding_amount, escalation summary}"],prod:"gateway webhook amounts reconciled against the quote server-side.",action:["Try it in the tracker ↑","goApp('tracker');scrollToPhone()"]},
- rescueCancel:{ic:"📩",t:"Event Cancelled → Message Draft",sub:"Lifecycle → Cancelled + refund + message",badge:["live","● Executes in this prototype"],purpose:"Cancelling an active booking moves the lifecycle to Cancelled, releases the artist date on the calendar, refunds the held amount via the simulated gateway (a travel advance already released is retained only when the organiser cancels after confirmation; reconciliation shows exactly what was kept and why), drafts the organiser + artist message and audit-logs every step.",inp:["{booking_id, cancellation_reason}"],out:["draft message → organiser + artist","case summary updated"],prod:"cancellation policy + refunds via gateway; messaging via Saathi channels.",action:["Cancel active booking + refund","draftCancellation()"]}
+ rescueCancel:{ic:"📩",t:"Event Cancelled → Message Draft",sub:"Lifecycle → Cancelled + refund + message",badge:["live","● Executes in this prototype"],purpose:"Cancelling an active booking moves the lifecycle to Cancelled, releases the artist date on the calendar, refunds the still-held portion via the simulated gateway; early-released travel money follows the recovery rule (20% travel advance exists only for Saathi field-checked-or-above artists and is retained only when the organiser cancels after confirmation; on artist no-show it is recoverable from later payouts, trust drops and new bookings pause until recovered; reconciliation shows exactly what was kept and why), drafts the organiser + artist message and audit-logs every step.",inp:["{booking_id, cancellation_reason}"],out:["draft message → organiser + artist","case summary updated"],prod:"cancellation policy + refunds via gateway; messaging via Saathi channels.",action:["Cancel active booking + refund","draftCancellation()"]}
 };
 function wfCtx(){
   var bk=state.booking,a=bk?ARTISTS[bk.artistId]:null;
@@ -4410,7 +4459,7 @@ function wfNodeState(id){
     return["","○ Waiting for approval"];
   }
   if(id==="payment"){
-    if(c.lastPay&&/^Refunded/.test(c.lastPay.status))return["done","✓ "+c.lastPay.ref+" refunded (simulated) · reconciled ₹0"];
+    if(c.lastPay&&/^Refunded/.test(c.lastPay.status))return["done","✓ "+c.lastPay.ref+" refunded the still-held portion (simulated) · see reconciliation"];
     if(c.lastPay&&/^Confirmed/.test(c.lastPay.status))return["done","✓ "+c.lastPay.ref+" confirmed (simulated)"];
     if(c.lastPay&&/^Failed/.test(c.lastPay.status))return["wait","⏸ Failed — safe to retry"];
     if(c.lastPay&&/^Partial/.test(c.lastPay.status))return["wait","⏸ Partial — escalation open"];
@@ -4705,14 +4754,14 @@ function renderVerify(){
   sel.value=(cur!==""&&ARTISTS[+cur])?cur:String(state.selected||0);
   var a=ARTISTS[+sel.value],lvl=verifyLevel(a),m=trustMeta(a),ti=trustInputs(a),gate=canAdvanceVerify(a),sample=sampleIdentity(a);
   var steps=[
-    ["1 · Self-declared","Profile created by voice/typing. Booking limit: 1 active booking; escrow held until first performance confirmed, except the 20% travel advance on confirmation."],
-    ["2 · Saathi field-checked","Visit/call checklist: identity, live art demo, group members, bank/UPI name match."],
-    ["3 · Community endorsed","Two distinct endorsements from peers/facilitators; duplicates rejected."],
-    ["4 · Document checked","ID + bank proof recorded masked. Real checks in production behind role-based auth."]
+    ["1 · Self-declared","Profile created by voice/typing. Booking limit: 1 active booking; early travel release 0% — full advance share held in escrow until first performance confirmed."],
+    ["2 · Saathi field-checked","Visit/call checklist: identity, live art demo, group members, bank/UPI name match. Unlocks the 20% travel advance on confirmation."],
+    ["3 · Community endorsed","Two distinct endorsements from peers/facilitators; duplicates rejected. Keeps the 20% travel advance."],
+    ["4 · Document checked","ID + bank proof recorded masked. Real checks in production behind role-based auth. Keeps the 20% travel advance."]
   ];
   var check=function(key,label){return '<label><input type="checkbox" '+(m.checklist[key]?"checked":"")+' onchange="setVerifyCheck('+a.id+',\''+key+'\',this.checked)"/><span>'+label+'</span></label>';};
   var dcheck=function(key,label){return '<label><input type="checkbox" '+(m.docChecklist[key]?"checked":"")+' onchange="setDocCheck('+a.id+',\''+key+'\',this.checked)"/><span>'+label+'</span></label>';};
-  body.innerHTML='<p style="margin:14px 0 0;font-size:14px"><b style="color:var(--navy2)">'+esc(a.name)+'</b> · status <b>'+esc(verifyLabel(a))+'</b> · trust score <b>'+ti.total+'/100</b><br><span style="color:var(--mut);font-size:12.5px">Trust inputs: '+esc(ti.text)+' · reports '+m.reports+' · sample identity on file: phone ••••'+sample.phone.slice(-4)+', UPI '+esc(sample.upi.split("@")[0].slice(0,3))+'•••@sampleupi (masked)</span></p>'+
+  body.innerHTML='<p style="margin:14px 0 0;font-size:14px"><b style="color:var(--navy2)">'+esc(a.name)+'</b> · status <b>'+esc(verifyLabel(a))+'</b> · trust score <b>'+ti.total+'/100</b><br><span style="color:var(--mut);font-size:12.5px">Trust inputs: '+esc(ti.text)+' · reports '+m.reports+' · sample identity on file: phone ••••'+sample.phone.slice(-4)+', UPI '+esc(sample.upi.split("@")[0].slice(0,3))+'•••@sampleupi (masked)</span><br><b>Early travel release:</b> '+esc(earlyReleaseText(a))+'</p>'+
     '<div class="verify-steps">'+steps.map(function(st,i){
       var cls=i<=lvl?"done":(i===lvl+1?"now":"");
       return '<div class="vstep '+cls+'"><b>'+(i<=lvl?"✓ ":"")+st[0]+'</b>'+st[1]+'</div>';
@@ -4739,7 +4788,7 @@ function renderVerify(){
       '</div>'+
     '</div>'+
     '<div class="ledger"><b>What stops a fake artist?</b><br>'+
-    '<b>In this demo today:</b> gated ladder (no badge without checklist/endorsements/documents), duplicate phone/UPI detection, 1-active-booking limit while self-declared, escrow held until the organiser confirms the first performance (20% travel advance excepted), report/block that pauses new bookings, trust penalties visible in matching, and a full audit trail.<br>'+
+    '<b>In this demo today:</b> gated ladder (no badge without checklist/endorsements/documents), duplicate phone/UPI detection, 1-active-booking limit while self-declared, trust-tiered early release (0% while self-declared — full advance share held until the organiser confirms the first performance; 20% travel advance only at Saathi field-checked or above, recoverable from later payouts on no-show with trust dropped and new bookings paused until recovered), report/block that pauses new bookings, trust penalties visible in matching, and a full audit trail.<br>'+
     '<b>In production:</b> real ID/bank verification, OTP-bound phone + payout account name match, Saathi field visits, device/account risk signals, role-based document access, and payout only to the verified account. None of that real checking is claimed for these sample artists.</div>'+
     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+
     (lvl<3?'<button class="btn-gold" style="padding:12px 24px;font-size:14.5px" onclick="advanceVerify()">Advance to “'+VLEVELS[lvl+1]+'”'+(gate.ok?"":" (gate incomplete)")+'</button>':'<span class="chip-ok" style="margin:0">Highest demo state reached — real document checks in production</span>')+
@@ -5090,7 +5139,7 @@ var AGENTS={
  event:{t:"Event Intelligence",d:"Understands the organiser's brief — event type, date, venue, audience, budget — asks a clarification only when something essential is missing, and merges the answers back into the case so nothing is asked twice."},
  matching:{t:"Artist Matching",d:"Scores every artist against the event brief — and also matches heritage guides/hosts when the brief needs one (food, accommodation, transport, sightseeing arranged alongside the performance) — with a weighted, explainable rubric (max 100) — art form, specialisation, group size, availability, location, budget fit, language and rating — so a match is never a black box or a simple location/price filter."},
  quotation:{t:"Booking Quotation & Agreement",d:"Builds the transparent quote: artist fee in full, travel and food included within it, 5% platform fee paid by the buyer, 50% advance / 50% balance — and pauses at a human approval gate before any payment. Handles revisions: a ₹15,000 quote renegotiated to ₹14,000 re-computes cleanly to ₹14,700."},
- execution:{t:"Booking Execution & Impact Tracking",d:"Tracks advance and balance, sends reminders, and recovers when things fail: artist decline triggers a rescue re-match, cancellation drafts the organiser message, partial or over-payments escalate with the exact outstanding amount. The advance is held in escrow (simulated in this demo; in production, held by a regulated escrow partner, never by KalaSetu itself) — the artist receives the full fee."}
+ execution:{t:"Booking Execution & Impact Tracking",d:"Tracks advance and balance, sends reminders, and recovers when things fail: artist decline triggers a rescue re-match, cancellation drafts the organiser message, partial or over-payments escalate with the exact outstanding amount. The advance is held in escrow (simulated in this demo; in production, held by a regulated escrow partner, never by KalaSetu itself) with trust-tiered early release — self-declared 0%, Saathi field-checked or above 20% travel advance on confirmation, recoverable from later payouts on no-show — and the artist receives the full fee."}
 };
 var AGENTRUNS={
  orchestrator:"Routes your case through the pipeline above, holds the approval gate, and keeps one case file consistent across phone, tracker and dashboard.",
@@ -5145,7 +5194,7 @@ function reconciliationCalc(b,payments){
   var netPaid=grossPaid-refunded;
   var splitOk=Math.abs(q.half*2-q.total)<0.01&&q.fee+(q.guideFee||0)+q.plat===q.total;
   var travelKept=(lc==="cancelled"&&b&&b.artistDecision==="accepted"&&advancePaid>0)
-    ?Math.min(advancePaid,ledgerSplit(q).advance.travelRelease):0;
+    ?Math.min(advancePaid,ledgerSplit(q,a).advance.travelRelease):0;
   var moneyOk=(lc==="cancelled"||lc==="rejected")?Math.abs(netPaid-travelKept)<0.01:Math.abs(grossPaid+outstanding-q.total)<0.01;
   return{quote:q,txns:txns,advanceDue:q.half,balanceDue:q.half,advancePaid:advancePaid,balancePaid:balancePaid,partialPaid:partialPaid,refunded:refunded,grossPaid:grossPaid,netPaid:netPaid,outstanding:outstanding,reconciled:splitOk&&moneyOk,splitOk:splitOk};
 }
@@ -5160,15 +5209,16 @@ function reconciliationHTML(b){
     '<div class="ledger"><b>Reconciliation:</b> quoted '+fmtINR(q.total)+' = advance '+fmtINR(r.advanceDue)+' + balance '+fmtINR(r.balanceDue)+' '+(r.splitOk?"✅":"⚠")+
     '<br>Paid: advance '+fmtINR(r.advancePaid)+' · balance '+fmtINR(r.balancePaid)+(r.partialPaid?" · partial "+fmtINR(r.partialPaid):"")+' · gross '+fmtINR(r.grossPaid)+
     '<br>Refunded: '+fmtINR(r.refunded)+' · Net paid: '+fmtINR(r.netPaid)+' · Outstanding: <b>'+fmtINR(r.outstanding)+'</b>'+
-    '<br>Three-party split per tranche: advance organiser '+fmtINR(ledgerSplit(q).advance.organiser)+' = artist '+fmtINR(ledgerSplit(q).advance.artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q).advance.guide):"")+' + platform '+fmtINR(ledgerSplit(q).advance.platform)+'; balance organiser '+fmtINR(ledgerSplit(q).balance.organiser)+' = artist '+fmtINR(ledgerSplit(q).balance.artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q).balance.guide):"")+' + platform '+fmtINR(ledgerSplit(q).balance.platform)+
-    '<br>Totals: artist receives full fee '+fmtINR(q.fee)+(q.guideFee?' · guide receives full fee '+fmtINR(q.guideFee):"")+' · platform 5% buyer-paid '+fmtINR(q.plat)+' · organiser '+fmtINR(q.total)+'<br>Escrow: '+escrowChip(b)+' advance in escrow (simulated; production: regulated escrow partner, never KalaSetu itself); '+fmtINR(ledgerSplit(q).advance.travelRelease)+' travel advance (20% of artist advance share) on confirmation, '+fmtINR(ledgerSplit(q).advance.artistHeld)+' after performance confirmed; organiser cancellation after release refunds the held remainder only (travel advance non-refundable), artist no-show via dispute.'+
+    '<br>Three-party split per tranche: advance organiser '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.organiser)+' = artist '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.guide):"")+' + platform '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.platform)+'; balance organiser '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.organiser)+' = artist '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.guide):"")+' + platform '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.platform)+
+    '<br>Totals: artist receives full fee '+fmtINR(q.fee)+(q.guideFee?' · guide receives full fee '+fmtINR(q.guideFee):"")+' · platform 5% buyer-paid '+fmtINR(q.plat)+' · organiser '+fmtINR(q.total)+'<br>Escrow: '+escrowChip(b)+' advance in escrow (simulated; production: regulated escrow partner, never KalaSetu itself); '+esc(earlyReleaseText(ARTISTS[b.artistId]))+': '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.travelRelease)+' travel advance on confirmation, '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artistHeld)+' held until performance confirmed; cancellation refunds the still-held portion; early-released travel money follows the recovery rule (non-refundable only if the organiser cancels after release; artist no-show: recoverable from later payouts, trust level drops, new bookings paused until recovered).'+
     '<br>'+(r.reconciled?'<span class="recon-ok">✓ Reconciled — every rupee accounted for (simulated gateway).</span>':'<span class="recon-bad">⚠ Not reconciled — investigate before proceeding.</span>')+'</div>';
 }
 function reconciliationText(b){
   var r=reconciliationCalc(b,state.payments),q=r.quote;
   var lines="Reconciliation (simulated gateway):\n"+
     "  Quoted "+fmtINR(q.total)+" = advance "+fmtINR(r.advanceDue)+" + balance "+fmtINR(r.balanceDue)+"\n"+
-    "  Per-tranche split: advance artist "+fmtINR(ledgerSplit(q).advance.artist)+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q).advance.guide):"")+" + platform "+fmtINR(ledgerSplit(q).advance.platform)+"; balance artist "+fmtINR(ledgerSplit(q).balance.artist)+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q).balance.guide):"")+" + platform "+fmtINR(ledgerSplit(q).balance.platform)+"\n"+
+    "  Per-tranche split: advance artist "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artist)+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.guide):"")+" + platform "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.platform)+"; balance artist "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.artist)+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.guide):"")+" + platform "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.platform)+"\n"+
+    "  "+earlyReleaseText(ARTISTS[b.artistId])+" — travel advance "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.travelRelease)+" on confirmation, "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artistHeld)+" held until performance confirmed; cancellation refunds the still-held portion, early-released travel money follows the recovery rule.\n"+
     "  Paid gross "+fmtINR(r.grossPaid)+" (advance "+fmtINR(r.advancePaid)+", balance "+fmtINR(r.balancePaid)+(r.partialPaid?", partial "+fmtINR(r.partialPaid):"")+")\n"+
     "  Refunded "+fmtINR(r.refunded)+" · Net paid "+fmtINR(r.netPaid)+" · Outstanding "+fmtINR(r.outstanding)+"\n"+
     "  "+(r.reconciled?"RECONCILED ✓":"NOT RECONCILED ⚠")+"\n";
@@ -6084,26 +6134,48 @@ function runTests(){
     if(typeof renderOperations==="function")renderOperations();
     if(typeof renderEconomics==="function")renderEconomics();
   }
-  check("44 · Three-party escrow ledger reconciles per tranche and in total",function(){
-    var q=quoteFor(15000),L=ledgerSplit(q);
-    var gq={fee:15000,guideFee:2000,plat:850,total:17850,half:8925},G=ledgerSplit(gq);
-    var html=ledgerSplitHTML(q)+escrowNoteHTML({id:"KS-TEST-LEDGER",artistId:0,dateOff:4,stage:5,lifecycle:"approved"},q);
+  check("44 · Three-party escrow ledger + trust-tiered early release reconciles (both tiers)",function(){
+    var q=quoteFor(15000);
+    var L0=ledgerSplit(q,0),L1=ledgerSplit(q,1),L2=ledgerSplit(q,2),L3=ledgerSplit(q,3);
+    var gq={fee:15000,guideFee:2000,plat:850,total:17850,half:8925};
+    var G0=ledgerSplit(gq,0),G1=ledgerSplit(gq,1);
+    var html=ledgerSplitHTML(q,1)+ledgerSplitHTML(q,0)+
+      escrowNoteHTML({id:"KS-TEST-LEDGER",artistId:0,dateOff:4,stage:5,lifecycle:"approved"},q);
     var ok=q.fee===15000&&q.plat===750&&q.total===15750&&
-      L.advance.organiser===7875&&L.advance.artist===7500&&L.advance.platform===375&&
-      L.balance.organiser===7875&&L.balance.artist===7500&&L.balance.platform===375&&
-      L.totals.artist===15000&&L.totals.platform===750&&L.totals.organiser===15750&&L.reconciles&&
-      G.advance.organiser===8925&&G.advance.artist===7500&&G.advance.guide===1000&&G.advance.platform===425&&G.reconciles&&
-      L.advance.travelRelease===1500&&L.advance.artistHeld===6000&&
-      L.advance.travelRelease+L.advance.artistHeld===L.advance.artist&&
-      G.advance.travelRelease===1500&&G.advance.artistHeld===6000&&
-      L.balance.artist===7500&&L.totals.artist===15000&&L.totals.organiser===15750&&
-      /travel advance on confirmation \(20% of artist share/.test(html)&&
-      /20% of the artist's advance share releases early as a travel advance/.test(html)&&
-      /non-refundable/.test(html)&&/no-show is handled through/.test(html)&&
+      L1.advance.organiser===7875&&L1.advance.artist===7500&&L1.advance.platform===375&&
+      L1.balance.organiser===7875&&L1.balance.artist===7500&&L1.balance.platform===375&&
+      L1.totals.artist===15000&&L1.totals.platform===750&&L1.totals.organiser===15750&&
+      L0.reconciles&&L1.reconciles&&L2.reconciles&&L3.reconciles&&G0.reconciles&&G1.reconciles&&
+      /* field-checked-or-above tier (worked example): 20% early */
+      L1.advance.travelRelease===1500&&L1.advance.artistHeld===6000&&
+      L2.advance.travelRelease===1500&&L2.advance.artistHeld===6000&&
+      L3.advance.travelRelease===1500&&L3.advance.artistHeld===6000&&
+      L1.advance.earlyReleasePct===20&&L1.advance.earlyReleaseEligible===true&&
+      /* self-declared tier: 0% early, full share held */
+      L0.advance.travelRelease===0&&L0.advance.artistHeld===7500&&
+      L0.advance.earlyReleasePct===0&&L0.advance.earlyReleaseEligible===false&&
+      L0.advance.travelRelease+L0.advance.artistHeld===L0.advance.artist&&
+      L1.advance.travelRelease+L1.advance.artistHeld===L1.advance.artist&&
+      /* guide example both tiers */
+      G1.advance.organiser===8925&&G1.advance.artist===7500&&G1.advance.guide===1000&&G1.advance.platform===425&&
+      G1.advance.travelRelease===1500&&G1.advance.artistHeld===6000&&
+      G0.advance.travelRelease===0&&G0.advance.artistHeld===7500&&G0.advance.guide===1000&&
+      L0.balance.artist===7500&&L1.balance.artist===7500&&
+      /travel advance on confirmation \(20% of artist share, Saathi field-checked or above/.test(html)&&
+      /travel advance on confirmation \(0% of artist share — self-declared/.test(html)&&
+      /self-declared artists get 0% early release/.test(html)&&
+      /Saathi field-checked or above/.test(html)&&
+      /field-checked troupe/.test(html)&&/₹0 early \+ ₹7,500 held/.test(html)&&
+      /refunds the still-held portion; early-released travel money follows the recovery rule/.test(html)&&
+      /recoverable from the artist's later payouts/.test(html)&&
+      /trust level drops/.test(html)&&/new bookings are paused until it is recovered/.test(html)&&
+      /non-refundable/.test(html)&&
       !/No advance cash reaches the artist/.test(html)&&
+      !/refunds the held tranche in full/.test(html)&&
+      !/held remainder refunded/.test(html)&&
       /regulated escrow partner, never by KalaSetu itself/.test(html)&&
       /48-hour/.test(html);
-    return{pass:ok,detail:"₹15,000 + ₹750 = ₹15,750 unchanged; advance tranche ₹7,875 = ₹7,500 artist + ₹375 platform, and the artist share splits ₹1,500 travel advance on confirmation (20% of ₹7,500, for travel/costume) + ₹6,000 after performance confirmed = ₹7,500; balance tranche unchanged (₹7,500 artist), totals artist ₹15,000 + platform ₹750 = organiser ₹15,750. With a ₹2,000 guide: advance ₹8,925 = artist ₹7,500 (₹1,500 + ₹6,000) + guide ₹1,000 + platform ₹425. Copy states the travel advance is non-refundable only if the organiser cancels after release, artist no-show goes through dispute with the travel advance recoverable, 48-hour dispute/auto-release window for the held remainder, and simulated escrow held in production by a regulated partner, never KalaSetu itself."};
+    return{pass:ok,detail:"₹15,000 + ₹750 = ₹15,750 unchanged; advance tranche ₹7,875 = ₹7,500 artist + ₹375 platform. Trust-tiered early release: field-checked/community-endorsed/document-checked (levels 1–3) split the artist share ₹1,500 travel advance on confirmation (20% of ₹7,500) + ₹6,000 held; self-declared (level 0) splits ₹0 early + full ₹7,500 held — both reconcile to ₹7,500, balance tranche unchanged, totals artist ₹15,000 + platform ₹750 = organiser ₹15,750. With a ₹2,000 guide: advance ₹8,925 = artist ₹7,500 (₹1,500+₹6,000 field-checked, ₹0+₹7,500 self-declared) + guide ₹1,000 + platform ₹425. Copy states the worked example assumes a field-checked troupe, cancellation refunds the still-held portion with early-released travel money following the recovery rule (non-refundable only on organiser cancellation after release; artist no-show recoverable from later payouts, trust level drops, new bookings paused until recovered), 48-hour dispute/auto-release window, and simulated escrow held in production by a regulated partner, never KalaSetu itself. No absolute 'no advance cash' or 'held tranche refunded in full' line remains in the generated escrow copy."};
   });
   check("45 · Matching tiers, hard-constraint wording and gated alternatives",function(){
     var brief={eventType:"Wedding",artForm:"Dance",specialisation:"Dollu Kunitha",dateOff:4,dateLabel:futureLabel(4),city:"Mysuru",audience:300,groupSize:8,durationMins:60,language:"Kannada",budget:16000,source:"validation"};
@@ -6305,6 +6377,43 @@ function runTests(){
     }finally{restoreState(sv);}
     return{pass:ok,detail:detail};
   });
+  check("52 · Trust-tiered eligibility shown in matching + provider; recovery rule + sync rehearsal checklist",function(){
+    var sv=snapshotState(),ok=false,detail="";
+    try{
+      state.verifications={0:0,1:1,2:2,3:3};
+      state.trustMeta={};
+      var q=quoteFor(15000);
+      var tiers=[0,1,2,3].map(function(i){return ledgerSplit(q,ARTISTS[i]).advance;});
+      var maths=tiers[0].travelRelease===0&&tiers[0].artistHeld===7500&&
+        tiers.slice(1).every(function(t){return t.travelRelease===1500&&t.artistHeld===6000;})&&
+        earlyReleaseInfo(ARTISTS[0]).pct===0&&earlyReleaseInfo(ARTISTS[1]).pct===20;
+      state.brief=sampleBrief();state.matches=rankedFor(state.brief);state.matchNotice=null;
+      renderMatches();
+      var mhtml=document.getElementById("matchesBox").innerHTML;
+      state.booking={id:"KS-TEST-TIER",artistId:1,dateOff:4,stage:5,lifecycle:"approved",artistDecision:"accepted",created:Date.now(),consent:true,rating:0};
+      state.bookings=[state.booking];state.selected=1;
+      renderArtist();
+      var p1=document.getElementById("artistBox").innerHTML;
+      state.booking={id:"KS-TEST-TIER0",artistId:0,dateOff:4,stage:5,lifecycle:"approved",artistDecision:"accepted",created:Date.now(),consent:true,rating:0};
+      state.bookings=[state.booking];state.selected=0;
+      renderArtist();
+      var p0=document.getElementById("artistBox").innerHTML;
+      var sync=document.getElementById("supabaseCard").innerHTML;
+      ok=maths&&
+        /Early travel release: 0% — self-declared/.test(mhtml)&&
+        /Early travel release: 20% of the artist advance share on confirmation — Saathi field-checked or above/.test(mhtml)&&
+        /20% early release — Saathi field-checked/.test(p1)&&/₹1,500/.test(p1)&&
+        /recoverable from your later payouts/.test(p1)&&/new bookings pause until it is recovered/.test(p1)&&
+        /0% early release — Self-declared/.test(p0)&&/full ₹7,500 advance share is held/.test(p0)&&
+        /Wake the Supabase project that morning/.test(sync)&&
+        /free projects pause after about a week of inactivity/.test(sync)&&
+        /Plan B, decided in advance/.test(sync)&&/Export\/Import case JSON/.test(sync)&&
+        /recorded 12 Dec results \(push HTTP 201/.test(sync)&&
+        /one rehearsal run on mobile data/.test(sync)&&/not only on home Wi-Fi/.test(sync);
+      detail="With ladder states forced (artist 0 self-declared, artists 1–3 field-checked/community/document), ledger maths gave ₹0 early + ₹7,500 held for self-declared and ₹1,500 + ₹6,000 for every field-checked-or-above tier on the ₹15,000 quote. Matching cards show each artist's early-release eligibility from their trust state (0% self-declared vs 20% Saathi field-checked or above); the provider view for a field-checked artist shows the ₹1,500 travel advance with the no-show recovery rule (recoverable from later payouts, new bookings pause until recovered), and for a self-declared artist shows 0% with the full ₹7,500 held. Sync rehearsal checklist includes waking the Supabase project that morning (free projects pause after ~a week), a pre-decided Plan B (Export/Import case JSON or the recorded 12 Dec HTTP 201/200 results), and one rehearsal run on mobile data, not only home Wi-Fi. Session state restored after the test.";
+    }finally{restoreState(sv);}
+    return{pass:ok,detail:detail};
+  });
   var passed=results.filter(function(r){return r.pass;}).length;
   var box=document.getElementById("testResults");
   box.innerHTML='<p style="font-size:14px;margin:0 0 6px"><b style="color:var(--navy2)">'+passed+" / "+results.length+" passed</b> · run at "+new Date().toLocaleString("en-IN")+" · against the live in-browser engine, sandboxed fixtures</p>"+
@@ -6312,7 +6421,7 @@ function runTests(){
       return '<div class="test-row"><span class="test-badge '+(r.pass?"test-pass":"test-fail")+'">'+(r.pass?"✓ PASS":"✕ FAIL")+'</span><div><b>'+esc(r.name)+'</b><br><span style="color:var(--mut)">'+esc(r.detail)+'</span></div></div>';
     }).join("");
   var tc=document.getElementById("testsCard");if(tc)tc.scrollIntoView({block:"start"});
-  auditLog("system","End-to-end tests run",passed+"/"+results.length+" scenarios passed (quote maths, matching + score-breakdown reconciliation, dashboard count/activity/collected-revenue consistency + real quote-selection dashboard sync and four-way sample/target/session/field separation, projection costs disclosed (gateway/support/facilitator/operating), three-party escrow ledger, matching tiers/hard-constraint gating, case isolation + atomic reset with in-page dashboard clearing, agent/Lyzr + dashboard claims honesty, overpayment + receipt accuracy, hard eligibility gates (budget/group/availability/language), manual correction + onboarding validation + case-file consistency + no false verification, duplicate, calendar, payment retry, partial, refund, lifecycle, sandbox isolation, Kannada voice parsing, escrow, artist accept/decline, registry scale, judge-first view, heritage guides interface wiring, unit-economics calculator, trust ladder gates + duplicate identity, Supabase REST shape (mocked), case-link round-trip, field-kit counters, core-loop/Advanced layout, Lyzr contract payload (preferred_language/contact_information.email/required_specialisations, future-only brief) + waiting_for_approval + list-form approval schema resolve + 402 credits diagnosis + agent-chat chaining on mocked responses).");
+  auditLog("system","End-to-end tests run",passed+"/"+results.length+" scenarios passed (quote maths, matching + score-breakdown reconciliation, dashboard count/activity/collected-revenue consistency + real quote-selection dashboard sync and four-way sample/target/session/field separation, projection costs disclosed (gateway/support/facilitator/operating), three-party escrow ledger + trust-tiered early release (0% self-declared / 20% Saathi field-checked-or-above, no-show recovery rule, matching/provider eligibility, sync rehearsal wake/Plan-B/mobile-data checklist), matching tiers/hard-constraint gating, case isolation + atomic reset with in-page dashboard clearing, agent/Lyzr + dashboard claims honesty, overpayment + receipt accuracy, hard eligibility gates (budget/group/availability/language), manual correction + onboarding validation + case-file consistency + no false verification, duplicate, calendar, payment retry, partial, refund, lifecycle, sandbox isolation, Kannada voice parsing, escrow, artist accept/decline, registry scale, judge-first view, heritage guides interface wiring, unit-economics calculator, trust ladder gates + duplicate identity, Supabase REST shape (mocked), case-link round-trip, field-kit counters, core-loop/Advanced layout, Lyzr contract payload (preferred_language/contact_information.email/required_specialisations, future-only brief) + waiting_for_approval + list-form approval schema resolve + 402 credits diagnosis + agent-chat chaining on mocked responses).");
   toast("Tests: "+passed+"/"+results.length+" passed");
   return results;
 }
@@ -6329,7 +6438,7 @@ var TOUR=[
  {t:"Heritage Guides — Karnataka, after the lamps come on",x:"The night-heritage interface: Places to visit (Hampi, Badami, Mysuru, Coorg), guides who know each place — Ravi and Meena in Hampi, Book wired to the same quote/escrow/provider flow you just saw — This week on stage (Join prefills the brief), and Perform with us (creates a Saathi onboarding request). Sample guides and sample shows, honestly labelled.",a:function(){hgGo("home");scrollToHeritage();hl("heritagePhone");}},
  {t:"Human approval gate + consent",x:"The workflow is paused at Pending: nothing is charged until the organiser ticks consent (contact shared only after approval) and approves the exact total — lifecycle Pending → Approved, audit-logged. Watch: consenting and approving now.",a:function(){goApp("quote");var cb=document.getElementById("bookingConsent");if(cb&&!cb.checked){cb.checked=true;setBookingConsent(true);}agreeQuote();scrollToPhone();hl("phone");}},
  {t:"Artist accepts — the other side of the phone",x:"Switch to Artist / Provider view: the troupe sees the event, date, venue, full ₹15,000 fee and the advance that will be held in escrow, then taps Accept — and the heritage guide accepts their food + sightseeing request in the same view. Lifecycle is Approved/confirmed and the dashboard syncs — declining here would trigger the rescue re-match instead. Accepting now…",a:function(){goApp("artist");scrollToPhone();hl("phone");artistAccept();if(state.booking&&state.booking.guide)guideAccept();}},
- {t:"Pay the 50% advance into escrow (simulated)",x:"50% advance (₹8,925 with the guide; ₹7,875 artist-only) via simulated UPI — clearly labelled, no real money. It is held in escrow (simulated): 20% of the artist's advance share releases on confirmation as a travel advance, the remainder after the organiser confirms the performance; held remainder refunded on cancellation. Paying now…",a:function(){state.payMode="advance";goApp("pay");tourBusy=true;syncTour();doPay();setTimeout(function(){tourBusy=false;syncTour();},1600);scrollToPhone();hl("phone");}},
+ {t:"Pay the 50% advance into escrow (simulated)",x:"50% advance (₹8,925 with the guide; ₹7,875 artist-only) via simulated UPI — clearly labelled, no real money. It is held in escrow (simulated) with trust-tiered early release: self-declared artists 0% early (full share held until performance), Saathi field-checked or above 20% travel advance on confirmation; cancellation refunds the still-held portion and early-released travel money follows the recovery rule. Paying now…",a:function(){state.payMode="advance";goApp("pay");tourBusy=true;syncTour();doPay();setTimeout(function(){tourBusy=false;syncTour();},1600);scrollToPhone();hl("phone");}},
  {t:"Booking confirmed — case memory",x:"The tracker remembers the whole case: Draft → Quoted → Agreed → Artist accepted → Confirmed, escrow chip showing Held, with the balance reminder and a downloadable receipt. Refresh keeps it in this browser; Export case JSON carries it to another device. Try the artist-decline rescue too.",a:function(){goApp("tracker");scrollToPhone();hl("phone");}},
  {t:"Execution log — every role logged",x:"Orchestrator → Event Intelligence → Matching → Quotation → approval → Execution → Impact, each with a timestamp and its output from your case. These roles run as deterministic services in your browser by default, mirroring the deployed Lyzr SuperFlow workflow — and the Connect 6 Agents panel (under Advanced / Dev, hidden from the judge-first view) can run that deployed workflow live via its API with the team key.",a:function(){document.getElementById("workflow").scrollIntoView({behavior:"smooth"});hl("workflow");}},
  {t:"Workflow Integration — how it all connects",x:"The whole system on one screen, wired to your live case: brief → matching → quote → approval gate → execution → simulated payment → impact → dashboard, with onboarding, verification and rescue branches. Watch the packet travel your case; tap any node for its exact payloads and integration status — live, simulated, deployed on Lyzr, or roadmap, honestly labelled.",a:function(){document.getElementById("integration").scrollIntoView({behavior:"smooth"});hl("wfShell");selectWfNode("matching");setTimeout(function(){if(!wfRunning)runWorkflowIntegration();},700);}},
