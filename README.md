@@ -42,6 +42,10 @@ Tap **"▶ Start 2-Minute Demo"** for a guided tour: discover artists → transp
 |---|---|
 | ![Roadmap](docs/screenshots/07-roadmap.jpg) | ![Impact](docs/screenshots/08-impact-business.jpg) |
 
+| Heritage Guides Interface | |
+|---|---|
+| ![Heritage Guides](docs/screenshots/09-heritage-guides.jpg) | Places, local guides, events and Perform with us — Karnataka, after the lamps come on. |
+
 ## 🎯 The Problem
 
 > *Talent should never remain undiscovered because opportunity never reached the village.*
