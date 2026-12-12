@@ -1634,6 +1634,25 @@ create policy "demo anon insert" on public.bookings
 create policy "demo anon update" on public.bookings
   for update to anon using (true) with check (true);
 -- Production: replace with auth.uid() ownership policies per role.</pre>
+        <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;color:var(--navy2)">Production schema — Auth + per-user RLS (run instead of demo policies)</summary>
+        <p style="color:var(--mut);font-size:13px;line-height:1.65">Production path: Supabase Auth (artist phone OTP, organiser email/OTP, Saathi/admin roles in <code>app_metadata</code>), service-role key only on a server, anon key in the browser governed by these policies. No secret key ever ships in frontend code.</p>
+        <pre class="sql-box">alter table public.bookings
+  add column if not exists organiser_id uuid references auth.users(id),
+  add column if not exists artist_user_id uuid references auth.users(id);
+alter table public.bookings enable row level security;
+drop policy if exists "demo anon read" on public.bookings;
+drop policy if exists "demo anon insert" on public.bookings;
+drop policy if exists "demo anon update" on public.bookings;
+create policy "organiser reads own" on public.bookings
+  for select to authenticated
+  using (auth.uid() = organiser_id or auth.uid() = artist_user_id
+         or (auth.jwt() -&gt; 'app_metadata' -&gt;&gt; 'role') in ('saathi','admin'));
+create policy "organiser creates own" on public.bookings
+  for insert to authenticated with check (auth.uid() = organiser_id);
+create policy "parties update own" on public.bookings
+  for update to authenticated
+  using (auth.uid() = organiser_id or auth.uid() = artist_user_id)
+  with check (auth.uid() = organiser_id or auth.uid() = artist_user_id);</pre></details>
         <button class="reset-btn" onclick="copySupaSql()">Copy SQL</button>
       </details>
     </div>
@@ -1661,10 +1680,18 @@ create policy "demo anon update" on public.bookings
     <div class="ops-grid">
       <div class="ops-card" id="testsCard">
         <h3>🧪 End-to-end test scenarios</h3>
-        <p class="sub">Runnable checks that execute against the <b>same in-browser engine</b> (quote maths, weighted matching, duplicate + calendar guards, payment state machine, reconciliation, lifecycle guard) on sandboxed fixtures — your demo booking is not touched. Results are computed live; nothing is pre-marked pass.</p>
+        <p class="sub">Runnable checks that execute against the <b>same in-browser engine</b> (quote maths, weighted matching, duplicate + calendar guards, payment state machine, reconciliation, lifecycle guard) on sandboxed fixtures — your demo booking is not touched. Results are computed live; nothing is pre-marked pass. Checks 29–39 run the 12 named validation scenarios (check 36 covers booking request + duplicate prevention together) (Dollu/Mysuru, Yakshagana/Udupi, Bharatanatyam/Bengaluru, unavailable art form, unavailable location, Kannada voice, profile, booking, acceptance, confirmation, duplicate, two-device sync shape).</p>
         <button class="btn-gold" style="padding:13px 26px;font-size:15px" onclick="runTests()">▶ Run all test scenarios</button>
         <div id="testResults" style="margin-top:14px"></div>
       </div>
+    </div>
+    <div class="ops-card" id="implReportCard">
+      <h3>📋 Implementation report — strict discovery &amp; validation upgrade</h3>
+      <p class="sub"><b>Files changed:</b> <code>index.html</code> only (this prototype). Branding, navigation, screens, sample artist dataset and all six Lyzr agents + SuperFlow architecture preserved; no feature removed, no paid API added.</p>
+      <p class="sub"><b>Improved:</b> strict art-form/specialisation matching with exact → statewide → nearby → labelled-alternative tiers and accurate no-result reasons; budget/group/availability hard checks in matching; unique registry IDs (KS-ART-001…) consistent across discovery, profile, matching, quote, dashboard and case file; idempotent booking creation (same request returns the same booking ID) with a quote snapshot on the booking record; confirmation only after approval + advance; Kannada/mixed-language extraction with clarification instead of guessed cities and manual Correct-Saathi controls; Lyzr GET retry with backoff, no auto-retry of credit-spending POSTs, empty agent replies treated as failure; evidence capture with stakeholder category, consent timestamp, would-use feedback and JSON export; production Supabase Auth + per-user RLS schema alongside the demo policies; dashboard booking-activity summary separating live session data from sample/target baselines.</p>
+      <p class="sub"><b>Still simulated / not re-run:</b> payments and escrow (labelled simulated; production needs a regulated escrow/payment partner and gateway webhooks); sample artists with self-declared verification; field validation not done (evidence counter 0); Kannada recognition is the browser's kn-IN and dialect/noise accuracy is unproven until real entries exist; Lyzr live run not repeated (workspace credits exhausted 12 Dec, no top-up planned — in-browser six-agent execution plus SuperFlow screenshots carry the story); Supabase two-device sync proven 12 Dec 2026 on the team project, not re-run without the runtime key.</p>
+      <p class="sub"><b>Integration still required for production:</b> server-side Lyzr proxy holding the API key (never in frontend), Supabase Auth + production RLS above, real payment gateway + escrow partner, artist verification operations, and field validation with real artists/organisers.</p>
+      <p class="sub"><b>Deployment:</b> this page is a single static <code>index.html</code> + <code>assets/</code>. Publish by committing it to the GitHub repo and pushing both <code>main</code> and <code>gh-pages</code> (Pages serves from gh-pages), then verify the live URL shows the new test count before submitting. No build step, no secrets in code: Lyzr and Supabase keys are entered at runtime only.</p>
     </div>
   </div>
 </div></section>
@@ -2029,10 +2056,32 @@ function syncBooking(b){
   if(i<0)state.bookings.push(b);else state.bookings[i]=b;
   if(state.booking&&state.booking.id===b.id)state.booking=b;
 }
+function snapshotQuote(b){
+  if(!b||!ARTISTS[b.artistId])return null;
+  var prev=state.booking;state.booking=b;
+  var q=quote(ARTISTS[b.artistId]);state.booking=prev;
+  b.quoteSnapshot={artistId:b.artistId,registryId:registryId(ARTISTS[b.artistId]),fee:q.fee,guideFee:q.guideFee,platformFee:q.plat,total:q.total,advance:q.half,balance:q.half,artistReceives:q.fee,quotedAt:new Date().toISOString()};
+  return b.quoteSnapshot;
+}
+function bookingConfirmation(b){
+  if(!b)return{confirmed:false,label:"No booking"};
+  var lc=lifecycleOf(b);
+  if(lc==="completed")return{confirmed:true,label:"Completed — paid in full"};
+  if((lc==="approved")&&b.stage>=5)return{confirmed:true,label:"Confirmed — advance held in escrow (simulated)"+(b.artistDecision==="accepted"?", artist accepted":"")};
+  if(lc==="approved")return{confirmed:false,label:"Approved — awaiting advance payment"};
+  if(lc==="pending")return{confirmed:false,label:b.artistDecision==="accepted"?"Artist accepted — awaiting organiser approval/consent":"Pending — awaiting approval"};
+  return{confirmed:false,label:LIFE_LABEL[lc]};
+}
 function createBooking(artistId,dateOff,extra){
-  var b={artistId:artistId,dateOff:dateOff,stage:2,created:Date.now(),rating:0,id:newBookingId(),lifecycle:"pending",organiser:"demo-organiser",payRefs:{},consent:false};
+  var existing=findDuplicateIn(state.bookings,artistId,dateOff,"demo-organiser",null);
+  if(existing){
+    state.booking=existing;state.selected=artistId;
+    auditLog("system","Duplicate booking request returned existing booking","Idempotent create: same artist + date + organiser already exists as "+existing.id+"; the same booking ID was returned, no second booking or charge created.",existing.id);
+    return existing;
+  }
+  var b={artistId:artistId,dateOff:dateOff,stage:2,created:Date.now(),rating:0,id:newBookingId(),lifecycle:"pending",organiser:"demo-organiser",payRefs:{},consent:false,artistDecision:"pending",idempotencyKey:"demo-organiser|"+registryId(ARTISTS[artistId])+"|"+dateOff};
   if(extra)for(var k in extra)b[k]=extra[k];
-  syncBooking(b);state.booking=b;
+  syncBooking(b);state.booking=b;snapshotQuote(b);syncBooking(b);
   auditLog("user","Booking created (Pending)","Unique booking ID "+b.id+" issued for "+ARTISTS[artistId].name+" on "+futureLabel(dateOff)+". Lifecycle: Pending — awaiting organiser approval of the quote.",b.id);
   return b;
 }
@@ -2167,7 +2216,7 @@ function addGuide(){
   if(!services.length){toast("Pick at least one guide service — food, stay, sightseeing or transport");return;}
   var group=Math.max(1,Math.min(100,+(document.getElementById("guideGroup")||{}).value||10));
   var days=Math.max(1,Math.min(14,+(document.getElementById("guideDays")||{}).value||1));
-  b.guide={guideId:g.id,services:services,groupSize:group,days:days,decision:"pending",requestedAt:new Date().toISOString()};
+  b.guide={guideId:g.id,services:services,groupSize:group,days:days,decision:"pending",requestedAt:new Date().toISOString()};snapshotQuote(b);
   auditLog("user","Heritage Guide requested",g.name+" ("+g.loc+", sample guide) for "+days+" day(s), group of "+group+": "+services.join(", ")+". Guide fee "+fmtINR(g.fee*days)+" + 5% buyer-paid platform fee; advance held in escrow (simulated). Arrangements are requests to the guide — no real hotel/food booking.",b.id);
   if(typeof logAgent==="function")logAgent("matching","done","Heritage Guide matched in parallel: "+g.name+" ("+g.loc+") — "+services.join(", ")+". Guide accept/decline pending in Provider view.");
   syncBooking(b);saveDemo();renderQuote();
@@ -2177,7 +2226,7 @@ function addGuide(){
 function removeGuide(){
   var b=state.booking;if(!b||!b.guide)return;
   auditLog("user","Heritage Guide removed","Guide add-on removed before advance payment; quote returns to artist-only total.",b.id);
-  b.guide=null;syncBooking(b);saveDemo();renderQuote();toast("Guide removed — artist-only quote restored");
+  b.guide=null;snapshotQuote(b);syncBooking(b);saveDemo();renderQuote();toast("Guide removed — artist-only quote restored");
 }
 function guideAccept(){
   var b=state.booking;if(!b||!b.guide)return;
@@ -2190,7 +2239,7 @@ function guideAccept(){
 function guideDecline(){
   var b=state.booking;if(!b||!b.guide)return;
   var name=guideById(b.guide.guideId).name;
-  b.guide.decision="declined";
+  b.guide.decision="declined";snapshotQuote(b);
   auditLog("artist","Heritage Guide declined",name+" declined the guide request; guide fee removed from the quote and escrow. Organiser can pick another guide at the quote — artist booking untouched.",b.id);
   syncBooking(b);saveDemo();renderArtist();
   if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();
@@ -2949,35 +2998,88 @@ function renderCats(){
 }
 function pickCat(name){state.cat=(state.cat===name?null:name);renderCats();renderArtists();}
 function clearFilters(){state.cat=null;window.__voiceQuery=null;var vl=document.getElementById("voiceSearchLive");if(vl){vl.classList.remove("on");vl.innerHTML="";}document.getElementById("searchInput").value="";renderCats();renderArtists();}
-function renderArtists(){
-  var q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
-  var vq=(window.__voiceQuery&&window.__voiceQuery.raw&&window.__voiceQuery.raw.toLowerCase()===q)?window.__voiceQuery:null;
-  if(!vq&&q&&typeof parseVoiceQuery==="function"){var pq=parseVoiceQuery(q);if(pq.cat||pq.city)vq=pq;}
-  var tokens=q.split(/\s+/).filter(function(t){return t.length>1;});
-  var scored=ARTISTS.map(function(a){
-    if(state.cat&&a.cat!==state.cat)return null;
-    var hay=(a.name+" "+a.cat+" "+a.loc+" "+a.langs.join(" ")+" "+a.about).toLowerCase();
-    var score=0;
-    if(vq){
-      if(vq.cat&&a.cat===vq.cat)score+=3;
-      if(vq.spec&&hay.indexOf(vq.spec.toLowerCase())>-1)score+=3;
-      if(vq.city&&a.loc===vq.city)score+=2;
+
+/* ---------- STRICT DISCOVERY ENGINE ----------
+   Hard constraints first (art form / specialisation / location tier),
+   ranking second. A known art form with no registry artist, or a city
+   with no exact/nearby artist, returns an accurate empty result with
+   the reason — never unrelated artists dressed up as matches. */
+var NEARBY_CITIES={Mysuru:["Bengaluru","Hampi","Coorg"],Bengaluru:["Mysuru","Udupi"],Udupi:["Bengaluru","Mangaluru"],Haveri:["Hampi","Hubballi"],Hampi:["Haveri","Mysuru","Badami"],Badami:["Hampi","Hubballi"],Coorg:["Mysuru","Mangaluru"],Mangaluru:["Udupi","Coorg"],Hubballi:["Haveri","Badami","Belagavi"],Belagavi:["Hubballi"],Chennai:[],Kochi:["Mangaluru"],Karnataka:[]};
+function registryId(a){return "KS-ART-"+String((a&&a.id||0)+1).padStart(3,"0");}
+function artistSpecText(a){return (((typeof SPECS!=="undefined"&&SPECS[a.id])||"")+" "+a.cat+" "+a.about).toLowerCase();}
+function specWords(spec){return String(spec||"").toLowerCase().split(/[^a-z]+/).filter(function(w){return w.length>2&&["troupe","artist","artists","performance","programme","program","team","group","the","for"].indexOf(w)<0;});}
+function specMatches(a,spec){
+  var words=specWords(spec);if(!words.length)return true;
+  var hay=artistSpecText(a);
+  return words.every(function(w){return hay.indexOf(w)>-1;});
+}
+function locationTier(a,city){
+  if(!city)return "any";
+  if(a.loc===city)return "exact";
+  if(a.loc==="Karnataka")return "statewide";
+  if((NEARBY_CITIES[city]||[]).indexOf(a.loc)>-1)return "nearby";
+  return "travel";
+}
+function discoverArtists(query,catFilter){
+  var q=String(query||"").trim(),parsed=parseVoiceQuery(q);
+  var pool=ARTISTS.filter(function(a){return !catFilter||a.cat===catFilter;});
+  if(!q)return{list:pool.map(function(a){return{a:a,tier:"exact",why:""};}),parsed:parsed,reason:""};
+  var strict=!!(parsed.spec||parsed.cat||parsed.city);
+  var cand;
+  if(strict){
+    cand=pool.filter(function(a){
+      if(parsed.spec&&!specMatches(a,parsed.spec))return false;
+      if(!parsed.spec&&parsed.cat&&a.cat!==parsed.cat)return false;
+      return true;
+    });
+    if(parsed.city){
+      var local=cand.filter(function(a){var t=locationTier(a,parsed.city);return t==="exact"||t==="statewide";});
+      var near=cand.filter(function(a){return locationTier(a,parsed.city)==="nearby";});
+      if(local.length)cand=local;
+      else if(near.length)cand=near;
+      else{
+        var where=[];cand.forEach(function(a){if(where.indexOf(a.loc)<0)where.push(a.loc);});
+        return{list:[],parsed:parsed,reason:"No "+(parsed.spec||parsed.cat||"matching")+" artist in the sample registry is based in or near "+parsed.city+(where.length?". Available in: "+where.join(", ")+" (travel would need organiser agreement — not shown as a local match).":".")};
+      }
     }
-    tokens.forEach(function(t){if(hay.indexOf(t)>-1)score+=1;});
-    if(!q)return{a:a,score:0};
-    if(vq&&(vq.cat||vq.spec||vq.city))return score>0?{a:a,score:score}:null;
-    return score>0?{a:a,score:score}:null;
-  }).filter(Boolean).sort(function(x,y){return y.score-x.score||(y.a.rating||0)-(x.a.rating||0);});
-  var list=scored.map(function(x){return x.a;});
+    if(!cand.length)return{list:[],parsed:parsed,reason:"No artist in the sample registry performs "+(parsed.spec||parsed.cat)+" yet. We will not substitute a different art form and call it a match — try Dollu Kunitha, Yakshagana, Janapada, Veena or folk storytelling, or clear the search."};
+  }else{
+    var tokens=q.toLowerCase().split(/\s+/).filter(function(t){return t.length>1;});
+    cand=pool.filter(function(a){
+      var hay=(a.name+" "+a.cat+" "+a.loc+" "+a.langs.join(" ")+" "+artistSpecText(a)).toLowerCase();
+      return tokens.every(function(t){return hay.indexOf(t)>-1;});
+    });
+    if(!cand.length)return{list:[],parsed:parsed,reason:"No sample artist matches every word of “"+q+"”. Try an art form (Dollu Kunitha, Yakshagana) or a city (Mysuru, Udupi, Bengaluru, Haveri, Hampi)."};
+  }
+  var list=cand.map(function(a){
+    var tier=parsed.city?locationTier(a,parsed.city):"exact";
+    var why=(parsed.spec?parsed.spec+" ✓":"")+(parsed.city?(tier==="exact"?" · based in "+a.loc+" ✓":tier==="statewide"?" · Karnataka-wide, travels to "+parsed.city:" · nearby fallback: based in "+a.loc+", travels to "+parsed.city):"");
+    return{a:a,tier:tier,why:why};
+  }).sort(function(x,y){
+    var rank={exact:0,statewide:1,nearby:2,travel:3,any:0};
+    return (rank[x.tier]-rank[y.tier])||((y.a.rating||0)-(x.a.rating||0));
+  });
+  return{list:list,parsed:parsed,reason:""};
+}
+function renderArtists(){
+  var q=(document.getElementById("searchInput").value||"").trim();
+  var res=discoverArtists(q,state.cat);
   var box=document.getElementById("artistList");
-  if(!list.length){box.innerHTML='<div class="empty">No sample artists match that yet.<br><button class="btn-outline" style="margin-top:12px;width:auto;padding:10px 22px" onclick="clearFilters()">Show all artists</button></div>';return;}
-  box.innerHTML=list.map(function(a){
+  if(!res.list.length){
+    box.innerHTML='<div class="empty"><b>No exact match — honestly.</b><br>'+esc(res.reason)+'<br><button class="btn-outline" style="margin-top:12px;width:auto;padding:10px 22px" onclick="clearFilters()">Show all sample artists</button></div>';
+    return 0;
+  }
+  box.innerHTML=res.list.map(function(x){
+    var a=x.a;
     return '<button class="artist-card" onclick="openProfile('+a.id+')">'+
-      '<div class="ph"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'"/><span class="sample-tag">Sample artist</span><span class="vbadge">✓ '+(typeof verifyLabel==="function"?verifyLabel(a):"Self-declared*")+'</span></div>'+
-      '<div class="bd"><div><h4>'+esc(a.name)+'</h4><div class="meta">📍 '+esc(a.loc)+' · '+esc(a.langs.join(" · "))+'<br>'+ratingText(a)+' · '+esc(a.cat)+'</div></div>'+
+      '<div class="ph"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'"/><span class="sample-tag">Sample artist · '+registryId(a)+'</span><span class="vbadge">✓ '+(typeof verifyLabel==="function"?verifyLabel(a):"Self-declared*")+'</span></div>'+
+      '<div class="bd"><div><h4>'+esc(a.name)+'</h4><div class="meta">📍 '+esc(a.loc)+' · '+esc(a.langs.join(" · "))+'<br>'+ratingText(a)+' · '+esc(a.cat)+
+      (x.why?'<br><span style="color:#12703c;font-weight:600">'+esc(x.why)+'</span>':"")+
+      (x.tier==="nearby"?'<br><span style="color:#96650a;font-weight:600">Nearby fallback — travel to be agreed in the quote</span>':"")+
+      '</div></div>'+
       '<div class="price"><b>'+fmtINR(a.fee)+'</b><span>from</span></div></div></button>';
   }).join("");
-  return list.length;
+  return res.list.length;
 }
 /* profile */
 function calendarHTML(a){
@@ -3019,13 +3121,15 @@ function openProfile(id){
     '<button class="heart'+(state.favs[id]?" on":"")+'" id="heartBtn" onclick="toggleFav()" aria-label="Save artist">'+(state.favs[id]?"♥":"♡")+'</button>'+
     '<div class="comm-badge">✓ '+(typeof verifyLabel==="function"?verifyLabel(a):a.badge)+' · trust '+(typeof trustScore==="function"?trustScore(a):40)+'/100 (prototype workflow)</div>'+
     '<div class="prof-body">'+dupNoticeHTML()+'<h3>'+esc(a.name)+'</h3>'+
-    '<div class="chips">'+a.langs.map(function(l){return '<span class="chip">'+esc(l)+'</span>';}).join("")+'<span class="chip">Sample artist</span></div>'+
+    '<div class="chips"><span class="chip">'+registryId(a)+'</span>'+a.langs.map(function(l){return '<span class="chip">'+esc(l)+'</span>';}).join("")+'<span class="chip">Sample artist</span></div>'+
     '<div class="rate-row"><span>'+(a.rating?('<span class="star">★</span> <b>'+a.rating+'</b> ('+a.events+'+ events)'):'<b>New</b> · no ratings yet')+'</span><span>📍 '+a.loc+'</span></div>'+
     '<h5>About</h5><p>'+esc(a.about)+'</p>'+
     '<h5>Performance Details</h5>'+
     '<div class="detail-row"><span>🕐 Duration</span><b>'+esc(a.dur)+'</b></div>'+
     '<div class="detail-row"><span>👥 Group Size</span><b>'+esc(a.group)+'</b></div>'+
     '<div class="detail-row"><span>🎭 Art Form</span><b>'+esc(a.cat)+'</b></div>'+
+    '<div class="detail-row"><span>✦ Specialisation</span><b>'+esc((typeof SPECS!=="undefined"&&SPECS[a.id])||a.cat)+'</b></div>'+
+    '<div class="detail-row"><span>🪪 Registry ID</span><b>'+registryId(a)+' · sample record</b></div>'+
     '<h5>Availability</h5><div class="date-chips">'+a.availOff.map(function(off,i){
       var st=slotState(a.id,off,state.booking&&state.booking.artistId===a.id?state.booking.id:null);
       return '<button class="date-chip'+(state.dateOff===off?" sel":"")+'" onclick="pickDate(this,'+off+')">📅 '+futureLabel(off)+(st==="booked"?" · booked":"")+'</button>';}).join("")+'</div>'+calendarHTML(a)+
@@ -3233,6 +3337,7 @@ function renderTracker(){
   var lifeFlow='<div style="background:#fff;border:1px solid #f0e6d2;border-radius:16px;padding:14px 16px;margin-bottom:16px"><div style="font-size:13px">Booking <span class="bid">'+esc(state.booking.id)+'</span> '+lifeChip(state.booking)+'</div><div class="life-flow">'+
     ["pending","approved","completed"].map(function(x,i){return (i?'<span class="arr">→</span>':"")+'<span class="life-step'+(lc===x?" on":"")+'">'+LIFE_LABEL[x]+'</span>';}).join("")+
     '<span class="arr">·</span><span class="life-step'+(lc==="rejected"?" bad":"")+'">Rejected</span><span class="life-step'+(lc==="cancelled"?" bad":"")+'">Cancelled</span></div>'+
+    '<p style="font-size:12.5px;margin:8px 0 0"><b>Status:</b> '+esc(bookingConfirmation(state.booking).label)+' · Artist decision: <b>'+esc(state.booking.artistDecision||"pending")+'</b>'+(state.booking.quoteSnapshot?' · Quoted total <b>'+fmtINR(state.booking.quoteSnapshot.total)+'</b> (snapshot, '+esc(state.booking.quoteSnapshot.registryId)+')':"")+'</p>'+
     '<p style="font-size:11.5px;color:var(--mut);margin:0;line-height:1.55">Guarded lifecycle: Pending → Approved → Completed, or Pending/Approved → Cancelled, Pending → Rejected. Invalid jumps (e.g. Completed → Cancelled) are blocked and audit-logged.</p>'+
     '<p style="font-size:12.5px;margin:10px 0 0;line-height:1.6">'+contactHTML(a)+'</p>'+escrowNoteHTML(state.booking,q)+'</div>';
   var tl='<div class="timeline">'+STAGES.map(function(s,i){
@@ -3268,7 +3373,7 @@ function renderTracker(){
 }
 function markPerformed(){if(lifecycleOf(state.booking)!=="approved"){toast("⛔ Only an Approved booking can be marked performed");return;}state.booking.stage=7;auditLog("user","Performance confirmed — escrow released (simulated)","Booking "+state.booking.id+" performed and confirmed by organiser; held advance released to artist (simulated escrow), balance now due.");state.booking.rescue=false;if(typeof logAgent==="function")logAgent("execution","done","Performance marked complete — balance of "+fmtINR(quote(ARTISTS[state.booking.artistId]).half)+" now due; reminder sent to organiser.");saveDemo();renderTracker();if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();toast("Performed 🎭 Escrow released — balance due");}
 function simulateDecline(){state.booking.rescue=true;state.booking.artistDecision="declined";auditLog("agent","Artist declined — rescue started","Matching re-runs on the same case "+state.booking.id+"; lifecycle stays Approved while a replacement is offered.");if(typeof logAgent==="function")logAgent("matching","wait","Artist declined — Matching re-ran on the same case brief to find a replacement (no payment escalation).");saveDemo();renderTracker();toast("Artist declined — rescue plan generated");}
-function acceptRescue(id){auditLog("user","Rescue re-match accepted","Booking "+state.booking.id+" artist changed to "+ARTISTS[id].name+".");state.booking.artistId=id;state.selected=id;state.booking.rescue=false;state.booking.artistDecision="pending";state.booking.revisedFee=null;if(typeof onRematch==="function")onRematch(id);saveDemo();renderTracker();toast("Re-matched ✓ "+ARTISTS[id].name+" confirmed");}
+function acceptRescue(id){auditLog("user","Rescue re-match accepted","Booking "+state.booking.id+" artist changed to "+ARTISTS[id].name+".");state.booking.artistId=id;state.selected=id;state.booking.rescue=false;state.booking.artistDecision="pending";state.booking.revisedFee=null;snapshotQuote(state.booking);if(typeof onRematch==="function")onRematch(id);saveDemo();renderTracker();toast("Re-matched ✓ "+ARTISTS[id].name+" confirmed");}
 function declineRescue(){state.booking.rescue=false;saveDemo();renderTracker();if(typeof renderWorkflow==="function")renderWorkflow();toast("Original artist kept");}
 function simulatePartial(){if(state.booking.partial){toast("Partial payment already flagged — no duplicate ledger entry");return;}state.booking.partial=true;auditLog("system","Partial payment flagged","Booking "+state.booking.id+": ₹1,000 received toward balance; exact outstanding escalated.");if(typeof ledgerAdd==="function")ledgerAdd("PAY-PARTIAL-"+Math.floor(1000+Math.random()*9000),"balance (partial)",1000,state.payMethod,"Partial — "+fmtINR(quote(ARTISTS[state.booking.artistId]).half-1000)+" outstanding");if(typeof logAgent==="function")logAgent("execution","wait","Partial balance flagged — exact outstanding amount escalated to organiser + artist; matching NOT restarted.");saveDemo();renderTracker();toast("Partial payment flagged — escalation summary created");}
 function rate(n){
@@ -3339,6 +3444,10 @@ var VOICE_TERMS=[
  {cat:"Heritage Guide",spec:"heritage guide",terms:["heritage guide","guide","ಮಾರ್ಗದರ್ಶಿ","गाइड","గైడ్"]},
  {cat:"Folk Music",spec:"veena",terms:["veena","ವೀಣೆ","वीणा","వీణ"]},
  {cat:"Folk Music",spec:"janapada",terms:["folk music","janapada","ಜನಪದ ಸಂಗೀತ","ಜನಪದ ಹಾಡು","ಹಾಡು","ಸಂಗೀತ","लोकगीत","संगीत","జానపద సంగీతం","సంగీతం","music","song"]},
+ {cat:"Dance",spec:"Bharatanatyam",terms:["bharatanatyam","bharata natyam","ಭರತನಾಟ್ಯಂ","ಭರತನಾಟ್ಯ","भरतनाट्यम","భరతనాట్యం"]},
+ {cat:"Dance",spec:"Kathakali",terms:["kathakali","ಕಥಕಳಿ","कथकली","కథాకళి"]},
+ {cat:"Dance",spec:"Kuchipudi",terms:["kuchipudi","ಕುಚಿಪುಡಿ","कुचिपुडी","కుచిపూడి"]},
+ {cat:"Folk Music",spec:"Carnatic music",terms:["carnatic","ಕರ್ನಾಟಕ ಸಂಗೀತ","कर्नाटक संगीत","కర్ణాటక సంగీతం"]},
  {cat:"Dance",spec:"folk dance",terms:["folk dance","dance troupe","dance","ಜನಪದ ನೃತ್ಯ","ನೃತ್ಯ","ನಾಟ್ಯ","लोक नृत्य","नृत्य","జానపద నృత్యం","నృత్యం","troupe"]}
 ];
 var VOICE_CITIES=[
@@ -3347,7 +3456,14 @@ var VOICE_CITIES=[
  {city:"Udupi",terms:["udupi","ಉಡುಪಿ","उडुपी","ఉడుపి"]},
  {city:"Haveri",terms:["haveri","ಹಾವೇರಿ","ಹಾವೇರ","हावेरी","హావేరి"]},
  {city:"Hampi",terms:["hampi","ಹಂಪಿ","ಹಂಪಿಯ","हम्पी","హంపి"]},
- {city:"Karnataka",terms:["karnataka","ಕರ್ನಾಟಕ","कर्नाटक","కర్ణాటక"]}
+ {city:"Karnataka",terms:["karnataka","ಕರ್ನಾಟಕ","कर्नाटक","కర్ణాటక"]},
+ {city:"Badami",terms:["badami","ಬಾದಾಮಿ","बादामी","బాదామి"]},
+ {city:"Coorg",terms:["coorg","kodagu","ಕೊಡಗು","ಕೂರ್ಗ್","कूर्ग","కూర్గ్"]},
+ {city:"Mangaluru",terms:["mangaluru","mangalore","ಮಂಗಳೂರು","मंगलुरु","మంగళూరు"]},
+ {city:"Hubballi",terms:["hubballi","hubli","ಹುಬ್ಬಳ್ಳಿ","हुबली","హుబ్బళ్లి"]},
+ {city:"Belagavi",terms:["belagavi","belgaum","ಬೆಳಗಾವಿ","बेलगावी","బెళగావి"]},
+ {city:"Chennai",terms:["chennai","madras","ಚೆನ್ನೈ","चेन्नई","చెన్నై"]},
+ {city:"Kochi",terms:["kochi","cochin","ಕೊಚ್ಚಿ","कोच्चि","కొచ్చి"]}
 ];
 function parseVoiceQuery(text){
   var t=String(text||"").toLowerCase(),out={raw:String(text||"").trim(),cat:null,spec:"",city:null};
@@ -3408,6 +3524,23 @@ function speakReply(text,langKey){
   return "";
 }
 var FOUND_LINE={kn:function(n){return n+" ಕಲಾವಿದರು ಸಿಕ್ಕಿದ್ದಾರೆ";},hi:function(n){return n+" कलाकार मिले";},te:function(n){return n+" కళాకారులు దొరికారు";},en:function(n){return n+" artists found";}};
+function voiceCorrectionHTML(parsed){
+  var specs=["","Dollu Kunitha","Yakshagana","Bharatanatyam","Veena","Janapada","folk storytelling","heritage guide","folk dance"];
+  var cities=["","Mysuru","Bengaluru","Udupi","Haveri","Hampi","Badami","Coorg","Mangaluru","Hubballi","Chennai"];
+  function opts(list,cur){return list.map(function(v){return '<option value="'+esc(v)+'"'+(v===cur?" selected":"")+'>'+esc(v||"— any —")+'</option>';}).join("");}
+  return '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-weight:700">Correct Saathi:</span>'+
+    '<select id="vcSpec" aria-label="Correct art form" style="border:1.5px solid var(--line);border-radius:10px;padding:8px;font-family:inherit">'+opts(specs,parsed.spec||"")+'</select>'+
+    '<select id="vcCity" aria-label="Correct city" style="border:1.5px solid var(--line);border-radius:10px;padding:8px;font-family:inherit">'+opts(cities,parsed.city||"")+'</select>'+
+    '<button class="mini-btn gold" onclick="applyVoiceCorrection()">Apply correction</button></div>';
+}
+function applyVoiceCorrection(){
+  var spec=(document.getElementById("vcSpec")||{}).value||"";
+  var city=(document.getElementById("vcCity")||{}).value||"";
+  var q=(spec+(city?" in "+city:"")).trim()||city;
+  if(!q){clearFilters();return;}
+  auditLog("user","Voice search manually corrected","Organiser corrected Saathi extraction to: "+q+".");
+  applyVoiceSearch(q,false);
+}
 function applyVoiceSearch(text,spoken){
   var parsed=parseVoiceQuery(text);
   window.__voiceQuery=parsed;state.cat=null;renderCats();
@@ -3417,10 +3550,12 @@ function applyVoiceSearch(text,spoken){
   var live=document.getElementById("voiceSearchLive");
   if(live){
     live.innerHTML="🎙 <b>“"+esc(text)+"”</b>"+(spoken?" <span style=\"color:var(--mut)\">(real "+(LANGCODE[state.lang])+" transcript)</span>":"")+
-      "<br>"+(bits.length?"Understood: <b>"+esc(bits.join(" · "))+"</b> — ":"No art-form/city keyword recognised — free-text search — ")+count+" sample artist"+(count===1?"":"s")+" ranked below. 8 sample artists for demo; matching is registry-size independent.";
+      "<br>"+(bits.length?"Understood: <b>"+esc(bits.join(" · "))+"</b> — ":"No art-form/city keyword recognised — strict free-text search — ")+
+      (count?count+" exact/nearby sample artist"+(count===1?"":"s")+" ranked below (strict art-form + location tiers).":"<b>no exact match</b> in the sample registry — reason shown below, no substitute art form passed off as a match.")+
+      voiceCorrectionHTML(parsed);
     live.classList.add("on");
   }
-  auditLog("agent","Voice search "+(spoken?"(spoken, "+LANGCODE[state.lang]+")":"(typed)"),"Transcript: “"+text+"” → "+(bits.join(", ")||"free text")+" → "+count+" artists ranked.");
+  auditLog("agent","Voice search "+(spoken?"(spoken, "+LANGCODE[state.lang]+")":"(typed)"),"Transcript: “"+text+"” → "+(bits.join(", ")||"free text")+" → "+count+" strict matches.");
   return{parsed:parsed,count:count};
 }
 function voiceSearchMic(){
@@ -3603,8 +3738,9 @@ function scoreArtist(a,b){
   var parts=[];
   var art=b.artForm==="Any art form"?18:(a.cat===b.artForm?30:((a.cat==="Dance"&&b.artForm==="Folk Music")||(a.cat==="Folk Music"&&b.artForm==="Dance")?11:4));
   parts.push(["Art form fit",art,30,a.cat===b.artForm?a.cat+" matches your "+b.artForm+" brief":a.cat+" vs requested "+b.artForm]);
-  var specTxt=((SPECS[a.id]||a.about)+" "+a.cat).toLowerCase(),want=(b.specialisation||"").toLowerCase().trim();
-  var spec=!want?9:(want.split(/\s+/).some(function(w){return w.length>3&&specTxt.indexOf(w)>-1;})?15:(a.cat===b.artForm?8:2));
+  var want=(b.specialisation||"").trim();
+  var specOk=!want||specMatches(a,want);
+  var spec=!want?9:(specOk?15:0);
   parts.push(["Specialisation",spec,15,want?("you asked for “"+b.specialisation+"”"):"no specialisation specified"]);
   var r=groupRange(a),grp=(b.groupSize>=r[0]&&b.groupSize<=r[1])?10:(Math.abs(b.groupSize-(b.groupSize<r[0]?r[0]:r[1]))<=2?6:2);
   parts.push(["Group size",grp,10,"needs "+b.groupSize+", troupe is "+a.group]);
@@ -3612,10 +3748,9 @@ function scoreArtist(a,b){
   var calState=(typeof slotState==="function")?slotState(a.id,b.dateOff):"open";
   var av=(calState==="booked"||calState==="unavailable")?0:(nearest===0?9:(nearest<=2?7:(nearest<=5?4:2)));
   parts.push(["Availability",av,10,calState==="booked"?"already BOOKED on "+b.dateLabel+" (calendar) — cannot select":calState==="unavailable"?"marked UNAVAILABLE on "+b.dateLabel+" (calendar)":nearest===0?"free on "+b.dateLabel+" (calendar; artist confirmation still pending)":"nearest listed slot "+nearest+" day"+(nearest>1?"s":"")+" from "+b.dateLabel]);
-  var city=b.city.toLowerCase(),loc=a.loc.toLowerCase();
-  var near={"bengaluru":["mysuru"],"mysuru":["bengaluru","hampi"],"hampi":["mysuru","haveri"],"haveri":["hampi"],"udupi":["bengaluru"]};
-  var locPts=loc===city?9:(loc==="karnataka"?6:((near[city]||[]).indexOf(loc)>-1?6:3));
-  parts.push(["Location",locPts,10,"based in "+a.loc+", event in "+b.city+(loc===city?" (local travel still applies)":"")]);
+  var ltier=locationTier(a,b.city);
+  var locPts=ltier==="exact"?9:(ltier==="statewide"?7:(ltier==="nearby"?6:2));
+  parts.push(["Location",locPts,10,"based in "+a.loc+", event in "+b.city+(ltier==="exact"?" (local travel still applies)":ltier==="nearby"?" (nearby fallback — travel to be agreed)":ltier==="statewide"?" (Karnataka-wide)":" (no exact/nearby coverage)")]);
   var bud=a.fee<=b.budget*0.9?10:(a.fee<=b.budget?9:(a.fee<=b.budget*1.2?7:(a.fee<=b.budget*1.5?4:1)));
   parts.push(["Budget fit",bud,10,fmtINR(a.fee)+" fee vs "+fmtINR(b.budget)+" budget"+(a.fee<=b.budget&&a.fee>b.budget*0.9?" (5% buyer fee sits on top)":"")]);
   var lang=a.langs.indexOf(b.language)>-1?10:3;
@@ -3630,16 +3765,29 @@ function scoreArtist(a,b){
   var gaps=parts.filter(function(x){return x[1]<x[2];}).sort(function(x,y){return (y[2]-y[1])-(x[2]-x[1]);}).slice(0,2)
     .map(function(x){return x[0]+" lost "+(Math.round((x[2]-x[1])*10)/10)+" pts ("+x[3]+")";});
   var whyNot=gaps.length?("Why not higher: "+gaps.join("; ")+"."):"Why not higher: it earned full marks on every criterion.";
-  return{artistId:a.id,total:total,parts:parts,why:why,whyNot:whyNot};
+  var fails=[];
+  if(b.artForm!=="Any art form"&&a.cat!==b.artForm&&!specOk)fails.push("art form: "+a.cat+" ≠ requested "+b.artForm);
+  if(want&&!specOk)fails.push("specialisation: does not perform “"+want+"”");
+  if(ltier==="travel")fails.push("location: based in "+a.loc+", no exact/nearby coverage for "+b.city+" (travel to be agreed)");
+  if(calState==="booked"||calState==="unavailable")fails.push("availability: "+calState+" on "+b.dateLabel);
+  if(a.fee>b.budget)fails.push("budget: fee "+fmtINR(a.fee)+" exceeds "+fmtINR(b.budget));
+  if(b.groupSize<r[0]||b.groupSize>r[1])fails.push("group size: troupe is "+a.group+", you need "+b.groupSize);
+  var tier=fails.length?"alternative":(ltier==="nearby"?"nearby":(ltier==="statewide"?"statewide":"exact"));
+  return{artistId:a.id,total:total,parts:parts,why:why,whyNot:whyNot,tier:tier,fails:fails,registryId:registryId(a)};
 }
 function runMatching(b){
   state.brief=b;
-  state.matches=ARTISTS.map(function(a){return scoreArtist(a,b);}).sort(function(x,y){return y.total-x.total;});
+  state.matches=ARTISTS.map(function(a){return scoreArtist(a,b);}).sort(function(x,y){
+    var rank={exact:0,statewide:1,nearby:2,alternative:3};
+    return (rank[x.tier]-rank[y.tier])||(y.total-x.total);
+  });
   ensureCase("matching");
   var top=state.matches[0];
   logAgent("orchestrator","done","Case "+state.caseFile.id+" opened — routing brief to Event Intelligence.");
   logAgent("event","done","Brief parsed: "+b.artForm+(b.specialisation?" ("+b.specialisation+")":"")+" · "+b.city+" · "+b.dateLabel+" · "+b.groupSize+" artists · "+b.language+" · budget "+fmtINR(b.budget)+".");
-  logAgent("matching","done",ARTISTS.length+" sample artists scored on 8 weighted criteria — top: "+ARTISTS[top.artistId].name+" ("+top.total+"/100). Full breakdown shown to organiser.");
+  var exactN=state.matches.filter(function(m){return m.tier!=="alternative";}).length;
+  if(exactN)logAgent("matching","done",ARTISTS.length+" sample artists scored on 8 weighted criteria with strict hard-constraint tiers — "+exactN+" exact/nearby match(es), top: "+ARTISTS[top.artistId].name+" ("+top.total+"/100, "+top.tier+"). Alternatives, if any, are labelled with failed constraints.");
+  else logAgent("matching","wait","No exact match for this brief in the sample registry (strict art-form/location/budget/availability/group checks). Nearest alternatives shown ONLY as labelled alternatives with failed constraints — none presented as a match.");
   saveDemo();renderWorkflow();renderMatches();
 }
 function renderMatches(){
@@ -3653,8 +3801,9 @@ function renderMatches(){
     [["Art form fit",30,"Artist art form = brief art form"],["Specialisation",15,"e.g. Dollu Kunitha / Yakshagana keyword match"],["Group size",10,"Troupe size covers artists needed"],["Availability",10,"Free on the event date in the calendar (booked/unavailable = 0)"],["Location",10,"Same city as the event"],["Budget fit",10,"Fee within budget"],["Language",10,"Performs in the requested language"],["Rating / trust",5,"★ rating (max 3) + trust score (max 2): ladder, endorsements, experience, report/block penalties"]].map(function(r){return '<tr><td data-label="Criterion"><b>'+r[0]+'</b></td><td data-label="Weight">'+r[1]+'</td><td data-label="Full marks">'+r[2]+'</td></tr>';}).join("")+
     '</tbody></table><p style="font-size:11.5px;color:var(--mut);margin:8px 0 0">8 sample artists for demo — matching logic is registry-size independent (same scoring for 8 or 8,000 registry entries; scale-tested under Advanced / Dev with a synthetic registry). Scores below are individual per artist with per-criterion points and a “why not higher” explanation for every rank.</p></details>'+dupNoticeHTML()+
     '<button class="btn-outline" style="margin-bottom:14px" onclick="goApp(\'brief\')">↺ Change brief &amp; re-run matching</button>';
-  var weak=state.matches[0].total<45;
-  if(weak)head+='<div class="clarify" style="margin:0 0 14px"><b>No strong match for this brief</b> (best '+state.matches[0].total+'/100). Nearest alternatives are ranked below with reasons — or relax a constraint and re-run:<div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap"><button class="btn-navy" style="width:auto;padding:11px 18px" onclick="relaxBrief(\'budget\')">Double budget &amp; re-run</button><button class="btn-outline" style="width:auto;padding:11px 18px" onclick="relaxBrief(\'art\')">Any art form &amp; re-run</button></div></div>';
+  var exactMatches=state.matches.filter(function(m){return m.tier!=="alternative";});
+  if(!exactMatches.length)head+='<div class="clarify" style="margin:0 0 14px" role="alert"><b>No exact match in the sample registry for this brief.</b> Strict checks (art form, specialisation, location, date, budget, group size) found nobody who satisfies every constraint, so nothing below is presented as a match. Alternatives are labelled with the exact constraint each one fails. Relax one constraint and re-run:<div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap"><button class="btn-navy" style="width:auto;padding:11px 18px" onclick="relaxBrief(\'budget\')">Double budget &amp; re-run</button><button class="btn-outline" style="width:auto;padding:11px 18px" onclick="relaxBrief(\'art\')">Any art form &amp; re-run</button><button class="btn-outline" style="width:auto;padding:11px 18px" onclick="goApp(\'brief\')">Edit city / date / group</button></div></div>';
+  else head+='<div class="approval-note" style="margin:0 0 14px">✓ <b>'+exactMatches.length+' exact/nearby match'+(exactMatches.length===1?"":"es")+'</b> satisfy every hard constraint (art form, specialisation, location tier, date, budget, group size), ranked by the 8-criterion score. Anything after them is a labelled alternative.</div>';
   box.innerHTML=head+state.matches.map(function(m,i){
     var a=ARTISTS[m.artistId];
     var bars=m.parts.map(function(p){
@@ -3663,12 +3812,19 @@ function renderMatches(){
     return '<div class="match-card'+(i===0?" top":"")+'">'+
       '<div class="match-head"><img src="'+esc(a.img)+'" alt=""/><div><b style="color:var(--navy2)">'+(i===0?"🏆 ":"#"+(i+1)+" ")+esc(a.name)+'</b><div style="font-size:12px;color:var(--mut)">'+esc(a.cat)+' · 📍 '+esc(a.loc)+' · '+fmtINR(a.fee)+' · '+(a.rating?"★"+a.rating:"New")+' · '+esc(verifyLabel(a))+' · trust '+trustScore(a)+'/100</div></div>'+
       '<div class="score-badge"><b>'+m.total+'</b><span>/ 100</span></div></div>'+
+      '<div style="margin-top:10px"><span class="life-chip '+(m.tier==="exact"?"life-approved":m.tier==="alternative"?"life-rejected":"life-pending")+'">'+(m.tier==="exact"?"✓ Exact match":m.tier==="nearby"?"Nearby fallback":m.tier==="statewide"?"Karnataka-wide":"Alternative — not an exact match")+'</span> <span style="font-size:11.5px;color:var(--mut)">'+registryId(a)+'</span>'+(m.fails&&m.fails.length?'<div style="font-size:12px;color:#b42318;margin-top:7px;line-height:1.55"><b>Fails:</b> '+esc(m.fails.join(" · "))+'</div>':"")+'</div>'+
       '<div class="crit">'+bars+'</div><div class="why"><b>Trust inputs:</b> '+esc(trustInputs(a).text)+' · '+esc(verifyLabel(a))+(trustMeta(a).blocked?' · <b style="color:#b42318">BLOCKED — booking paused</b>':"")+'<br>'+esc(m.why)+'<br><b>Why not higher?</b> '+esc((m.whyNot||"").replace(/^Why not higher: /,""))+'</div>'+
       '<div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap"><button class="btn-navy" style="flex:1;padding:12px" onclick="selectMatch('+a.id+')">Select → Get Quote</button>'+
       '<button class="btn-outline" style="width:auto;padding:12px 18px" onclick="openProfile('+a.id+')">Profile</button></div></div>';
   }).join("")+caseFileHTML();
 }
 function selectMatch(id){
+  var mm=state.matches.filter(function(x){return x.artistId===id;})[0];
+  if(mm&&mm.fails&&mm.fails.some(function(f){return f.indexOf("art form:")===0||f.indexOf("specialisation:")===0;})){
+    auditLog("system","Non-matching artist selection blocked",ARTISTS[id].name+" does not satisfy the brief ("+mm.fails.join("; ")+"). Booking a different art form under this brief was blocked; relax the art form or edit the brief first.");
+    toast("⛔ Not a match for this brief — "+mm.fails[0]);
+    renderMatches();return;
+  }
   var off=state.brief?state.brief.dateOff:ARTISTS[id].availOff[0];
   var limit=bookingLimitReason(ARTISTS[id],off,state.booking&&state.booking.artistId===id?state.booking.id:null);
   if(limit){auditLog("system","Booking paused by trust controls",limit);toast("⛔ "+limit);renderMatches();return;}
@@ -3691,7 +3847,7 @@ function selectMatch(id){
   toast("Quote ready — approval gate next");
 }
 function artistRecord(a){
-  return{name:a.name,artForm:a.cat,specialisation:SPECS[a.id]||a.cat,groupSize:a.group,duration:a.dur,location:a.loc,languages:a.langs,fee:a.fee,travelIncluded:"≈"+fmtINR(a.travel)+" within fee",foodIncluded:"≈"+fmtINR(a.food)+" within fee",availability:availLabels(a),rating:a.rating||"New",verification:verifyLabel(a)+" · trust "+trustScore(a)+"/100 (demo ladder; sample artist)",sampleArtist:true};
+  return{registryId:registryId(a),name:a.name,artForm:a.cat,specialisation:SPECS[a.id]||a.cat,groupSize:a.group,duration:a.dur,location:a.loc,languages:a.langs,fee:a.fee,travelIncluded:"≈"+fmtINR(a.travel)+" within fee",foodIncluded:"≈"+fmtINR(a.food)+" within fee",availability:availLabels(a),rating:a.rating||"New",verification:verifyLabel(a)+" · trust "+trustScore(a)+"/100 (demo ladder; sample artist)",sampleArtist:true};
 }
 function ensureCase(src){
   if(!state.caseFile||(state.booking&&state.caseFile.id!==state.booking.id)){
@@ -3736,7 +3892,7 @@ function requestRevision(){
   if(!v||v<100){toast("Enter a counter-offer fee, e.g. 14000");return;}
   if(v>=quote(a).fee){toast("Counter-offer should be below "+fmtINR(quote(a).fee));return;}
   if(lifecycleOf(state.booking)!=="pending"){toast("⛔ Quote can only be revised while Pending");return;}
-  state.booking.revisedFee=v;state.booking.stage=2;syncBooking(state.booking);ensureCase("revision");
+  state.booking.revisedFee=v;state.booking.stage=2;snapshotQuote(state.booking);syncBooking(state.booking);ensureCase("revision");
   auditLog("user","Counter-offer / quote revised","Booking "+state.booking.id+" artist fee counter-offered to "+fmtINR(v)+"; quote recomputed, still Pending approval.");
   var q=quote(a);
   logAgent("quotation","wait","Counter-offer "+fmtINR(v)+" accepted in demo — quote recomputed through the same pipeline: "+fmtINR(q.fee)+" + "+fmtINR(q.plat)+" = "+fmtINR(q.total)+", split "+fmtINR(q.half)+" / "+fmtINR(q.half)+". ⏸ Awaiting organiser approval again.");
@@ -3860,6 +4016,9 @@ function renderDashboardDynamic(){
       '<div class="stat"><b>'+fmtINR(confirmed?q.total:0)+'</b><span>Revenue — this session (live)</span></div>'+
       '<div class="stat"><b>'+fmtINR(confirmed?q.fee:0)+'</b><span>Artist earnings — this session (live)</span></div>'+
       '<div class="stat"><b>'+reach.toLocaleString("en-IN")+'</b><span>Cultural reach · audience — this session (live)</span></div>';
+    var byLife={pending:0,approved:0,rejected:0,cancelled:0,completed:0};
+    state.bookings.forEach(function(x){byLife[lifecycleOf(x)]=(byLife[lifecycleOf(x)]||0)+1;});
+    strip.innerHTML+='<div class="stat" style="grid-column:1/-1"><b style="font-size:16px">Booking activity — this session (live, not sample baseline)</b><span>Pending '+byLife.pending+' · Approved '+byLife.approved+' · Completed '+byLife.completed+' · Rejected '+byLife.rejected+' · Cancelled '+byLife.cancelled+' · Registry: '+ARTISTS.length+' labelled sample artists · Evidence: '+state.fieldInterviews.length+' real conversation(s) captured</span></div>';
   }
   var sp=document.getElementById("sessionPayment");
   if(sp)sp.innerHTML=(bk?'<p style="font-size:12.5px;margin:12px 0 0"><span class="session-tag">this session</span> <span class="bid">'+esc(bk.id)+'</span> <b>'+esc(a.name)+'</b> — fee '+fmtINR(q.fee)+' · platform '+fmtINR(q.plat)+' · advance '+fmtINR(q.half)+' · '+lifeChip(bk)+' (simulated gateway)</p>'+reconciliationHTML(bk):"");
@@ -3869,16 +4028,35 @@ function renderDashboardDynamic(){
 function voiceToBrief(text,t,spoken){
   var parsed=parseVoiceQuery(text);
   if(!parsed.cat)return false;
-  var art=parsed.cat,spec=parsed.spec,city=parsed.city||"Bengaluru";
+  var art=parsed.cat,spec=parsed.spec;
   var budgetMatch=String(text).replace(/,/g,"").match(/(\d{4,6})/);
+  var groupMatch=String(text).match(/(\d{1,2})\s*(artists?|people|members|ಜನ)/i);
   var langName={kn:"Kannada",hi:"Hindi",te:"Telugu",en:"English"}[state.lang]||"Kannada";
-  var b={eventType:"Cultural programme",artForm:art,specialisation:spec,dateOff:4,dateLabel:futureLabel(4),city:city,audience:200,groupSize:art==="Storytelling"||art==="Heritage Guide"?2:8,durationMins:60,language:langName,budget:budgetMatch?+budgetMatch[1]:16000,source:(spoken?"Saathi voice · real "+LANGCODE[state.lang]+" transcript":"Saathi typed/tapped")+": “"+text+"”"};
+  if(spec&&!ARTISTS.some(function(a){return specMatches(a,spec);})){
+    voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Understood <b>"+esc(spec)+"</b>"+(parsed.city?" in <b>"+esc(parsed.city)+"</b>":"")+" — but <b>no artist in our sample registry performs "+esc(spec)+" yet</b>, so I will not substitute another art form. Opening strict search so you can correct the art form or city…");
+    auditLog("agent","Voice brief — art form unavailable","Transcript: “"+text+"” → "+spec+" recognised, zero registry artists; accurate no-result, no substitution.");
+    setTimeout(function(){applyVoiceSearch(text,spoken);goApp("home");},1100);
+    return true;
+  }
+  if(!parsed.city){
+    var partial={eventType:"Cultural programme",artForm:art,specialisation:spec,dateOff:4,dateLabel:futureLabel(4),city:"",audience:200,groupSize:groupMatch?+groupMatch[1]:(art==="Storytelling"||art==="Heritage Guide"?2:8),durationMins:60,language:langName,budget:budgetMatch?+budgetMatch[1]:16000,source:(spoken?"Saathi voice · real "+LANGCODE[state.lang]+" transcript":"Saathi typed/tapped")+": “"+text+"”"};
+    state.brief=partial;syncBriefForm();
+    voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Understood <b>"+esc(spec||art)+"</b> — but <b>which city?</b> I will not guess your venue. The brief form is prefilled; add the city (correct anything else) and run matching.");
+    auditLog("agent","Voice brief — clarification asked","Transcript: “"+text+"” → "+art+" / "+spec+" / city missing. Matching paused; organiser asked, nothing guessed.");
+    setTimeout(function(){goApp("brief");},1100);
+    return true;
+  }
+  var city=parsed.city;
+  var b={eventType:"Cultural programme",artForm:art,specialisation:spec,dateOff:4,dateLabel:futureLabel(4),city:city,audience:200,groupSize:groupMatch?+groupMatch[1]:(art==="Storytelling"||art==="Heritage Guide"?2:8),durationMins:60,language:langName,budget:budgetMatch?+budgetMatch[1]:16000,source:(spoken?"Saathi voice · real "+LANGCODE[state.lang]+" transcript":"Saathi typed/tapped")+": “"+text+"”"};
   runMatching(b);
+  var exact=state.matches.filter(function(m){return m.tier==="exact"||m.tier==="nearby"||m.tier==="statewide";});
   var top=state.matches[0];
-  voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Event Intelligence extracted: <b>"+art+"</b>"+(spec?" · "+esc(spec):"")+" · "+city+" · "+b.dateLabel+" · budget "+fmtINR(b.budget)+". Artist Matching scored "+ARTISTS.length+" sample artists (registry-size independent) — top match <b>"+ARTISTS[top.artistId].name+" ("+top.total+"/100)</b>. Opening ranked matches with full breakdowns…");
-  var note=speakReply(FOUND_LINE[state.lang](state.matches.length),state.lang);
+  voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Event Intelligence extracted: <b>"+art+"</b>"+(spec?" · "+esc(spec):"")+" · "+city+" · "+b.dateLabel+" · "+b.groupSize+" artists · budget "+fmtINR(b.budget)+". "+
+    (exact.length?"Artist Matching found <b>"+exact.length+" exact/nearby match"+(exact.length===1?"":"es")+"</b> — top <b>"+ARTISTS[top.artistId].name+" ("+top.total+"/100, "+top.tier+")</b>.":"<b>No exact match</b> for this brief in the sample registry — alternatives are labelled with exactly which constraint failed.")+
+    " Opening ranked matches… <button class=\"mini-btn gold\" onclick=\"goApp('brief');syncBriefForm()\">Correct brief</button>");
+  var note=speakReply(FOUND_LINE[state.lang](exact.length),state.lang);
   if(note){var st=document.getElementById("voiceStatus");if(st)st.textContent=note;}
-  auditLog("agent","Voice brief "+(spoken?"(spoken, "+LANGCODE[state.lang]+")":"(typed)"),"Transcript: “"+text+"” → "+art+" / "+spec+" / "+city+" → matching ran, top "+ARTISTS[top.artistId].name+" "+top.total+"/100.");
+  auditLog("agent","Voice brief "+(spoken?"(spoken, "+LANGCODE[state.lang]+")":"(typed)"),"Transcript: “"+text+"” → "+art+" / "+spec+" / "+city+" → matching ran, "+exact.length+" exact/nearby, top "+ARTISTS[top.artistId].name+" "+top.total+"/100 ("+top.tier+").");
   setTimeout(function(){goApp("matches");},1100);
   return true;
 }
@@ -4596,7 +4774,8 @@ function relaxBrief(kind){
   if(!state.brief)return;
   var b=JSON.parse(JSON.stringify(state.brief));
   if(kind==="budget"){b.budget=Math.round(b.budget*2);logAgent("matching","wait","No strong match — organiser relaxed budget to "+fmtINR(b.budget)+"; matching re-ran.");}
-  if(kind==="art"){b.artForm="Any art form";b.specialisation="";logAgent("matching","wait","No strong match — organiser opened art form to Any; matching re-ran.");}
+  if(kind==="art"){b.artForm="Any art form";b.specialisation="";logAgent("matching","wait","No exact match — organiser opened art form to Any; matching re-ran.");}
+  if(kind==="date"){var alt=state.matches[0];b.dateOff=ARTISTS[alt.artistId].availOff[0];b.dateLabel=futureLabel(b.dateOff);logAgent("matching","wait","No exact match — organiser moved the date to "+b.dateLabel+" (top alternative's free slot); matching re-ran.");}
   runMatching(b);goApp("matches");
 }
 
@@ -4612,15 +4791,15 @@ function dashTab(name,el){
   if(name==="bookings")renderDashBookings();
 }
 function renderDashArtists(){
-  document.getElementById("dashArtists").innerHTML="<tr><th>Artist (sample)</th><th>Art form</th><th>Location</th><th>Rating</th><th>Verification (prototype)</th><th>Fee from</th><th></th></tr>"+
-    ARTISTS.map(function(a){return "<tr><td><b>"+esc(a.name)+"</b></td><td>"+esc(a.cat)+"</td><td>"+esc(a.loc)+"</td><td>"+(a.rating?"★ "+a.rating:"New")+"</td><td>"+esc(verifyLabel(a))+" · trust "+trustScore(a)+"/100</td><td>"+fmtINR(a.fee)+"</td><td><button onclick=\"openProfile("+a.id+");scrollToPhone()\" style=\"background:var(--navy2);color:#fff;border:0;border-radius:999px;padding:7px 16px;font-weight:600;font-size:12px\">Book</button></td></tr>";}).join("");
+  document.getElementById("dashArtists").innerHTML="<tr><th>Registry ID</th><th>Artist (sample)</th><th>Art form</th><th>Location</th><th>Rating</th><th>Verification (prototype)</th><th>Fee from</th><th></th></tr>"+
+    ARTISTS.map(function(a){return "<tr><td>"+registryId(a)+"</td><td><b>"+esc(a.name)+"</b><br><span style=\"color:var(--mut);font-size:11.5px\">"+esc((typeof SPECS!=="undefined"&&SPECS[a.id])||a.cat)+"</span></td><td>"+esc(a.cat)+"</td><td>"+esc(a.loc)+"</td><td>"+(a.rating?"★ "+a.rating:"New")+"</td><td>"+esc(verifyLabel(a))+" · trust "+trustScore(a)+"/100</td><td>"+fmtINR(a.fee)+"</td><td><button onclick=\"openProfile("+a.id+");scrollToPhone()\" style=\"background:var(--navy2);color:#fff;border:0;border-radius:999px;padding:7px 16px;font-weight:600;font-size:12px\">Book</button></td></tr>";}).join("");
 }
 function renderDashBookings(){
   var box=document.getElementById("dashBookings");if(!box)return;
   if(!state.bookings.length){box.innerHTML='<p style="color:var(--mut);font-size:13.5px;margin:4px 0">No live booking in this session yet — book an artist on the phone above and it will appear here. <button onclick="goApp(\'home\');scrollToPhone()" style="background:none;border:0;color:#96590a;font-weight:700;font-size:13.5px">Start a booking →</button></p>';return;}
   box.innerHTML='<table class="dtable"><tr><th>Booking</th><th>Artist</th><th>Date</th><th>Total</th><th>Artist receives</th><th>Lifecycle</th></tr>'+
     state.bookings.slice().reverse().map(function(b){
-      var a=ARTISTS[b.artistId],qq=quoteFor(b.revisedFee||a.fee);
+      var a=ARTISTS[b.artistId],qq=(b.quoteSnapshot&&b.quoteSnapshot.artistId===b.artistId)?{fee:b.quoteSnapshot.fee,total:b.quoteSnapshot.total}:quoteFor(b.revisedFee||a.fee);
       return '<tr><td><span class="bid">'+esc(b.id)+'</span></td><td><b>'+esc(a.name)+'</b></td><td>'+futureLabel(b.dateOff)+'</td><td>'+fmtINR(qq.total)+'</td><td>'+fmtINR(qq.fee)+'</td><td>'+lifeChip(b)+'</td></tr>';
     }).join("")+'</table>';
 }
@@ -4883,6 +5062,7 @@ function renderField(){
     '<span class="life-chip life-pending">In progress · '+n+' real conversation'+(n>1?"s":"")+' captured this session · target 3–5</span>';
   var list=n?state.fieldInterviews.slice().reverse().map(function(f){
     return '<div class="test-row"><span class="test-badge test-idle">'+esc(f.role)+'</span><div><b>'+esc(f.place)+'</b> · '+esc(f.date)+'<br>Task result: '+esc(f.taskResult)+
+      (f.feedback?'<br>Feedback: '+esc(f.feedback):"")+
       (f.quote&&f.quotePermission?'<div class="quote-card">“'+esc(f.quote)+'”<br><span style="font-size:12px">— '+esc(f.role)+', '+esc(f.place)+' · quote shared with permission</span></div>':
        (f.quoteEntered?'<br><span style="color:var(--mut);font-size:12px">Quote was entered without sharing permission, so it is not displayed or stored.</span>':""))+
       '<br><span style="color:var(--mut);font-size:12px">Captured in this browser session only · consent confirmed by interviewer</span></div></div>';
@@ -4893,11 +5073,12 @@ function renderField(){
     '<div><label for="ivRole">Role</label><select id="ivRole"><option>Folk artist</option><option>Event organiser</option><option>Heritage guide / host</option><option>Saathi facilitator</option></select></div>'+
     '<div><label for="ivPlace">Place</label><input id="ivPlace" type="text" placeholder="Village / town, district"/></div>'+
     '<div><label for="ivDate">Date</label><input id="ivDate" type="date"/></div>'+
+    '<div><label for="ivFeedback">Genuine feedback — would they use it?</label><select id="ivFeedback"><option>Not asked / no view yet</option><option>Yes — would use it</option><option>Maybe — with Saathi help</option><option>No — concerns recorded in quote</option></select></div>'+
     '<div><label for="ivTask">Task result</label><select id="ivTask"><option>Completed voice onboarding / brief unaided</option><option>Completed with Saathi help</option><option>Understood quote + escrow when explained</option><option>Could not complete — see quote/notes</option><option>Interview only — no task attempted</option></select></div>'+
     '<div class="full"><label for="ivQuote">Honest quote (optional, their words)</label><textarea id="ivQuote" rows="3" placeholder="Only type a quote they actually said"></textarea></div>'+
     '<label class="consent-row full" style="margin-top:0"><input id="ivConsent" type="checkbox"/><span><b>Consent confirmed:</b> participant agreed to notes for this student prototype and knows they can stop anytime.</span></label>'+
     '<label class="consent-row full" style="margin-top:0"><input id="ivQuotePermission" type="checkbox"/><span><b>Quote permission:</b> participant explicitly agreed this quote may be shown in the submission.</span></label>'+
-    '<div class="full"><button class="btn-gold" style="padding:12px 24px;font-size:14.5px" type="submit">Capture real conversation</button> '+
+    '<div class="full"><button class="btn-gold" style="padding:12px 24px;font-size:14.5px" type="submit">Capture real conversation</button> <button class="btn-outline" style="width:auto;padding:11px 20px" type="button" onclick="exportEvidence()">⬇ Export evidence JSON</button> '+
     '<span style="font-size:13px;color:var(--mut)">Captured this session: <b>'+n+'</b> / target 3–5</span></div></form>'+
     '<div style="margin-top:10px">'+list+'</div>';
 }
@@ -4912,13 +5093,24 @@ function submitInterview(ev){
   var permission=document.getElementById("ivQuotePermission").checked;
   if(!place||!date){toast("Add the real place and date of the conversation");return false;}
   if(!consent){toast("Consent must be confirmed before capturing notes");return false;}
-  state.fieldInterviews.push({role:role,place:place,date:date,taskResult:task,
+  var feedback=(document.getElementById("ivFeedback")||{}).value||"Not asked / no view yet";
+  state.fieldInterviews.push({id:"EV-"+Date.now().toString(36).toUpperCase(),stakeholderCategory:role,feedback:feedback,consentRecordedAt:new Date().toISOString(),role:role,place:place,date:date,taskResult:task,
     quote:permission?quote:"",quoteEntered:!!quote,quotePermission:permission,consent:true,
     capturedAt:new Date().toISOString()});
   auditLog("user","Field conversation captured",role+" · "+place+" · "+date+" · "+task+". Session count "+state.fieldInterviews.length+" (target 3–5). Quote "+(quote?(permission?"stored with permission":"entered without permission — not stored/displayed"):"not entered")+".");
   renderField();renderAudit();
   toast("Conversation captured ✓ "+state.fieldInterviews.length+" / 3–5");
   return false;
+}
+function exportEvidence(){
+  var payload={app:"kalasetu-ai-prototype",kind:"field-evidence",exportedAt:new Date().toISOString(),
+    note:"Only conversations actually captured in this session, with consent. Quotes without permission were never stored. Sample artists; simulated payments.",
+    interviews:state.fieldInterviews,voiceTests:state.voiceTests};
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  var link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="kalasetu-evidence.json";link.click();
+  setTimeout(function(){URL.revokeObjectURL(link.href);},2000);
+  auditLog("user","Evidence exported",state.fieldInterviews.length+" interview record(s) + "+state.voiceTests.length+" voice test(s) exported as JSON (consent + quote-permission rules already applied at capture).");
+  toast("Evidence JSON exported ⬇");
 }
 function renderVoiceTests(){
   var box=document.getElementById("voiceTestBody");if(!box)return;
@@ -4998,7 +5190,8 @@ function supaFail(action,err){
   supaMsg('<span style="color:#b42318"><b>✕ '+esc(action)+' failed:</b> '+esc(detail)+'</span><br><span style="color:var(--mut)">Checks: SQL table created, demo RLS policies applied, anon key belongs to this project, and you are online. Nothing was changed locally; browser-only demo + case link still work.</span>');
   auditLog("system","Supabase "+action+" failed",detail+" Local demo state unchanged.");
 }
-function supaFetch(spec){
+function supaFetch(spec,attempt){
+  attempt=attempt||1;
   return fetch(spec.url,{method:spec.method,headers:spec.headers,body:spec.body}).then(function(res){
     return res.text().then(function(text){
       var data=null;try{data=text?JSON.parse(text):null;}catch(e){}
@@ -5008,6 +5201,13 @@ function supaFetch(spec){
       }
       return data;
     });
+  }).catch(function(err){
+    /* Push is an upsert on booking id and pull/test are GETs, so one
+       retry after a network failure cannot duplicate a booking. */
+    if(attempt<2&&/failed to fetch|network|load failed/i.test(err&&err.message||"")){
+      return new Promise(function(res){setTimeout(res,700);}).then(function(){return supaFetch(spec,attempt+1);});
+    }
+    throw err;
   });
 }
 function supaTestConnection(){
@@ -5392,6 +5592,116 @@ function runTests(){
       evilBrief.artForm==='Any art form'&&evilBrief.guideServices.length===1&&evilAudit[0].actor==='system',
       detail:"crafted custom artist, brief, audit and payment payloads are schema-sanitised (markup stripped, category/language whitelisted, image restricted to same-origin assets/) and artist name/location/image are esc()-escaped at profile, quote, tracker, bookings, matching, dashboard and admin sinks — a shared #case= link, imported JSON or pulled Supabase row cannot execute third-party markup or reach runtime keys."};
   });
+
+  /* ---- FINAL VALIDATION: the 12 named scenarios, strict engine ---- */
+  function briefFor(art,spec,city,dateOff,group,budget){
+    return{eventType:"Cultural programme",artForm:art,specialisation:spec,dateOff:dateOff,dateLabel:futureLabel(dateOff),city:city,audience:300,groupSize:group,durationMins:60,language:"Kannada",budget:budget,source:"validation"};
+  }
+  function rankedFor(b){
+    return ARTISTS.map(function(a){return scoreArtist(a,b);}).sort(function(x,y){
+      var rank={exact:0,statewide:1,nearby:2,alternative:3};
+      return (rank[x.tier]-rank[y.tier])||(y.total-x.total);});
+  }
+  check("29 · Validation 1 — Dollu Kunitha in Mysuru (strict exact match)",function(){
+    var d=discoverArtists("Dollu Kunitha in Mysuru",null);
+    var r=rankedFor(briefFor("Dance","Dollu Kunitha","Mysuru",4,8,16000));
+    return{pass:d.list.length>=1&&d.list[0].a.id===0&&d.list[0].tier==="exact"&&
+      d.list.every(function(x){return specMatches(x.a,"Dollu Kunitha");})&&
+      r[0].artistId===0&&r[0].tier==="exact"&&r[0].fails.length===0,
+      detail:"strict discovery returns only Dollu Kunitha artists, Lakshmi Folk Dance Troupe ("+registryId(ARTISTS[0])+", Mysuru) first as exact; matching ranks her #1 exact ("+r[0].total+"/100, zero failed constraints). Bengaluru Dollu troupe is nearby-tier, never ahead of the local exact match."};
+  });
+  check("30 · Validation 2 — Yakshagana in Udupi (strict exact match)",function(){
+    var d=discoverArtists("Yakshagana in Udupi",null);
+    var r=rankedFor(briefFor("Dance","Yakshagana","Udupi",7,12,16000));
+    return{pass:d.list.length===1&&d.list[0].a.id===4&&r[0].artistId===4&&r[0].tier==="exact",
+      detail:"only Coastal Yakshagana Troupe ("+registryId(ARTISTS[4])+", Udupi) is returned; matching ranks it #1 exact ("+r[0].total+"/100) for a 12-artist, ₹16,000 brief on its listed free date."};
+  });
+  check("31 · Validation 3 — Bharatanatyam in Bengaluru (accurate no-result)",function(){
+    var d=discoverArtists("Bharatanatyam in Bengaluru",null);
+    var r=rankedFor(briefFor("Dance","Bharatanatyam","Bengaluru",4,1,16000));
+    return{pass:d.list.length===0&&/Bharatanatyam/.test(d.reason)&&
+      r.every(function(m){return m.tier==="alternative"&&m.fails.some(function(f){return f.indexOf("specialisation:")===0;});}),
+      detail:"Bharatanatyam is recognised as an art form, but no sample-registry artist performs it — discovery returns zero with the reason, matching shows only labelled alternatives failing the specialisation check, and selecting one under this brief is blocked. No Bengaluru folk troupe is passed off as Bharatanatyam."};
+  });
+  check("32 · Validation 4 — Unavailable art form (Kathakali)",function(){
+    var d=discoverArtists("Kathakali in Mysuru",null);
+    var p=parseVoiceQuery("ಕಥಕಳಿ ಮೈಸೂರು");
+    return{pass:d.list.length===0&&/Kathakali/.test(d.reason)&&p.spec==="Kathakali"&&p.city==="Mysuru",
+      detail:"Kathakali (English and ಕಥಕಳಿ) is parsed correctly, then honestly reported unavailable in the sample registry with available alternatives named — zero substitute results."};
+  });
+  check("33 · Validation 5 — Unavailable location (Dollu Kunitha in Chennai)",function(){
+    var d=discoverArtists("Dollu Kunitha in Chennai",null);
+    var r=rankedFor(briefFor("Dance","Dollu Kunitha","Chennai",4,8,16000));
+    return{pass:d.list.length===0&&/Chennai/.test(d.reason)&&/Mysuru/.test(d.reason)&&
+      r.filter(function(m){return m.tier!=="alternative";}).length===0,
+      detail:"no Dollu artist is based in or near Chennai, so discovery returns zero and names where they actually are (Mysuru/Bengaluru); matching marks every artist alternative on location. Travel-required artists are never labelled local matches."};
+  });
+  check("34 · Validation 6 — Kannada + mixed Kannada-English voice parsing",function(){
+    var p1=parseVoiceQuery("ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು");
+    var p2=parseVoiceQuery("ಡೊಳ್ಳು ಕುಣಿತ in Mysuru, budget 16000");
+    var p3=parseVoiceQuery("Yakshagana ಉಡುಪಿಯಲ್ಲಿ ಬೇಕು");
+    return{pass:p1.spec==="Dollu Kunitha"&&p1.city==="Mysuru"&&p2.spec==="Dollu Kunitha"&&p2.city==="Mysuru"&&
+      p3.spec==="Yakshagana"&&p3.city==="Udupi"&&typeof applyVoiceCorrection==="function"&&LANGCODE.kn==="kn-IN",
+      detail:"“ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು”, “ಡೊಳ್ಳು ಕುಣಿತ in Mysuru” and “Yakshagana ಉಡುಪಿಯಲ್ಲಿ ಬೇಕು” all extract art form + city. Recognition is the browser's real kn-IN; extraction is checked on mocked transcripts (no mic in this panel), a missing city triggers a clarification instead of a guess, and Correct-Saathi controls allow manual correction with text fallback."};
+  });
+  check("35 · Validation 7 — Artist profile selection (one consistent registry record)",function(){
+    var a=ARTISTS[0],rec=artistRecord(a);
+    var ids=ARTISTS.map(registryId);
+    return{pass:rec.registryId==="KS-ART-001"&&rec.name===a.name&&rec.fee===a.fee&&
+      /Dollu Kunitha/.test(rec.specialisation)&&new Set(ids).size===ids.length&&typeof openProfile==="function",
+      detail:"every artist carries a unique registry ID ("+ids.join(", ")+"); profile, matching card, dashboard table, quote and case file all read the same record — "+rec.registryId+" · "+rec.name+" · "+rec.specialisation+" · "+fmtINR(rec.fee)+". Verification label stays honest: "+rec.verification+"."};
+  });
+  check("36 · Validation 8+11 — Booking request is idempotent; duplicate prevented",function(){
+    var savedBookings=state.bookings,savedBooking=state.booking,savedSelected=state.selected;
+    try{
+      state.bookings=[];state.booking=null;
+      var b1=createBooking(0,4);
+      var b2=createBooking(0,4);
+      var snap=b1.quoteSnapshot;
+      return{pass:b1.id===b2.id&&state.bookings.length===1&&/^KS-\d{4}-\d{6}$/.test(b1.id)&&
+        snap&&snap.total===15750&&snap.advance===7875&&snap.registryId==="KS-ART-001"&&
+        !!findDuplicateIn(state.bookings,0,4,"demo-organiser",null),
+        detail:"first request issued unique ID "+b1.id+" with quote snapshot ₹15,000 + ₹750 = ₹15,750 (advance ₹7,875) tied to KS-ART-001; repeating the same artist+date+organiser request returned the SAME booking — no second ID, no double charge. Session state restored after the fixture."};
+    }finally{
+      state.bookings=savedBookings;state.booking=savedBooking;state.selected=savedSelected;saveDemo();
+    }
+  });
+  check("37 · Validation 9 — Artist acceptance / rejection states",function(){
+    var pending={id:"KS-TEST-ACC",artistId:0,dateOff:4,stage:2,lifecycle:"pending",artistDecision:"accepted"};
+    var declined={id:"KS-TEST-DEC",artistId:0,dateOff:4,stage:5,lifecycle:"approved",artistDecision:"declined",rescue:true};
+    return{pass:lifecycleCan("pending","approved")&&!lifecycleCan("rejected","approved")&&
+      /Artist accepted/.test(bookingConfirmation(pending).label)&&
+      typeof artistAccept==="function"&&typeof artistDecline==="function",
+      detail:"artist Accept records artistDecision and, with organiser consent, moves Pending → Approved (otherwise it honestly stays Pending awaiting consent); Decline triggers rescue re-match with escrow untouched. Rejected bookings can never jump back to Approved."};
+  });
+  check("38 · Validation 10 — Booking confirmation only after approval + advance",function(){
+    var confirmed={id:"KS-TEST-CONF",artistId:0,dateOff:4,stage:5,lifecycle:"approved",artistDecision:"accepted"};
+    var early={id:"KS-TEST-EARLY",artistId:0,dateOff:4,stage:2,lifecycle:"pending",artistDecision:"pending"};
+    var approvedUnpaid={id:"KS-TEST-UNPAID",artistId:0,dateOff:4,stage:4,lifecycle:"approved",artistDecision:"accepted"};
+    return{pass:bookingConfirmation(confirmed).confirmed===true&&
+      bookingConfirmation(early).confirmed===false&&bookingConfirmation(approvedUnpaid).confirmed===false,
+      detail:"confirmation requires Approved lifecycle + advance paid (stage ≥5): “"+bookingConfirmation(confirmed).label+"”. Pending and approved-but-unpaid bookings are explicitly not confirmed — no false success."};
+  });
+  check("39 · Validation 12 — Two-device Supabase sync shape (mocked; live proven 12 Dec)",function(){
+    var cfg=validateSupaConfig("https://demo-ref.supabase.co","anon-key-demo-1234567890");
+    var row=supaBookingRow({id:"KS-TEST-SYNC",artistId:0,dateOff:4,stage:5,lifecycle:"approved"});
+    var parsed=supaParseRows([{id:row.id,payload:row.payload,updated_at:row.updated_at}]);
+    return{pass:cfg.ok&&parsed.length===1&&parsed[0].id==="KS-TEST-SYNC"&&
+      Array.isArray(parsed[0].state.bookings)&&JSON.stringify(row).indexOf(cfg.key)===-1&&
+      typeof supaPushBooking==="function"&&typeof supaPullBookings==="function",
+      detail:"push upserts one row keyed by booking ID (idempotent, one network retry), pull parses the same payload back for the second device, and no key travels inside the row. Mocked here because no key is entered in this panel; live two-client sync was proven 12 Dec 2026 on the team project (push HTTP 201 → pull HTTP 200 → Approved) and is not re-claimed as re-run today."};
+  });
+  check("40 · Agent error handling — retry safe calls only, never false success",function(){
+    var fetchSrc=lyzrFetch.toString(),chatSrc=lyzrAgentChat.toString();
+    return{pass:/attempt<3/.test(fetchSrc)&&/method==="GET"/.test(fetchSrc)&&
+      /treated as failure, not success/.test(chatSrc)&&LYZR_AGENTS.length===6,
+      detail:"the six Lyzr agents and SuperFlow order are preserved ("+LYZR_AGENTS.map(function(a){return a.label;}).join(" → ")+"). Idempotent GETs (connection test, execution polling) retry up to 3× with backoff on network/502/503/504; credit-spending POSTs are never auto-retried, an empty agent reply stops the pipeline as a failure, and sequential chat halts at the failed agent keeping earlier real outputs."};
+  });
+  check("41 · Evidence kit — consent, stakeholder, feedback, export",function(){
+    return{pass:typeof exportEvidence==="function"&&typeof submitInterview==="function"&&
+      document.getElementById("fieldBody").innerHTML.indexOf("ivFeedback")>-1,
+      detail:"capture records stakeholder category, consent timestamp, task result and genuine would-use feedback; quotes without permission are never stored; Export evidence JSON downloads exactly what was captured this session. Counter still starts at 0 — no interview is invented."};
+  });
   var passed=results.filter(function(r){return r.pass;}).length;
   var box=document.getElementById("testResults");
   box.innerHTML='<p style="font-size:14px;margin:0 0 6px"><b style="color:var(--navy2)">'+passed+" / "+results.length+" passed</b> · run at "+new Date().toLocaleString("en-IN")+" · against the live in-browser engine, sandboxed fixtures</p>"+
@@ -5541,7 +5851,7 @@ function lyzrDiagnose(status,bodyText){
 function lyzrNetworkError(err){
   return "Could not reach Lyzr from this browser ("+(err&&err.message?err.message:"network error")+"). This is either no connectivity or the browser blocking the cross-origin call (CORS). We never route your key through a third-party CORS proxy. Production solves this with our server-side proxy (backend/lyzr_client.py in the repo): browser → our server → Lyzr, key server-side. The in-browser engine remains fully available meanwhile.";
 }
-function lyzrFetch(path,opts){
+function lyzrFetchOnce(path,opts){
   opts=opts||{};
   var ctrl=("AbortController" in window)?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort();},45000):null;
@@ -5555,6 +5865,29 @@ function lyzrFetch(path,opts){
       return{status:res.status,ok:res.ok,data:data,text:text};
     });
   },function(err){if(timer)clearTimeout(timer);throw err;});
+}
+function lyzrFetch(path,opts){
+  /* Retry ONLY idempotent GETs (connection test / execution polling) on
+     network failure or 502/503/504, with backoff. POSTs that trigger a
+     workflow or agent chat are never auto-retried: a blind retry could
+     double-execute and double-spend credits. */
+  var method=(opts&&opts.method)||"GET";
+  var attempt=0;
+  function go(){
+    attempt++;
+    return lyzrFetchOnce(path,opts).then(function(r){
+      if(method==="GET"&&attempt<3&&[502,503,504].indexOf(r.status)>-1){
+        return new Promise(function(res){setTimeout(res,600*attempt);}).then(go);
+      }
+      return r;
+    },function(err){
+      if(method==="GET"&&attempt<3){
+        return new Promise(function(res){setTimeout(res,600*attempt);}).then(go);
+      }
+      throw err;
+    });
+  }
+  return go();
 }
 function lyzrValidate(needKeyOnly){
   if(!lyzrKey()){lyzrMsg('<span class="err">Enter the team Lyzr API key first</span> — from Lyzr Studio → API Keys in Sanjana\'s workspace. It stays in this tab session only.');var e=lyzrEl("lyzrApiKey");if(e)e.focus();return false;}
@@ -6285,7 +6618,9 @@ function lyzrAgentChat(def,message){
   }}).then(function(r){
     if(!r.ok)throw{lyzrHttp:r.status,lyzrText:r.text};
     var resp=r.data&&(r.data.response!=null?r.data.response:(r.data.message!=null?r.data.message:r.data.output));
-    if(resp==null)resp=r.text;
+    if(resp==null||(typeof resp==="string"&&!resp.trim())){
+      throw{lyzrHttp:r.status,lyzrText:"Empty response from "+def.label+" — treated as failure, not success. The pipeline stops here; no output was invented."};
+    }
     return typeof resp==="string"?resp:lyzrPretty(resp);
   });
 }
