@@ -1430,6 +1430,7 @@ body.adv-off .adv-only{display:none!important}
             <div class="stat"><b id="statRevenue">₹18,750</b><span id="statRevenueSub">Illustrative platform fees IF target met: 25 bookings × ₹750 (5% of a ₹15,000 troupe fee) — formula, not revenue earned</span></div>
             <div class="stat"><b>—</b><span>Growth: not measured yet (field validation not done; no base period exists)</span></div>
           </div>
+          <div class="panel" id="dashSeparation" style="margin-top:14px" aria-live="polite"></div>
           <div class="session-strip" id="sessionStrip"></div>
           <div class="dash-cols">
             <div class="panel"><h4>Top Artists <span style="color:var(--mut);font-weight:500;font-size:12px">(sample registry)</span></h4>
@@ -1877,9 +1878,13 @@ create policy "parties update own" on public.bookings
           <label>Premium fee / month (₹)<input id="econPremiumFee" type="number" min="0" step="1" value="499" oninput="renderEconomics()"/></label>
           <label>Sponsored onboardings / month<input id="econSponsored" type="number" min="0" step="1" value="30" oninput="renderEconomics()"/></label>
           <label>Sponsorship / onboarding (₹)<input id="econSponsorFee" type="number" min="0" step="50" value="300" oninput="renderEconomics()"/></label>
+          <label>Gateway / escrow cost (% of organiser-collected)<input id="econGatewayPct" type="number" min="0" step="0.1" value="1.5" oninput="renderEconomics()"/></label>
+          <label>Support cost / month (₹)<input id="econSupport" type="number" min="0" step="500" value="8000" oninput="renderEconomics()"/></label>
+          <label>Saathi facilitator cost / month (₹)<input id="econFacilitator" type="number" min="0" step="500" value="15000" oninput="renderEconomics()"/></label>
+          <label>Operating cost / month (₹)<input id="econOperating" type="number" min="0" step="500" value="5000" oninput="renderEconomics()"/></label>
         </div>
         <div class="calc-out" id="econOut" aria-live="polite"></div>
-        <p style="color:var(--mut);font-size:12px;line-height:1.65">Assumptions shown in the output. Costs (Saathi facilitators, support, payment/escrow partner, infrastructure) are not deducted here — this is gross revenue projection, and the solo-only preset shows why 5% on ₹1,500 alone cannot sustain the platform.</p>
+        <p style="color:var(--mut);font-size:12px;line-height:1.65">Assumptions shown in the output. Gateway/escrow, support, Saathi facilitator and operating costs are deducted below as <b>editable planning assumptions — not vendor quotes or actuals</b> — so the net line is a projection, never profit earned. The solo-only preset shows why 5% on ₹1,500 alone cannot sustain the platform.</p>
       </div>
     </div>
   </div>
@@ -2061,7 +2066,7 @@ function resetDemo(keepAuditNote){
   auditLog("system","Demo reset","Judge reset: all session state cleared atomically (bookings, case, workflow log, payments, audit, disputes, feedback, voice, brief form, connector keys, restored storage). Panels agree on the deterministic first-run state; this entry starts the fresh audit trail.",null,true);
 }
 function inr(n){return "₹"+Math.round(n).toString().replace(/\B(?=(\d{2})+(?!\d))/g,",").replace(/(\d)(?=(\d{2})+,)/,"$1,");}
-function fmtINR(n){var s=Math.round(n).toString();if(s.length<=3)return "₹"+s;var last=s.slice(-3),rest=s.slice(0,-3);rest=rest.replace(/\B(?=(\d{2})+(?!\d))/g,",");return "₹"+rest+","+last;}
+function fmtINR(n){var neg=n<0;var s=Math.abs(Math.round(n)).toString();if(s.length<=3)return (neg?"−₹":"₹")+s;var last=s.slice(-3),rest=s.slice(0,-3);rest=rest.replace(/\B(?=(\d{2})+(?!\d))/g,",");return (neg?"−₹":"₹")+rest+","+last;}
 function briefKey(b){if(!b)return "";return [b.eventType,b.artForm,b.specialisation,b.dateOff,b.city,b.audience,b.groupSize,b.durationMins,b.language,b.budget,b.guideNeeded?1:0,(b.guideServices||[]).join(",")].join("|");}
 function cloneBrief(b){return b?JSON.parse(JSON.stringify(b)):null;}
 function bookingBrief(b){if(!b)return state.brief;if(b.briefSnapshot)return b.briefSnapshot;if(state.brief&&b.caseId&&state.caseFile&&b.caseId===state.caseFile.id)return state.brief;return null;}
@@ -2126,11 +2131,24 @@ function auditLog(actor,action,details,bookingId,skipSave){
   if(typeof renderAudit==="function")renderAudit();
   if(!skipSave)saveDemo();
 }
+var __dashSyncing=false;
+function syncDashboard(){
+  /* Single re-render path for every booking/payment mutation, so the
+     organiser dashboard can never lag the phone/pipeline: headline,
+     activity, current-booking line and collected money all re-derive
+     from the same deduplicated state.bookings + state.payments. */
+  if(__dashSyncing)return;
+  if(typeof renderDashboardDynamic!=="function")return;
+  if(!document.getElementById("sessionStrip"))return;
+  __dashSyncing=true;
+  try{renderDashboardDynamic();}finally{__dashSyncing=false;}
+}
 function syncBooking(b){
   if(!b)return;
   var i=state.bookings.findIndex(function(x){return x.id===b.id;});
   if(i<0)state.bookings.push(b);else state.bookings[i]=b;
   if(state.booking&&state.booking.id===b.id)state.booking=b;
+  syncDashboard();
 }
 function snapshotQuote(b){
   if(!b||!ARTISTS[b.artistId])return null;
@@ -2151,7 +2169,7 @@ function bookingConfirmation(b){
 function createBooking(artistId,dateOff,extra){
   var existing=findDuplicateIn(state.bookings,artistId,dateOff,"demo-organiser",null);
   if(existing){
-    state.booking=existing;state.selected=artistId;
+    state.booking=existing;state.selected=artistId;syncDashboard();
     auditLog("system","Duplicate booking request returned existing booking","Idempotent create: same artist + date + organiser already exists as "+existing.id+"; the same booking ID was returned, no second booking or charge created.",existing.id);
     return existing;
   }
@@ -2159,6 +2177,7 @@ function createBooking(artistId,dateOff,extra){
   if(extra)for(var k in extra)b[k]=extra[k];
   syncBooking(b);state.booking=b;snapshotQuote(b);syncBooking(b);
   auditLog("user","Booking created (Pending)","Unique booking ID "+b.id+" issued for "+ARTISTS[artistId].name+" on "+futureLabel(dateOff)+". Lifecycle: Pending — awaiting organiser approval of the quote.",b.id);
+  syncDashboard();
   return b;
 }
 function findDuplicateIn(list,artistId,dateOff,organiser,excludeId){
@@ -3015,15 +3034,27 @@ function econCalc(v){
   var premiumRevenue=n(v.premium)*n(v.premiumFee);
   var sponsorRevenue=n(v.sponsored)*n(v.sponsorFee);
   var total=artistFeeRevenue+guideRevenue+partnerRevenue+premiumRevenue+sponsorRevenue;
+  /* Costs are disclosed inside the projection, never hidden below it:
+     gateway/escrow as % of what organisers actually pay (fee + 5%),
+     plus editable monthly support, facilitator and operating lines.
+     Defaults in the form are planning assumptions, not actuals. */
+  var collectedBase=(bookings*avgFee+guideBookings*guideFee)*1.05;
+  var gatewayCost=collectedBase*Math.min(100,n(v.gatewayPct))/100;
+  var supportCost=n(v.support),facilitatorCost=n(v.facilitator),operatingCost=n(v.operating);
+  var totalCosts=gatewayCost+supportCost+facilitatorCost+operatingCost;
+  var net=total-totalCosts;
   return{bookings:bookings,avgFee:avgFee,guideBookings:guideBookings,artistFeeRevenue:artistFeeRevenue,guideRevenue:guideRevenue,
     partnerRevenue:partnerRevenue,premiumRevenue:premiumRevenue,sponsorRevenue:sponsorRevenue,total:total,annual:total*12,
+    gatewayCost:gatewayCost,supportCost:supportCost,facilitatorCost:facilitatorCost,operatingCost:operatingCost,
+    totalCosts:totalCosts,net:net,netAnnual:net*12,
     feePerBooking:bookings?total/bookings:0};
 }
 function econInputs(){
   var g=function(id){var e=document.getElementById(id);return e?+e.value||0:0;};
   return{bookings:g("econBookings"),avgFee:g("econAvgFee"),guideAttach:g("econGuideAttach"),guideFee:g("econGuideFee"),
     partners:g("econPartners"),partnerFee:g("econPartnerFee"),premium:g("econPremium"),premiumFee:g("econPremiumFee"),
-    sponsored:g("econSponsored"),sponsorFee:g("econSponsorFee")};
+    sponsored:g("econSponsored"),sponsorFee:g("econSponsorFee"),
+    gatewayPct:g("econGatewayPct"),support:g("econSupport"),facilitator:g("econFacilitator"),operating:g("econOperating")};
 }
 function renderEconomics(){
   var out=document.getElementById("econOut");if(!out)return;
@@ -3035,15 +3066,20 @@ function renderEconomics(){
     '<div class="row"><span>Organiser premium: '+v.premium+' × '+fmtINR(v.premiumFee)+'</span><b>'+fmtINR(r.premiumRevenue)+'</b></div>'+
     '<div class="row"><span>Sponsored onboarding: '+v.sponsored+' × '+fmtINR(v.sponsorFee)+'</span><b>'+fmtINR(r.sponsorRevenue)+'</b></div>'+
     '<div class="row total"><span>Projected gross revenue / month</span><b>'+fmtINR(r.total)+'</b></div>'+
-    '<div class="row"><span>Annualised projection · revenue per booking</span><span>'+fmtINR(r.annual)+' · '+fmtINR(r.feePerBooking)+'</span></div>'+
-    '<p style="font-size:11.5px;color:#a9bde6;line-height:1.6;margin:10px 0 0">Projection only — assumptions are the inputs above; costs not deducted; no revenue earned yet. Artist fee is never deducted: every 5% above is buyer/partner-paid.</p>';
+    '<div class="row"><span>Less: gateway / escrow partner ('+v.gatewayPct+'% of organiser-collected, assumption)</span><span>−'+fmtINR(r.gatewayCost)+'</span></div>'+
+    '<div class="row"><span>Less: support / month (assumption)</span><span>−'+fmtINR(r.supportCost)+'</span></div>'+
+    '<div class="row"><span>Less: Saathi facilitators / month (assumption)</span><span>−'+fmtINR(r.facilitatorCost)+'</span></div>'+
+    '<div class="row"><span>Less: operating (hosting, tools, travel) / month (assumption)</span><span>−'+fmtINR(r.operatingCost)+'</span></div>'+
+    '<div class="row total"><span>Projected net / month after disclosed costs</span><b>'+fmtINR(r.net)+'</b></div>'+
+    '<div class="row"><span>Annualised gross · annualised net · gross revenue per booking</span><span>'+fmtINR(r.annual)+' · '+fmtINR(r.netAnnual)+' · '+fmtINR(r.feePerBooking)+'</span></div>'+
+    '<p style="font-size:11.5px;color:#a9bde6;line-height:1.6;margin:10px 0 0">Projection only — every input above is an editable assumption, costs included; no revenue or profit has been earned yet. Artist fee is never deducted: every 5% above is buyer/partner-paid.</p>';
   return r;
 }
 function econPreset(name){
   var presets={
-    solo:{econBookings:100,econAvgFee:1500,econGuideAttach:0,econGuideFee:2000,econPartners:0,econPartnerFee:1500,econPremium:0,econPremiumFee:499,econSponsored:0,econSponsorFee:300},
-    mixed:{econBookings:100,econAvgFee:4000,econGuideAttach:20,econGuideFee:2000,econPartners:10,econPartnerFee:1500,econPremium:20,econPremiumFee:499,econSponsored:30,econSponsorFee:300},
-    festival:{econBookings:200,econAvgFee:8000,econGuideAttach:35,econGuideFee:2200,econPartners:25,econPartnerFee:2000,econPremium:60,econPremiumFee:499,econSponsored:50,econSponsorFee:300}
+    solo:{econBookings:100,econAvgFee:1500,econGuideAttach:0,econGuideFee:2000,econPartners:0,econPartnerFee:1500,econPremium:0,econPremiumFee:499,econSponsored:0,econSponsorFee:300,econGatewayPct:1.5,econSupport:8000,econFacilitator:15000,econOperating:5000},
+    mixed:{econBookings:100,econAvgFee:4000,econGuideAttach:20,econGuideFee:2000,econPartners:10,econPartnerFee:1500,econPremium:20,econPremiumFee:499,econSponsored:30,econSponsorFee:300,econGatewayPct:1.5,econSupport:8000,econFacilitator:15000,econOperating:5000},
+    festival:{econBookings:200,econAvgFee:8000,econGuideAttach:35,econGuideFee:2200,econPartners:25,econPartnerFee:2000,econPremium:60,econPremiumFee:499,econSponsored:50,econSponsorFee:300,econGatewayPct:1.5,econSupport:8000,econFacilitator:15000,econOperating:5000}
   };
   var pr=presets[name]||presets.mixed;
   Object.keys(pr).forEach(function(id){var e=document.getElementById(id);if(e)e.value=pr[id];});
@@ -3244,7 +3280,7 @@ function bookNow(){
   state.dupNotice=null;
   createBooking(state.selected,off);
   if(typeof ensureCase==="function")ensureCase("direct");
-  saveDemo();if(typeof renderWorkflow==="function")renderWorkflow();if(typeof renderOperations==="function")renderOperations();
+  saveDemo();if(typeof renderWorkflow==="function")renderWorkflow();if(typeof renderOperations==="function")renderOperations();syncDashboard();
   goApp("quote");toast("Quote ready — booking "+state.booking.id+" · Pending");
 }
 function bookingDate(){return futureLabel(state.booking?state.booking.dateOff:4);}
@@ -3281,6 +3317,7 @@ function renderQuote(){
     (lifecycleOf(state.booking)==="pending"?'<button class="btn-outline" style="margin-top:10px;border-color:#b42318;color:#b42318" onclick="rejectBooking()">Reject this quote (Pending → Rejected)</button>':"")+
     '<div class="field"><label for="counterFee">Or counter-offer the artist fee (₹) — Quotation recomputes live</label><div style="display:flex;gap:9px"><input id="counterFee" type="number" min="100" step="100" value="'+Math.round(q.fee*0.93/100)*100+'" style="flex:1"/><button class="btn-outline" style="width:auto;padding:12px 18px" onclick="requestRevision()">Request Revised Quote</button></div></div>'+
     (typeof caseFileHTML==="function"?caseFileHTML():"");
+  syncDashboard();
 }
 function setBookingConsent(v){
   state.consent.booking=!!v;
@@ -3301,7 +3338,7 @@ function agreeQuote(){
     toast("Consent required before approval");return;
   }
   if(!transitionBooking(state.booking,"approved","user","Organiser approved exact total at the human approval gate"))return;
-  state.booking.stage=4;state.payMode="advance";
+  state.booking.stage=4;state.payMode="advance";syncBooking(state.booking);
   if(typeof onApproval==="function")onApproval();
   saveDemo();goApp("pay");toast("Approved ✓ Now pay the 50% advance");
 }
@@ -3464,7 +3501,7 @@ function renderTracker(){
     '<button class="btn-outline" onclick="goApp(\'home\')">Book Another Artist</button></div>';
 }
 function markPerformed(){if(lifecycleOf(state.booking)!=="approved"){toast("⛔ Only an Approved booking can be marked performed");return;}state.booking.stage=7;auditLog("user","Performance confirmed — escrow released (simulated)","Booking "+state.booking.id+" performed and confirmed by organiser; held advance released to artist (simulated escrow), balance now due.");state.booking.rescue=false;if(typeof logAgent==="function")logAgent("execution","done","Performance marked complete — balance of "+fmtINR(quote(ARTISTS[state.booking.artistId]).half)+" now due; reminder sent to organiser.");saveDemo();renderTracker();if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();toast("Performed 🎭 Escrow released — balance due");}
-function simulateDecline(){state.booking.rescue=true;state.booking.artistDecision="declined";auditLog("agent","Artist declined — rescue started","Matching re-runs on the same case "+state.booking.id+"; lifecycle stays Approved while a replacement is offered.");if(typeof logAgent==="function")logAgent("matching","wait","Artist declined — Matching re-ran on the same case brief to find a replacement (no payment escalation).");saveDemo();renderTracker();toast("Artist declined — rescue plan generated");}
+function simulateDecline(){state.booking.rescue=true;state.booking.artistDecision="declined";auditLog("agent","Artist declined — rescue started","Matching re-runs on the same case "+state.booking.id+"; lifecycle stays Approved while a replacement is offered.");if(typeof logAgent==="function")logAgent("matching","wait","Artist declined — Matching re-ran on the same case brief to find a replacement (no payment escalation).");saveDemo();renderTracker();syncDashboard();toast("Artist declined — rescue plan generated");}
 function acceptRescue(id){auditLog("user","Rescue re-match accepted","Booking "+state.booking.id+" artist changed to "+ARTISTS[id].name+".");state.booking.artistId=id;state.selected=id;state.booking.rescue=false;state.booking.artistDecision="pending";state.booking.revisedFee=null;snapshotQuote(state.booking);if(typeof onRematch==="function")onRematch(id);saveDemo();renderTracker();toast("Re-matched ✓ "+ARTISTS[id].name+" confirmed");}
 function declineRescue(){state.booking.rescue=false;saveDemo();renderTracker();if(typeof renderWorkflow==="function")renderWorkflow();toast("Original artist kept");}
 function simulatePartial(){if(state.booking.partial){toast("Partial payment already flagged — no duplicate ledger entry");return;}state.booking.partial=true;auditLog("system","Partial payment flagged","Booking "+state.booking.id+": ₹1,000 received toward balance; exact outstanding escalated.");if(typeof ledgerAdd==="function")ledgerAdd("PAY-PARTIAL-"+Math.floor(1000+Math.random()*9000),"balance (partial)",1000,state.payMethod,"Partial — "+fmtINR(quote(ARTISTS[state.booking.artistId]).half-1000)+" outstanding");if(typeof logAgent==="function")logAgent("execution","wait","Partial balance flagged — exact outstanding amount escalated to organiser + artist; matching NOT restarted.");saveDemo();renderTracker();toast("Partial payment flagged — escalation summary created");}
@@ -3987,7 +4024,7 @@ function selectMatch(id){
   var q=quote(ARTISTS[id]);
   logAgent("matching","done","Organiser selected "+ARTISTS[id].name+(m?" ("+m.total+"/100)":"")+" — complete artist record + brief passed to Quotation.");
   logAgent("quotation","wait","Quote computed: "+fmtINR(q.fee)+" fee + "+fmtINR(q.plat)+" (5% buyer-paid) = "+fmtINR(q.total)+". ⏸ Awaiting organiser approval — nothing charged yet.");
-  saveDemo();renderWorkflow();goApp("quote");
+  saveDemo();renderWorkflow();syncDashboard();goApp("quote");
   toast("Quote ready — approval gate next");
 }
 function artistRecord(a){
@@ -4199,6 +4236,14 @@ function renderDashboardDynamic(){
   var si=document.getElementById("sessionImpact");
   if(si&&!bk)si.innerHTML="";
   if(si&&bk)si.innerHTML='<b style="color:var(--navy2)">Current booking (live in this browser):</b> '+esc(a.name)+' — artist fee <b style="color:#12703c">'+fmtINR(q.fee)+'</b> in full'+(q.guideFee?' · heritage guide '+esc(activeGuide(bk).guide.name)+' fee <b style="color:#12703c">'+fmtINR(q.guideFee)+'</b> in full ('+esc(bk.guide.services.join(", "))+')':"")+' · platform fee '+fmtINR(q.plat)+' (buyer-paid) · cultural reach <b>'+(bookingBrief(bk)?bookingBrief(bk).audience.toLocaleString("en-IN"):"—")+'</b> audience · status <b>'+STAGES[bk.stage]+'</b>'+(bk.stage>=8?" · income recorded ✓":" · income recorded after completion");
+  var sep=document.getElementById("dashSeparation");
+  if(sep){
+    sep.innerHTML='<h4>Four kinds of numbers — never mixed</h4>'+
+    '<div class="detail-row"><span><b>1 · Sample baseline</b></span><b style="text-align:right">'+ARTISTS.length+' labelled sample/demo artists · sample ledger rows below are illustrative and excluded from live totals</b></div>'+
+    '<div class="detail-row"><span><b>2 · Targets</b></span><b style="text-align:right">25 bookings / 60 days · 30–50 artists · ₹18,750 = 25 × ₹750 IF the target is met (formula, not revenue earned)</b></div>'+
+    '<div class="detail-row"><span><b>3 · Current demo session</b></span><b style="text-align:right">'+metrics.total+' booking(s) in this browser · Pending '+metrics.byLife.pending+' · collected '+fmtINR(metrics.collected)+' (paid only, net of refunds, simulated) · artist fees booked '+fmtINR(metrics.artistFeesBooked)+'</b></div>'+
+    '<div class="detail-row" style="border-bottom:0"><span><b>4 · Actual field-validated results</b></span><b style="text-align:right">0 real bookings · ₹0 real revenue earned · '+state.fieldInterviews.length+' consented conversation(s) captured — field validation not done yet</b></div>';
+  }
   var strip=document.getElementById("sessionStrip");
   if(strip){
     var currentConfirmed=bk&&(lifecycleOf(bk)==="approved"||lifecycleOf(bk)==="completed")&&bk.stage>=5;
@@ -5466,7 +5511,7 @@ function supaPullBookings(){
         if(b&&b.id&&!seen[b.id]&&ARTISTS.some(function(a){return a.id===b.artistId;})){state.bookings.push(b);seen[b.id]=true;}
       });
     });
-    saveDemo();renderBookings();renderArtist();renderOperations();
+    saveDemo();renderBookings();renderArtist();renderOperations();syncDashboard();
     supa.connected=true;supa.lastSync=new Date().toISOString();supaSetStatus("● Connected · bookings pulled",true);
     supaMsg('<span style="color:#12703c"><b>✓ Pulled '+parsed.length+' booking record(s).</b></span> Current booking '+(state.booking?esc(state.booking.id):"—")+' is now on this device — open Artist view / My Bookings to see the same case the organiser pushed.');
     auditLog("system","Bookings pulled from Supabase",parsed.length+" record(s) pulled via REST; current booking "+(state.booking?state.booking.id:"none")+" restored on this device.",state.booking?state.booking.id:null);
@@ -5715,11 +5760,12 @@ function runTests(){
 
   check("22 · Unit economics: ₹75 solo reality + projection calculator maths",function(){
     var solo=econCalc({bookings:100,avgFee:1500,guideAttach:0,guideFee:2000,partners:0,partnerFee:1500,premium:0,premiumFee:499,sponsored:0,sponsorFee:300});
-    var mixed=econCalc({bookings:100,avgFee:4000,guideAttach:20,guideFee:2000,partners:10,partnerFee:1500,premium:20,premiumFee:499,sponsored:30,sponsorFee:300});
+    var mixed=econCalc({bookings:100,avgFee:4000,guideAttach:20,guideFee:2000,partners:10,partnerFee:1500,premium:20,premiumFee:499,sponsored:30,sponsorFee:300,gatewayPct:1.5,support:8000,facilitator:15000,operating:5000});
     return{pass:Math.round(1500*0.05)===75&&Math.round(2000*0.05)===100&&Math.round(15000*0.05)===750&&
       solo.total===7500&&mixed.artistFeeRevenue===20000&&mixed.guideRevenue===2000&&mixed.partnerRevenue===15000&&
-      mixed.premiumRevenue===9980&&mixed.sponsorRevenue===9000&&mixed.total===55980&&mixed.annual===671760,
-      detail:"₹1,500 → ₹75, ₹2,000 → ₹100, ₹15,000 → ₹750 platform fee. Solo-only preset: 100 bookings = ₹7,500/month (thin, honestly shown). Mixed projection: ₹20,000 artist-fee share + ₹2,000 guide attach + ₹15,000 partner listings + ₹9,980 premium + ₹9,000 sponsored onboarding = ₹55,980/month gross projection — labelled projection, costs not deducted, no revenue claimed."};
+      mixed.premiumRevenue===9980&&mixed.sponsorRevenue===9000&&mixed.total===55980&&mixed.annual===671760&&
+      mixed.gatewayCost===6930&&mixed.totalCosts===34930&&mixed.net===21050&&mixed.netAnnual===252600,
+      detail:"₹1,500 → ₹75, ₹2,000 → ₹100, ₹15,000 → ₹750 buyer-paid platform fee (artist fee never deducted). Solo-only preset: 100 bookings = ₹7,500/month gross (thin, honestly shown). Mixed projection: ₹20,000 artist-fee share + ₹2,000 guide attach + ₹15,000 partner listings + ₹9,980 premium + ₹9,000 sponsored onboarding = ₹55,980/month gross, less disclosed costs — gateway/escrow ₹6,930 (1.5% of ₹4,62,000 organiser-collected) + support ₹8,000 + Saathi facilitators ₹15,000 + operating ₹5,000 = ₹34,930 — for a projected net of ₹21,050/month. Costs are editable planning assumptions, not actuals; no revenue or profit claimed as earned."};
   });
   check("23 · Trust ladder gates, duplicate identity, limits, report/block",function(){
     var savedVer=JSON.stringify(state.verifications),savedTrust=JSON.stringify(state.trustMeta),savedBookings=state.bookings;
@@ -5877,7 +5923,7 @@ function runTests(){
         !!findDuplicateIn(state.bookings,0,4,"demo-organiser",null),
         detail:"first request issued unique ID "+b1.id+" with quote snapshot ₹15,000 + ₹750 = ₹15,750 (advance ₹7,875) tied to KS-ART-001; repeating the same artist+date+organiser request returned the SAME booking — no second ID, no double charge. Session state restored after the fixture."};
     }finally{
-      state.bookings=savedBookings;state.booking=savedBooking;state.selected=savedSelected;saveDemo();
+      state.bookings=savedBookings;state.booking=savedBooking;state.selected=savedSelected;saveDemo();syncDashboard();
     }
   });
   check("37 · Validation 9 — Artist acceptance / rejection states",function(){
@@ -6181,6 +6227,45 @@ function runTests(){
     return{pass:corrected&&profileOk&&caseOk&&verifyOk,
       detail:"Correct-Saathi manual correction actually applies (Yakshagana + Udupi chosen by hand replaces the extraction and re-runs strict search; typed fallback always available, unclear speech is never guessed into a city/art form). Onboarding profile validation rejects an unrecognised art form, group size 0 or 51, and fee under ₹100, and accepts valid answers before a Self-declared profile is created. Case file "+caseId+" carries one ID through Orchestrator → Event Intelligence → Matching handoffs on the same brief. With no demo ladder actions taken, every sample artist reads Self-declared and every badge says (planned) — no sample artist appears genuinely verified."};
   });
+  check("51 · Dashboard syncs at quote selection (real path) and clears on Judge Reset",function(){
+    /* Regression for the live defect: selecting Lakshmi's quote created
+       the pending booking in the pipeline/My Bookings while the organiser
+       dashboard stayed at 0 with no Current booking line. This drives
+       the REAL selectMatch path (not fixture rendering) and reads the
+       dashboard DOM immediately, then Judge Reset without reload. */
+    var sv=snapshotState(),ok=false,detail="";
+    try{
+      resetDemo();
+      runMatching(sampleBrief());
+      selectMatch(0);
+      var bk=state.booking;
+      var strip=document.getElementById("sessionStrip").textContent;
+      var sep=document.getElementById("dashSeparation").textContent;
+      var impact=document.getElementById("sessionImpact").textContent;
+      var rows=document.getElementById("sessionBooking").textContent;
+      var dashRows=document.getElementById("dashBookings").textContent;
+      var selectedOk=!!bk&&bk.artistId===0&&lifecycleOf(bk)==="pending"&&state.bookings.length===1&&
+        /1Bookings — in this browser/.test(strip)&&/Pending 1/.test(strip)&&/Total 1/.test(strip)&&
+        /₹0Collected from organisers/.test(strip)&&
+        /Current booking \(live in this browser\):/.test(impact)&&/Lakshmi Folk Dance Troupe/.test(impact)&&
+        rows.indexOf(bk.id)>-1&&dashRows.indexOf(bk.id)>-1&&
+        /Sample baseline/.test(sep)&&/Targets/.test(sep)&&/Current demo session/.test(sep)&&
+        /Actual field-validated results/.test(sep)&&/₹0 real revenue earned/.test(sep);
+      var bid=bk?bk.id:"—";
+      resetDemo();
+      var strip2=document.getElementById("sessionStrip").textContent;
+      var resetOk=!state.booking&&state.bookings.length===0&&state.payments.length===0&&
+        /0Bookings — in this browser/.test(strip2)&&/Pending 0/.test(strip2)&&/Total 0/.test(strip2)&&
+        /₹0Collected from organisers/.test(strip2)&&
+        document.getElementById("sessionImpact").innerHTML===""&&
+        document.getElementById("sessionBooking").innerHTML===""&&
+        document.getElementById("sessionPayment").innerHTML===""&&
+        localStorage.getItem("kalasetu-demo")===null;
+      ok=selectedOk&&resetOk;
+      detail="real path: Judge Reset → Dollu Kunitha/Mysuru matching → Select Lakshmi Folk Dance Troupe → quote. Immediately, with no reload and no manual dashboard render, the organiser dashboard read headline 1 booking in this browser, activity Pending 1 · Total 1, collected ₹0 (pending/unpaid never inflates revenue), the Current booking line named Lakshmi, and booking "+bid+" appeared in Recent Bookings and My Bookings — all from the same deduplicated collection. The four-way separation (sample baseline / targets / current demo session / actual field-validated: ₹0 real revenue earned) rendered alongside. Judge Reset then cleared headline, Pending/Total, Current booking, booking rows and payment line to zero in-page, storage removed, no reload. Snapshot/restore puts prior session data back.";
+    }finally{restoreState(sv);}
+    return{pass:ok,detail:detail};
+  });
   var passed=results.filter(function(r){return r.pass;}).length;
   var box=document.getElementById("testResults");
   box.innerHTML='<p style="font-size:14px;margin:0 0 6px"><b style="color:var(--navy2)">'+passed+" / "+results.length+" passed</b> · run at "+new Date().toLocaleString("en-IN")+" · against the live in-browser engine, sandboxed fixtures</p>"+
@@ -6188,7 +6273,7 @@ function runTests(){
       return '<div class="test-row"><span class="test-badge '+(r.pass?"test-pass":"test-fail")+'">'+(r.pass?"✓ PASS":"✕ FAIL")+'</span><div><b>'+esc(r.name)+'</b><br><span style="color:var(--mut)">'+esc(r.detail)+'</span></div></div>';
     }).join("");
   var tc=document.getElementById("testsCard");if(tc)tc.scrollIntoView({block:"start"});
-  auditLog("system","End-to-end tests run",passed+"/"+results.length+" scenarios passed (quote maths, matching + score-breakdown reconciliation, dashboard count/activity/collected-revenue consistency, three-party escrow ledger, matching tiers/hard-constraint gating, case isolation + atomic reset with in-page dashboard clearing, agent/Lyzr + dashboard claims honesty, overpayment + receipt accuracy, hard eligibility gates (budget/group/availability/language), manual correction + onboarding validation + case-file consistency + no false verification, duplicate, calendar, payment retry, partial, refund, lifecycle, sandbox isolation, Kannada voice parsing, escrow, artist accept/decline, registry scale, judge-first view, heritage guides interface wiring, unit-economics calculator, trust ladder gates + duplicate identity, Supabase REST shape (mocked), case-link round-trip, field-kit counters, core-loop/Advanced layout, Lyzr contract payload (preferred_language/contact_information.email/required_specialisations, future-only brief) + waiting_for_approval + list-form approval schema resolve + 402 credits diagnosis + agent-chat chaining on mocked responses).");
+  auditLog("system","End-to-end tests run",passed+"/"+results.length+" scenarios passed (quote maths, matching + score-breakdown reconciliation, dashboard count/activity/collected-revenue consistency + real quote-selection dashboard sync and four-way sample/target/session/field separation, projection costs disclosed (gateway/support/facilitator/operating), three-party escrow ledger, matching tiers/hard-constraint gating, case isolation + atomic reset with in-page dashboard clearing, agent/Lyzr + dashboard claims honesty, overpayment + receipt accuracy, hard eligibility gates (budget/group/availability/language), manual correction + onboarding validation + case-file consistency + no false verification, duplicate, calendar, payment retry, partial, refund, lifecycle, sandbox isolation, Kannada voice parsing, escrow, artist accept/decline, registry scale, judge-first view, heritage guides interface wiring, unit-economics calculator, trust ladder gates + duplicate identity, Supabase REST shape (mocked), case-link round-trip, field-kit counters, core-loop/Advanced layout, Lyzr contract payload (preferred_language/contact_information.email/required_specialisations, future-only brief) + waiting_for_approval + list-form approval schema resolve + 402 credits diagnosis + agent-chat chaining on mocked responses).");
   toast("Tests: "+passed+"/"+results.length+" passed");
   return results;
 }
