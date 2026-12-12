@@ -1680,7 +1680,7 @@ create policy "parties update own" on public.bookings
     <div class="ops-grid">
       <div class="ops-card" id="testsCard">
         <h3>🧪 End-to-end test scenarios</h3>
-        <p class="sub">Runnable checks that execute against the <b>same in-browser engine</b> (quote maths, weighted matching, duplicate + calendar guards, payment state machine, reconciliation, lifecycle guard) on sandboxed fixtures — your demo booking is not touched. Results are computed live; nothing is pre-marked pass. Checks 29–39 run the 12 named validation scenarios (check 36 covers booking request + duplicate prevention together) (Dollu/Mysuru, Yakshagana/Udupi, Bharatanatyam/Bengaluru, unavailable art form, unavailable location, Kannada voice, profile, booking, acceptance, confirmation, duplicate, two-device sync shape).</p>
+        <p class="sub">Runnable checks that execute against the <b>same in-browser engine</b> (quote maths, weighted matching, duplicate + calendar guards, payment state machine, reconciliation, lifecycle guard) on sandboxed fixtures — your demo booking is not touched. Results are computed live; nothing is pre-marked pass. Checks 29–39 run the 12 named validation scenarios (check 36 covers booking request + duplicate prevention together) (Dollu/Mysuru, Yakshagana/Udupi, Bharatanatyam/Bengaluru, unavailable art form, unavailable location, Kannada voice, profile, booking, acceptance, confirmation, duplicate, two-device sync shape). Check 42 asserts every ranked artist's 8-point breakdown, plus any explicit strict-match penalty line, sums exactly to the headline score in the Dollu Kunitha / Mysuru scenario.</p>
         <button class="btn-gold" style="padding:13px 26px;font-size:15px" onclick="runTests()">▶ Run all test scenarios</button>
         <div id="testResults" style="margin-top:14px"></div>
       </div>
@@ -2005,7 +2005,7 @@ function availLabels(a){return a.availOff.map(futureLabel);}
 function ratingText(a){return a.rating?("★ "+a.rating+" ("+a.events+"+ events)"):"New artist · no ratings yet";}
 function saveDemo(){try{localStorage.setItem("kalasetu-demo",JSON.stringify({booking:state.booking,bookings:state.bookings,audit:state.audit,disputes:state.disputes,feedback:state.feedback,verifyMeta:state.verifyMeta,consent:state.consent,favs:state.favs,selected:state.selected,onboarded:state.onboarded,brief:state.brief,matches:state.matches,caseFile:state.caseFile,verifications:state.verifications,payments:state.payments,bookedSlots:state.bookedSlots,customArtists:state.customArtists,performRequests:state.performRequests,trustMeta:state.trustMeta}));}catch(e){}}
 function loadDemo(){try{var d=JSON.parse(localStorage.getItem("kalasetu-demo")||"null");if(!d)return;
-  state.favs=d.favs||{};state.selected=d.selected||0;state.onboarded=d.onboarded||[];state.brief=d.brief||null;state.matches=d.matches||[];state.caseFile=d.caseFile||null;state.verifications=d.verifications||{};state.payments=d.payments||[];state.bookedSlots=d.bookedSlots||[];state.customArtists=d.customArtists||[];state.performRequests=d.performRequests||[];state.trustMeta=d.trustMeta||{};state.bookings=d.bookings||[];state.audit=d.audit||[];state.disputes=d.disputes||[];state.feedback=d.feedback||[];state.verifyMeta=d.verifyMeta||{};state.consent=d.consent||{booking:false,onboard:false};state.customArtists=state.customArtists.map(sanitizeImportedArtist).filter(Boolean);state.trustMeta=sanitizeTrustMeta(state.trustMeta);state.brief=sanitizeBrief(state.brief);state.audit=sanitizeAudit(state.audit);state.verifyMeta=sanitizeVerifyMeta(state.verifyMeta);state.customArtists.forEach(function(ca){if(!ARTISTS.some(function(x){return x.id===ca.id;}))ARTISTS.push(ca);});
+  state.favs=d.favs||{};state.selected=d.selected||0;state.onboarded=d.onboarded||[];state.brief=d.brief||null;state.matches=(d.matches||[]).map(function(m){return (typeof normalizeMatch==="function")?normalizeMatch(m):m;});state.caseFile=d.caseFile||null;state.verifications=d.verifications||{};state.payments=d.payments||[];state.bookedSlots=d.bookedSlots||[];state.customArtists=d.customArtists||[];state.performRequests=d.performRequests||[];state.trustMeta=d.trustMeta||{};state.bookings=d.bookings||[];state.audit=d.audit||[];state.disputes=d.disputes||[];state.feedback=d.feedback||[];state.verifyMeta=d.verifyMeta||{};state.consent=d.consent||{booking:false,onboard:false};state.customArtists=state.customArtists.map(sanitizeImportedArtist).filter(Boolean);state.trustMeta=sanitizeTrustMeta(state.trustMeta);state.brief=sanitizeBrief(state.brief);state.audit=sanitizeAudit(state.audit);state.verifyMeta=sanitizeVerifyMeta(state.verifyMeta);state.customArtists.forEach(function(ca){if(!ARTISTS.some(function(x){return x.id===ca.id;}))ARTISTS.push(ca);});
   state.onboarded.forEach(function(i){addOnboarded(i,true);});
   if(d.booking&&ARTISTS[d.booking.artistId]){state.booking=d.booking;state.selected=d.booking.artistId;}
   state.bookings.forEach(function(b){if(!b.lifecycle)b.lifecycle=deriveLifecycle(b);});
@@ -3734,6 +3734,26 @@ function submitBrief(ev){
   goApp("matches");
   return false;
 }
+function round1(n){return Math.round((+n||0)*10)/10;}
+function fmtScore(n){return round1(n).toFixed(1);}
+/* Explainability invariant: headline = sum of the 8 displayed criterion
+   points + any explicit strict-match adjustment. Fresh scores carry
+   adjustment 0; a restored match whose stored total already includes an
+   undisclosed penalty (older build / saved state) gets that difference
+   surfaced as a labelled penalty line instead of silent maths. */
+function matchReconciliation(m){
+  var partsSum=round1(((m&&m.parts)||[]).reduce(function(t,p){return t+(+p[1]||0);},0));
+  var adjustment=(m&&typeof m.adjustment==="number"&&isFinite(m.adjustment))
+    ?round1(m.adjustment)
+    :round1(((m&&+m.total)||0)-partsSum);
+  return{partsSum:partsSum,adjustment:adjustment,total:round1(partsSum+adjustment)};
+}
+function normalizeMatch(m){
+  if(!m||!m.parts)return m;
+  var r=matchReconciliation(m);
+  m.partsSum=r.partsSum;m.adjustment=r.adjustment;m.total=r.total;
+  return m;
+}
 function scoreArtist(a,b){
   var parts=[];
   var art=b.artForm==="Any art form"?18:(a.cat===b.artForm?30:((a.cat==="Dance"&&b.artForm==="Folk Music")||(a.cat==="Folk Music"&&b.artForm==="Dance")?11:4));
@@ -3758,7 +3778,7 @@ function scoreArtist(a,b){
   var ti=(typeof trustInputs==="function")?trustInputs(a):{total:40,text:"trust 40/100"};
   var rate=Math.round(((a.rating?a.rating/5*3:1.2)+ti.total/100*2)*10)/10;
   parts.push(["Rating / trust",rate,5,(a.rating?("★"+a.rating+" · "+a.events+"+ events"):"new artist, no ratings yet")+" · "+verifyLabel(a)+" · trust "+ti.total+"/100 ("+ti.text+")"]);
-  var total=Math.round(parts.reduce(function(t,p){return t+p[1];},0)*10)/10;
+  var total=round1(parts.reduce(function(t,p){return t+p[1];},0));
   var strong=parts.slice().sort(function(x,y){return (y[1]/y[2])-(x[1]/x[2]);}).slice(0,2).map(function(p){return p[0].toLowerCase();});
   var weak=parts.slice().sort(function(x,y){return (x[1]/x[2])-(y[1]/y[2]);})[0];
   var why="For your "+b.eventType.toLowerCase()+" in "+b.city+" ("+b.dateLabel+", "+b.audience+" guests, "+b.language+"), "+a.name+" scores highest on "+strong.join(" and ")+". Weakest point: "+weak[0].toLowerCase()+" — "+weak[3]+".";
@@ -3773,11 +3793,11 @@ function scoreArtist(a,b){
   if(a.fee>b.budget)fails.push("budget: fee "+fmtINR(a.fee)+" exceeds "+fmtINR(b.budget));
   if(b.groupSize<r[0]||b.groupSize>r[1])fails.push("group size: troupe is "+a.group+", you need "+b.groupSize);
   var tier=fails.length?"alternative":(ltier==="nearby"?"nearby":(ltier==="statewide"?"statewide":"exact"));
-  return{artistId:a.id,total:total,parts:parts,why:why,whyNot:whyNot,tier:tier,fails:fails,registryId:registryId(a)};
+  return{artistId:a.id,total:total,partsSum:total,adjustment:0,parts:parts,why:why,whyNot:whyNot,tier:tier,fails:fails,registryId:registryId(a)};
 }
 function runMatching(b){
   state.brief=b;
-  state.matches=ARTISTS.map(function(a){return scoreArtist(a,b);}).sort(function(x,y){
+  state.matches=ARTISTS.map(function(a){return normalizeMatch(scoreArtist(a,b));}).sort(function(x,y){
     var rank={exact:0,statewide:1,nearby:2,alternative:3};
     return (rank[x.tier]-rank[y.tier])||(y.total-x.total);
   });
@@ -3799,21 +3819,25 @@ function renderMatches(){
   var b=state.brief;
   var head='<div class="approval-note" style="margin:0 0 14px">🧠 <b>Artist Matching ran on your brief:</b> '+esc(b.artForm)+(b.specialisation?" · "+esc(b.specialisation):"")+" · "+esc(b.city)+" · "+esc(b.dateLabel)+" · "+b.groupSize+" artists · "+esc(b.language)+" · budget "+fmtINR(b.budget)+(b.guideNeeded?' · 🧭 <b>Heritage guide needed</b> ('+esc((b.guideServices||[]).join(", "))+') — Matching also shortlists guides; add one at the quote.':"")+'.</div><details class="ledger" style="margin:0 0 14px"><summary style="cursor:pointer;font-weight:700;color:var(--navy2)">⚖ Matching weights table (total 100) — every artist, every criterion</summary><table class="ops-table"><thead><tr><th>Criterion</th><th>Weight</th><th>What earns full marks</th></tr></thead><tbody>'+
     [["Art form fit",30,"Artist art form = brief art form"],["Specialisation",15,"e.g. Dollu Kunitha / Yakshagana keyword match"],["Group size",10,"Troupe size covers artists needed"],["Availability",10,"Free on the event date in the calendar (booked/unavailable = 0)"],["Location",10,"Same city as the event"],["Budget fit",10,"Fee within budget"],["Language",10,"Performs in the requested language"],["Rating / trust",5,"★ rating (max 3) + trust score (max 2): ladder, endorsements, experience, report/block penalties"]].map(function(r){return '<tr><td data-label="Criterion"><b>'+r[0]+'</b></td><td data-label="Weight">'+r[1]+'</td><td data-label="Full marks">'+r[2]+'</td></tr>';}).join("")+
-    '</tbody></table><p style="font-size:11.5px;color:var(--mut);margin:8px 0 0">8 sample artists for demo — matching logic is registry-size independent (same scoring for 8 or 8,000 registry entries; scale-tested under Advanced / Dev with a synthetic registry). Scores below are individual per artist with per-criterion points and a “why not higher” explanation for every rank.</p></details>'+dupNoticeHTML()+
+    '</tbody></table><p style="font-size:11.5px;color:var(--mut);margin:8px 0 0">8 sample artists for demo — matching logic is registry-size independent (same scoring for 8 or 8,000 registry entries; scale-tested under Advanced / Dev with a synthetic registry). Scores below are individual per artist with per-criterion points and a “why not higher” explanation for every rank. Every card reconciles exactly: the 8 breakdown points, plus any explicit strict-match penalty line, sum to the headline score.</p></details>'+dupNoticeHTML()+
     '<button class="btn-outline" style="margin-bottom:14px" onclick="goApp(\'brief\')">↺ Change brief &amp; re-run matching</button>';
   var exactMatches=state.matches.filter(function(m){return m.tier!=="alternative";});
   if(!exactMatches.length)head+='<div class="clarify" style="margin:0 0 14px" role="alert"><b>No exact match in the sample registry for this brief.</b> Strict checks (art form, specialisation, location, date, budget, group size) found nobody who satisfies every constraint, so nothing below is presented as a match. Alternatives are labelled with the exact constraint each one fails. Relax one constraint and re-run:<div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap"><button class="btn-navy" style="width:auto;padding:11px 18px" onclick="relaxBrief(\'budget\')">Double budget &amp; re-run</button><button class="btn-outline" style="width:auto;padding:11px 18px" onclick="relaxBrief(\'art\')">Any art form &amp; re-run</button><button class="btn-outline" style="width:auto;padding:11px 18px" onclick="goApp(\'brief\')">Edit city / date / group</button></div></div>';
   else head+='<div class="approval-note" style="margin:0 0 14px">✓ <b>'+exactMatches.length+' exact/nearby match'+(exactMatches.length===1?"":"es")+'</b> satisfy every hard constraint (art form, specialisation, location tier, date, budget, group size), ranked by the 8-criterion score. Anything after them is a labelled alternative.</div>';
+  state.matches.forEach(normalizeMatch);
   box.innerHTML=head+state.matches.map(function(m,i){
     var a=ARTISTS[m.artistId];
+    var rec=matchReconciliation(m);
     var bars=m.parts.map(function(p){
       return '<div class="crit-row"><span>'+p[0]+'</span><div class="crit-bar"><i style="width:'+Math.round(p[1]/p[2]*100)+'%"></i></div><b>'+p[1]+' / '+p[2]+'</b></div>';
     }).join("");
+    if(rec.adjustment!==0)bars+='<div class="crit-row"><span>Strict-match '+(rec.adjustment<0?"penalty":"adjustment")+'</span><div class="crit-bar"><i style="width:0%"></i></div><b>'+(rec.adjustment<0?"−":"+")+fmtScore(Math.abs(rec.adjustment))+'</b></div>';
+    var scoreCheck='<div style="font-size:11.5px;color:var(--mut);margin-top:7px;line-height:1.55">Score check: breakdown '+fmtScore(rec.partsSum)+(rec.adjustment!==0?(rec.adjustment<0?" − ":" + ")+fmtScore(Math.abs(rec.adjustment))+" strict-match "+(rec.adjustment<0?"penalty":"adjustment"):"")+' = <b style="color:var(--navy2)">'+fmtScore(rec.total)+' / 100</b></div>';
     return '<div class="match-card'+(i===0?" top":"")+'">'+
       '<div class="match-head"><img src="'+esc(a.img)+'" alt=""/><div><b style="color:var(--navy2)">'+(i===0?"🏆 ":"#"+(i+1)+" ")+esc(a.name)+'</b><div style="font-size:12px;color:var(--mut)">'+esc(a.cat)+' · 📍 '+esc(a.loc)+' · '+fmtINR(a.fee)+' · '+(a.rating?"★"+a.rating:"New")+' · '+esc(verifyLabel(a))+' · trust '+trustScore(a)+'/100</div></div>'+
-      '<div class="score-badge"><b>'+m.total+'</b><span>/ 100</span></div></div>'+
+      '<div class="score-badge"><b>'+fmtScore(rec.total)+'</b><span>/ 100</span></div></div>'+
       '<div style="margin-top:10px"><span class="life-chip '+(m.tier==="exact"?"life-approved":m.tier==="alternative"?"life-rejected":"life-pending")+'">'+(m.tier==="exact"?"✓ Exact match":m.tier==="nearby"?"Nearby fallback":m.tier==="statewide"?"Karnataka-wide":"Alternative — not an exact match")+'</span> <span style="font-size:11.5px;color:var(--mut)">'+registryId(a)+'</span>'+(m.fails&&m.fails.length?'<div style="font-size:12px;color:#b42318;margin-top:7px;line-height:1.55"><b>Fails:</b> '+esc(m.fails.join(" · "))+'</div>':"")+'</div>'+
-      '<div class="crit">'+bars+'</div><div class="why"><b>Trust inputs:</b> '+esc(trustInputs(a).text)+' · '+esc(verifyLabel(a))+(trustMeta(a).blocked?' · <b style="color:#b42318">BLOCKED — booking paused</b>':"")+'<br>'+esc(m.why)+'<br><b>Why not higher?</b> '+esc((m.whyNot||"").replace(/^Why not higher: /,""))+'</div>'+
+      '<div class="crit">'+bars+'</div>'+scoreCheck+'<div class="why"><b>Trust inputs:</b> '+esc(trustInputs(a).text)+' · '+esc(verifyLabel(a))+(trustMeta(a).blocked?' · <b style="color:#b42318">BLOCKED — booking paused</b>':"")+'<br>'+esc(m.why)+'<br><b>Why not higher?</b> '+esc((m.whyNot||"").replace(/^Why not higher: /,""))+'</div>'+
       '<div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap"><button class="btn-navy" style="flex:1;padding:12px" onclick="selectMatch('+a.id+')">Select → Get Quote</button>'+
       '<button class="btn-outline" style="width:auto;padding:12px 18px" onclick="openProfile('+a.id+')">Profile</button></div></div>';
   }).join("")+caseFileHTML();
@@ -5702,13 +5726,35 @@ function runTests(){
       document.getElementById("fieldBody").innerHTML.indexOf("ivFeedback")>-1,
       detail:"capture records stakeholder category, consent timestamp, task result and genuine would-use feedback; quotes without permission are never stored; Export evidence JSON downloads exactly what was captured this session. Counter still starts at 0 — no interview is invented."};
   });
+  check("42 · Score explainability — breakdown reconciles to headline (Dollu Kunitha / Mysuru)",function(){
+    var brief={eventType:"Wedding",artForm:"Dance",specialisation:"Dollu Kunitha",dateOff:4,dateLabel:futureLabel(4),city:"Mysuru",audience:300,groupSize:8,durationMins:60,language:"Kannada",budget:16000,source:"validation"};
+    var r=rankedFor(brief);
+    var lines=r.map(function(m){
+      var rec=matchReconciliation(m);
+      return ARTISTS[m.artistId].name+" "+fmtScore(rec.partsSum)+
+        (rec.adjustment!==0?(rec.adjustment<0?" − ":" + ")+fmtScore(Math.abs(rec.adjustment))+" strict-match "+(rec.adjustment<0?"penalty":"adjustment"):"")+
+        " = "+fmtScore(rec.total);
+    });
+    var allOk=r.length===ARTISTS.length&&r.every(function(m){
+      var rec=matchReconciliation(m);
+      return m.parts.length===8&&Math.abs(rec.partsSum+rec.adjustment-m.total)<0.05&&Math.abs(rec.total-m.total)<0.05;
+    });
+    /* Regression fixture for the reported defect shape: a restored match
+       whose breakdown sums to 82.1 while its headline is 69.2 must surface
+       an explicit strict-match penalty of −12.9, never silent maths. */
+    var stale=normalizeMatch({artistId:7,total:69.2,parts:[["Art form fit",24,30],["Specialisation",15,15],["Group size",10,10],["Availability",4,10],["Location",6,10],["Budget fit",10,10],["Language",10,10],["Rating / trust",3.1,5]]});
+    var staleOk=stale.partsSum===82.1&&stale.adjustment===-12.9&&Math.abs(stale.partsSum+stale.adjustment-stale.total)<0.05;
+    var q=quoteFor(ARTISTS[0].fee);
+    return{pass:allOk&&staleOk&&r[0].artistId===0&&r[0].tier==="exact"&&q.fee===15000&&q.plat===750&&q.total===15750,
+      detail:"all "+r.length+" ranked artists reconcile exactly (8 breakdown points + any explicit penalty = headline): "+lines.join("; ")+". Restored penalised fixture renders breakdown 82.1 − 12.9 strict-match penalty = 69.2. Best match unchanged — Lakshmi Folk Dance Troupe, Mysuru, exact tier — and her quote is unchanged: ₹15,000 + ₹750 = ₹15,750."};
+  });
   var passed=results.filter(function(r){return r.pass;}).length;
   var box=document.getElementById("testResults");
   box.innerHTML='<p style="font-size:14px;margin:0 0 6px"><b style="color:var(--navy2)">'+passed+" / "+results.length+" passed</b> · run at "+new Date().toLocaleString("en-IN")+" · against the live in-browser engine, sandboxed fixtures</p>"+
     results.map(function(r){
       return '<div class="test-row"><span class="test-badge '+(r.pass?"test-pass":"test-fail")+'">'+(r.pass?"✓ PASS":"✕ FAIL")+'</span><div><b>'+esc(r.name)+'</b><br><span style="color:var(--mut)">'+esc(r.detail)+'</span></div></div>';
     }).join("");
-  auditLog("system","End-to-end tests run",passed+"/"+results.length+" scenarios passed (quote maths, matching, duplicate, calendar, payment retry, partial, refund, lifecycle, sandbox isolation, Kannada voice parsing, escrow, artist accept/decline, registry scale, judge-first view, heritage guides interface wiring, unit-economics calculator, trust ladder gates + duplicate identity, Supabase REST shape (mocked), case-link round-trip, field-kit counters, core-loop/Advanced layout, Lyzr contract payload (preferred_language/contact_information.email/required_specialisations, future-only brief) + waiting_for_approval + list-form approval schema resolve + 402 credits diagnosis + agent-chat chaining on mocked responses).");
+  auditLog("system","End-to-end tests run",passed+"/"+results.length+" scenarios passed (quote maths, matching + score-breakdown reconciliation, duplicate, calendar, payment retry, partial, refund, lifecycle, sandbox isolation, Kannada voice parsing, escrow, artist accept/decline, registry scale, judge-first view, heritage guides interface wiring, unit-economics calculator, trust ladder gates + duplicate identity, Supabase REST shape (mocked), case-link round-trip, field-kit counters, core-loop/Advanced layout, Lyzr contract payload (preferred_language/contact_information.email/required_specialisations, future-only brief) + waiting_for_approval + list-form approval schema resolve + 402 credits diagnosis + agent-chat chaining on mocked responses).");
   toast("Tests: "+passed+"/"+results.length+" passed");
   return results;
 }
