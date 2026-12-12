@@ -1,48 +1,76 @@
-"""Server-side Lyzr SuperFlow integration point (production step 1).
+"""Server-side Lyzr SuperFlow integration (production step 1).
 
-The public prototype executes the same six-agent pipeline in-browser and
-never holds an API key. In production, the frontend sends the case payload
-to this backend, which calls Lyzr SuperFlow with a key kept in the
-environment — never in browser code.
+Official API (docs.lyzr.ai, verified 12 Dec 2026):
+    Base:     https://inference.studio.lyzr.ai/api
+    Execute:  POST /workflows/execute   {workflow_id, input: [{...}], environment: "live"}
+    Status:   GET  /executions/{id}     -> status, node_outputs, pending_approval
+    Approve:  POST /approvals/{id}/resolve  {approved: true, data: {}}
+    Auth:     x-api-key header on every request
 
-Required env vars (set on the server only):
-    LYZR_API_KEY       API key from the team's Lyzr workspace
-    LYZR_SUPERFLOW_ID  Deployed SuperFlow workflow id
-    LYZR_API_BASE      Optional; defaults to the Lyzr agent API base URL
+The public prototype also has a runtime connector panel where the team can
+paste the API key into the browser session (never stored in code). In
+production this backend holds the key instead:
 
-This module is intentionally not called by the demo: the team's workspace
-credits are limited and approval gates run inside Lyzr Studio.
+    LYZR_API_KEY       API key from the team's Lyzr workspace (server env only)
+    LYZR_SUPERFLOW_ID  Deployed workflow id (default: team's SuperFlow)
 """
 import os
 
 import httpx
 
-LYZR_API_BASE = os.getenv("LYZR_API_BASE", "https://agent-prod.studio.lyzr.ai")
+LYZR_API_BASE = os.getenv("LYZR_API_BASE", "https://inference.studio.lyzr.ai/api")
+DEFAULT_WORKFLOW_ID = "d02471c2-3008-4186-902f-f8d18027b011"
 
 
-def superflow_configured() -> bool:
-    return bool(os.getenv("LYZR_API_KEY") and os.getenv("LYZR_SUPERFLOW_ID"))
+def _headers() -> dict:
+    key = os.getenv("LYZR_API_KEY")
+    if not key:
+        raise RuntimeError("LYZR_API_KEY is not set on the server.")
+    return {"x-api-key": key, "Content-Type": "application/json"}
 
 
-async def run_superflow(case_payload: dict) -> dict:
-    """Send one booking case to the deployed six-agent SuperFlow.
+def workflow_id() -> str:
+    return os.getenv("LYZR_SUPERFLOW_ID", DEFAULT_WORKFLOW_ID)
 
-    case_payload mirrors the prototype case file:
-    {event_brief, matching, quotation, approval, execution, impact}
-    """
-    if not superflow_configured():
-        raise RuntimeError(
-            "Lyzr SuperFlow is not configured on the server "
-            "(set LYZR_API_KEY and LYZR_SUPERFLOW_ID)."
-        )
-    headers = {"x-api-key": os.environ["LYZR_API_KEY"]}
+
+async def list_workflows() -> dict:
+    """Connection test — lists workflows, consumes no execution credits."""
+    async with httpx.AsyncClient(timeout=30) as client:
+        resp = await client.get(f"{LYZR_API_BASE}/workflows", headers=_headers())
+        resp.raise_for_status()
+        return resp.json()
+
+
+async def execute_superflow(trigger_input: dict, environment: str = "live") -> dict:
+    """Start the six-agent SuperFlow. Returns {execution_id, status}."""
     body = {
-        "workflow_id": os.environ["LYZR_SUPERFLOW_ID"],
-        "input": case_payload,
+        "workflow_id": workflow_id(),
+        "input": [trigger_input],
+        "environment": environment,
     }
-    async with httpx.AsyncClient(timeout=120) as client:
+    async with httpx.AsyncClient(timeout=60) as client:
         resp = await client.post(
-            f"{LYZR_API_BASE}/v3/workflows/run", json=body, headers=headers
+            f"{LYZR_API_BASE}/workflows/execute", json=body, headers=_headers()
+        )
+        resp.raise_for_status()
+        return resp.json()
+
+
+async def execution_status(execution_id: str) -> dict:
+    async with httpx.AsyncClient(timeout=30) as client:
+        resp = await client.get(
+            f"{LYZR_API_BASE}/executions/{execution_id}", headers=_headers()
+        )
+        resp.raise_for_status()
+        return resp.json()
+
+
+async def resolve_approval(approval_id: str, approved: bool, data: dict | None = None) -> dict:
+    async with httpx.AsyncClient(timeout=30) as client:
+        resp = await client.post(
+            f"{LYZR_API_BASE}/approvals/{approval_id}/resolve",
+            json={"approved": approved, "data": data or {}},
+            headers=_headers(),
         )
         resp.raise_for_status()
         return resp.json()
