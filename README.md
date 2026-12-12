@@ -24,6 +24,24 @@ Acharya Institute of Technology, Bengaluru
 
 Tap **"▶ Start 2-Minute Demo"** for a guided tour: discover artists → transparent quote → human approval gate → simulated advance payment → booking tracker → receipt → Saathi voice assistant → AI agent architecture → business model & impact.
 
+## 📸 Screenshots
+
+| Hero | Phone App |
+|---|---|
+| ![Hero](docs/screenshots/01-hero.jpg) | ![Phone App](docs/screenshots/02-phone-app.jpg) |
+
+| Workflow Integration | Connect 6 Agents (Lyzr Live) |
+|---|---|
+| ![Workflow Integration](docs/screenshots/03-workflow-integration.jpg) | ![Lyzr Connector](docs/screenshots/04-lyzr-connector.jpg) |
+
+| Six AI Agents | Organiser Dashboard |
+|---|---|
+| ![Six Agents](docs/screenshots/05-six-agents.jpg) | ![Dashboard](docs/screenshots/06-dashboard.jpg) |
+
+| Implementation Roadmap | Impact & Business Model |
+|---|---|
+| ![Roadmap](docs/screenshots/07-roadmap.jpg) | ![Impact](docs/screenshots/08-impact-business.jpg) |
+
 ## 🎯 The Problem
 
 > *Talent should never remain undiscovered because opportunity never reached the village.*
