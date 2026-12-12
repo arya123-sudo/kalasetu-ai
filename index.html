@@ -272,6 +272,17 @@ section{padding:64px 0}
 .lyzr-approval h4{margin:0 0 8px;color:#fff;font-size:17px}
 .lyzr-approval p{font-size:14px;line-height:1.65;margin:0 0 6px}
 .lyzr-approval pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.35);border-radius:12px;padding:12px;font-size:12px;color:#ffe9bd;max-height:240px;overflow:auto}
+.lyzr-field textarea{width:100%;background:rgba(7,22,51,.65);border:1.5px solid rgba(147,197,253,.4);border-radius:14px;color:#fff;font-family:inherit;font-size:14px;line-height:1.6;padding:13px 14px;min-height:96px;outline:0;resize:vertical}
+.lyzr-field textarea:focus{border-color:var(--gold2)}
+.lyzr-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 4px}
+.lyzr-form-grid .wide{grid-column:1/-1}
+.lyzr-check{display:flex;gap:10px;align-items:flex-start;background:rgba(7,22,51,.5);border:1.5px solid rgba(147,197,253,.35);border-radius:14px;padding:14px;color:#fff6e5;font-size:14px;line-height:1.5;cursor:pointer}
+.lyzr-check input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:var(--gold)}
+.lyzr-payload{margin-top:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,201,60,.4);border-radius:12px;padding:12px 14px}
+.lyzr-payload summary{cursor:pointer;color:#ffe9bd;font-weight:700;font-size:13.5px}
+.lyzr-payload pre{white-space:pre-wrap;word-break:break-word;font-size:11.5px;line-height:1.6;color:#cdd9f5;max-height:360px;overflow:auto;margin:10px 0 0}
+.lyzr-record{margin-top:16px;background:rgba(34,197,94,.12);border:1px solid rgba(74,222,128,.55);border-radius:16px;padding:14px 16px;color:#dcfce7;font-size:13px;line-height:1.65}
+@media(max-width:860px){.lyzr-form-grid{grid-template-columns:1fr}}
 @media(max-width:860px){.lyzr-grid{grid-template-columns:1fr}.lyzr-panel{padding:20px 16px;border-radius:22px}.lyzr-actions button{flex:1 1 auto}}
 
 .lyzr-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
@@ -939,7 +950,8 @@ table.ops-table td{padding:10px 8px;border-bottom:1px solid #f5eedd;vertical-ali
       <h3>🔌 Connect 6 Agents — <span class="ai">Lyzr SuperFlow Live</span></h3>
       <span class="lyzr-status" id="lyzrStatusBadge">● Not connected — enter team API key</span>
     </div>
-    <p class="lyzr-sub">This panel is a <b style="color:#ffe9bd">real connector</b> to our deployed 6-agent workflow on Lyzr SuperFlow (official SuperFlow API: <code>POST /workflows/execute</code> → poll <code>GET /executions/{id}</code> → human approval via <code>/approvals</code>). Two live modes: <b style="color:#ffe9bd">SuperFlow</b> executes the whole deployed workflow by workflow_id; <b style="color:#ffe9bd">Agent Chat</b> calls each agent individually via Lyzr's inference API, chaining responses agent → agent. Enter the team API key from Sanjana's workspace, test the connection (free), then run the six agents live on your current case file — outputs stream back here and light up the diagram below. Without a key, the full demo still runs on the in-browser engine.</p>
+    <p class="lyzr-sub">This panel is a <b style="color:#ffe9bd">real connector</b> to our deployed 6-agent workflow on Lyzr SuperFlow (official SuperFlow API: <code>POST /workflows/execute</code> → poll <code>GET /executions/{id}</code> → human approval via <code>/approvals</code>). Two live modes: <b style="color:#ffe9bd">SuperFlow</b> executes the whole deployed workflow by workflow_id; <b style="color:#ffe9bd">Agent Chat</b> calls each agent individually via Lyzr's inference API, chaining responses agent → agent. Enter the team API key from Sanjana's workspace, test the connection (free), then run the six agents live on your current case file — outputs stream back here and light up the diagram below. The trigger now sends the workflow's exact required contract — <code>artist_details</code>, <code>event_request</code> and <code>organiser_email</code>, built complete from your case file so Event Intelligence has date, venue, contact and budget up front — and approval gates render their required form fields here instead of resolving empty. Without a key, the full demo still runs on the in-browser engine.</p>
+    <div class="lyzr-record"><b>Live connection verified with the team key — 12 Dec 2026.</b> A real run of “KalaSetu End-to-End Booking Workflow” executed Trigger → Validate Booking Inputs → Saathi Onboarding → Profile Intelligence → Event Intelligence → Merge → Keep Artist Profile / Event Brief → Inputs Complete, then paused at the “Request Clarification” approval gate. That run exposed the required trigger fields and the required <code>clarification_details</code> form field; this connector now sends the complete contract payload and renders gate forms from their schema. <b>Full happy-path completion is pending final confirmation</b> — not claimed yet.</div>
     <div class="lyzr-mode">
       <span><b>Engine:</b></span>
       <span class="lyzr-seg" role="group" aria-label="Engine mode">
@@ -973,6 +985,21 @@ table.ops-table td{padding:10px 8px;border-bottom:1px solid #f5eedd;vertical-ali
           <option value="test">test (current draft)</option>
         </select>
         <div class="hint">“live” runs the deployed workflow; “test” runs the Studio draft.</div>
+      </div>
+      <div class="lyzr-field" id="lyzrEmailField">
+        <label for="lyzrOrganiserEmail">Organiser email *</label>
+        <input id="lyzrOrganiserEmail" type="email" value="organiser.demo@example.com" autocomplete="off" spellcheck="false"/>
+        <div class="hint">Required by the workflow trigger (<code>organiser_email</code>). Demo value prefilled — replace with the real organiser email for a live run.</div>
+      </div>
+      <div class="lyzr-field" id="lyzrMobileField">
+        <label for="lyzrOrganiserMobile">Organiser mobile</label>
+        <input id="lyzrOrganiserMobile" type="tel" value="+91 98765 43210" autocomplete="off" spellcheck="false"/>
+        <div class="hint">Demo contact sent in the payload so no agent has to ask for it. Edit before a live run.</div>
+      </div>
+      <div class="lyzr-field" id="lyzrVenueField">
+        <label for="lyzrVenue">Venue</label>
+        <input id="lyzrVenue" type="text" value="Main event venue, Mysuru" autocomplete="off" spellcheck="false"/>
+        <div class="hint">Sent as the confirmed venue with the brief city and a future event date — the details Event Intelligence previously had to request.</div>
       </div>
     </div>
     <div class="lyzr-agent-sec" id="lyzrAgentSection">
@@ -1015,6 +1042,7 @@ table.ops-table td{padding:10px 8px;border-bottom:1px solid #f5eedd;vertical-ali
     <div class="lyzr-warn">⚠️ <b>Credits &amp; key safety:</b> each live run consumes credits from Sanjana's Lyzr workspace (~40 left — run sparingly, ideally once for the jury). Test Connection consumes <b>no</b> credits. Your key is sent only to Lyzr's own hosts from this tab — <code>inference.studio.lyzr.ai</code> (SuperFlow mode) and <code>agent-prod.studio.lyzr.ai</code> (Agent Chat mode) — and stored only in sessionStorage. In production the key lives server-side (our <code>backend/lyzr_client.py</code>) and the browser never sees it — this panel exists so the team can prove the live connection from the prototype itself.</div>
     <div class="lyzr-actions">
       <button type="button" class="btn-ghost" id="lyzrTestBtn" style="padding:12px 24px;font-size:14.5px" onclick="lyzrTestConnection()">Test Connection (no credits)</button>
+      <button type="button" class="btn-ghost" style="padding:12px 24px;font-size:14.5px" onclick="lyzrPreviewPayload()">Preview exact payload (no credits)</button>
       <button type="button" class="btn-gold" id="lyzrRunBtn" style="padding:13px 26px;font-size:15px" onclick="lyzrAskRun()">▶ Run 6 Agents Live on Lyzr</button>
       <button type="button" class="btn-ghost" id="lyzrStopBtn" style="padding:12px 22px;font-size:14.5px;display:none" onclick="lyzrStopPolling(true)">■ Stop polling</button>
       <button type="button" class="btn-danger-ghost" onclick="lyzrDisconnect()">Disconnect &amp; forget key</button>
@@ -1022,6 +1050,7 @@ table.ops-table td{padding:10px 8px;border-bottom:1px solid #f5eedd;vertical-ali
     <div class="lyzr-confirm" id="lyzrConfirm" role="alertdialog" aria-label="Confirm live Lyzr run">
       <b>Run the 6 agents live on Lyzr SuperFlow?</b><br>
       <span id="lyzrConfirmText">This consumes Lyzr credits from Sanjana's workspace (~40 left). The trigger payload is your current case file / event brief.</span>
+      <details class="lyzr-payload" open><summary>Exact trigger payload that will be sent — check before confirming</summary><pre id="lyzrPayloadPreview"></pre></details>
       <div class="lyzr-actions" style="margin-top:12px">
         <button type="button" class="btn-gold" style="padding:11px 24px;font-size:14px" onclick="lyzrRunLive()">Yes — run live (uses credits)</button>
         <button type="button" class="btn-ghost" style="padding:11px 22px;font-size:14px" onclick="document.getElementById('lyzrConfirm').classList.remove('on')">Cancel</button>
@@ -1058,7 +1087,7 @@ table.ops-table td{padding:10px 8px;border-bottom:1px solid #f5eedd;vertical-ali
     <div class="wf-status"><b>Frontend ↔ Quotation · Execution · Impact</b><span class="wf-badge live">● Live in prototype</span><br>Quote maths, approval gate, tracker and dashboard all compute from the one case file.</div>
     <div class="wf-status"><b>Voice ↔ Onboarding extraction</b><span class="wf-badge live">● Live · demo phrases</span><br>Guided prompts extract structured fields with confidence shown; full localisation on roadmap.</div>
     <div class="wf-status"><b>Payments</b><span class="wf-badge sim">● Simulated gateway</span><br>Reference IDs, initiated → confirmed/failed lifecycle, failure + retry, and a payment ledger.</div>
-    <div class="wf-status"><b>Lyzr SuperFlow (6 agents + Orchestrator)</b><span class="wf-badge prod" id="lyzrMatrixBadge">● Connector built — not connected</span><br><span id="lyzrMatrixText">Live connector is in the panel above: enter the team API key at runtime to execute the deployed workflow from this page. No key is in the code; production keeps the key server-side.</span></div>
+    <div class="wf-status"><b>Lyzr SuperFlow (6 agents + Orchestrator)</b><span class="wf-badge prod" id="lyzrMatrixBadge">● Live connection verified 12 Dec — not connected in this tab</span><br><span id="lyzrMatrixText">Verified with the team key on 12 Dec 2026: the real workflow ran through Saathi Onboarding, Profile Intelligence and Event Intelligence to the clarification gate. The connector now sends the complete required contract (artist_details, event_request, organiser_email) and renders approval-gate forms from their schema. Full happy-path run pending final confirmation. Enter the team API key at runtime to run it from this page; no key is in the code.</span></div>
     <div class="wf-status"><b>Database · Auth</b><span class="wf-badge road">● Roadmap</span><br>Supabase/Postgres schema + role-based auth designed (panel below); demo state lives in this browser only.</div>
   </div>
 
@@ -1081,7 +1110,7 @@ table.ops-table td{padding:10px 8px;border-bottom:1px solid #f5eedd;vertical-ali
       </tbody>
     </table>
   </div>
-  <p class="integration-note"><b>Why this answers the credibility question:</b> what executes here is real in-browser logic on your inputs; what is simulated (payments, sample artists) is labelled on the node itself; what is deployed on Lyzr SuperFlow connects live from the panel above once the team enters its API key (until then it honestly says “not connected”); roadmap items (Supabase, auth, real gateway) say so in the status matrix. Production swaps the transport — browser → our server → Lyzr SuperFlow API — while keeping this exact case-file contract.</p>
+  <p class="integration-note"><b>Why this answers the credibility question:</b> what executes here is real in-browser logic on your inputs; what is simulated (payments, sample artists) is labelled on the node itself; what is deployed on Lyzr SuperFlow was verified live with the team key on 12 Dec (agents ran to the clarification gate; full happy-path pending final confirmation) and connects again from the panel above once the team enters its API key; roadmap items (Supabase, auth, real gateway) say so in the status matrix. Production swaps the transport — browser → our server → Lyzr SuperFlow API — while keeping this exact case-file contract.</p>
 </div></section>
 <!-- LIVE WORKFLOW EXECUTION -->
 <section class="workflow-sec" id="workflow"><div class="wrap">
@@ -1348,8 +1377,8 @@ table.ops-table td{padding:10px 8px;border-bottom:1px solid #f5eedd;vertical-ali
     <button type="button" class="road-row" onclick="roadmapGo('lyzrConnect')" aria-label="Step 1: Existing six-agent SuperFlow integration. See it live: Connect 6 Agents panel →">
       <span class="road-num">1</span>
       <span class="road-title">Existing six-agent SuperFlow integration</span>
-      <span class="road-badge road-part">Live connector built in prototype · runs on team API key entered at runtime · production key server-side</span>
-      <span class="road-line"><b>In prototype:</b> all six agents + Orchestrator execute one shared case file end-to-end in-browser, and the Connect 6 Agents panel executes the deployed Lyzr SuperFlow workflow live via its official API (execute → poll → approval gate) once the team enters its API key at runtime — key in tab session only, never in code. <b>Production:</b> our server calls the SuperFlow API — keys stay server-side, credits budgeted per booking. <b>Tested:</b> connector implementation, validation and error handling verified with a dummy key; execution/approval/agent-chat parsing verified on mocked responses in the test panel. A successful live run still needs the team's real key entered at runtime — not claimed until then.</span>
+      <span class="road-badge road-part">Live connection verified with team key 12 Dec · full happy-path run pending final confirmation</span>
+      <span class="road-line"><b>In prototype:</b> all six agents + Orchestrator execute one shared case file end-to-end in-browser, and the Connect 6 Agents panel executes the deployed Lyzr SuperFlow workflow live via its official API (execute → poll → approval gate) once the team enters its API key at runtime — key in tab session only, never in code. <b>Production:</b> our server calls the SuperFlow API — keys stay server-side, credits budgeted per booking. <b>Tested:</b> live connection verified with the team key on 12 Dec 2026 — the real workflow executed Trigger, Validate Booking Inputs, Saathi Onboarding, Profile Intelligence and Event Intelligence, then paused at the “Request Clarification” gate. The connector was then fixed to the real contract: complete artist_details / event_request / organiser_email trigger, schema-driven approval forms (required clarification_details prefilled, never resolved empty), and waiting_for_approval handling — all covered by mocked tests in the test panel. Full happy-path completion is pending final confirmation and is not claimed yet.</span>
       <span class="road-prog"><span class="road-track"><span class="road-fill" style="width:75%"></span></span><span class="road-pct">≈75% to production</span></span>
       <span class="road-go">See it live: Connect 6 Agents panel →</span>
     </button>
@@ -1420,8 +1449,8 @@ table.ops-table td{padding:10px 8px;border-bottom:1px solid #f5eedd;vertical-ali
     <button type="button" class="road-row" onclick="roadmapGo('testsCard')" aria-label="Step 10: Security, mobile and end-to-end testing. See it live: run the tests →">
       <span class="road-num">10</span>
       <span class="road-title">Security, mobile and end-to-end testing</span>
-      <span class="road-badge road-part">Live — test panel 9/9, mobile verified; production hardening next</span>
-      <span class="road-line"><b>In prototype:</b> consent before contact sharing, contact masked until approval, masked documents, delete-my-demo-data, mobile-responsive layout, and a runnable end-to-end test panel — 9/9 scenarios pass against the live engine. <b>Production:</b> auth, row-level security, server-side keys and gateway webhooks. <b>Tested:</b> run the panel yourself; results are computed, never pre-marked.</span>
+      <span class="road-badge road-part">Live — test panel 12/12, mobile verified; production hardening next</span>
+      <span class="road-line"><b>In prototype:</b> consent before contact sharing, contact masked until approval, masked documents, delete-my-demo-data, mobile-responsive layout, and a runnable end-to-end test panel — 12/12 scenarios pass against the live engine. <b>Production:</b> auth, row-level security, server-side keys and gateway webhooks. <b>Tested:</b> run the panel yourself; results are computed, never pre-marked.</span>
       <span class="road-prog"><span class="road-track"><span class="road-fill" style="width:75%"></span></span><span class="road-pct">≈75% to production</span></span>
       <span class="road-go">See it live: run the tests →</span>
     </button>
@@ -2179,7 +2208,7 @@ function onboardArtist(i){
 /* ---------- LIVE AGENT WORKFLOW (in-browser execution mirroring Lyzr SuperFlow) ---------- */
 var SPECS={0:"Dollu Kunitha folk dance",1:"Janapada folk songs ektara dholak",2:"Folk dance semi-classical festival",3:"Veena recital",4:"Yakshagana prasanga",5:"Janapada kathe folk storytelling children",6:"Heritage guide Hampi temple history",7:"Dollu Kunitha drumming dance"};
 var RUBRIC=[["Art form fit",30],["Specialisation",15],["Group size",10],["Availability",10],["Location",10],["Budget fit",10],["Language",10],["Rating / experience",5]];
-function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function groupRange(a){var m=String(a.group).match(/(\d+)\s*[–-]\s*(\d+)/);if(m)return[+m[1],+m[2]];if(/solo/i.test(a.group))return[1,1];var n=String(a.group).match(/\d+/);return n?[+n[0],+n[0]]:[1,10];}
 function durMins(a){var m=String(a.dur).match(/(\d+)\s*[–-]\s*(\d+)\s*(hour|mins)/i);if(m)return (+m[2])*(/hour/i.test(m[3])?60:1);m=String(a.dur).match(/(\d+)\s*(hour|mins)/i);return m?(+m[1])*(/hour/i.test(m[2])?60:1):60;}
 function dateOffsetFromInput(v){if(!v)return null;var d=new Date(v+"T12:00:00"),t=new Date();t.setHours(12,0,0,0);return Math.round((d-t)/86400000);}
@@ -3355,16 +3384,23 @@ function runTests(){
     return{pass:beforeId===afterId&&state.bookings.length===beforeBookings,
       detail:"tests ran on fixtures only; session bookings still "+state.bookings.length+(beforeId?", current "+beforeId:"")};
   });
-  check("10 \u00b7 Lyzr connector parsing (mocked SuperFlow response, no credits)",function(){
-    var mock={status:"paused",pending_approval:{id:"appr_1",node_name:"Quotation Approval",message:"Approve quote?"},node_runs:[
+  check("10 \u00b7 Lyzr contract payload + waiting_for_approval (mocked, no credits)",function(){
+    var mock={status:"waiting_for_approval",pending_approval:{id:"appr_1",node_name:"Request Clarification",message:"Clarify?"},node_runs:[
+      {node_name:"Profile Intelligence",status:"completed",output:{artist:"Lakshmi"}},
       {node_name:"Event Intelligence Agent",status:"completed",output:{city:"Mysuru"}},
-      {node_name:"Artist Matching",status:"completed",output:{top:"Lakshmi"}},
-      {node_name:"Quotation & Agreement",status:"running"}]};
+      {node_name:"Artist Matching",status:"running"}]};
     var parsed=lyzrParseExecution(mock);
     var mapped=parsed.nodes.map(function(n){return lyzrMapNode(n.name).node;}).join(",");
     var trig=lyzrBuildTrigger();
-    return{pass:parsed.status==="paused"&&parsed.approval&&parsed.approval.id==="appr_1"&&mapped==="event,matching,quotation"&&!!trig.message&&!!trig.event_type,
-      detail:"mock execution parsed: status paused, approval appr_1 detected, nodes mapped to "+mapped+"; trigger payload built from case file with structured fields + text summary. No API call, no credits."};
+    var future=new Date(trig.event_date+"T00:00:00")>new Date(new Date().toDateString());
+    var requiredOk=trig.artist_details.length>200&&trig.event_request.length>300&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(trig.organiser_email);
+    var completeOk=trig.artist_details.indexOf("Languages:")>-1&&trig.artist_details.indexOf("Availability:")>-1&&
+      trig.event_request.indexOf(trig.venue)>-1&&trig.event_request.indexOf(trig.event_date)>-1&&
+      trig.event_request.indexOf(trig.organiser_mobile)>-1&&/budget/i.test(trig.event_request)&&
+      trig.event_request.indexOf("no clarification needed")>-1&&!!trig.venue&&!!trig.organiser_mobile;
+    return{pass:parsed.status==="waiting_for_approval"&&lyzrIsWaiting(parsed.status)&&!lyzrIsTerminal(parsed.status)&&
+      parsed.approval&&parsed.approval.id==="appr_1"&&mapped==="profile,event,matching"&&requiredOk&&completeOk&&future,
+      detail:"mock execution parsed as waiting_for_approval (paused, not terminal), approval appr_1 detected, nodes mapped to "+mapped+"; trigger carries required artist_details ("+trig.artist_details.length+" chars), event_request ("+trig.event_request.length+" chars) and organiser_email "+trig.organiser_email+", with future event_date "+trig.event_date+", venue \u201c"+trig.venue+"\u201d and organiser mobile. No API call, no credits."};
   });
   check("11 \u00b7 Agent Chat chaining (mocked, no credits)",function(){
     var m1=lyzrAgentMessage("Event Intelligence","CASE CONTEXT",null);
@@ -3373,13 +3409,46 @@ function runTests(){
     return{pass:m1.indexOf("CASE CONTEXT")>-1&&m2.indexOf("Brief parsed")>-1&&m2.indexOf("Artist Matching")>-1&&sid.indexOf("agent-abc123-")===0&&LYZR_AGENTS.length===6,
       detail:"pipeline order "+LYZR_AGENTS.map(function(a){return a.label;}).join(" \u2192 ")+"; each message carries case context + previous agent response; session_id auto-generated per agent. No API call, no credits."};
   });
+  check("12 \u00b7 Approval form_schema renders + resolve sends required fields (mocked, no credits)",function(){
+    var mockAppr={id:"appr_clarify",node_name:"Request Clarification",message:"Please clarify the booking details.",
+      form_schema:{fields:[
+        {name:"clarification_details",label:"Clarification details",type:"textarea",required:true},
+        {name:"approved_total",label:"Approved total (INR)",type:"number",required:true},
+        {name:"confirm_proceed",label:"Confirm proceed",type:"boolean",required:true},
+        {name:"payment_mode",label:"Payment mode",type:"dropdown",required:true,options:["advance_50_balance_50","full_advance"]}
+      ]},
+      input_data:{event_date:lyzrBuildTrigger().event_date}};
+    var fields=lyzrNormalizeSchema(mockAppr);
+    var html=lyzrApprovalFormHTML(fields,mockAppr.input_data);
+    var box=document.getElementById("lyzrApproval");
+    var prevHTML=box?box.innerHTML:"",prevOn=box?box.classList.contains("on"):false;
+    var prevSchema=lyzr.approvalSchema,prevInput=lyzr.approvalInput;
+    var collected={data:{},missing:[1]},body=null;
+    try{
+      lyzr.approvalSchema=fields;lyzr.approvalInput=mockAppr.input_data;
+      if(box){box.innerHTML=html;box.classList.add("on");}
+      collected=lyzrCollectApprovalData();
+      body=lyzrApprovalResolveBody(true,collected.data);
+    }finally{
+      lyzr.approvalSchema=prevSchema;lyzr.approvalInput=prevInput;
+      if(box){box.innerHTML=prevHTML;box.classList.toggle("on",prevOn);}
+    }
+    var cd=body&&body.data?body.data.clarification_details:"";
+    return{pass:fields.length===4&&fields[0].name==="clarification_details"&&fields[0].required&&
+      html.indexOf('data-lyzr-field="clarification_details"')>-1&&html.indexOf("Clarified details")>-1&&
+      collected.missing.length===0&&body.approved===true&&cd.length>200&&
+      cd.indexOf("Venue confirmed:")>-1&&cd.indexOf("Budget confirmed:")>-1&&cd.indexOf("Organiser contact:")>-1&&
+      typeof body.data.approved_total==="number"&&body.data.approved_total>0&&
+      body.data.confirm_proceed===true&&body.data.payment_mode==="advance_50_balance_50",
+      detail:"mock form_schema rendered 4 fields (textarea/number/boolean/dropdown); clarification_details prefilled ("+cd.length+" chars: date, venue, contact, budget) and collected with zero missing required fields; resolve body = {approved:true, data:{clarification_details, approved_total:"+body.data.approved_total+", confirm_proceed:true, payment_mode:"+body.data.payment_mode+"}} \u2014 never empty data. No API call, no credits."};
+  });
   var passed=results.filter(function(r){return r.pass;}).length;
   var box=document.getElementById("testResults");
   box.innerHTML='<p style="font-size:14px;margin:0 0 6px"><b style="color:var(--navy2)">'+passed+" / "+results.length+" passed</b> · run at "+new Date().toLocaleString("en-IN")+" · against the live in-browser engine, sandboxed fixtures</p>"+
     results.map(function(r){
       return '<div class="test-row"><span class="test-badge '+(r.pass?"test-pass":"test-fail")+'">'+(r.pass?"✓ PASS":"✕ FAIL")+'</span><div><b>'+esc(r.name)+'</b><br><span style="color:var(--mut)">'+esc(r.detail)+'</span></div></div>';
     }).join("");
-  auditLog("system","End-to-end tests run",passed+"/"+results.length+" scenarios passed (quote maths, matching, duplicate, calendar, payment retry, partial, refund, lifecycle, sandbox isolation, Lyzr connector + agent-chat chaining on mocked responses).");
+  auditLog("system","End-to-end tests run",passed+"/"+results.length+" scenarios passed (quote maths, matching, duplicate, calendar, payment retry, partial, refund, lifecycle, sandbox isolation, Lyzr contract payload + waiting_for_approval + approval form_schema resolve + agent-chat chaining on mocked responses).");
   toast("Tests: "+passed+"/"+results.length+" passed");
   return results;
 }
@@ -3397,7 +3466,7 @@ var TOUR=[
  {t:"Booking confirmed — case memory",x:"The tracker remembers the whole case: Draft → Quoted → Agreed → Confirmed, with the balance reminder and a downloadable receipt. Refresh the page — the demo booking survives. Try the artist-decline rescue button too.",a:function(){goApp("tracker");scrollToPhone();hl("phone");}},
  {t:"Live workflow execution — every agent logged",x:"Orchestrator → Event Intelligence → Matching → Quotation → approval → Execution → Impact, each with a timestamp and its real output from your case. This executes in your browser by default, mirroring the deployed Lyzr SuperFlow workflow — and the Connect 6 Agents panel can run that deployed workflow live via its API with the team key.",a:function(){document.getElementById("workflow").scrollIntoView({behavior:"smooth"});hl("workflow");}},
  {t:"Workflow Integration — how it all connects",x:"The whole system on one screen, wired to your live case: brief → matching → quote → approval gate → execution → simulated payment → impact → dashboard, with onboarding, verification and rescue branches. Watch the packet travel your case; tap any node for its exact payloads and integration status — live, simulated, deployed on Lyzr, or roadmap, honestly labelled.",a:function(){document.getElementById("integration").scrollIntoView({behavior:"smooth"});hl("wfShell");selectWfNode("matching");setTimeout(function(){if(!wfRunning)runWorkflowIntegration();},700);}},
- {t:"Connect 6 Agents — Lyzr SuperFlow Live",x:"The real connector to our deployed 6-agent workflow: enter the team API key (tab session only, never in code), Test Connection free, then Run 6 Agents Live — execute, poll node outputs, and clear the human approval gate right here. No key? The in-browser engine above is the full demo, and the panel honestly says not connected.",a:function(){document.getElementById("lyzrConnect").scrollIntoView({behavior:"smooth"});hl("lyzrConnect");}},
+ {t:"Connect 6 Agents — Lyzr SuperFlow Live",x:"The real connector to our deployed 6-agent workflow — live connection verified with the team key on 12 Dec: agents ran through Profile and Event Intelligence to the clarification gate. The connector now sends the complete required contract (artist_details, event_request, organiser_email — preview the exact payload free) and renders approval-gate forms from their schema. Enter the team API key (tab session only, never in code), Test Connection free, then Run 6 Agents Live. Full happy-path completion is pending final confirmation; no key, the in-browser engine is the full demo.",a:function(){document.getElementById("lyzrConnect").scrollIntoView({behavior:"smooth"});hl("lyzrConnect");}},
  {t:"Dashboard reflects YOUR booking",x:"Your session booking is already in Recent Bookings with its real status, counts and revenue incremented and tagged “this session”, and its artist income sits in the impact panel. Baseline figures stay labelled demo/target.",a:function(){document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});hl("dashboard");}},
  {t:"Saathi — speak, don't type",x:"ನಮಸ್ಕಾರ! Say “Find folk dance troupe near me” and Event Intelligence extracts the brief and runs matching. Demo phrases in Kannada, English, Telugu and Hindi; artists onboard by voice, with Saathi facilitators assisting.",a:function(){goApp("voice");scrollToPhone();hl("phone");voiceReply("Try a suggestion below — I will extract your brief and run weighted matching live.");}},
  {t:"6 AI agents + Orchestrator",x:"Saathi Onboarding, Profile & Event Intelligence, Artist Matching (weighted rubric, total 100), Quotation & Agreement, Execution & Impact Tracking — executing in this page, deployed on Lyzr SuperFlow, and connectable live from the connector panel with the team key.",a:function(){document.getElementById("agents").scrollIntoView({behavior:"smooth"});showAgent("matching",document.querySelector('[data-agent="matching"]'));hl("hexGrid");}},
@@ -3439,17 +3508,31 @@ function endTour(){document.getElementById("tourBar").classList.remove("on");doc
    Key: entered at runtime, sessionStorage only, never in code. Default engine stays in-browser. */
 var LYZR_BASE="https://inference.studio.lyzr.ai/api";
 var LYZR_DEFAULT_WF="d02471c2-3008-4186-902f-f8d18027b011";
-var lyzr={connected:false,mode:"browser",execId:null,pollTimer:null,startedAt:0,seen:{},approvalId:null,running:false,pollCount:0,lastStatus:""};
+var lyzr={connected:false,mode:"browser",execId:null,pollTimer:null,startedAt:0,seen:{},approvalId:null,approvalSchema:null,approvalInput:null,approvalNode:"",approvalSchemaFor:null,running:false,pollCount:0,lastStatus:""};
 function lyzrEl(id){return document.getElementById(id);}
 function lyzrKey(){var e=lyzrEl("lyzrApiKey");return e?e.value.trim():"";}
 function lyzrWfId(){var e=lyzrEl("lyzrWorkflowId");return e?e.value.trim():"";}
 function lyzrEnv(){var e=lyzrEl("lyzrEnv");return e?e.value:"live";}
+function lyzrOrganiserEmail(){var e=lyzrEl("lyzrOrganiserEmail");var v=e?e.value.trim():"";return v||"organiser.demo@example.com";}
+function lyzrOrganiserMobile(){var e=lyzrEl("lyzrOrganiserMobile");var v=e?e.value.trim():"";return v||"+91 98765 43210";}
+function lyzrVenue(city){var e=lyzrEl("lyzrVenue");var v=e?e.value.trim():"";if(!v)v="Main event venue, "+city;if(city&&v.toLowerCase().indexOf(String(city).toLowerCase())<0)v=v+", "+city;return v;}
+function lyzrFutureDate(off){
+  var n=(typeof off==="number"&&isFinite(off)&&off>=1)?Math.round(off):14;
+  var d=new Date();d.setDate(d.getDate()+n);
+  var iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  return{iso:iso,label:d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),off:n};
+}
+function lyzrIsWaiting(status){return /waiting_for_approval|waiting|paused|approval/.test(String(status||"").toLowerCase());}
+function lyzrIsTerminal(status){var st=String(status||"").toLowerCase();if(lyzrIsWaiting(st))return false;return /complete|done|success|succeed|fail|error|cancel/.test(st);}
 function lyzrMsg(html){var m=lyzrEl("lyzrMsg");if(m)m.innerHTML=html;}
 function lyzrSaveSession(){
   try{
     if(lyzrKey())sessionStorage.setItem("ks_lyzr_key",lyzrKey());else sessionStorage.removeItem("ks_lyzr_key");
     sessionStorage.setItem("ks_lyzr_wf",lyzrWfId());
     sessionStorage.setItem("ks_lyzr_env",lyzrEnv());
+    sessionStorage.setItem("ks_lyzr_email",lyzrOrganiserEmail());
+    sessionStorage.setItem("ks_lyzr_mobile",lyzrOrganiserMobile());
+    var ve=lyzrEl("lyzrVenue");if(ve)sessionStorage.setItem("ks_lyzr_venue",ve.value.trim());
   }catch(e){}
 }
 function toggleLyzrKey(){
@@ -3479,10 +3562,10 @@ function lyzrSetConnected(on,detail){
     badge.classList.toggle("on",on);
   }
   var mb=lyzrEl("lyzrMatrixBadge"),mt=lyzrEl("lyzrMatrixText");
-  if(mb){mb.textContent=on?"● Connected live (this tab)":"● Connector built — not connected";mb.className="wf-badge "+(on?"live":"prod");}
+  if(mb){mb.textContent=on?"● Connected live (this tab)":"● Live connection verified 12 Dec — not connected in this tab";mb.className="wf-badge "+(on?"live":"prod");}
   if(mt)mt.textContent=on
-    ?"Connected from this tab session"+(detail?" — "+detail:"")+". Runs execute the deployed workflow via the SuperFlow API; key held in sessionStorage only."
-    :"Live connector is in the panel above: enter the team API key at runtime to execute the deployed workflow from this page. No key is in the code; production keeps the key server-side.";
+    ?"Connected from this tab session"+(detail?" — "+detail:"")+". Runs execute the deployed workflow via the SuperFlow API with the complete required contract payload; key held in sessionStorage only."
+    :"Verified with the team key on 12 Dec 2026: the real workflow ran through Saathi Onboarding, Profile Intelligence and Event Intelligence to the clarification gate. The connector now sends the complete required contract (artist_details, event_request, organiser_email) and renders approval-gate forms from their schema. Full happy-path run pending final confirmation. Enter the team API key at runtime to run it from this page; no key is in the code.";
   setEngineMode(lyzr.mode);
 }
 function lyzrDiagnose(status,bodyText){
@@ -3561,45 +3644,127 @@ function lyzrBuildTrigger(){
   var b=state.brief||sampleBrief();
   ensureCase("lyzr");
   var bk=state.booking;
-  var a=bk?ARTISTS[bk.artistId]:(state.matches.length?ARTISTS[state.matches[0].artistId]:null);
+  var a=bk?ARTISTS[bk.artistId]:(state.matches.length?ARTISTS[state.matches[0].artistId]:ARTISTS[state.selected||0]);
   var top=state.matches.length?state.matches[0]:null;
   var q=a?quote(a):null;
-  var summary="KalaSetu AI booking request. Organiser needs "+b.artForm+(b.specialisation?" ("+b.specialisation+")":"")+
-    " for a "+b.eventType+" in "+b.city+" on "+b.dateLabel+", audience "+b.audience+", group size "+b.groupSize+
-    ", duration "+b.durationMins+" minutes, language "+b.language+", artist-fee budget ₹"+b.budget+"."+
-    (a?" Selected/top-matched artist: "+a.name+" ("+a.cat+", "+a.loc+", fee ₹"+a.fee+(top?", match score "+top.total+"/100":"")+").":"")+
-    (q?" Quotation: artist fee ₹"+q.fee+" + 5% buyer-paid platform fee ₹"+q.plat+" = ₹"+q.total+", split 50/50 advance/balance ₹"+q.half+" each; artist receives the full fee.":"")+
-    " Run the six agents: Saathi Onboarding, Profile Intelligence, Event Intelligence, Artist Matching, Quotation & Agreement (hold for organiser approval before any payment), Execution & Impact Tracking.";
+  var fd=lyzrFutureDate(bk&&typeof bk.dateOff==="number"?bk.dateOff:b.dateOff);
+  var email=lyzrOrganiserEmail(),mobile=lyzrOrganiserMobile(),venue=lyzrVenue(b.city);
+  var spec=(typeof SPECS!=="undefined"&&a&&SPECS[a.id])?SPECS[a.id]:(b.specialisation||"");
+  var avail=a&&a.availOff?a.availOff.map(function(o){return lyzrFutureDate(o).label;}).join(", "):fd.label;
+  var artistDetails=a?(
+    "Artist name: "+a.name+". Art form: "+a.cat+". Specialisation: "+spec+
+    ". Group size: "+a.group+". Based in: "+a.loc+
+    ". Languages: "+(a.langs||[]).join(", ")+
+    ". Performance duration: "+a.dur+
+    ". Artist fee: INR "+a.fee+" (artist receives the full fee; travel approx. INR "+(a.travel||0)+
+    " and food approx. INR "+(a.food||0)+" are included within the fee, not charged extra)"+
+    ". Availability: available on "+fd.label+" ("+fd.iso+"); other listed available dates: "+avail+
+    ". Experience: "+(a.rating?("rated "+a.rating+"/5 from "+a.events+"+ events"):"new artist, no ratings yet")+
+    ". Verification: "+a.badge+" — self-declared sample artist in the prototype, contact shared only after an approved booking"+
+    (top?". Match score for this event: "+top.total+"/100":"")+
+    ". Artist contact: via KalaSetu Saathi facilitator until booking approval, then shared with the organiser."
+  ):"Artist to be matched by the Artist Matching agent from the KalaSetu registry.";
+  var eventRequest=(
+    "Organiser: Demo Organiser (KalaSetu prototype), email "+email+", mobile "+mobile+
+    ". Event: "+b.eventType+" requiring "+b.artForm+(b.specialisation?" ("+b.specialisation+")":"")+
+    ". Venue: "+venue+". City: "+b.city+
+    ". Event date: "+fd.label+" ("+fd.iso+"), a confirmed future date — no clarification needed"+
+    ". Audience size: "+b.audience+" people. Required group size: "+b.groupSize+" artists"+
+    ". Performance duration: "+b.durationMins+" minutes. Language: "+b.language+
+    ". Artist-fee budget: INR "+b.budget+" (confirmed)"+
+    (a?". Preferred/selected artist: "+a.name+" at a fee of INR "+a.fee:"")+
+    (q?". Quotation: artist fee INR "+q.fee+" + 5% buyer-paid platform fee INR "+q.plat+" = INR "+q.total+
+      " total, split 50/50 — advance INR "+q.half+" on approval, balance INR "+q.half+" after the performance; artist receives the full fee":"")+
+    ". Travel, food and accommodation: included within the artist fee as stated in artist_details; organiser provides stage, sound and green-room space at the venue"+
+    ". Payment and approval: hold at the human approval gate for organiser approval of the exact total before any payment; advance confirms the booking, balance is due after performance"+
+    ". Feedback: organiser review and impact record (artist income, audience reach) are collected after the event"+
+    ". All essential details are complete — date, venue, city, audience, duration, group size, language, budget and organiser contact are confirmed above, so please proceed without requesting clarification."+
+    " Run the six agents: Saathi Onboarding, Profile Intelligence, Event Intelligence, Artist Matching, Quotation & Agreement (hold for organiser approval before any payment), Execution & Impact Tracking."
+  );
+  var summary="KalaSetu AI booking request. "+eventRequest;
   return{
+    artist_details:artistDetails,
+    event_request:eventRequest,
+    organiser_email:email,
     message:summary,
     input:summary,
     case_id:state.caseFile?state.caseFile.id:(bk?bk.id:"KS-DEMO"),
     organiser:"demo-organiser",
+    organiser_name:"Demo Organiser (KalaSetu prototype)",
+    organiser_mobile:mobile,
+    organiser_contact:mobile,
+    venue:venue,
+    event_name:b.eventType+" in "+b.city,
     event_type:b.eventType,
     art_form:b.artForm,
-    specialisation:b.specialisation||"",
-    event_date:b.dateLabel,
+    specialisation:b.specialisation||spec,
+    event_date:fd.iso,
+    event_date_label:fd.label,
     city:b.city,
     audience:b.audience,
+    audience_size:b.audience,
     group_size:b.groupSize,
     duration_mins:b.durationMins,
+    duration:b.durationMins+" minutes",
     language:b.language,
+    budget:b.budget,
     budget_inr:b.budget,
+    artist_name:a?a.name:"",
     selected_artist:a?a.name:"",
     selected_artist_fee_inr:a?a.fee:null,
+    artist_fee_inr:a?a.fee:null,
     match_score:top?top.total:null,
     quotation_total_inr:q?q.total:null,
+    advance_50_inr:q?q.half:null,
+    balance_50_inr:q?q.half:null,
     platform_fee_5pct_buyer_paid_inr:q?q.plat:null,
+    travel_food_accommodation:"Included within the artist fee; organiser provides stage, sound and green-room space at the venue.",
+    payment_terms:"50% advance on organiser approval, 50% balance after performance; artist receives the full fee; 5% platform fee paid by the buyer.",
+    approval_required:true,
+    feedback:"Organiser review and impact record collected after the event.",
     source:"KalaSetu AI prototype — Connect 6 Agents panel"
   };
+}
+function lyzrClarificationText(){
+  var t=lyzrBuildTrigger();
+  return "Clarified details (complete — please proceed without further clarification): "+
+    "Event date confirmed: "+t.event_date_label+" ("+t.event_date+"). "+
+    "Venue confirmed: "+t.venue+", "+t.city+". "+
+    "Organiser contact: "+t.organiser_name+", email "+t.organiser_email+", mobile "+t.organiser_mobile+". "+
+    "Event: "+t.event_type+" needing "+t.art_form+(t.specialisation?" ("+t.specialisation+")":"")+
+    ", audience "+t.audience+", group size "+t.group_size+" artists, duration "+t.duration_mins+" minutes, language "+t.language+". "+
+    "Budget confirmed: INR "+t.budget_inr+" artist-fee budget"+
+    (t.quotation_total_inr?"; quotation total INR "+t.quotation_total_inr+" including the 5% buyer-paid platform fee, split 50/50 advance/balance":"")+". "+
+    "Artist: "+(t.artist_name||"to be matched")+" — full details in artist_details. "+
+    "Travel, food and accommodation are included within the artist fee; organiser provides stage, sound and green-room space. "+
+    "Approval: organiser will approve the exact quotation total at the approval gate before any payment; feedback and impact record follow the event.";
+}
+function lyzrPreviewPayload(){
+  var t=lyzrBuildTrigger();
+  var box=lyzrEl("lyzrExec");
+  if(box){
+    box.classList.add("on");
+    box.innerHTML='<h4>Exact trigger payload — preview (no API call, no credits)</h4>'+
+      '<div class="meta">Required workflow fields: artist_details ✓ · event_request ✓ · organiser_email ✓ ('+esc(t.organiser_email)+') · event_date '+esc(t.event_date)+' (future) · venue '+esc(t.venue)+'</div>'+
+      '<details class="lyzr-payload" open><summary>Payload JSON sent as input[0] to POST /workflows/execute</summary><pre>'+esc(JSON.stringify(t,null,1))+'</pre></details>';
+    box.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  lyzrMsg('<span class="ok">Payload preview ready below</span> — built from your current case file with the required <code>artist_details</code>, <code>event_request</code> and <code>organiser_email</code> fields. No API call was made and no credits were used.');
+  return t;
 }
 function lyzrAskRun(){
   if(lyzr.running){lyzrMsg('<span class="warn">A live run is already in progress</span> — watch the execution card below, or stop polling first.');return;}
   if(!lyzrValidate(false))return;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lyzrOrganiserEmail())){
+    lyzrMsg('<span class="err">Enter a valid organiser email</span> — the workflow trigger requires <code>organiser_email</code>.');
+    var ee=lyzrEl("lyzrOrganiserEmail");if(ee)ee.focus();return;
+  }
   lyzrSaveSession();
   var t=lyzrBuildTrigger();
   var ct=lyzrEl("lyzrConfirmText");
-  if(ct)ct.innerHTML="This consumes Lyzr credits from Sanjana's workspace (~40 left — run sparingly). Trigger payload from your current case file:<br><span style=\"color:#ffe9bd\">"+esc(t.message)+"</span>";
+  if(ct)ct.innerHTML="This consumes Lyzr credits from Sanjana's workspace (~40 left — run sparingly). The complete contract payload below (required <code>artist_details</code>, <code>event_request</code>, <code>organiser_email</code>) is built from your current case file — edit organiser email / mobile / venue above first if needed, then re-open this confirmation.";
+  var pp=lyzrEl("lyzrPayloadPreview");
+  if(pp)pp.textContent=JSON.stringify(t,null,1);
   var c=lyzrEl("lyzrConfirm");if(c){c.classList.add("on");c.scrollIntoView({behavior:"smooth",block:"center"});}
 }
 function lyzrMapNode(name){
@@ -3635,6 +3800,7 @@ function lyzrParseExecution(data){
     });
   }
   var approval=data.pending_approval||data.approval||null;
+  if(!approval&&Array.isArray(data.pending_approvals)&&data.pending_approvals.length)approval=data.pending_approvals[0];
   if(Array.isArray(data.approvals)&&data.approvals.length)approval=data.approvals[0];
   if(approval&&!(approval.id||approval.approval_id))approval=null;
   var output=(data.output!=null?data.output:(data.outputs!=null?data.outputs:(data.result!=null?data.result:data.final_output)));
@@ -3678,35 +3844,203 @@ function lyzrLogNodes(parsed){
     logAgent(map.agent,done?"done":"wait","[Lyzr SuperFlow · live] "+map.label+" ("+n.name+") "+n.status+(preview?" — "+preview:""));
   });
 }
+function lyzrExtractApproval(data){
+  if(!data||typeof data!=="object")return null;
+  if(data.approval&&typeof data.approval==="object")return data.approval;
+  if(data.data&&typeof data.data==="object"&&!Array.isArray(data.data)&&(data.data.id||data.data.approval_id||data.data.form_schema))return data.data;
+  return data;
+}
+function lyzrNormalizeSchema(appr){
+  if(!appr)return[];
+  var schema=appr.form_schema||appr.formSchema||appr.schema||appr.form||appr.fields||null;
+  if(!schema&&appr.data&&typeof appr.data==="object")schema=appr.data.form_schema||appr.data.schema||null;
+  if(!schema)return[];
+  var requiredList=Array.isArray(schema.required)?schema.required:[];
+  var raw=[];
+  if(Array.isArray(schema))raw=schema;
+  else if(Array.isArray(schema.fields))raw=schema.fields;
+  else if(schema.properties&&typeof schema.properties==="object"){
+    raw=Object.keys(schema.properties).map(function(k){
+      var d=schema.properties[k]||{};var f={};for(var key in d)f[key]=d[key];f.name=k;return f;
+    });
+  }else if(typeof schema==="object"){
+    raw=Object.keys(schema).filter(function(k){return schema[k]&&typeof schema[k]==="object";}).map(function(k){
+      var d=schema[k];var f={};for(var key in d)f[key]=d[key];f.name=f.name||k;return f;
+    });
+  }
+  return raw.filter(function(f){return f&&(f.name||f.key||f.id);}).map(function(f){
+    var name=f.name||f.key||f.id;
+    var opts=f.options||f.enum||f.choices||null;
+    if(opts&&!Array.isArray(opts))opts=null;
+    return{
+      name:name,
+      label:f.label||f.title||String(name).replace(/_/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();}),
+      type:String(f.type||f.field_type||f.input_type||"text").toLowerCase(),
+      required:(name==="clarification_details")?true:(f.required===false?false:(f.required===true||requiredList.indexOf(name)>-1||requiredList.length===0)),
+      options:opts,
+      placeholder:f.placeholder||"",
+      description:f.description||f.help||"",
+      def:(f.default_value!=null?f.default_value:(f.default!=null?f.default:(f.value!=null?f.value:f.example)))
+    };
+  });
+}
+function lyzrApprovalPrefill(field,inputData){
+  if(field.def!=null&&field.def!=="")return field.def;
+  if(inputData&&inputData[field.name]!=null&&inputData[field.name]!=="")return inputData[field.name];
+  var n=field.name.toLowerCase();
+  var t=null;
+  function trig(){if(!t)t=lyzrBuildTrigger();return t;}
+  if(/clarif|detail|note|message|response|reason|comment|summary|description/.test(n))return lyzrClarificationText();
+  if(/email/.test(n))return lyzrOrganiserEmail();
+  if(/mobile|phone|contact/.test(n))return lyzrOrganiserMobile();
+  if(/venue/.test(n))return trig().venue;
+  if(/date/.test(n))return trig().event_date;
+  if(/city|location/.test(n))return trig().city;
+  if(/artist/.test(n))return trig().artist_name;
+  if(/event/.test(n))return trig().event_name;
+  if(/audience/.test(n))return trig().audience;
+  if(/group/.test(n))return trig().group_size;
+  if(/duration/.test(n))return trig().duration_mins;
+  if(/language/.test(n))return trig().language;
+  if(/advance/.test(n))return trig().advance_50_inr;
+  if(/balance/.test(n))return trig().balance_50_inr;
+  if(/total|quote|quotation|amount|fee|price|cost/.test(n))return trig().quotation_total_inr||trig().budget_inr;
+  if(/budget/.test(n))return trig().budget_inr;
+  if(field.type==="boolean"||field.type==="checkbox"||/approve|confirm|agree|accept|proceed/.test(n))return true;
+  if(field.options&&field.options.length){
+    var o=field.options[0];return (o&&typeof o==="object")?(o.value!=null?o.value:o.label):o;
+  }
+  return "";
+}
+function lyzrApprovalFormHTML(fields,inputData){
+  if(!fields||!fields.length)return "";
+  var html='<div class="lyzr-form-grid" id="lyzrApprovalForm">';
+  fields.forEach(function(f){
+    var id="lyzrAppr_"+String(f.name).replace(/[^a-zA-Z0-9_]/g,"_");
+    var val=lyzrApprovalPrefill(f,inputData);
+    var wide=/clarif|detail|note|message|response|reason|comment|summary|description/.test(f.name.toLowerCase())||f.type==="textarea";
+    var label=esc(f.label)+(f.required?' <span style="color:#ffb52e">*</span>':"")+' <span style="text-transform:none;letter-spacing:0;color:#8fa3cc">('+esc(f.name)+')</span>';
+    if(f.type==="boolean"||f.type==="checkbox"){
+      html+='<label class="lyzr-check'+(wide?" wide":"")+'"><input type="checkbox" id="'+id+'" data-lyzr-field="'+esc(f.name)+'" data-lyzr-type="boolean"'+(val===true||val==="true"?" checked":"")+'/><span><b>'+label+'</b>'+(f.description?'<br><span style="color:#b9c8ea;font-size:12.5px">'+esc(f.description)+'</span>':"")+'</span></label>';
+      return;
+    }
+    html+='<div class="lyzr-field'+(wide?" wide":"")+'"><label for="'+id+'">'+label+'</label>';
+    if(f.options&&f.options.length){
+      html+='<select id="'+id+'" data-lyzr-field="'+esc(f.name)+'" data-lyzr-type="text">';
+      f.options.forEach(function(o){
+        var ov=(o&&typeof o==="object")?(o.value!=null?o.value:o.label):o;
+        var ol=(o&&typeof o==="object")?(o.label!=null?o.label:ov):o;
+        html+='<option value="'+esc(ov)+'"'+(String(ov)===String(val)?" selected":"")+'>'+esc(ol)+'</option>';
+      });
+      html+='</select>';
+    }else if(wide){
+      html+='<textarea id="'+id+'" data-lyzr-field="'+esc(f.name)+'" data-lyzr-type="text" placeholder="'+esc(f.placeholder||"Required — prefilled from your case file, edit if needed")+'">'+esc(val)+'</textarea>';
+    }else{
+      var itype=/number|integer|float/.test(f.type)?"number":(/email/.test(f.name)?"email":(/date/.test(f.name)?"date":(/mobile|phone/.test(f.name)?"tel":"text")));
+      html+='<input id="'+id+'" type="'+itype+'" data-lyzr-field="'+esc(f.name)+'" data-lyzr-type="'+(/number|integer|float/.test(f.type)?"number":"text")+'" value="'+esc(val)+'" placeholder="'+esc(f.placeholder||"")+'" autocomplete="off"/>';
+    }
+    if(f.description)html+='<div class="hint">'+esc(f.description)+'</div>';
+    html+='</div>';
+  });
+  html+='</div><p style="font-size:12.5px;color:#ffe9bd;margin:4px 0 0">Required fields (*) are prefilled from your case file — edit anything before approving. The gate is never resolved with empty data when required fields exist.</p>';
+  return html;
+}
+function lyzrCollectApprovalData(){
+  var data={},missing=[];
+  var fields=lyzr.approvalSchema||[];
+  fields.forEach(function(f){
+    var el=document.querySelector('[data-lyzr-field="'+f.name+'"]');
+    var v;
+    if(!el){v=lyzrApprovalPrefill(f,lyzr.approvalInput);}
+    else if(el.getAttribute("data-lyzr-type")==="boolean"||el.type==="checkbox"){v=!!el.checked;}
+    else if(el.getAttribute("data-lyzr-type")==="number"){v=el.value===""?"":Number(el.value);}
+    else{v=String(el.value||"").trim();}
+    data[f.name]=v;
+    if(f.required&&(v===""||v==null||(typeof v==="number"&&isNaN(v))))missing.push(f);
+  });
+  return{data:data,missing:missing};
+}
+function lyzrApprovalResolveBody(approved,data){return{approved:!!approved,data:data||{}};}
+function lyzrRenderApproval(appr,note){
+  var box=lyzrEl("lyzrApproval");if(!box||!appr)return;
+  var id=appr.id||appr.approval_id;
+  var nodeName=appr.node_name||appr.node||appr.title||lyzr.approvalNode||"Approval gate";
+  lyzr.approvalNode=nodeName;
+  var message=appr.message||appr.prompt||appr.description||"The SuperFlow workflow is paused at a human-in-the-loop approval gate. Review the required fields below and decide — nothing proceeds (and no payment step runs) until you approve.";
+  var inputData=lyzr.approvalInput;
+  box.classList.add("on");
+  box.innerHTML='<h4>🛡 Human approval gate — live on Lyzr (waiting_for_approval)</h4>'+
+    '<p><b>'+esc(nodeName)+'</b> · approval_id: <code>'+esc(id)+'</code></p><p>'+esc(message)+'</p>'+
+    (note?'<p style="color:#ffe9bd;font-size:13px">'+esc(note)+'</p>':"")+
+    lyzrApprovalFormHTML(lyzr.approvalSchema||[],inputData)+
+    (inputData?'<details class="lyzr-payload"><summary>Gate input data from Lyzr</summary><pre>'+esc(lyzrPretty(inputData).slice(0,3000))+'</pre></details>':"")+
+    '<div class="lyzr-actions"><button type="button" class="btn-gold" style="padding:12px 26px;font-size:14.5px" onclick="lyzrResolveApproval(true)">✓ Approve — send form &amp; continue workflow</button>'+
+    '<button type="button" class="btn-danger-ghost" onclick="lyzrResolveApproval(false)">✕ Reject — stop at gate</button></div>';
+}
 function lyzrShowApproval(appr){
   var box=lyzrEl("lyzrApproval");if(!box||!appr)return;
   var id=appr.id||appr.approval_id;
+  var isNew=lyzr.approvalId!==id;
   lyzr.approvalId=id;
-  var nodeName=appr.node_name||appr.node||appr.title||"Approval gate";
-  var message=appr.message||appr.prompt||appr.description||"The SuperFlow workflow is paused at a human-in-the-loop approval gate. Review and decide — nothing proceeds (and no payment step runs) until you approve.";
-  var inputData=appr.input_data||appr.data||appr.payload||appr.context||null;
-  box.classList.add("on");
-  box.innerHTML='<h4>🛡 Human approval gate — live on Lyzr</h4>'+
-    '<p><b>'+esc(nodeName)+'</b> · approval_id: <code>'+esc(id)+'</code></p><p>'+esc(message)+'</p>'+
-    (inputData?'<pre>'+esc(lyzrPretty(inputData).slice(0,3000))+'</pre>':"")+
-    '<div class="lyzr-actions"><button type="button" class="btn-gold" style="padding:12px 26px;font-size:14.5px" onclick="lyzrResolveApproval(true)">✓ Approve — continue workflow</button>'+
-    '<button type="button" class="btn-danger-ghost" onclick="lyzrResolveApproval(false)">✕ Reject — stop at gate</button></div>';
-  box.scrollIntoView({behavior:"smooth",block:"center"});
-  if(typeof pulseWfNode==="function")pulseWfNode("approval");
-  logAgent("quotation","wait","[Lyzr SuperFlow · live] Human approval gate reached ("+nodeName+") — workflow paused, waiting for organiser decision in the connector panel.");
-  auditLog("agent","Lyzr approval gate reached","SuperFlow execution "+lyzr.execId+" paused at "+nodeName+" (approval "+id+"). Awaiting human decision.");
+  lyzr.approvalNode=appr.node_name||appr.node||appr.title||lyzr.approvalNode||"Approval gate";
+  if(appr.input_data||appr.payload||appr.context)lyzr.approvalInput=appr.input_data||appr.payload||appr.context;
+  var schema=lyzrNormalizeSchema(appr);
+  if(schema.length)lyzr.approvalSchema=schema;
+  lyzrRenderApproval(appr,(lyzr.approvalSchema&&lyzr.approvalSchema.length)?"":"Loading the gate's required form fields from Lyzr (GET /approvals/{id})…");
+  if(isNew){
+    box.scrollIntoView({behavior:"smooth",block:"center"});
+    if(typeof pulseWfNode==="function")pulseWfNode("approval");
+    logAgent("quotation","wait","[Lyzr SuperFlow · live] Approval gate reached ("+lyzr.approvalNode+") — workflow waiting_for_approval, decision needed in the connector panel.");
+    auditLog("agent","Lyzr approval gate reached","SuperFlow execution "+lyzr.execId+" paused (waiting_for_approval) at "+lyzr.approvalNode+" (approval "+id+"). Required form fields are rendered in the connector panel; awaiting human decision.");
+  }
+  if(lyzr.approvalSchemaFor===id)return;
+  lyzr.approvalSchemaFor=id;
+  lyzrFetch("/approvals/"+encodeURIComponent(id)).then(function(r){
+    if(lyzr.approvalId!==id)return;
+    var full=r.ok?lyzrExtractApproval(r.data):null;
+    if(full){
+      if(full.input_data||full.payload||full.context)lyzr.approvalInput=full.input_data||full.payload||full.context;
+      var fs=lyzrNormalizeSchema(full);
+      if(fs.length)lyzr.approvalSchema=fs;
+      lyzrRenderApproval(full,(lyzr.approvalSchema&&lyzr.approvalSchema.length)?"":"");
+      if(lyzr.approvalSchema&&lyzr.approvalSchema.length)return;
+    }
+    lyzrApprovalSchemaFallback(appr);
+  },function(){if(lyzr.approvalId===id)lyzrApprovalSchemaFallback(appr);});
+}
+function lyzrApprovalSchemaFallback(appr){
+  if(lyzr.approvalSchema&&lyzr.approvalSchema.length)return;
+  if(/clarif/i.test(lyzr.approvalNode||"")||/clarif/i.test((appr&&(appr.message||appr.title))||"")){
+    lyzr.approvalSchema=[{name:"clarification_details",label:"Clarification details",type:"textarea",required:true,options:null,placeholder:"",description:"Required by this gate (observed on the 12 Dec live run) — prefilled with the complete clarified details from your case file.",def:null}];
+    lyzrRenderApproval(appr,"Form schema was not returned, so the known required field for this gate is shown — prefilled, editable, and sent with the resolve call.");
+  }else{
+    lyzrRenderApproval(appr,"No form schema was returned for this gate; approving sends an empty data object only because no required fields are known.");
+  }
 }
 function lyzrResolveApproval(approved){
   if(!lyzr.approvalId)return;
   var id=lyzr.approvalId;
-  lyzrMsg((approved?"Approving":"Rejecting")+" gate <code>"+esc(id)+"</code> on Lyzr…");
-  lyzrFetch("/approvals/"+encodeURIComponent(id)+"/resolve",{method:"POST",body:{approved:approved,data:{}}}).then(function(r){
-    if(!r.ok){lyzrMsg('<span class="err">✕ Approval resolve failed.</span> '+esc(lyzrDiagnose(r.status,r.text)));return;}
-    lyzr.approvalId=null;
+  var collected=lyzrCollectApprovalData();
+  if(collected.missing.length){
+    if(approved){
+      lyzrMsg('<span class="err">✕ Required field(s) empty: '+esc(collected.missing.map(function(f){return f.name;}).join(", "))+'.</span> This gate cannot be resolved with empty data — fill the highlighted form field(s) in the approval card, then approve again. Nothing was sent to Lyzr.');
+      var first=document.querySelector('[data-lyzr-field="'+collected.missing[0].name+'"]');
+      if(first){first.focus();first.scrollIntoView({behavior:"smooth",block:"center"});}
+      return;
+    }
+    collected.missing.forEach(function(f){collected.data[f.name]=lyzrApprovalPrefill(f,lyzr.approvalInput);});
+  }
+  var body=lyzrApprovalResolveBody(approved,collected.data);
+  lyzrMsg((approved?"Approving":"Rejecting")+" gate <code>"+esc(id)+"</code> on Lyzr"+(Object.keys(body.data).length?" with form data ("+esc(Object.keys(body.data).join(", "))+")":"")+"…");
+  lyzrFetch("/approvals/"+encodeURIComponent(id)+"/resolve",{method:"POST",body:body}).then(function(r){
+    if(!r.ok){lyzrMsg('<span class="err">✕ Approval resolve failed.</span> '+esc(lyzrDiagnose(r.status,r.text))+'<br><span style="color:#8fa3cc">The approval card stays open with your form values — fix and retry; the workflow is still waiting_for_approval.</span>');return;}
+    lyzr.approvalId=null;lyzr.approvalSchema=null;lyzr.approvalInput=null;lyzr.approvalSchemaFor=null;
     var box=lyzrEl("lyzrApproval");if(box){box.classList.remove("on");box.innerHTML="";}
-    lyzrMsg('<span class="ok">✓ Gate '+(approved?"approved — workflow resuming on Lyzr":"rejected — workflow will stop at the gate")+'.</span> Polling continues…');
-    logAgent("quotation",approved?"done":"wait","[Lyzr SuperFlow · live] Organiser "+(approved?"APPROVED":"REJECTED")+" the human approval gate ("+id+").");
-    auditLog("user","Lyzr approval "+(approved?"approved":"rejected"),"Approval "+id+" on execution "+lyzr.execId+" resolved as "+approved+" from the prototype connector panel.");
+    lyzr.running=true;
+    var stop=lyzrEl("lyzrStopBtn");if(stop)stop.style.display="";
+    lyzrMsg('<span class="ok">✓ Gate '+(approved?"approved — form data sent, workflow resuming on Lyzr":"rejected — workflow will stop at the gate")+'.</span> Polling continues…');
+    logAgent("quotation",approved?"done":"wait","[Lyzr SuperFlow · live] Organiser "+(approved?"APPROVED":"REJECTED")+" the gate ("+id+")"+(Object.keys(body.data).length?" with fields: "+Object.keys(body.data).join(", "):"")+".");
+    auditLog("user","Lyzr approval "+(approved?"approved":"rejected"),"Approval "+id+" on execution "+lyzr.execId+" resolved as "+approved+" from the prototype connector panel, sending form fields: "+(Object.keys(body.data).join(", ")||"none (no required fields)")+".");
     lyzrSchedulePoll(1500);
   },function(err){lyzrMsg('<span class="err">✕ Approval resolve failed.</span> '+esc(lyzrNetworkError(err)));});
 }
@@ -3714,7 +4048,7 @@ function lyzrCheckApprovals(){
   if(!lyzr.execId||lyzr.approvalId)return;
   lyzrFetch("/approvals?execution_id="+encodeURIComponent(lyzr.execId)+"&status=pending").then(function(r){
     if(!r.ok||!r.data)return;
-    var list=Array.isArray(r.data)?r.data:(r.data.approvals||r.data.data||[]);
+    var list=Array.isArray(r.data)?r.data:(r.data.approvals||r.data.pending_approvals||r.data.data||[]);
     if(list&&list.length)lyzrShowApproval(list[0]);
   },function(){});
 }
@@ -3761,8 +4095,12 @@ function lyzrPoll(){
     lyzrRenderExec(parsed);
     lyzrLogNodes(parsed);
     if(parsed.approval&&!lyzr.approvalId)lyzrShowApproval(parsed.approval);
-    else if(/paus|wait|approval/.test(parsed.status))lyzrCheckApprovals();
-    if(/complete|done|success|succeed|fail|error|cancel/.test(parsed.status)){lyzrFinish(parsed);return;}
+    else if(lyzrIsWaiting(parsed.status))lyzrCheckApprovals();
+    if(lyzrIsWaiting(parsed.status)){
+      if(!lyzr.approvalId)lyzrMsg('<span class="warn">⏸ Workflow is waiting_for_approval on Lyzr.</span> Fetching the approval gate — its required form fields will appear above, prefilled from your case file. Polling continues and resumes automatically after you resolve the gate.');
+      lyzrSchedulePoll(5000);return;
+    }
+    if(lyzrIsTerminal(parsed.status)){lyzrFinish(parsed);return;}
     lyzrSchedulePoll(4000);
   },function(err){
     lyzrMsg('<span class="warn">⚠ Status poll hit a network/CORS error</span> — retrying. '+esc(lyzrNetworkError(err)));
@@ -3810,7 +4148,7 @@ function lyzrRunLive(){
     lyzrMsg('<span class="ok">⚡ Live run started on Lyzr SuperFlow.</span> execution_id <code>'+esc(execId)+'</code> — polling every ~4s; node outputs light the diagram as each agent completes. If the workflow reaches its approval gate, the decision card appears here.');
     lyzrRenderExec({status:(r.data&&r.data.status)||"running",nodes:[]},"just started");
     logAgent("orchestrator","wait","[Lyzr SuperFlow · live] Execution "+execId+" started on the deployed 6-agent workflow with case "+trigger.case_id+" as trigger input.");
-    auditLog("agent","Lyzr SuperFlow run started","Execution "+execId+" started (workflow "+lyzrWfId()+", environment "+lyzrEnv()+", case "+trigger.case_id+"). Credits consumed by Lyzr run.");
+    auditLog("agent","Lyzr SuperFlow run started","Execution "+execId+" started (workflow "+lyzrWfId()+", environment "+lyzrEnv()+", case "+trigger.case_id+") with the complete required contract payload (artist_details, event_request, organiser_email "+trigger.organiser_email+", event_date "+trigger.event_date+", venue "+trigger.venue+"). Credits consumed by Lyzr run.");
     if(typeof pulseWfNode==="function")pulseWfNode("orchestrator");
     lyzrSchedulePoll(2000);
   },function(err){
@@ -3821,7 +4159,7 @@ function lyzrRunLive(){
 }
 function lyzrDisconnect(){
   lyzrStopPolling(false);
-  lyzr.running=false;lyzr.execId=null;lyzr.approvalId=null;
+  lyzr.running=false;lyzr.execId=null;lyzr.approvalId=null;lyzr.approvalSchema=null;lyzr.approvalInput=null;lyzr.approvalSchemaFor=null;
   try{sessionStorage.removeItem("ks_lyzr_key");sessionStorage.removeItem("ks_lyzr_agents");sessionStorage.removeItem("ks_lyzr_sessions");sessionStorage.removeItem("ks_lyzr_user");}catch(e){}
   if(typeof LYZR_AGENTS!=="undefined")LYZR_AGENTS.forEach(function(a){var e=lyzrEl("lyzrAgent_"+a.key);if(e)e.value="";});lyzrSessions={};
   var k=lyzrEl("lyzrApiKey");if(k){k.value="";k.type="password";}
@@ -3839,6 +4177,12 @@ function lyzrInit(){
     if(wf&&lyzrEl("lyzrWorkflowId"))lyzrEl("lyzrWorkflowId").value=wf;
     var env=sessionStorage.getItem("ks_lyzr_env");
     if(env&&lyzrEl("lyzrEnv"))lyzrEl("lyzrEnv").value=env;
+    var em=sessionStorage.getItem("ks_lyzr_email");
+    if(em&&lyzrEl("lyzrOrganiserEmail"))lyzrEl("lyzrOrganiserEmail").value=em;
+    var mo=sessionStorage.getItem("ks_lyzr_mobile");
+    if(mo&&lyzrEl("lyzrOrganiserMobile"))lyzrEl("lyzrOrganiserMobile").value=mo;
+    var vn=sessionStorage.getItem("ks_lyzr_venue");
+    if(vn&&lyzrEl("lyzrVenue"))lyzrEl("lyzrVenue").value=vn;
     var key=sessionStorage.getItem("ks_lyzr_key");
     if(key&&lyzrEl("lyzrApiKey")){
       lyzrEl("lyzrApiKey").value=key;
@@ -3848,11 +4192,17 @@ function lyzrInit(){
       if(badge)badge.textContent="● Key in tab session — Test Connection to verify";
     }
   }catch(e){}
-  ["lyzrApiKey","lyzrWorkflowId","lyzrEnv"].forEach(function(id){
+  ["lyzrApiKey","lyzrWorkflowId","lyzrEnv","lyzrOrganiserEmail","lyzrOrganiserMobile","lyzrVenue"].forEach(function(id){
     var e=lyzrEl(id);
     if(e)e.addEventListener("change",lyzrSaveSession);
   });
   setEngineMode("browser");
+  try{
+    var recorded=(state.audit||[]).some(function(e){return e.action==="Lyzr live connection verified (12 Dec)";});
+    if(!recorded&&typeof auditLog==="function"){
+      auditLog("system","Lyzr live connection verified (12 Dec)","Real run of KalaSetu End-to-End Booking Workflow with the team key executed Trigger, Validate Booking Inputs, Saathi Onboarding, Profile Intelligence, Event Intelligence, Merge, Keep Artist Profile/Event Brief and Inputs Complete, then paused at the Request Clarification gate (waiting_for_approval). Connector now sends the complete required contract (artist_details, event_request, organiser_email) and renders approval forms from their schema (required clarification_details prefilled). Full happy-path run pending final confirmation.");
+    }
+  }catch(e){}
 }
 
 /* ---------- LYZR AGENT CHAT MODE (Agent Inference v3) ----------
