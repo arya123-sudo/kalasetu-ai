@@ -533,6 +533,75 @@ table.wf-table td b{color:#fff}
  .wf-node b{font-size:13px}
  .wf-toolbar .wf-live{margin-left:0;text-align:left;width:100%}
 }
+
+/* ---------- OPERATIONS: lifecycle / admin / audit / privacy / tests ---------- */
+.ops-sec{background:linear-gradient(180deg,#fff3da,var(--cream))}
+.ops-shell{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.ops-card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:26px}
+.ops-card h3{color:var(--navy2);font-size:21px;font-family:"Playfair Display",serif}
+.ops-card .sub{color:var(--mut);font-size:13.5px;line-height:1.65;margin:8px 0 16px}
+.ops-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.life-chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 12px;vertical-align:2px}
+.life-pending{background:#fff3da;color:#96650a;border:1px solid #e8c87a}
+.life-approved{background:#e2f6e8;color:#12703c;border:1px solid #9fd8b4}
+.life-rejected{background:#fde8e5;color:#b42318;border:1px solid #f3b8b1}
+.life-cancelled{background:#eceff5;color:#43506b;border:1px solid #c3cbdb}
+.life-completed{background:var(--navy2);color:var(--gold2);border:1px solid var(--navy2)}
+.life-flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.life-flow .arr{color:#b9a25e;font-weight:800}
+.life-step{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:700;color:#8a93a8}
+.life-step.on{border-color:var(--gold);background:#fff8ea;color:var(--navy2);box-shadow:0 4px 14px rgba(245,166,35,.25)}
+.life-step.bad{border-color:#f3b8b1;background:#fde8e5;color:#b42318}
+.bid{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--navy2);background:#f1e9d8;border-radius:8px;padding:2px 8px;font-size:12.5px;white-space:nowrap}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cal-dow{font-size:10.5px;font-weight:700;color:var(--mut);text-align:center;text-transform:uppercase}
+.cal-day{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 2px;font-size:12.5px;font-weight:600;color:var(--navy2);min-height:44px;line-height:1.3}
+.cal-day small{display:block;font-size:9.5px;font-weight:700}
+.cal-day.avail{border-color:#9fd8b4;background:#f2fbf4}
+.cal-day.unavail{background:#f4f1e9;color:#a8a29e;text-decoration:line-through}
+.cal-day.booked{background:#fde8e5;border-color:#f3b8b1;color:#b42318;text-decoration:none}
+.cal-day.sel{border-color:var(--gold);background:#fff3da;box-shadow:0 0 0 2px rgba(245,166,35,.35)}
+.cal-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:10px}
+table.ops-table{width:100%;border-collapse:collapse;font-size:13px}
+table.ops-table th{text-align:left;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:8px 8px;border-bottom:1.5px solid var(--line)}
+table.ops-table td{padding:10px 8px;border-bottom:1px solid #f5eedd;vertical-align:top;line-height:1.55}
+.mini-btn{border:1.5px solid var(--navy2);background:#fff;color:var(--navy2);border-radius:999px;padding:7px 14px;font-weight:700;font-size:12px;margin:2px 4px 2px 0}
+.mini-btn:hover{background:#fff3da}
+.mini-btn.danger{border-color:#b42318;color:#b42318}
+.mini-btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent;color:#231400}
+.audit-log{max-height:340px;overflow-y:auto;background:#0d2450;border-radius:16px;padding:16px 18px;font-size:12.5px;line-height:1.7;color:#dbe5fb}
+.audit-log .at{color:#8fa3cc;font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+.audit-log .actor{color:var(--gold2);font-weight:700}
+.audit-log .empty-a{color:#8fa3cc}
+.consent-row{display:flex;gap:11px;align-items:flex-start;background:#f7f3ea;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:14px;font-size:13px;line-height:1.6;color:var(--ink);text-align:left}
+.consent-row input{width:20px;height:20px;flex:0 0 20px;margin-top:2px;accent-color:var(--navy2)}
+.test-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f5eedd;font-size:13.5px;line-height:1.6}
+.test-row:last-child{border-bottom:0}
+.test-badge{flex:0 0 auto;font-weight:800;font-size:11.5px;border-radius:999px;padding:4px 12px;margin-top:2px}
+.test-pass{background:var(--greenbg);color:#12703c}
+.test-fail{background:#fde8e5;color:#b42318}
+.test-idle{background:#eceff5;color:#43506b}
+.ops-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ops-form .full{grid-column:1/-1}
+.ops-form label{font-size:13px;font-weight:600;color:var(--navy2);display:block;margin-bottom:6px}
+.ops-form input,.ops-form select,.ops-form textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.dup-notice{background:#fde8e5;border:1.5px solid #f3b8b1;border-radius:16px;padding:15px 17px;font-size:13px;line-height:1.65;color:#7a271a;margin:14px 0}
+.dup-notice b{color:#b42318}
+.recon-ok{color:#12703c;font-weight:800}.recon-bad{color:#b42318;font-weight:800}
+.masked{font-family:ui-monospace,Menlo,monospace;background:#f1e9d8;border-radius:8px;padding:2px 8px;font-size:12.5px}
+@media(max-width:980px){.ops-grid{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .ops-card{padding:20px 16px;border-radius:20px}
+ .ops-form{grid-template-columns:1fr}
+ table.ops-table,table.ops-table tbody,table.ops-table tr,table.ops-table td{display:block;width:100%}
+ table.ops-table thead{display:none}
+ table.ops-table tr{border:1px solid var(--line);border-radius:16px;padding:8px 6px;margin-bottom:12px;background:#fff}
+ table.ops-table td{border-bottom:1px solid #f5eedd;padding:8px 10px}
+ table.ops-table td:last-child{border-bottom:0}
+ table.ops-table td:before{content:attr(data-label);display:block;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+ .cal-day{font-size:11.5px;padding:7px 1px}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -561,7 +630,7 @@ table.wf-table td b{color:#fff}
     </div>
     <p class="lang-note">◎ Voice-first in <b>ಕನ್ನಡ</b> &nbsp;|&nbsp; <b>English</b> &nbsp;|&nbsp; <b>తెలుగు</b> &nbsp;|&nbsp; <b>हिन्दी</b><br><span style="font-size:12px;color:#a9bde6">Demo phrases in this prototype · full localisation on the roadmap</span></p>
     <nav class="hero-nav">
-      <a href="#app">Try the App</a><a href="#integration">Workflow Integration</a><a href="#workflow">Live Execution</a><a href="#dashboard">Organiser Dashboard</a><a href="#agents">6 AI Agents</a><a href="#trust">Trust</a><a href="#impact">Impact</a>
+      <a href="#app">Try the App</a><a href="#integration">Workflow Integration</a><a href="#workflow">Live Execution</a><a href="#dashboard">Organiser Dashboard</a><a href="#agents">6 AI Agents</a><a href="#trust">Trust</a><a href="#operations">Admin · Audit · Tests</a><a href="#impact">Impact</a>
     </nav>
   </div>
   <svg class="skyline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
@@ -728,6 +797,8 @@ table.wf-table td b{color:#fff}
               <button class="lang-pill" style="color:var(--navy2);border-color:var(--line)" onclick="obSetLang('en',this)">English</button>
               <button class="lang-pill" style="color:var(--navy2);border-color:var(--line)" onclick="obSetLang('te',this)">తెలుగు</button>
             </div>
+            <label class="consent-row" style="margin:0 0 14px"><input type="checkbox" id="obConsent" onchange="state.consent.onboard=this.checked;auditLog('user',this.checked?'Consent given (artist onboarding)':'Consent withdrawn (artist onboarding)','Artist '+(this.checked?'consented to':'withdrew consent for')+' profile creation + contact sharing only after an approved booking.');saveDemo()"/><span><b>Consent (required):</b> I agree KalaSetu may create my artist profile from my answers and share my contact with an organiser <b>only after an approved booking</b>. Demo data stays in this browser.</span></label>
+            <div id="obConsentMsg"></div>
             <div id="obFlow"></div>
             <p style="font-size:12px;color:var(--mut);margin:18px 0 10px"><b>Or one-tap demo phrases</b> (fills the same extraction):</p>
             <button class="demo-phrase" onclick="onboardArtist(0)"><b>ಕನ್ನಡ ·</b> “ನಾನು ಮೈಸೂರಿನ ಡೊಳ್ಳು ಕುಣಿತ ಕಲಾವಿದೆ, ನಮ್ಮ ತಂಡದಲ್ಲಿ 8 ಜನ ಇದ್ದೇವೆ…”<br><span style="color:var(--mut)">I am a Dollu Kunitha artist from Mysuru, we are a troupe of 8…</span></button>
@@ -1024,6 +1095,57 @@ table.wf-table td b{color:#fff}
   </div>
 </div></section>
 
+
+<!-- OPERATIONS: ADMIN / AUDIT / PRIVACY / TESTS / FIELD VALIDATION -->
+<section class="ops-sec" id="operations"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker">Operations layer · reviewer checklist, implemented</div>
+    <h2>Lifecycle, admin, audit — <span class="ai">and proof it works</span></h2>
+    <p>Booking lifecycle with guarded transitions, duplicate protection with unique booking IDs, an availability calendar, payment reconciliation, a Saathi/admin console, a full audit trail, privacy controls, runnable end-to-end tests and an honest field-validation status. Everything below reads and writes the <b>same session state</b> as the phone, workflow diagram and dashboard.</p>
+  </div>
+  <div class="ops-shell">
+    <div class="ops-card" id="adminCard">
+      <h3>🛠 Admin / Saathi console <span class="life-chip life-pending">Demo admin</span></h3>
+      <p class="sub">Verification queue actions, dispute handling and booking monitoring — live on your session data. <b>Honest label:</b> this is a demo admin view with no login; production puts these controls behind role-based auth (artist / organiser / Saathi / admin), which is roadmap, not faked here.</p>
+      <div id="adminBody"></div>
+    </div>
+    <div class="ops-grid">
+      <div class="ops-card" id="reconCard">
+        <h3>💳 Payment reconciliation</h3>
+        <p class="sub">Every simulated transaction — advance, balance, partial, refund — with reference, status and timestamp. Totals must reconcile: quoted = advance + balance, and paid + outstanding = quoted (or net ₹0 after a cancellation refund).</p>
+        <div id="reconBody"></div>
+      </div>
+      <div class="ops-card" id="privacyCard">
+        <h3>🔒 Privacy &amp; consent</h3>
+        <p class="sub">What this demo stores, who can see documents, and how to erase everything — enforced in the page, not just described.</p>
+        <div id="privacyBody"></div>
+      </div>
+    </div>
+    <div class="ops-card" id="auditCard">
+      <h3>🧾 Audit trail</h3>
+      <p class="sub">Every important user, agent and admin action in this session — brief, matching, quote, approval, payments, lifecycle transitions, verification, disputes, cancellations, refunds, consent and data deletion — with timestamp, actor and booking ID.</p>
+      <div class="ops-form" style="margin-bottom:14px">
+        <div><label for="auditFilter">Filter audit trail</label><select id="auditFilter" onchange="renderAudit()"><option value="all">All actions</option><option value="case">Current booking only</option><option value="user">Organiser / user</option><option value="agent">Agents</option><option value="admin">Admin / Saathi</option><option value="system">System / tests</option></select></div>
+        <div><label>Entries this session</label><div id="auditCount" style="padding:12px 0;font-weight:700;color:var(--navy2)">0</div></div>
+      </div>
+      <div class="audit-log" id="auditLog" aria-live="polite"></div>
+    </div>
+    <div class="ops-grid">
+      <div class="ops-card" id="testsCard">
+        <h3>🧪 End-to-end test scenarios</h3>
+        <p class="sub">Runnable checks that execute against the <b>same in-browser engine</b> (quote maths, weighted matching, duplicate + calendar guards, payment state machine, reconciliation, lifecycle guard) on sandboxed fixtures — your demo booking is not touched. Results are computed live; nothing is pre-marked pass.</p>
+        <button class="btn-gold" style="padding:13px 26px;font-size:15px" onclick="runTests()">▶ Run all test scenarios</button>
+        <div id="testResults" style="margin-top:14px"></div>
+      </div>
+      <div class="ops-card" id="fieldCard">
+        <h3>🌾 Field validation</h3>
+        <p class="sub"><span class="life-chip life-rejected">Not done yet</span> &nbsp;No folk artist or organiser has tested KalaSetu in the field so far — we will not invent testimonials. Here is the plan, and a feedback form ready for the pilot.</p>
+        <div id="fieldBody"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <!-- JOURNEY -->
 <section class="journey-sec" id="journey"><div class="wrap">
   <div class="sec-head" style="margin-bottom:26px">
@@ -1105,7 +1227,7 @@ table.wf-table td b{color:#fff}
   </div>
 </footer>
 <div class="tour-bar" id="tourBar" role="dialog" aria-label="Guided demo">
-  <div class="tstep" id="tourStep">Guided demo · Step 1 of 16</div>
+  <div class="tstep" id="tourStep">Guided demo · Step 1 of 18</div>
   <h3 id="tourTitle">Discover — voice-first, no middleman</h3>
   <p id="tourText">Sample folk artists across Karnataka, searchable by event, place or gold category. Every artist is labelled a sample; verification is self-declared in this prototype.</p>
   <div class="tour-prog"><i id="tourProg" style="width:9%"></i></div>
@@ -1135,25 +1257,140 @@ var CATS=[
  {name:"Heritage Guide",icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21h16M6 21v-8M10 21v-8M14 21v-8M18 21v-8M3 13l9-8 9 8z"/></svg>'}
 ];
 var STAGES=["Draft","Shortlisted","Quoted","Agreed","Advance Pending","Confirmed","Performed","Balance Due","Paid","Reviewed"];
-var state={selected:0,cat:null,dateOff:null,booking:null,payMode:"advance",payMethod:"UPI",lang:"kn",favs:{},rating:0,onboarded:[],brief:null,matches:[],caseFile:null,verifications:{},payments:[],bookedSlots:[],failNextPay:false,customArtists:[]};
+var state={selected:0,cat:null,dateOff:null,booking:null,bookings:[],audit:[],disputes:[],feedback:[],verifyMeta:{},consent:{booking:false,onboard:false},dupNotice:null,payMode:"advance",payMethod:"UPI",lang:"kn",favs:{},rating:0,onboarded:[],brief:null,matches:[],caseFile:null,verifications:{},payments:[],bookedSlots:[],failNextPay:false,customArtists:[]};
 function futureLabel(off){var d=new Date();d.setDate(d.getDate()+off);return d.toLocaleDateString("en-IN",{month:"short",day:"numeric"});}
 function availLabels(a){return a.availOff.map(futureLabel);}
 function ratingText(a){return a.rating?("★ "+a.rating+" ("+a.events+"+ events)"):"New artist · no ratings yet";}
-function saveDemo(){try{localStorage.setItem("kalasetu-demo",JSON.stringify({booking:state.booking,favs:state.favs,selected:state.selected,onboarded:state.onboarded,brief:state.brief,matches:state.matches,caseFile:state.caseFile,verifications:state.verifications,payments:state.payments,bookedSlots:state.bookedSlots,customArtists:state.customArtists}));}catch(e){}}
+function saveDemo(){try{localStorage.setItem("kalasetu-demo",JSON.stringify({booking:state.booking,bookings:state.bookings,audit:state.audit,disputes:state.disputes,feedback:state.feedback,verifyMeta:state.verifyMeta,consent:state.consent,favs:state.favs,selected:state.selected,onboarded:state.onboarded,brief:state.brief,matches:state.matches,caseFile:state.caseFile,verifications:state.verifications,payments:state.payments,bookedSlots:state.bookedSlots,customArtists:state.customArtists}));}catch(e){}}
 function loadDemo(){try{var d=JSON.parse(localStorage.getItem("kalasetu-demo")||"null");if(!d)return;
-  state.favs=d.favs||{};state.selected=d.selected||0;state.onboarded=d.onboarded||[];state.brief=d.brief||null;state.matches=d.matches||[];state.caseFile=d.caseFile||null;state.verifications=d.verifications||{};state.payments=d.payments||[];state.bookedSlots=d.bookedSlots||[];state.customArtists=d.customArtists||[];state.customArtists.forEach(function(ca){if(!ARTISTS.find(function(x){return x.name===ca.name;}))ARTISTS.push(ca);});
+  state.favs=d.favs||{};state.selected=d.selected||0;state.onboarded=d.onboarded||[];state.brief=d.brief||null;state.matches=d.matches||[];state.caseFile=d.caseFile||null;state.verifications=d.verifications||{};state.payments=d.payments||[];state.bookedSlots=d.bookedSlots||[];state.customArtists=d.customArtists||[];state.bookings=d.bookings||[];state.audit=d.audit||[];state.disputes=d.disputes||[];state.feedback=d.feedback||[];state.verifyMeta=d.verifyMeta||{};state.consent=d.consent||{booking:false,onboard:false};state.customArtists.forEach(function(ca){if(!ARTISTS.find(function(x){return x.name===ca.name;}))ARTISTS.push(ca);});
   state.onboarded.forEach(function(i){addOnboarded(i,true);});
   if(d.booking&&ARTISTS[d.booking.artistId]){state.booking=d.booking;state.selected=d.booking.artistId;}
+  state.bookings.forEach(function(b){if(!b.lifecycle)b.lifecycle=deriveLifecycle(b);});
+  if(state.booking){if(!state.booking.lifecycle)state.booking.lifecycle=deriveLifecycle(state.booking);
+    var cur=state.bookings.filter(function(b){return b.id===state.booking.id;})[0];
+    if(cur)state.booking=cur;else state.bookings.push(state.booking);}
  }catch(e){}}
-function resetDemo(){try{localStorage.removeItem("kalasetu-demo");}catch(e){}
+function resetDemo(keepAuditNote){
+  try{localStorage.removeItem("kalasetu-demo");}catch(e){}
   for(var i=ARTISTS.length-1;i>=8;i--)ARTISTS.splice(i,1);
-  state.booking=null;state.favs={};state.onboarded=[];state.selected=0;state.cat=null;state.payMode="advance";state.brief=null;state.matches=[];state.caseFile=null;state.verifications={};state.payments=[];state.bookedSlots=[];state.failNextPay=false;state.customArtists=[];wfCancelDraft="";wfSelected="matching";if(typeof obReset==="function")obReset();if(typeof renderVerify==="function")renderVerify();
+  state.booking=null;state.bookings=[];state.audit=[];state.disputes=[];state.feedback=[];state.verifyMeta={};state.consent={booking:false,onboard:false};state.dupNotice=null;state.favs={};state.onboarded=[];state.selected=0;state.cat=null;state.payMode="advance";state.brief=null;state.matches=[];state.caseFile=null;state.verifications={};state.payments=[];state.bookedSlots=[];state.failNextPay=false;state.customArtists=[];wfCancelDraft="";wfSelected="matching";if(typeof obReset==="function")obReset();if(typeof renderVerify==="function")renderVerify();
   document.getElementById("searchInput").value="";document.getElementById("onboardResult").innerHTML="";
-  renderCats();renderArtists();renderDashArtists();if(typeof renderWorkflow==="function"){renderWorkflow();renderDashboardDynamic();}var bm=document.getElementById("briefMsg");if(bm)bm.innerHTML="";var bc=document.getElementById("briefCase");if(bc)bc.innerHTML="";goApp("home");toast("Demo reset — fresh start ↺");}
+  var tr=document.getElementById("testResults");if(tr)tr.innerHTML="";
+  renderCats();renderArtists();renderDashArtists();var obc=document.getElementById("obConsent");if(obc)obc.checked=!!state.consent.onboard;if(typeof renderWorkflow==="function"){renderWorkflow();renderDashboardDynamic();}
+  if(typeof renderOperations==="function")renderOperations();
+  var bm=document.getElementById("briefMsg");if(bm)bm.innerHTML="";var bc=document.getElementById("briefCase");if(bc)bc.innerHTML="";goApp("home");
+  auditLog("system","Demo reset","All session state cleared (bookings, lifecycle, payments, audit, disputes, feedback). This entry starts the fresh audit trail.",null,true);
+  toast("Demo reset — fresh start ↺");}
 function inr(n){return "₹"+Math.round(n).toString().replace(/\B(?=(\d{2})+(?!\d))/g,",").replace(/(\d)(?=(\d{2})+,)/,"$1,");}
 function fmtINR(n){var s=Math.round(n).toString();if(s.length<=3)return "₹"+s;var last=s.slice(-3),rest=s.slice(0,-3);rest=rest.replace(/\B(?=(\d{2})+(?!\d))/g,",");return "₹"+rest+","+last;}
 function artist(){return ARTISTS[state.selected];}
 function quote(a){var fee=(state.booking&&state.booking.artistId===a.id&&state.booking.revisedFee)?state.booking.revisedFee:a.fee,plat=Math.round(fee*0.05),total=fee+plat;return{fee:fee,plat:plat,total:total,half:total/2};}
+function quoteFor(fee){var plat=Math.round(fee*0.05),total=fee+plat;return{fee:fee,plat:plat,total:total,half:total/2};}
+/* ---------- booking IDs, lifecycle, audit, duplicates, availability ---------- */
+function newBookingId(){return "KS-"+new Date().getFullYear()+"-"+Math.floor(100000+Math.random()*900000);}
+var LIFECYCLE=["pending","approved","rejected","cancelled","completed"];
+var LIFE_LABEL={pending:"Pending",approved:"Approved",rejected:"Rejected",cancelled:"Cancelled",completed:"Completed"};
+var LIFE_TRANSITIONS={pending:["approved","rejected","cancelled"],approved:["cancelled","completed"],rejected:[],cancelled:[],completed:[]};
+function lifecycleCan(from,to){return (LIFE_TRANSITIONS[from]||[]).indexOf(to)>-1;}
+function deriveLifecycle(b){if(!b)return"pending";if(b.lifecycle)return b.lifecycle;if(b.stage>=8)return"completed";if(b.stage>=4)return"approved";return"pending";}
+function lifecycleOf(b){return b?deriveLifecycle(b):"pending";}
+function lifeChip(b){var l=lifecycleOf(b);return '<span class="life-chip life-'+l+'">'+LIFE_LABEL[l]+'</span>';}
+function auditLog(actor,action,details,bookingId,skipSave){
+  state.audit.push({ts:new Date().toISOString(),time:new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",second:"2-digit"}),actor:actor,action:action,details:details||"",bookingId:bookingId||(state.booking?state.booking.id:null)});
+  if(state.audit.length>300)state.audit=state.audit.slice(-300);
+  if(typeof renderAudit==="function")renderAudit();
+  if(!skipSave)saveDemo();
+}
+function syncBooking(b){
+  if(!b)return;
+  var i=state.bookings.findIndex(function(x){return x.id===b.id;});
+  if(i<0)state.bookings.push(b);else state.bookings[i]=b;
+  if(state.booking&&state.booking.id===b.id)state.booking=b;
+}
+function createBooking(artistId,dateOff,extra){
+  var b={artistId:artistId,dateOff:dateOff,stage:2,created:Date.now(),rating:0,id:newBookingId(),lifecycle:"pending",organiser:"demo-organiser",payRefs:{},consent:false};
+  if(extra)for(var k in extra)b[k]=extra[k];
+  syncBooking(b);state.booking=b;
+  auditLog("user","Booking created (Pending)","Unique booking ID "+b.id+" issued for "+ARTISTS[artistId].name+" on "+futureLabel(dateOff)+". Lifecycle: Pending — awaiting organiser approval of the quote.",b.id);
+  return b;
+}
+function findDuplicateIn(list,artistId,dateOff,organiser,excludeId){
+  return (list||[]).filter(function(b){
+    return b.artistId===artistId&&b.dateOff===dateOff&&(b.organiser||"demo-organiser")===(organiser||"demo-organiser")&&b.id!==excludeId&&["pending","approved"].indexOf(lifecycleOf(b))>-1;
+  })[0]||null;
+}
+function findDuplicate(artistId,dateOff,excludeId){
+  var hit=findDuplicateIn(state.bookings,artistId,dateOff,"demo-organiser",excludeId);
+  if(hit)return hit;
+  var slot=(state.bookedSlots||[]).filter(function(x){return x.artistId===artistId&&x.dateOff===dateOff&&x.id!==excludeId;})[0];
+  if(slot)return state.bookings.filter(function(b){return b.id===slot.id;})[0]||{id:slot.id,artistId:artistId,dateOff:dateOff,lifecycle:"approved"};
+  return null;
+}
+function duplicateGuard(artistId,dateOff,excludeId){
+  var hit=findDuplicate(artistId,dateOff,excludeId);
+  if(!hit)return false;
+  state.dupNotice={existingId:hit.id,artistId:artistId,dateOff:dateOff};
+  auditLog("system","Duplicate booking blocked","Same artist + date + organiser already exists as "+hit.id+" ("+ARTISTS[artistId].name+", "+futureLabel(dateOff)+", "+LIFE_LABEL[lifecycleOf(hit)]+"). No second booking or charge created.",hit.id);
+  toast("⚠ Duplicate blocked — existing booking "+hit.id);
+  return true;
+}
+function dupNoticeHTML(){
+  if(!state.dupNotice)return"";
+  var d=state.dupNotice;
+  return '<div class="dup-notice" role="alert"><b>Duplicate booking protection:</b> '+esc(ARTISTS[d.artistId].name)+' is already booked on '+futureLabel(d.dateOff)+' under booking <span class="bid">'+esc(d.existingId)+'</span>. A second booking for the same artist, date and organiser was <b>blocked</b> — no duplicate ID, no double charge.<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:11px"><button class="mini-btn gold" onclick="viewExistingBooking()">View existing booking</button><button class="mini-btn" onclick="state.dupNotice=null;openProfile('+d.artistId+')">Choose another date</button><button class="mini-btn" onclick="state.dupNotice=null;goApp(\'matches\')">Choose another artist</button></div></div>';
+}
+function viewExistingBooking(){
+  var id=state.dupNotice?state.dupNotice.existingId:null;
+  var b=state.bookings.filter(function(x){return x.id===id;})[0];
+  state.dupNotice=null;
+  if(b){state.booking=b;state.selected=b.artistId;saveDemo();goApp("tracker");}
+  else goApp("bookings");
+  scrollToPhone();
+}
+function sampleUnavailable(a){
+  var raw=[1+(a.id%3),6+(a.id%4),12+(a.id%5),18+(a.id%6)];
+  return raw.map(function(o){while(a.availOff.indexOf(o)>-1)o++;return o;});
+}
+function slotState(artistId,dateOff,excludeId){
+  var booked=(state.bookedSlots||[]).some(function(x){return x.artistId===artistId&&x.dateOff===dateOff&&x.id!==excludeId;});
+  if(booked)return"booked";
+  var active=state.bookings.some(function(b){return b.artistId===artistId&&b.dateOff===dateOff&&b.id!==excludeId&&lifecycleOf(b)==="approved";});
+  if(active)return"booked";
+  if(sampleUnavailable(ARTISTS[artistId]).indexOf(dateOff)>-1)return"unavailable";
+  if(ARTISTS[artistId].availOff.indexOf(dateOff)>-1)return"available";
+  return"open";
+}
+function isUnavailable(artistId,dateOff,excludeId){var st=slotState(artistId,dateOff,excludeId);return st==="unavailable"||st==="booked";}
+function transitionBooking(b,to,actor,reason){
+  if(!b)return false;
+  var from=lifecycleOf(b);
+  if(from===to){toast("Booking "+b.id+" is already "+LIFE_LABEL[to]+" — no duplicate transition");return false;}
+  if(!lifecycleCan(from,to)){
+    auditLog(actor||"user","Invalid lifecycle transition blocked","Booking "+b.id+": "+LIFE_LABEL[from]+" → "+LIFE_LABEL[to]+" is not allowed. State unchanged.",b.id);
+    toast("⛔ Invalid transition: "+LIFE_LABEL[from]+" → "+LIFE_LABEL[to]+" is blocked");
+    return false;
+  }
+  b.lifecycle=to;b.lifecycleReason=reason||"";b.lifecycleAt=new Date().toISOString();
+  syncBooking(b);
+  auditLog(actor||"user","Lifecycle: "+LIFE_LABEL[from]+" → "+LIFE_LABEL[to],"Booking "+b.id+" ("+ARTISTS[b.artistId].name+", "+futureLabel(b.dateOff)+")"+(reason?" — reason: "+reason:""),b.id);
+  if(to==="cancelled"||to==="rejected"){
+    state.bookedSlots=state.bookedSlots.filter(function(x){return x.id!==b.id;});
+  }
+  if(to==="completed"&&!state.bookedSlots.some(function(x){return x.id===b.id;})){
+    state.bookedSlots.push({artistId:b.artistId,dateOff:b.dateOff,id:b.id});
+  }
+  saveDemo();
+  if(typeof renderWorkflow==="function")renderWorkflow();
+  if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();
+  if(typeof renderOperations==="function")renderOperations();
+  return true;
+}
+function contactHTML(a){
+  var approved=state.booking&&state.booking.artistId===a.id&&["approved","completed"].indexOf(lifecycleOf(state.booking))>-1;
+  if(approved)return '📞 <b>Contact shared (booking approved):</b> +91 98••• ••210 · '+esc(a.name)+' (sample contact, demo)';
+  return '🔒 <b>Contact masked until booking approved:</b> <span class="masked">+91 ••••• •••••</span> — shared only after the approval gate, with consent.';
+}
 var toastTimer;
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on");},2600);}
 
@@ -1161,7 +1398,8 @@ function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.c
 var NAVMAP={home:"home",brief:"home",matches:"home",profile:"home",quote:"bookings",pay:"bookings",tracker:"bookings",bookings:"bookings",voice:"voice",onboard:"voice",me:"me"};
 function goApp(page){
   if(page==="pay"){
-    if(!state.booking||state.booking.stage<4){toast("First agree the quote — then pay the advance");page="quote";}
+    if(state.booking&&["rejected","cancelled","completed"].indexOf(lifecycleOf(state.booking))>-1){toast("Booking "+state.booking.id+" is "+LIFE_LABEL[lifecycleOf(state.booking)]+" — payment is closed");page="tracker";}
+    else if(!state.booking||state.booking.stage<4){toast("First agree the quote — then pay the advance");page="quote";}
     else if(state.payMode==="advance"&&state.booking.stage>=5){toast("Advance already paid ✓ Booking confirmed");page="tracker";}
     else if(state.payMode==="balance"&&state.booking.stage<7){toast("Balance is due after the performance");page="tracker";}
     else if(state.payMode==="balance"&&state.booking.stage>=8){toast("Balance already paid ✓ Artist paid in full");page="tracker";}
@@ -1210,15 +1448,45 @@ function renderArtists(){
 }
 
 /* profile */
+function calendarHTML(a){
+  var today=new Date();var dow=(today.getDay()+6)%7; // Monday start
+  var cells=["Mo","Tu","We","Th","Fr","Sa","Su"].map(function(d){return '<div class="cal-dow">'+d+'</div>';}).join("");
+  for(var i=0;i<dow;i++)cells+='<div></div>';
+  for(var off=0;off<28;off++){
+    var d=new Date();d.setDate(d.getDate()+off);
+    var st=off===0?"unavailable":slotState(a.id,off,state.booking&&state.booking.artistId===a.id?state.booking.id:null);
+    var cls=st==="available"?"avail":st==="booked"?"booked":st==="unavailable"?"unavail":"";
+    if(state.dateOff===off)cls+=" sel";
+    var tag=st==="available"?"free":st==="booked"?"booked":st==="unavailable"?"unavailable":"open";
+    cells+='<button type="button" class="cal-day '+cls+'" aria-label="'+futureLabel(off)+' '+tag+'" onclick="pickCalDate(this,'+off+',\''+st+'\')">'+d.getDate()+'<small>'+tag+'</small></button>';
+  }
+  return '<h5>Availability calendar — next 4 weeks</h5><div class="cal-grid">'+cells+'</div>'+
+    '<div class="cal-legend"><span>🟩 Free (artist-listed)</span><span>⬜ Open (request)</span><span>⬛ Unavailable (sample)</span><span>🟥 Booked this session</span></div>'+
+    '<p style="font-size:11.5px;color:var(--mut);margin-top:8px;line-height:1.55">Matching reads this same calendar: unavailable/booked dates score 0 on availability. Confirming a booking marks that date booked here immediately.</p><div id="calMsg"></div>';
+}
+function pickCalDate(el,off,st){
+  var a=artist();
+  if(st==="unavailable"||st==="booked"){
+    var alts=a.availOff.filter(function(o){return !isUnavailable(a.id,o);}).map(futureLabel).join(", ");
+    auditLog("user","Unavailable date blocked",a.name+" is "+st+" on "+futureLabel(off)+". Alternatives offered: "+(alts||"none listed")+".",state.booking?state.booking.id:null);
+    var m=document.getElementById("calMsg");
+    if(m)m.innerHTML='<div class="dup-notice" role="alert"><b>'+futureLabel(off)+' is '+st+'</b> for '+esc(a.name)+' — selection blocked. Free dates: <b>'+esc(alts||"none listed")+'</b>. Pick a green date above.</div>';
+    toast("⛔ "+futureLabel(off)+" is "+st+" — pick a free date");
+    return;
+  }
+  state.dateOff=off;openProfile(a.id);state.dateOff=off;
+  document.querySelectorAll(".cal-day").forEach(function(c){c.classList.remove("sel");});
+  toast("Date selected: "+futureLabel(off));
+}
 function openProfile(id){
-  state.selected=id;state.dateOff=ARTISTS[id].availOff[0];
+  if(state.selected!==id||state.dateOff==null)state.dateOff=ARTISTS[id].availOff[0];state.selected=id;
   var a=artist();
   document.getElementById("profileBox").innerHTML=
     '<div class="prof-ph"><img src="'+a.img+'" alt="'+a.name+'"/>'+
     '<button class="back" aria-label="Back" onclick="goApp(\'home\')">‹</button>'+
     '<button class="heart'+(state.favs[id]?" on":"")+'" id="heartBtn" onclick="toggleFav()" aria-label="Save artist">'+(state.favs[id]?"♥":"♡")+'</button>'+
     '<div class="comm-badge">✓ '+(typeof verifyLabel==="function"?verifyLabel(a):a.badge)+' · trust '+(typeof trustScore==="function"?trustScore(a):40)+'/100 (prototype workflow)</div>'+
-    '<div class="prof-body"><h3>'+a.name+'</h3>'+
+    '<div class="prof-body">'+dupNoticeHTML()+'<h3>'+a.name+'</h3>'+
     '<div class="chips">'+a.langs.map(function(l){return '<span class="chip">'+l+'</span>';}).join("")+'<span class="chip">Sample artist</span></div>'+
     '<div class="rate-row"><span>'+(a.rating?('<span class="star">★</span> <b>'+a.rating+'</b> ('+a.events+'+ events)'):'<b>New</b> · no ratings yet')+'</span><span>📍 '+a.loc+'</span></div>'+
     '<h5>About</h5><p>'+a.about+'</p>'+
@@ -1227,30 +1495,45 @@ function openProfile(id){
     '<div class="detail-row"><span>👥 Group Size</span><b>'+a.group+'</b></div>'+
     '<div class="detail-row"><span>🎭 Art Form</span><b>'+a.cat+'</b></div>'+
     '<h5>Availability</h5><div class="date-chips">'+a.availOff.map(function(off,i){
-      return '<button class="date-chip'+(i===0?" sel":"")+'" onclick="pickDate(this,'+off+')">📅 '+futureLabel(off)+'</button>';}).join("")+'</div>'+
+      var st=slotState(a.id,off,state.booking&&state.booking.artistId===a.id?state.booking.id:null);
+      return '<button class="date-chip'+(state.dateOff===off?" sel":"")+'" onclick="pickDate(this,'+off+')">📅 '+futureLabel(off)+(st==="booked"?" · booked":"")+'</button>';}).join("")+'</div>'+calendarHTML(a)+
+    '<p style="font-size:13px;margin-top:14px;line-height:1.6">'+contactHTML(a)+'</p>'+
     '<div class="book-bar"><div class="p"><b>'+fmtINR(a.fee)+'</b><span>Travel &amp; food included within fee</span></div>'+
     '<button class="btn-navy" style="width:auto;padding:14px 26px" onclick="bookNow()">Book Now</button></div></div>';
   goApp("profile");
 }
 function toggleFav(){state.favs[state.selected]=!state.favs[state.selected];saveDemo();var h=document.getElementById("heartBtn");h.classList.toggle("on",state.favs[state.selected]);h.textContent=state.favs[state.selected]?"♥":"♡";toast(state.favs[state.selected]?"Saved to your shortlist ♥":"Removed from shortlist");}
-function pickDate(el,off){state.dateOff=off;el.parentNode.querySelectorAll(".date-chip").forEach(function(c){c.classList.remove("sel");});el.classList.add("sel");toast("Date selected: "+futureLabel(off));}
+function pickDate(el,off){
+  var a=artist(),st=slotState(a.id,off,state.booking&&state.booking.artistId===a.id?state.booking.id:null);
+  if(st==="booked"||st==="unavailable"){pickCalDate(el,off,st);return;}
+  state.dateOff=off;openProfile(a.id);toast("Date selected: "+futureLabel(off));
+}
 function bookNow(){
-  if(typeof slotConflict==="function"&&slotConflict(state.selected,state.dateOff!=null?state.dateOff:artist().availOff[0]))return;
-  state.booking={artistId:state.selected,dateOff:(state.dateOff!=null?state.dateOff:artist().availOff[0]),stage:2,created:Date.now(),rating:0,id:"KS-DEMO-"+Math.floor(1000+Math.random()*9000)};
+  var off=(state.dateOff!=null?state.dateOff:artist().availOff[0]);
+  if(isUnavailable(state.selected,off)){pickCalDate(null,off,slotState(state.selected,off));return;}
+  if(duplicateGuard(state.selected,off)){openProfile(state.selected);return;}
+  state.dupNotice=null;
+  createBooking(state.selected,off);
   if(typeof ensureCase==="function")ensureCase("direct");
-  saveDemo();if(typeof renderWorkflow==="function")renderWorkflow();goApp("quote");toast("Quote ready — no payment yet");
+  saveDemo();if(typeof renderWorkflow==="function")renderWorkflow();if(typeof renderOperations==="function")renderOperations();
+  goApp("quote");toast("Quote ready — booking "+state.booking.id+" · Pending");
 }
 function bookingDate(){return futureLabel(state.booking?state.booking.dateOff:4);}
 
 /* quote */
 function renderQuote(){
   var a=artist(),q=quote(a);
-  if(!state.booking||state.booking.artistId!==a.id){state.booking={artistId:a.id,dateOff:(state.dateOff!=null?state.dateOff:a.availOff[0]),stage:2,created:Date.now(),rating:0,id:"KS-DEMO-"+Math.floor(1000+Math.random()*9000)};saveDemo();}
+  if(!state.booking||state.booking.artistId!==a.id||["rejected","cancelled","completed"].indexOf(lifecycleOf(state.booking))>-1){
+    var off2=(state.dateOff!=null?state.dateOff:a.availOff[0]);
+    if(!duplicateGuard(a.id,off2))createBooking(a.id,off2);
+    saveDemo();
+  }
   if(typeof ensureCase==="function")ensureCase("quote");
   var ctx=(typeof quoteContextHTML==="function")?quoteContextHTML(a):"";var val=(typeof quoteValidationHTML==="function")?quoteValidationHTML(a,q):"";
   document.getElementById("quoteBox").innerHTML=
     '<div class="quote-card">'+
-    '<div class="quote-artist"><img src="'+a.img+'" alt=""/><div><b>'+a.name+'</b><span>📅 '+bookingDate()+' · 📍 '+a.loc+' · Sample artist</span></div></div>'+ctx+
+    dupNoticeHTML()+
+    '<div class="quote-artist"><img src="'+a.img+'" alt=""/><div><b>'+a.name+'</b><span>📅 '+bookingDate()+' · 📍 '+a.loc+' · Sample artist</span><span>Booking <span class="bid">'+esc(state.booking?state.booking.id:"—")+'</span> '+lifeChip(state.booking)+'</span></div></div>'+ctx+
     '<div class="qrow"><span>Artist Fee</span><b>'+fmtINR(q.fee)+'</b></div>'+
     '<div class="qrow"><span>Travel &amp; Stay</span><span><span class="inc">included within artist fee</span> ≈ '+fmtINR(a.travel)+'</span></div>'+
     '<div class="qrow"><span>Food</span><span><span class="inc">included within artist fee</span> ≈ '+fmtINR(a.food)+'</span></div>'+
@@ -1261,12 +1544,67 @@ function renderQuote(){
     '<div class="split-row"><span>50% Advance</span><b>'+fmtINR(q.half)+'</b></div>'+
     '<div class="split-row"><span>50% Balance</span><b>'+fmtINR(q.half)+'</b></div>'+val+
     '</div>'+
-    '<div class="approval-note">🛡 <b>Human approval gate:</b> the workflow is paused here. Nothing is charged until you approve this exact total of <b>'+fmtINR(q.total)+'</b> — the same gate the Lyzr SuperFlow workflow holds before any money action.</div>'+
+    '<div class="approval-note">🛡 <b>Human approval gate · lifecycle Pending → Approved:</b> the workflow is paused here. Nothing is charged until you approve this exact total of <b>'+fmtINR(q.total)+'</b> — the same gate the Lyzr SuperFlow workflow holds before any money action. Contact details stay masked until approval.</div>'+
+    '<label class="consent-row"><input type="checkbox" id="bookingConsent" '+(state.booking&&state.booking.consent?"checked":"")+' onchange="setBookingConsent(this.checked)"/><span><b>Consent (required):</b> I agree KalaSetu may use my event details to run matching/quotation, and share my contact with the artist <b>only after I approve</b> this booking. Demo data stays in this browser; I can delete it anytime (Privacy panel).</span></label>'+
+    '<div id="consentMsg"></div>'+
     '<button class="btn-navy" style="margin-top:14px" onclick="agreeQuote()">✓ Approve '+fmtINR(q.total)+' &amp; Proceed</button>'+
+    (lifecycleOf(state.booking)==="pending"?'<button class="btn-outline" style="margin-top:10px;border-color:#b42318;color:#b42318" onclick="rejectBooking()">Reject this quote (Pending → Rejected)</button>':"")+
     '<div class="field"><label for="counterFee">Or counter-offer the artist fee (₹) — Quotation recomputes live</label><div style="display:flex;gap:9px"><input id="counterFee" type="number" min="100" step="100" value="'+Math.round(q.fee*0.93/100)*100+'" style="flex:1"/><button class="btn-outline" style="width:auto;padding:12px 18px" onclick="requestRevision()">Request Revised Quote</button></div></div>'+
     (typeof caseFileHTML==="function"?caseFileHTML():"");
 }
-function agreeQuote(){if(!state.booking)return;if(state.booking.stage>=5){toast("Already agreed & advance paid ✓");goApp("tracker");return;}state.booking.stage=4;state.payMode="advance";if(typeof onApproval==="function")onApproval();saveDemo();goApp("pay");toast("Agreed ✓ Now pay the 50% advance");}
+function setBookingConsent(v){
+  state.consent.booking=!!v;
+  if(state.booking){state.booking.consent=!!v;syncBooking(state.booking);}
+  auditLog("user",v?"Consent given (booking)":"Consent withdrawn (booking)","Organiser "+(v?"consented to":"withdrew consent for")+" data use + contact sharing after approval, booking "+(state.booking?state.booking.id:"—")+".");
+  saveDemo();
+}
+function agreeQuote(){
+  if(!state.booking)return;
+  var lc=lifecycleOf(state.booking);
+  if(lc==="approved"){toast("Already approved ✓ Booking "+state.booking.id+" — no duplicate approval");goApp(state.booking.stage>=5?"tracker":"pay");return;}
+  if(lc!=="pending"){toast("⛔ Booking is "+LIFE_LABEL[lc]+" — it cannot be approved");auditLog("user","Invalid lifecycle transition blocked","Approve attempted on "+LIFE_LABEL[lc]+" booking "+state.booking.id+".");return;}
+  var cb=document.getElementById("bookingConsent");
+  if(cb&&!cb.checked||!state.booking.consent){
+    var m=document.getElementById("consentMsg");
+    if(m)m.innerHTML='<div class="dup-notice" role="alert"><b>Consent required:</b> tick the consent box above before approving — contact is shared with the artist only after approval.</div>';
+    auditLog("user","Approval blocked — consent missing","Organiser tried to approve "+state.booking.id+" without consent. Nothing charged.");
+    toast("Consent required before approval");return;
+  }
+  if(!transitionBooking(state.booking,"approved","user","Organiser approved exact total at the human approval gate"))return;
+  state.booking.stage=4;state.payMode="advance";
+  if(typeof onApproval==="function")onApproval();
+  saveDemo();goApp("pay");toast("Approved ✓ Now pay the 50% advance");
+}
+function rejectBooking(){
+  if(!state.booking)return;
+  if(transitionBooking(state.booking,"rejected","user","Quote rejected by organiser before approval")){
+    if(typeof logAgent==="function")logAgent("quotation","wait","Quote REJECTED by organiser — booking "+state.booking.id+" closed as Rejected. No payment requested; matching can re-run on a new brief.");
+    saveDemo();renderTracker();goApp("tracker");toast("Booking rejected — no payment requested");
+  }
+}
+function cancelBooking(reason,actor){
+  var b=state.booking;if(!b)return false;
+  reason=reason||"Cancelled by organiser";
+  var paidBefore=(typeof reconciliationCalc==="function")?reconciliationCalc(b,state.payments).grossPaid:0;
+  if(!transitionBooking(b,"cancelled",actor||"user",reason))return false;
+  if(paidBefore>0&&typeof ledgerAdd==="function"){
+    var ref="REF-"+Date.now().toString(36).toUpperCase()+"-"+Math.floor(1000+Math.random()*9000);
+    ledgerAdd(ref,"refund",paidBefore,state.payMethod,"Refunded (simulated gateway)");
+    auditLog("system","Refund issued (simulated)","Cancellation of "+b.id+" after payment: "+fmtINR(paidBefore)+" refunded via simulated gateway ("+ref+"). Net paid reconciles to ₹0.",b.id);
+  }
+  if(typeof logAgent==="function")logAgent("execution","wait","Booking "+b.id+" CANCELLED — "+reason+"."+(paidBefore>0?" Refund of "+fmtINR(paidBefore)+" issued (simulated); artist date released on the calendar.":" No payment had been taken; nothing to refund."));
+  wfCancelDraft="Namaste, booking "+b.id+" ("+ARTISTS[b.artistId].name+", "+futureLabel(b.dateOff)+") has been cancelled. Reason: "+reason+"."+(paidBefore>0?" A refund of "+fmtINR(paidBefore)+" has been issued (simulated).":" No payment was taken.")+" — KalaSetu AI (demo draft, simulated)";
+  saveDemo();
+  if(typeof renderWorkflow==="function")renderWorkflow();
+  if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();
+  if(typeof renderOperations==="function")renderOperations();
+  return true;
+}
+function cancelFromTracker(){
+  var sel=document.getElementById("cancelReason");
+  var reason=sel?sel.value:"Cancelled by organiser";
+  if(cancelBooking(reason,"user")){renderTracker();toast("Booking cancelled"+(state.payments.some(function(x){return x.mode==="refund";})?" — refund issued (simulated)":""));}
+}
 
 /* pay */
 function renderPay(){
@@ -1274,6 +1612,7 @@ function renderPay(){
   var isAdv=state.payMode==="advance";
   document.getElementById("payTitle").textContent=isAdv?"Pay Advance (50%)":"Pay Balance (50%)";
   document.getElementById("payBox").innerHTML=
+    '<p style="font-size:13px;margin:0 0 12px">Booking <span class="bid">'+esc(state.booking?state.booking.id:"—")+'</span> '+lifeChip(state.booking)+'</p>'+
     '<div class="upi-card"><span>'+(isAdv?"Advance for":"Balance for")+' '+a.name+'</span><div class="amt">'+fmtINR(q.half)+'</div><span>of '+fmtINR(q.total)+' total · Artist receives full '+fmtINR(q.fee)+'</span></div>'+
     '<div class="field"><label>Pay via (simulated)</label><div class="pay-methods">'+
     ['UPI','Card','NetBanking'].map(function(m){return '<button class="pay-m'+(state.payMethod===m?' sel':'')+'" onclick="pickPay(this,\''+m+'\')">'+m+'</button>';}).join("")+'</div></div>'+
@@ -1305,23 +1644,28 @@ function validatePay(){
 }
 var paying=false;
 function doPay(){
-  if(paying)return;
+  if(paying){toast("Payment already processing — double-tap ignored (idempotent)");return;}
+  if(state.booking&&["rejected","cancelled","completed"].indexOf(lifecycleOf(state.booking))>-1){toast("⛔ Booking is "+LIFE_LABEL[lifecycleOf(state.booking)]+" — payment closed");goApp("tracker");return;}
   if(!state.booking||state.booking.stage<4){toast("First agree the quote — then pay");goApp("quote");return;}
   if(state.payMode==="advance"&&state.booking.stage>=5){toast("Advance already paid ✓");goApp("tracker");return;}
   if(state.payMode==="balance"&&state.booking.stage!==7){toast(state.booking.stage>=8?"Balance already paid ✓":"Balance is due after the performance");goApp("tracker");return;}
   if(!validatePay())return;
+  var already=state.payments.filter(function(x){return x.bookingId===state.booking.id&&x.mode===state.payMode&&x.statusCode==="confirmed";})[0];
+  if(already){toast("Already paid ✓ "+already.ref+" — no double charge");auditLog("system","Duplicate payment blocked",state.payMode+" for "+state.booking.id+" already confirmed as "+already.ref+"; second attempt ignored (idempotency).");goApp("tracker");return;}
   paying=true;
   var btn=document.getElementById("payBtn");
-  var ref="PAY-"+Date.now().toString(36).toUpperCase()+"-"+Math.floor(1000+Math.random()*9000);
+  state.booking.payRefs=state.booking.payRefs||{};
+  var ref=state.booking.payRefs[state.payMode]||("PAY-"+Date.now().toString(36).toUpperCase()+"-"+Math.floor(1000+Math.random()*9000));
+  state.booking.payRefs[state.payMode]=ref;syncBooking(state.booking);
   var amt=quote(ARTISTS[state.booking.artistId]).half;
   if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Initiated");
-  btn.innerHTML='<span class="spinner"></span>Initiated · '+ref+' — processing simulated '+state.payMethod+' gateway…';btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span>Initiated · '+ref+' — processing simulated '+state.payMethod+' gateway…';btn.disabled=true;if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Processing (simulated gateway)");
   setTimeout(function(){
     paying=false;
     if(state.failNextPay){state.failNextPay=false;if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Failed — gateway timeout (simulated)");if(typeof logAgent==="function")logAgent("execution","wait","Payment "+ref+" FAILED at simulated gateway — booking NOT confirmed, no money moved. Organiser can retry safely; matching untouched.");saveDemo();renderPay();toast("Payment failed (simulated) — please retry");return;}
     if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Confirmed (simulated gateway)");
     if(state.payMode==="advance"){state.booking.stage=5;toast("Advance paid ✓ Booking confirmed!");}
-    else{state.booking.stage=8;state.booking.partial=false;toast("Balance paid ✓ Artist paid in full!");}
+    else{state.booking.stage=8;state.booking.partial=false;transitionBooking(state.booking,"completed","system","Balance confirmed — artist paid in full");toast("Balance paid ✓ Artist paid in full — Completed!");}
     if(typeof onPayment==="function")onPayment(state.payMode);
     saveDemo();goApp("tracker");
   },1300);
@@ -1341,10 +1685,19 @@ function renderTracker(){
     return;
   }
   var a=ARTISTS[state.booking.artistId],q=quote(a),st=state.booking.stage;
+  var lc=lifecycleOf(state.booking);
   var banner="";
-  if(st>=8)banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Payment Received! '+fmtINR(q.fee)+'</b><span>(Artist receives full amount)</span></div></div>';
+  if(lc==="rejected")banner='<div class="confirm-banner" style="background:#fde8e5"><div class="ck" style="background:#b42318">✕</div><div><b style="color:#b42318">Booking Rejected</b><span style="color:#7a271a">'+esc(state.booking.lifecycleReason||"Quote rejected before approval")+' · No payment requested.</span></div></div>';
+  else if(lc==="cancelled")banner='<div class="confirm-banner" style="background:#eceff5"><div class="ck" style="background:#43506b">✕</div><div><b style="color:#43506b">Booking Cancelled</b><span style="color:#43506b">'+esc(state.booking.lifecycleReason||"Cancelled")+' · See reconciliation for any refund.</span></div></div>';
+  else if(lc==="completed")banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Completed — Payment Received! '+fmtINR(q.fee)+'</b><span>(Artist receives full amount)</span></div></div>';
+  else if(st>=8)banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Payment Received! '+fmtINR(q.fee)+'</b><span>(Artist receives full amount)</span></div></div>';
   else if(st>=5)banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Booking Confirmed!</b><span>Your event is all set — '+bookingDate()+', '+a.loc+'</span></div></div>';
   else banner='<div class="confirm-banner" style="background:#fff3da"><div class="ck" style="background:var(--gold)">…</div><div><b style="color:#96650a">Booking in progress</b><span style="color:#96650a">'+a.name+' · '+bookingDate()+'</span></div></div>';
+  var lifeFlow='<div style="background:#fff;border:1px solid #f0e6d2;border-radius:16px;padding:14px 16px;margin-bottom:16px"><div style="font-size:13px">Booking <span class="bid">'+esc(state.booking.id)+'</span> '+lifeChip(state.booking)+'</div><div class="life-flow">'+
+    ["pending","approved","completed"].map(function(x,i){return (i?'<span class="arr">→</span>':"")+'<span class="life-step'+(lc===x?" on":"")+'">'+LIFE_LABEL[x]+'</span>';}).join("")+
+    '<span class="arr">·</span><span class="life-step'+(lc==="rejected"?" bad":"")+'">Rejected</span><span class="life-step'+(lc==="cancelled"?" bad":"")+'">Cancelled</span></div>'+
+    '<p style="font-size:11.5px;color:var(--mut);margin:0;line-height:1.55">Guarded lifecycle: Pending → Approved → Completed, or Pending/Approved → Cancelled, Pending → Rejected. Invalid jumps (e.g. Completed → Cancelled) are blocked and audit-logged.</p>'+
+    '<p style="font-size:12.5px;margin:10px 0 0;line-height:1.6">'+contactHTML(a)+'</p></div>';
   var tl='<div class="timeline">'+STAGES.map(function(s,i){
     var cls=i<st||(st===9&&i===9)?"done":(i===st?"now":"");
     if(st===9)cls="done";
@@ -1353,7 +1706,8 @@ function renderTracker(){
     return '<div class="tl-item '+cls+'"><span class="tl-dot">'+tick+'</span><div class="t"><b>'+s+'</b><span>'+time+'</span></div></div>';
   }).join("")+'</div>';
   var actions="";
-  if(st<4)actions='<button class="btn-navy" onclick="goApp(\'quote\')">View Quote &amp; Agree</button>';
+  if(lc==="rejected"||lc==="cancelled")actions='<button class="btn-navy" onclick="goApp(\'brief\')">Start a new event brief</button>';
+  else if(st<4)actions='<button class="btn-navy" onclick="goApp(\'quote\')">View Quote &amp; Agree</button>';
   else if(st===4)actions='<button class="btn-gold-full" onclick="state.payMode=\'advance\';goApp(\'pay\')">Pay Advance '+fmtINR(q.half)+'</button>';
   else if(st===5)actions='<button class="btn-navy" onclick="markPerformed()">🎭 Mark Event Performed (demo)</button>'+(state.booking.rescue?'':'<button class="btn-outline" onclick="simulateDecline()">Simulate: Artist Declines (rescue demo)</button>');
   else if(st===7)actions='<button class="btn-gold-full" onclick="state.payMode=\'balance\';goApp(\'pay\')">Pay Balance '+fmtINR(q.half)+'</button>'+(state.booking.partial?'':'<button class="btn-outline" onclick="simulatePartial()">Simulate: Partial Payment (escalation demo)</button>');
@@ -1369,18 +1723,19 @@ function renderTracker(){
   }
   var ledger=(typeof ledgerHTML==="function")?ledgerHTML():"";
   var reminder=(st>=5&&st<8)?'<div class="reminder"><span style="font-size:19px">🔔</span><span><b>Payment Reminder</b><br>Balance of '+fmtINR(q.half)+' due after event completion.</span></div>':"";
-  box.innerHTML=banner+ledger+(typeof caseFileHTML==="function"?caseFileHTML():"")+'<p style="font-size:11.5px;margin-top:12px;color:var(--mut);margin:-8px 0 14px">Case '+(state.booking.id||"KS-DEMO")+' · case memory keeps this booking\'s state at every stage (demo state in this browser)</p>'+tl+rescue+reminder+
+  box.innerHTML=banner+lifeFlow+ledger+(typeof reconciliationHTML==="function"?reconciliationHTML(state.booking):"")+(typeof caseFileHTML==="function"?caseFileHTML():"")+'<p style="font-size:11.5px;color:var(--mut);margin:12px 0 14px">Case memory keeps booking '+(state.booking.id||"—")+' consistent across phone, workflow, dashboard, admin and audit (demo state in this browser).</p>'+tl+rescue+reminder+
     '<div class="tracker-actions">'+actions+
     (st>=5?'<button class="btn-outline" onclick="downloadReceipt()">⬇ Download Receipt / Invoice</button>':"")+
+    ((lc==="pending"||lc==="approved")?'<div class="field" style="text-align:left"><label for="cancelReason">Cancel this booking — reason</label><select id="cancelReason"><option>Event cancelled by organiser</option><option>Date changed</option><option>Budget changed</option><option>Artist unavailable</option><option>Other reason</option></select></div><button class="btn-outline" style="border-color:#b42318;color:#b42318" onclick="cancelFromTracker()">Cancel booking'+(st>=5?" + simulated refund of amount paid":"")+'</button><button class="btn-outline" onclick="document.getElementById(\'operations\').scrollIntoView({behavior:\'smooth\'})">Raise a dispute / Admin console ↓</button>':"")+
     '<button class="btn-outline" onclick="goApp(\'home\')">Book Another Artist</button></div>';
 }
-function markPerformed(){state.booking.stage=7;state.booking.rescue=false;if(typeof logAgent==="function")logAgent("execution","done","Performance marked complete — balance of "+fmtINR(quote(ARTISTS[state.booking.artistId]).half)+" now due; reminder sent to organiser.");saveDemo();renderTracker();if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();toast("Performed 🎭 Balance is now due");}
-function simulateDecline(){state.booking.rescue=true;if(typeof logAgent==="function")logAgent("matching","wait","Artist declined — Matching re-ran on the same case brief to find a replacement (no payment escalation).");saveDemo();renderTracker();toast("Artist declined — rescue plan generated");}
-function acceptRescue(id){state.booking.artistId=id;state.selected=id;state.booking.rescue=false;state.booking.revisedFee=null;if(typeof onRematch==="function")onRematch(id);saveDemo();renderTracker();toast("Re-matched ✓ "+ARTISTS[id].name+" confirmed");}
+function markPerformed(){if(lifecycleOf(state.booking)!=="approved"){toast("⛔ Only an Approved booking can be marked performed");return;}state.booking.stage=7;auditLog("user","Performance marked complete","Booking "+state.booking.id+" performed; balance now due.");state.booking.rescue=false;if(typeof logAgent==="function")logAgent("execution","done","Performance marked complete — balance of "+fmtINR(quote(ARTISTS[state.booking.artistId]).half)+" now due; reminder sent to organiser.");saveDemo();renderTracker();if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();toast("Performed 🎭 Balance is now due");}
+function simulateDecline(){state.booking.rescue=true;auditLog("agent","Artist declined — rescue started","Matching re-runs on the same case "+state.booking.id+"; lifecycle stays Approved while a replacement is offered.");if(typeof logAgent==="function")logAgent("matching","wait","Artist declined — Matching re-ran on the same case brief to find a replacement (no payment escalation).");saveDemo();renderTracker();toast("Artist declined — rescue plan generated");}
+function acceptRescue(id){auditLog("user","Rescue re-match accepted","Booking "+state.booking.id+" artist changed to "+ARTISTS[id].name+".");state.booking.artistId=id;state.selected=id;state.booking.rescue=false;state.booking.revisedFee=null;if(typeof onRematch==="function")onRematch(id);saveDemo();renderTracker();toast("Re-matched ✓ "+ARTISTS[id].name+" confirmed");}
 function declineRescue(){state.booking.rescue=false;saveDemo();renderTracker();if(typeof renderWorkflow==="function")renderWorkflow();toast("Original artist kept");}
-function simulatePartial(){state.booking.partial=true;if(typeof ledgerAdd==="function")ledgerAdd("PAY-PARTIAL-"+Math.floor(1000+Math.random()*9000),"balance (partial)",1000,state.payMethod,"Partial — "+fmtINR(quote(ARTISTS[state.booking.artistId]).half-1000)+" outstanding");if(typeof logAgent==="function")logAgent("execution","wait","Partial balance flagged — exact outstanding amount escalated to organiser + artist; matching NOT restarted.");saveDemo();renderTracker();toast("Partial payment flagged — escalation summary created");}
+function simulatePartial(){if(state.booking.partial){toast("Partial payment already flagged — no duplicate ledger entry");return;}state.booking.partial=true;auditLog("system","Partial payment flagged","Booking "+state.booking.id+": ₹1,000 received toward balance; exact outstanding escalated.");if(typeof ledgerAdd==="function")ledgerAdd("PAY-PARTIAL-"+Math.floor(1000+Math.random()*9000),"balance (partial)",1000,state.payMethod,"Partial — "+fmtINR(quote(ARTISTS[state.booking.artistId]).half-1000)+" outstanding");if(typeof logAgent==="function")logAgent("execution","wait","Partial balance flagged — exact outstanding amount escalated to organiser + artist; matching NOT restarted.");saveDemo();renderTracker();toast("Partial payment flagged — escalation summary created");}
 function rate(n){
-  state.booking.rating=n;state.booking.stage=9;if(typeof onReviewed==="function")onReviewed(n);saveDemo();
+  state.booking.rating=n;state.booking.stage=9;auditLog("user","Review submitted","Organiser rated booking "+state.booking.id+" "+n+" stars.");if(typeof onReviewed==="function")onReviewed(n);saveDemo();
   document.querySelectorAll("#stars button").forEach(function(b,i){b.classList.toggle("on",i<n);});
   setTimeout(renderTracker,650);toast("Thanks for rating "+n+" ★");
 }
@@ -1397,28 +1752,37 @@ function downloadReceipt(){
     "Advance (50%) : "+fmtINR(q.half)+"\n"+
     "Balance (50%) : "+fmtINR(q.half)+"\n"+
     "Paid so far   : "+fmtINR(paid)+"\n"+
-    "Status        : "+STAGES[state.booking.stage]+"\n"+(state.payments.length?"Payments      : "+state.payments.map(function(x){return x.ref+" "+x.mode+" "+fmtINR(x.amount)+" "+x.status;}).join("; ")+"\n":"")+"Case          : "+(state.booking.id||"KS-DEMO")+" (demo)\n"+
+    "Stage         : "+STAGES[state.booking.stage]+"\n"+
+    "Lifecycle     : "+LIFE_LABEL[lifecycleOf(state.booking)]+"\n"+
+    (typeof reconciliationText==="function"?reconciliationText(state.booking):"")+
+    "Audit trail   : "+state.audit.filter(function(x){return x.bookingId===state.booking.id;}).length+" recorded actions for this booking (see Audit panel)\n"+
+    "Case          : "+(state.booking.id||"—")+" (demo)\n"+
     "------------------------------------------------------------\n"+
     "Voice. Trust. Paid. · Bridging Heritage with Opportunity\n"+
     "Note: simulated payment in a hackathon prototype. No real money moved.";
   var blob=new Blob([txt],{type:"text/plain"});
   var link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="kalasetu-receipt.txt";link.click();
   setTimeout(function(){URL.revokeObjectURL(link.href);},2000);
-  toast("Receipt downloaded ⬇");
+  auditLog("user","Receipt downloaded","Receipt with reconciliation summary exported for "+state.booking.id+".");toast("Receipt downloaded ⬇");
 }
 
 /* bookings tab */
 function renderBookings(){
   var box=document.getElementById("bookingsBox");
-  if(!state.booking){
+  if(!state.bookings.length){
     box.innerHTML='<div class="empty" style="margin:10px 0">No bookings yet — your confirmed performances will appear here.<br><button class="btn-navy" style="margin-top:16px" onclick="goApp(\'home\')">Find your next performance</button></div>';
     return;
   }
-  var a=ARTISTS[state.booking.artistId],q=quote(a);
-  box.innerHTML='<button class="booking-card" onclick="goApp(\'tracker\')"><span class="status-chip">'+STAGES[state.booking.stage]+'</span><b>'+a.name+'</b>'+
-    '<div style="font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.6">📅 '+bookingDate()+' · 📍 '+a.loc+'<br>Total '+fmtINR(q.total)+' · Artist receives '+fmtINR(q.fee)+'</div>'+
-    '<img src="data:image/jpeg;base64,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" alt="Festival crowd" style="width:100%;height:104px;object-fit:cover;border-radius:14px;margin-top:12px"/></button>'+
-    '<button class="btn-outline" onclick="goApp(\'home\')">+ Book Another Artist</button>';
+  box.innerHTML=dupNoticeHTML()+state.bookings.slice().reverse().map(function(b){
+    var a=ARTISTS[b.artistId];if(!a)return"";
+    var fee=b.revisedFee||a.fee,qq=quoteFor(fee);
+    return '<button class="booking-card" onclick="viewBooking(\''+b.id+'\')"><span class="status-chip">'+STAGES[b.stage]+'</span><b>'+a.name+'</b>'+
+      '<div style="font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.7"><span class="bid">'+esc(b.id)+'</span> '+lifeChip(b)+'<br>📅 '+futureLabel(b.dateOff)+' · 📍 '+a.loc+'<br>Total '+fmtINR(qq.total)+' · Artist receives '+fmtINR(qq.fee)+'</div></button>';
+  }).join("")+'<img src="data:image/jpeg;base64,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" alt="Festival crowd" style="width:100%;height:104px;object-fit:cover;border-radius:14px;margin:4px 0 12px"/><button class="btn-outline" onclick="goApp(\'home\')">+ Book Another Artist</button>';
+}
+function viewBooking(id){
+  var b=state.bookings.filter(function(x){return x.id===id;})[0];
+  if(b){state.booking=b;state.selected=b.artistId;saveDemo();goApp("tracker");}
 }
 </script>
 <script>
@@ -1510,6 +1874,7 @@ function addOnboarded(i,silent){
   return id;
 }
 function onboardArtist(i){
+  if(!state.consent.onboard){var m=document.getElementById("obConsentMsg");if(m)m.innerHTML='<div class="dup-notice" role="alert"><b>Consent required:</b> tick the consent box above before creating an artist profile.</div>';auditLog("user","Onboarding blocked — consent missing","Demo-phrase onboarding attempted without consent.");toast("Consent required before onboarding");return;}
   var o=ONBOARD[i];
   var id=addOnboarded(i);
   if(state.onboarded.indexOf(i)<0)state.onboarded.push(i);
@@ -1557,6 +1922,7 @@ function missingFields(b){
 function submitBrief(ev){
   if(ev)ev.preventDefault();
   var b=readBriefForm(),miss=missingFields(b);
+  auditLog("user","Event brief submitted",b.artForm+" · "+b.city+" · "+(b.dateLabel||"no date")+" · budget "+(b.budget?fmtINR(b.budget):"missing")+".");
   var msg=document.getElementById("briefMsg");
   if(miss.length){
     state.brief=b;ensureCase("brief");
@@ -1580,8 +1946,9 @@ function scoreArtist(a,b){
   var r=groupRange(a),grp=(b.groupSize>=r[0]&&b.groupSize<=r[1])?10:(Math.abs(b.groupSize-(b.groupSize<r[0]?r[0]:r[1]))<=2?6:2);
   parts.push(["Group size",grp,10,"needs "+b.groupSize+", troupe is "+a.group]);
   var nearest=Math.min.apply(null,a.availOff.map(function(o){return Math.abs(o-b.dateOff);}));
-  var av=nearest===0?9:(nearest<=2?7:(nearest<=5?4:2));
-  parts.push(["Availability",av,10,nearest===0?"free on "+b.dateLabel+" (artist confirmation still pending)":"nearest slot "+nearest+" day"+(nearest>1?"s":"")+" from "+b.dateLabel]);
+  var calState=(typeof slotState==="function")?slotState(a.id,b.dateOff):"open";
+  var av=(calState==="booked"||calState==="unavailable")?0:(nearest===0?9:(nearest<=2?7:(nearest<=5?4:2)));
+  parts.push(["Availability",av,10,calState==="booked"?"already BOOKED on "+b.dateLabel+" (calendar) — cannot select":calState==="unavailable"?"marked UNAVAILABLE on "+b.dateLabel+" (calendar)":nearest===0?"free on "+b.dateLabel+" (calendar; artist confirmation still pending)":"nearest listed slot "+nearest+" day"+(nearest>1?"s":"")+" from "+b.dateLabel]);
   var city=b.city.toLowerCase(),loc=a.loc.toLowerCase();
   var near={"bengaluru":["mysuru"],"mysuru":["bengaluru","hampi"],"hampi":["mysuru","haveri"],"haveri":["hampi"],"udupi":["bengaluru"]};
   var locPts=loc===city?9:(loc==="karnataka"?6:((near[city]||[]).indexOf(loc)>-1?6:3));
@@ -1596,7 +1963,10 @@ function scoreArtist(a,b){
   var strong=parts.slice().sort(function(x,y){return (y[1]/y[2])-(x[1]/x[2]);}).slice(0,2).map(function(p){return p[0].toLowerCase();});
   var weak=parts.slice().sort(function(x,y){return (x[1]/x[2])-(y[1]/y[2]);})[0];
   var why="For your "+b.eventType.toLowerCase()+" in "+b.city+" ("+b.dateLabel+", "+b.audience+" guests, "+b.language+"), "+a.name+" scores highest on "+strong.join(" and ")+". Weakest point: "+weak[0].toLowerCase()+" — "+weak[3]+".";
-  return{artistId:a.id,total:total,parts:parts,why:why};
+  var gaps=parts.filter(function(x){return x[1]<x[2];}).sort(function(x,y){return (y[2]-y[1])-(x[2]-x[1]);}).slice(0,2)
+    .map(function(x){return x[0]+" lost "+(Math.round((x[2]-x[1])*10)/10)+" pts ("+x[3]+")";});
+  var whyNot=gaps.length?("Why not higher: "+gaps.join("; ")+"."):"Why not higher: it earned full marks on every criterion.";
+  return{artistId:a.id,total:total,parts:parts,why:why,whyNot:whyNot};
 }
 function runMatching(b){
   state.brief=b;
@@ -1615,7 +1985,9 @@ function renderMatches(){
     return;
   }
   var b=state.brief;
-  var head='<div class="approval-note" style="margin:0 0 14px">🧠 <b>Artist Matching ran on your brief:</b> '+esc(b.artForm)+(b.specialisation?" · "+esc(b.specialisation):"")+" · "+esc(b.city)+" · "+esc(b.dateLabel)+" · "+b.groupSize+" artists · "+esc(b.language)+" · budget "+fmtINR(b.budget)+'.<br><span style="font-size:11.5px">Weights: art form 30 · specialisation 15 · group 10 · availability 10 · location 10 · budget 10 · language 10 · rating 5 = 100. Sample registry.</span></div>'+
+  var head='<div class="approval-note" style="margin:0 0 14px">🧠 <b>Artist Matching ran on your brief:</b> '+esc(b.artForm)+(b.specialisation?" · "+esc(b.specialisation):"")+" · "+esc(b.city)+" · "+esc(b.dateLabel)+" · "+b.groupSize+" artists · "+esc(b.language)+" · budget "+fmtINR(b.budget)+'.</div><details class="ledger" style="margin:0 0 14px"><summary style="cursor:pointer;font-weight:700;color:var(--navy2)">⚖ Matching weights table (total 100) — every artist, every criterion</summary><table class="ops-table"><thead><tr><th>Criterion</th><th>Weight</th><th>What earns full marks</th></tr></thead><tbody>'+
+    [["Art form fit",30,"Artist art form = brief art form"],["Specialisation",15,"e.g. Dollu Kunitha / Yakshagana keyword match"],["Group size",10,"Troupe size covers artists needed"],["Availability",10,"Free on the event date in the calendar (booked/unavailable = 0)"],["Location",10,"Same city as the event"],["Budget fit",10,"Fee within budget"],["Language",10,"Performs in the requested language"],["Rating / experience",5,"★ rating and event history (new artists score low, honestly)"]].map(function(r){return '<tr><td data-label="Criterion"><b>'+r[0]+'</b></td><td data-label="Weight">'+r[1]+'</td><td data-label="Full marks">'+r[2]+'</td></tr>';}).join("")+
+    '</tbody></table><p style="font-size:11.5px;color:var(--mut);margin:8px 0 0">Sample registry. Scores below are individual per artist with per-criterion points and a “why not higher” explanation for every rank.</p></details>'+dupNoticeHTML()+
     '<button class="btn-outline" style="margin-bottom:14px" onclick="goApp(\'brief\')">↺ Change brief &amp; re-run matching</button>';
   var weak=state.matches[0].total<45;
   if(weak)head+='<div class="clarify" style="margin:0 0 14px"><b>No strong match for this brief</b> (best '+state.matches[0].total+'/100). Nearest alternatives are ranked below with reasons — or relax a constraint and re-run:<div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap"><button class="btn-navy" style="width:auto;padding:11px 18px" onclick="relaxBrief(\'budget\')">Double budget &amp; re-run</button><button class="btn-outline" style="width:auto;padding:11px 18px" onclick="relaxBrief(\'art\')">Any art form &amp; re-run</button></div></div>';
@@ -1627,16 +1999,23 @@ function renderMatches(){
     return '<div class="match-card'+(i===0?" top":"")+'">'+
       '<div class="match-head"><img src="'+a.img+'" alt=""/><div><b style="color:var(--navy2)">'+(i===0?"🏆 ":"#"+(i+1)+" ")+a.name+'</b><div style="font-size:12px;color:var(--mut)">'+a.cat+' · 📍 '+a.loc+' · '+fmtINR(a.fee)+' · '+(a.rating?"★"+a.rating:"New")+' · '+verifyLabel(a)+' · trust '+trustScore(a)+'/100</div></div>'+
       '<div class="score-badge"><b>'+m.total+'</b><span>/ 100</span></div></div>'+
-      '<div class="crit">'+bars+'</div><div class="why">'+esc(m.why)+'</div>'+
+      '<div class="crit">'+bars+'</div><div class="why">'+esc(m.why)+'<br><b>Why not higher?</b> '+esc((m.whyNot||"").replace(/^Why not higher: /,""))+'</div>'+
       '<div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap"><button class="btn-navy" style="flex:1;padding:12px" onclick="selectMatch('+a.id+')">Select → Get Quote</button>'+
       '<button class="btn-outline" style="width:auto;padding:12px 18px" onclick="openProfile('+a.id+')">Profile</button></div></div>';
   }).join("")+caseFileHTML();
 }
 function selectMatch(id){
-  if(slotConflict(id,state.brief?state.brief.dateOff:ARTISTS[id].availOff[0]))return;
+  var off=state.brief?state.brief.dateOff:ARTISTS[id].availOff[0];
+  if(isUnavailable(id,off)){
+    auditLog("system","Unavailable artist selection blocked",ARTISTS[id].name+" is "+slotState(id,off)+" on "+futureLabel(off)+" (calendar). Selection blocked; free dates: "+ARTISTS[id].availOff.filter(function(o){return !isUnavailable(id,o);}).map(futureLabel).join(", ")+".");
+    toast("⛔ "+ARTISTS[id].name+" is "+slotState(id,off)+" on "+futureLabel(off));
+    state.dupNotice=null;renderMatches();return;
+  }
+  if(duplicateGuard(id,off)){renderMatches();return;}
+  state.dupNotice=null;
   var m=state.matches.filter(function(x){return x.artistId===id;})[0];
   state.selected=id;
-  state.booking={artistId:id,dateOff:state.brief?state.brief.dateOff:ARTISTS[id].availOff[0],stage:2,created:Date.now(),rating:0,id:(state.caseFile?state.caseFile.id:"KS-DEMO-"+Math.floor(1000+Math.random()*9000))};
+  createBooking(id,off);
   ensureCase("select");
   if(state.caseFile){state.caseFile.match=m||null;state.caseFile.selectedArtist=artistRecord(ARTISTS[id]);}
   var q=quote(ARTISTS[id]);
@@ -1649,8 +2028,8 @@ function artistRecord(a){
   return{name:a.name,artForm:a.cat,specialisation:SPECS[a.id]||a.cat,groupSize:a.group,duration:a.dur,location:a.loc,languages:a.langs,fee:a.fee,travelIncluded:"≈"+fmtINR(a.travel)+" within fee",foodIncluded:"≈"+fmtINR(a.food)+" within fee",availability:availLabels(a),rating:a.rating||"New",verification:a.badge+" — self-declared in prototype",sampleArtist:true};
 }
 function ensureCase(src){
-  if(!state.caseFile||(state.booking&&state.caseFile.id!==state.booking.id&&src==="direct")){
-    state.caseFile={id:state.booking?state.booking.id:"KS-DEMO-"+Math.floor(1000+Math.random()*9000),log:(state.caseFile?state.caseFile.log:[])};
+  if(!state.caseFile||(state.booking&&state.caseFile.id!==state.booking.id)){
+    state.caseFile={id:state.booking?state.booking.id:newBookingId(),log:(state.caseFile?state.caseFile.log:[])};
   }
   var c=state.caseFile;
   if(state.brief)c.brief=state.brief;
@@ -1659,9 +2038,9 @@ function ensureCase(src){
     var a=ARTISTS[state.booking.artistId],q=quote(a);
     c.selectedArtist=artistRecord(a);
     c.quotation={artistFee:q.fee,platformFee5pctBuyerPaid:q.plat,total:q.total,advance50:q.half,balance50:q.half,artistReceives:q.fee};
-    c.execution={stage:STAGES[state.booking.stage],advancePaid:state.booking.stage>=5,balancePaid:state.booking.stage>=8,payment:"simulated"};
+    c.execution={bookingId:state.booking.id,lifecycle:LIFE_LABEL[lifecycleOf(state.booking)],stage:STAGES[state.booking.stage],advancePaid:state.booking.stage>=5,balancePaid:state.booking.stage>=8,payment:"simulated",duplicateProtection:"unique ID + artist/date/organiser conflict check"};
     c.impact={artistIncome:q.fee,platformFee:q.plat,status:STAGES[state.booking.stage]};
-    c.approval={approved:state.booking.stage>=4,gate:"organiser must approve exact total before payment"};
+    c.approval={approved:state.booking.stage>=4,consent:!!state.booking.consent,gate:"organiser must approve exact total before payment; contact shared only after approval"};
   }
   return c;
 }
@@ -1690,7 +2069,9 @@ function requestRevision(){
   var a=artist();
   if(!v||v<100){toast("Enter a counter-offer fee, e.g. 14000");return;}
   if(v>=quote(a).fee){toast("Counter-offer should be below "+fmtINR(quote(a).fee));return;}
-  state.booking.revisedFee=v;state.booking.stage=2;ensureCase("revision");
+  if(lifecycleOf(state.booking)!=="pending"){toast("⛔ Quote can only be revised while Pending");return;}
+  state.booking.revisedFee=v;state.booking.stage=2;syncBooking(state.booking);ensureCase("revision");
+  auditLog("user","Counter-offer / quote revised","Booking "+state.booking.id+" artist fee counter-offered to "+fmtINR(v)+"; quote recomputed, still Pending approval.");
   var q=quote(a);
   logAgent("quotation","wait","Counter-offer "+fmtINR(v)+" accepted in demo — quote recomputed through the same pipeline: "+fmtINR(q.fee)+" + "+fmtINR(q.plat)+" = "+fmtINR(q.total)+", split "+fmtINR(q.half)+" / "+fmtINR(q.half)+". ⏸ Awaiting organiser approval again.");
   saveDemo();renderWorkflow();renderQuote();
@@ -1700,6 +2081,8 @@ function logAgent(agent,status,text){
   ensureCase("log");
   state.caseFile.log=state.caseFile.log||[];
   state.caseFile.log.push({t:new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",second:"2-digit"}),agent:agent,status:status,text:text});
+  var agentNames={orchestrator:"Orchestrator agent",event:"Event Intelligence agent",matching:"Artist Matching agent",quotation:"Quotation agent",execution:"Booking Execution agent",impact:"Impact Tracking agent",onboarding:"Saathi Onboarding agent"};
+  auditLog("agent",(agentNames[agent]||agent)+": "+(status==="done"?"completed":"waiting / attention"),text,state.booking?state.booking.id:state.caseFile.id,true);
   if(state.caseFile.log.length>40)state.caseFile.log=state.caseFile.log.slice(-40);
   renderWorkflow();
   if(typeof pulseWfNode==="function"){
@@ -1790,7 +2173,7 @@ function renderWorkflow(){
   if(typeof renderIntegration==="function")renderIntegration();
 }
 function renderDashboardDynamic(){
-  var bk=state.booking,confirmed=bk&&bk.stage>=5;
+  var bk=state.booking,confirmed=bk&&bk.stage>=5&&["approved","completed"].indexOf(lifecycleOf(bk))>-1;
   var a=bk?ARTISTS[bk.artistId]:null,q=a?quote(a):null;
   var sb=document.getElementById("statBookings");
   if(sb){sb.textContent=25+(confirmed?1:0);document.getElementById("statBookingsSub").innerHTML="Total Bookings (demo baseline"+(confirmed?' + 1 <span class="session-tag">this session</span>':"")+")";}
@@ -1800,7 +2183,7 @@ function renderDashboardDynamic(){
   if(sr){var rev=390000+(confirmed?q.total:0);sr.textContent="₹"+(rev/100000).toFixed(2)+"L";
     document.getElementById("statRevenueSub").innerHTML="Total Revenue (demo baseline"+(confirmed?" + "+fmtINR(q.total)+' <span class="session-tag">this session</span>':"")+")";}
   var sess=document.getElementById("sessionBooking");
-  if(sess)sess.innerHTML=bk?'<div class="recent-row" style="background:#f2fbf4;border-radius:12px;padding:9px 10px"><img src="'+a.img+'" alt=""/><div><b>'+a.name+'<span class="session-tag">this session</span></b><span>'+(state.brief?esc(state.brief.city):a.loc)+' · '+bookingDate()+' · '+fmtINR(q.total)+'</span></div><span class="chip-ok">'+STAGES[bk.stage]+'</span></div>':"";
+  if(sess)sess.innerHTML=bk?'<div class="recent-row" style="background:#f2fbf4;border-radius:12px;padding:9px 10px"><img src="'+a.img+'" alt=""/><div><b>'+a.name+'<span class="session-tag">this session</span></b><span><span class="bid">'+esc(bk.id)+'</span> · '+(state.brief?esc(state.brief.city):a.loc)+' · '+bookingDate()+' · '+fmtINR(q.total)+'</span></div>'+lifeChip(bk)+'</div>':"";
   var si=document.getElementById("sessionImpact");
   if(si&&bk)si.innerHTML='<b style="color:var(--navy2)">This session (live):</b> '+a.name+' receives <b style="color:#12703c">'+fmtINR(q.fee)+'</b> in full · platform fee '+fmtINR(q.plat)+' (buyer-paid) · cultural reach <b>'+(state.brief?state.brief.audience.toLocaleString("en-IN"):"—")+'</b> audience · status <b>'+STAGES[bk.stage]+'</b>'+(bk.stage>=8?" · income recorded ✓":"");
   var strip=document.getElementById("sessionStrip");
@@ -1813,7 +2196,7 @@ function renderDashboardDynamic(){
       '<div class="stat"><b>'+reach.toLocaleString("en-IN")+'</b><span>Cultural reach · audience — this session (live)</span></div>';
   }
   var sp=document.getElementById("sessionPayment");
-  if(sp)sp.innerHTML=(bk?'<p style="font-size:12.5px;margin:12px 0 0"><span class="session-tag">this session</span> <b>'+a.name+'</b> — fee '+fmtINR(q.fee)+' · platform '+fmtINR(q.plat)+' · advance '+fmtINR(q.half)+' · <b>'+STAGES[bk.stage]+'</b> (simulated gateway)</p>':"")+(typeof ledgerHTML==="function"?ledgerHTML():"");
+  if(sp)sp.innerHTML=(bk?'<p style="font-size:12.5px;margin:12px 0 0"><span class="session-tag">this session</span> <span class="bid">'+esc(bk.id)+'</span> <b>'+a.name+'</b> — fee '+fmtINR(q.fee)+' · platform '+fmtINR(q.plat)+' · advance '+fmtINR(q.half)+' · '+lifeChip(bk)+' (simulated gateway)</p>'+reconciliationHTML(bk):"");
   if(typeof renderDashBookings==="function")renderDashBookings();
   if(typeof renderIntegration==="function")renderIntegration();
 }
@@ -1862,7 +2245,7 @@ var WF_NODES={
  verification:{ic:"✅",t:"Verification Workflow",sub:"Trust scores into Matching",badge:["sim","● Prototype workflow · document checks roadmap"],purpose:"Every artist starts Self-declared and moves through Saathi review → community endorsement → document check (demo actions here). The resulting trust score appears on the profile and in matching. No sample artist is ever marked government-verified.",inp:["{artist_id, contact, endorsement, documents}"],out:["{verification_status, trust_score} → Matching"],prod:"Saathi facilitator queue + real document checks; status stored in Supabase.",action:["Open Saathi review queue ↓","document.getElementById('trust').scrollIntoView({behavior:'smooth'})"]},
  rescueDecline:{ic:"🎭",t:"Artist Declines → Re-match Loop",sub:"Matching re-runs on the same case",badge:["live","● Executed in this prototype (in-browser)"],purpose:"If the confirmed artist declines, Matching re-runs on the unchanged brief and offers a real replacement from the registry. Quotation, tracker and dashboard switch together; no payment escalation, no dead end. Try it in the tracker after confirming.",inp:["{booking_id, decline}","{original brief}"],out:["replacement artist → Quotation + tracker"],prod:"rescue routing designed into the Lyzr SuperFlow workflow.",action:["Try it in the tracker ↑","goApp('tracker');scrollToPhone()"]},
  rescuePartial:{ic:"⚠",t:"Partial Payment → Escalation",sub:"Exact outstanding, both sides informed",badge:["live","● Executed in this prototype (in-browser)"],purpose:"A partial balance is flagged with the exact outstanding amount for organiser and artist, recorded in the ledger — and matching is never restarted by mistake. Over-payments are clamped and called out the same way.",inp:["{payment_ref, amount_paid, amount_due}"],out:["{outstanding_amount, escalation summary}"],prod:"gateway webhook amounts reconciled against the quote server-side.",action:["Try it in the tracker ↑","goApp('tracker');scrollToPhone()"]},
- rescueCancel:{ic:"📩",t:"Event Cancelled → Message Draft",sub:"Reason carried into the summary",badge:["live","● Message drafting executes here"],purpose:"On cancellation the agent drafts the organiser + artist message with the reason carried into the final case summary, so both sides hear it clearly and early. Draft one now to see it log to the execution panel.",inp:["{booking_id, cancellation_reason}"],out:["draft message → organiser + artist","case summary updated"],prod:"cancellation policy + refunds via gateway; messaging via Saathi channels.",action:["Draft a cancellation message","draftCancellation()"]}
+ rescueCancel:{ic:"📩",t:"Event Cancelled → Message Draft",sub:"Lifecycle → Cancelled + refund + message",badge:["live","● Executes in this prototype"],purpose:"Cancelling an active booking moves the lifecycle to Cancelled, releases the artist date on the calendar, refunds any amount paid via the simulated gateway (reconciliation nets to ₹0), drafts the organiser + artist message and audit-logs every step.",inp:["{booking_id, cancellation_reason}"],out:["draft message → organiser + artist","case summary updated"],prod:"cancellation policy + refunds via gateway; messaging via Saathi channels.",action:["Cancel active booking + refund","draftCancellation()"]}
 };
 function wfCtx(){
   var bk=state.booking,a=bk?ARTISTS[bk.artistId]:null;
@@ -1891,6 +2274,9 @@ function wfNodeState(id){
     return["","○ Gate armed"];
   }
   if(id==="execution"){
+    if(bk&&lifecycleOf(bk)==="cancelled")return["wait","⏸ Cancelled · refund path executed"];
+    if(bk&&lifecycleOf(bk)==="rejected")return["wait","⏸ Rejected · no payment requested"];
+    if(bk&&lifecycleOf(bk)==="completed")return["done","✓ Completed · paid in full"];
     if(bk&&bk.stage>=8)return["done","✓ Paid in full"];
     if(bk&&bk.stage>=5)return["now","● Confirmed · "+STAGES[bk.stage]];
     if(bk&&bk.stage>=4)return["now","● Advance pending"];
@@ -1898,6 +2284,7 @@ function wfNodeState(id){
     return["","○ Waiting for approval"];
   }
   if(id==="payment"){
+    if(c.lastPay&&/^Refunded/.test(c.lastPay.status))return["done","✓ "+c.lastPay.ref+" refunded (simulated) · reconciled ₹0"];
     if(c.lastPay&&/^Confirmed/.test(c.lastPay.status))return["done","✓ "+c.lastPay.ref+" confirmed (simulated)"];
     if(c.lastPay&&/^Failed/.test(c.lastPay.status))return["wait","⏸ Failed — safe to retry"];
     if(c.lastPay&&/^Partial/.test(c.lastPay.status))return["wait","⏸ Partial — escalation open"];
@@ -1905,7 +2292,8 @@ function wfNodeState(id){
     return["","○ Simulated gateway ready"];
   }
   if(id==="dashboard"){
-    if(bk&&bk.stage>=5)return["done","✓ Session booking live"];
+    if(bk&&["cancelled","rejected"].indexOf(lifecycleOf(bk))>-1)return["wait","⏸ "+LIFE_LABEL[lifecycleOf(bk)]+" · excluded from session counts"];
+    if(bk&&bk.stage>=5)return["done","✓ Session booking live · "+LIFE_LABEL[lifecycleOf(bk)]];
     if(bk)return["now","● Awaiting confirmation"];
     return["","○ Waiting for booking"];
   }
@@ -1927,12 +2315,12 @@ function wfLiveValues(id){
   var live=function(rows){return{live:true,rows:rows};};
   if(id==="user")return b?live([["Event",b.eventType+" · "+b.city],["Audience",b.audience+" guests"],["Budget",fmtINR(b.budget)]]):sample([["Event","Wedding · Mysuru"],["Audience","300 guests"],["Budget",fmtINR(16000)]]);
   if(id==="voice")return b?live([["Source",b.source||"organiser form"],["Language",b.language]]):sample([["Source","Saathi demo phrase"],["Language","Kannada (demo phrases)"]]);
-  if(id==="orchestrator")return state.caseFile?live([["Case",state.caseFile.id],["Stage",bk?STAGES[bk.stage]:"brief / matching"],["Log entries",(state.caseFile.log||[]).length+" agent outputs"]]):sample([["Case","KS-DEMO-#### (opened on brief)"],["Stage","Idle"]]);
+  if(id==="orchestrator")return state.caseFile?live([["Case",state.caseFile.id],["Stage",bk?STAGES[bk.stage]:"brief / matching"],["Log entries",(state.caseFile.log||[]).length+" agent outputs"]]):sample([["Case","KS-YYYY-XXXXXX (issued on booking)"],["Stage","Idle"]]);
   if(id==="event")return b?live([["Art form",b.artForm+(b.specialisation?" · "+b.specialisation:"")],["City / date",b.city+" · "+b.dateLabel],["Group / language",b.groupSize+" artists · "+b.language],["Budget",fmtINR(b.budget)]]):sample([["Art form","Dance · Dollu Kunitha"],["City / date","Mysuru · "+futureLabel(4)],["Budget",fmtINR(16000)]]);
   if(id==="matching")return c.top?live([["Artists scored",ARTISTS.length+" (sample registry)"],["Top match",ARTISTS[c.top.artistId].name],["Top score",c.top.total+" / 100"]]):sample([["Artists scored",ARTISTS.length+" (sample registry)"],["Top match","Lakshmi Folk Dance Troupe"],["Top score",scoreArtist(ARTISTS[0],sampleBrief()).total+" / 100"]]);
   if(id==="quotation")return bk?live([["Artist",c.a.name],["Artist fee",fmtINR(c.q.fee)],["Platform 5% (buyer)",fmtINR(c.q.plat)],["Total",fmtINR(c.q.total)+" · split "+fmtINR(c.q.half)+" / "+fmtINR(c.q.half)]]):sample([["Artist","Lakshmi Folk Dance Troupe (sample)"],["Artist fee",fmtINR(15000)],["Platform 5% (buyer)",fmtINR(750)],["Total",fmtINR(15750)+" · split "+fmtINR(7875)+" / "+fmtINR(7875)]]);
   if(id==="approval")return bk?live([["Exact total",fmtINR(c.q.total)],["Approved",bk.stage>=4?"Yes — gate cleared":"Not yet — workflow paused"]]):sample([["Exact total",fmtINR(15750)],["Approved","Waiting for organiser tap"]]);
-  if(id==="execution")return bk?live([["Booking",(bk.id||"KS-DEMO")+" · "+c.a.name],["Status",STAGES[bk.stage]],["Event date",bookingDate()]]):sample([["Status","Confirmed (after advance)"],["Event date",futureLabel(4)]]);
+  if(id==="execution")return bk?live([["Booking",bk.id+" · "+c.a.name],["Status",STAGES[bk.stage]],["Event date",bookingDate()]]):sample([["Status","Confirmed (after advance)"],["Event date",futureLabel(4)]]);
   if(id==="payment")return c.lastPay?live([["Reference",c.lastPay.ref],["Amount",fmtINR(c.lastPay.amount)+" · "+c.lastPay.mode+" · "+c.lastPay.method],["Status",c.lastPay.status],["Ledger entries",state.payments.length]]):sample([["Reference","PAY-… generated on payment"],["Amount",fmtINR(7875)+" advance"],["Status","Simulated gateway"]]);
   if(id==="impact")return bk?live([["Artist income",fmtINR(c.q.fee)+" in full"],["Platform fee",fmtINR(c.q.plat)+" buyer-paid"],["Cultural reach",b?b.audience+" audience":"—"],["Status",STAGES[bk.stage]]]):sample([["Artist income",fmtINR(15000)+" in full"],["Platform fee",fmtINR(750)+" buyer-paid"],["Cultural reach","300 audience"]]);
   if(id==="dashboard")return bk&&bk.stage>=5?live([["Session bookings","1 (tagged this session)"],["Session revenue",fmtINR(c.q.total)],["Artist earnings",fmtINR(c.q.fee)]]):sample([["Session bookings","0 — confirm a booking"],["Baselines","25 bookings · ₹3.90L (demo/target)"]]);
@@ -1975,7 +2363,7 @@ function renderIntegration(){
     (n.action?'<button class="btn-gold" style="padding:11px 22px;font-size:13.5px;margin-top:12px" onclick="'+n.action[1]+'">'+esc(n.action[0])+"</button>":"");
   var live=document.getElementById("wfLive");
   if(live){
-    if(state.booking)live.innerHTML="Diagram state: <b>live case "+esc(state.booking.id||"KS-DEMO")+"</b> · "+esc(ARTISTS[state.booking.artistId].name)+" · <b>"+esc(STAGES[state.booking.stage])+"</b> — synced with phone, log &amp; dashboard.";
+    if(state.booking)live.innerHTML="Diagram state: <b>live case "+esc(state.booking.id)+"</b> · "+esc(ARTISTS[state.booking.artistId].name)+" · <b>"+esc(LIFE_LABEL[lifecycleOf(state.booking)])+" · "+esc(STAGES[state.booking.stage])+"</b> — synced with phone, log, dashboard, admin &amp; audit.";
     else if(state.brief&&state.matches.length)live.innerHTML="Diagram state: <b>matching complete</b> · top "+esc(ARTISTS[state.matches[0].artistId].name)+" ("+state.matches[0].total+"/100) — select an artist to reach the approval gate.";
     else if(state.caseFile)live.innerHTML="Diagram state: <b>case "+esc(state.caseFile.id)+" open</b> — complete the brief to run matching.";
     else live.innerHTML="Diagram state: <b>idle</b> — run the workflow or use the phone.";
@@ -2004,6 +2392,13 @@ function pulseWfNode(id){
 }
 function draftCancellation(){
   var c=wfCtx();
+  if(c.bk&&["pending","approved"].indexOf(lifecycleOf(c.bk))>-1){
+    if(cancelBooking("Event cancelled by organiser (workflow rescue path)","user")){
+      selectWfNode("rescueCancel");pulseWfNode("rescueCancel");
+      toast("Booking cancelled — refund path + message draft in audit/reconciliation");
+      return;
+    }
+  }
   wfCancelDraft="Namaste, the "+(c.b?c.b.eventType.toLowerCase():"event")+" in "+(c.b?c.b.city:"your city")+" on "+(c.bk?bookingDate():futureLabel(4))+" has been cancelled by the organiser. "+(c.a?c.a.name:"The artist")+" has been informed early, no balance is due, and the case summary records the reason. — KalaSetu AI (demo draft, simulated)";
   logAgent("execution","wait","Event cancellation: organiser + artist message drafted with reason carried into the case summary (demo draft; no message sent).");
   selectWfNode("rescueCancel");pulseWfNode("rescueCancel");
@@ -2020,10 +2415,23 @@ function wfRunSteps(steps,done){
     setTimeout(next,s.wait||650);
   })();
 }
+function wfConsentApprove(){
+  if(state.booking&&!state.booking.consent){
+    state.booking.consent=true;state.consent.booking=true;syncBooking(state.booking);
+    auditLog("user","Consent given (booking)","Organiser ran the workflow demo, consenting to data use + contact sharing after approval for "+state.booking.id+".");
+    var cb=document.getElementById("bookingConsent");if(cb)cb.checked=true;
+  }
+  agreeQuote();
+}
 function runWorkflowIntegration(){
   if(wfRunning)return;
   document.getElementById("integration").scrollIntoView({behavior:"smooth"});
   var bk=state.booking;
+  if(bk&&["cancelled","rejected","completed"].indexOf(lifecycleOf(bk))>-1){
+    selectWfNode("execution");pulseWfNode("execution");
+    toast("Booking "+bk.id+" is "+LIFE_LABEL[lifecycleOf(bk)]+" — Reset Demo or start a new brief to run again");
+    return;
+  }
   wfRunning=true;
   var btn=document.getElementById("wfRunBtn");if(btn){btn.disabled=true;btn.textContent="● Workflow running…";}
   var steps=[];
@@ -2042,7 +2450,7 @@ function runWorkflowIntegration(){
     steps=[
       {wait:600,fn:function(){pulseWfNode("quotation");selectWfNode("quotation");}},
       {wait:800,fn:function(){pulseWfNode("approval");selectWfNode("approval");}},
-      {wait:800,fn:function(){agreeQuote();pulseWfNode("execution");}},
+      {wait:800,fn:function(){wfConsentApprove();pulseWfNode("execution");}},
       {wait:2000,fn:function(){pulseWfNode("payment");doPay();}},
       {wait:700,fn:function(){pulseWfNode("impact");selectWfNode("impact");}},
       {wait:400,fn:function(){pulseWfNode("dashboard");selectWfNode("dashboard");}}
@@ -2052,7 +2460,7 @@ function runWorkflowIntegration(){
       {wait:600,fn:function(){pulseWfNode("matching");selectWfNode("matching");}},
       {wait:800,fn:function(){selectMatch(state.matches[0].artistId);pulseWfNode("quotation");selectWfNode("quotation");}},
       {wait:800,fn:function(){pulseWfNode("approval");selectWfNode("approval");}},
-      {wait:800,fn:function(){agreeQuote();pulseWfNode("execution");}},
+      {wait:800,fn:function(){wfConsentApprove();pulseWfNode("execution");}},
       {wait:2000,fn:function(){pulseWfNode("payment");doPay();}},
       {wait:700,fn:function(){pulseWfNode("impact");selectWfNode("impact");}},
       {wait:400,fn:function(){pulseWfNode("dashboard");selectWfNode("dashboard");}}
@@ -2065,7 +2473,7 @@ function runWorkflowIntegration(){
       {wait:900,fn:function(){pulseWfNode("matching");selectWfNode("matching");}},
       {wait:900,fn:function(){selectMatch(state.matches[0].artistId);pulseWfNode("quotation");selectWfNode("quotation");}},
       {wait:900,fn:function(){pulseWfNode("approval");selectWfNode("approval");}},
-      {wait:800,fn:function(){agreeQuote();pulseWfNode("execution");}},
+      {wait:800,fn:function(){wfConsentApprove();pulseWfNode("execution");}},
       {wait:2000,fn:function(){pulseWfNode("payment");doPay();}},
       {wait:800,fn:function(){pulseWfNode("impact");selectWfNode("impact");}},
       {wait:400,fn:function(){pulseWfNode("dashboard");selectWfNode("dashboard");toast("Workflow complete — sample brief, simulated advance, dashboard updated");}}
@@ -2077,7 +2485,12 @@ function runWorkflowIntegration(){
 /* ---------- VERIFICATION WORKFLOW ---------- */
 var VLEVELS=["Self-declared","Saathi review pending","Community endorsed (demo)","Document checked (demo workflow)"];
 function verifyLevel(a){return state.verifications[a.id]||0;}
-function verifyLabel(a){return VLEVELS[verifyLevel(a)];}
+function verifyLabel(a){
+  var meta=state.verifyMeta[a.id];
+  if(meta&&meta.status==="rejected")return "Verification rejected (demo)";
+  if(meta&&meta.status==="docs")return "Documents requested (demo)";
+  return VLEVELS[verifyLevel(a)];
+}
 function trustScore(a){return 40+verifyLevel(a)*20;}
 function renderVerify(){
   var sel=document.getElementById("verifyArtist"),body=document.getElementById("verifyBody");
@@ -2104,17 +2517,19 @@ function renderVerify(){
 }
 function advanceVerify(){
   var id=+document.getElementById("verifyArtist").value,a=ARTISTS[id];
-  state.verifications[id]=Math.min(3,verifyLevel(a)+1);
+  state.verifications[id]=Math.min(3,verifyLevel(a)+1);delete state.verifyMeta[id];
+  auditLog("admin","Verification approved / advanced",a.name+" advanced in the Saathi queue (demo admin action).");
   logAgent("onboarding","done","Verification workflow: "+a.name+" → "+verifyLabel(a)+" (trust "+trustScore(a)+"/100, prototype workflow; real document checks in production).");
   saveDemo();renderVerify();renderArtists();renderDashArtists();if(state.matches.length)renderMatches();
   toast(a.name+": "+verifyLabel(a));
 }
 function resetVerify(){
   var id=+document.getElementById("verifyArtist").value;
-  delete state.verifications[id];saveDemo();renderVerify();renderArtists();renderDashArtists();if(state.matches.length)renderMatches();
+  delete state.verifications[id];delete state.verifyMeta[id];auditLog("admin","Verification reset",ARTISTS[id].name+" reset to Self-declared (demo admin action).");saveDemo();renderVerify();if(typeof renderOperations==="function")renderOperations();renderArtists();renderDashArtists();if(state.matches.length)renderMatches();
 }
 /* ---------- QUOTE VALIDATION + CONFLICTS ---------- */
 function slotConflict(artistId,dateOff){
+  if(duplicateGuard(artistId,dateOff))return true;
   var hit=(state.bookedSlots||[]).filter(function(x){return x.artistId===artistId&&x.dateOff===dateOff;})[0];
   if(hit&&!(state.booking&&state.booking.id===hit.id)){
     logAgent("execution","wait","Double-booking blocked: "+ARTISTS[artistId].name+" is already confirmed on "+futureLabel(dateOff)+" (case "+hit.id+"). Organiser offered other dates / artists instead.");
@@ -2139,18 +2554,35 @@ function slotConflictSilent(artistId,dateOff){
   return (state.bookedSlots||[]).some(function(x){return x.artistId===artistId&&x.dateOff===dateOff&&!(state.booking&&state.booking.id===x.id);});
 }
 /* ---------- PAYMENT LEDGER ---------- */
+function paymentStatusCode(status){
+  if(/^Confirmed/.test(status))return"confirmed";
+  if(/^Failed/.test(status))return"failed";
+  if(/^Refunded/.test(status))return"refunded";
+  if(/^Partial/.test(status))return"partial";
+  if(/^Processing/.test(status))return"processing";
+  return"initiated";
+}
 function ledgerAdd(ref,mode,amount,method,status){
-  state.payments.push({ref:ref,mode:mode,amount:amount,method:method,status:status,time:new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}),artist:state.booking?ARTISTS[state.booking.artistId].name:""});
-  if(status.indexOf("Confirmed")===0&&state.booking&&mode==="advance"){
+  var code=paymentStatusCode(status);
+  var existing=state.payments.filter(function(x){return x.ref===ref;})[0];
+  var entry={ref:ref,mode:mode,amount:amount,method:method,status:status,statusCode:code,
+    time:new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",second:"2-digit"}),
+    ts:new Date().toISOString(),bookingId:state.booking?state.booking.id:null,
+    artist:state.booking?ARTISTS[state.booking.artistId].name:""};
+  if(existing){for(var k in entry)existing[k]=entry[k];}
+  else state.payments.push(entry);
+  auditLog("system","Payment "+code+" (simulated)",ref+" · "+mode+" · "+fmtINR(amount)+" · "+method+" · "+status+".",entry.bookingId,true);
+  if(code==="confirmed"&&state.booking&&mode==="advance"){
     if(!state.bookedSlots.some(function(x){return x.id===state.booking.id;}))
       state.bookedSlots.push({artistId:state.booking.artistId,dateOff:state.booking.dateOff,id:state.booking.id});
   }
   saveDemo();renderDashboardDynamic();
+  if(typeof renderOperations==="function")renderOperations();
 }
 function ledgerHTML(){
   if(!state.payments.length)return"";
   return '<div class="ledger"><b>🧾 Payment ledger (simulated gateway — production verifies via real UPI gateway):</b><br>'+
-    state.payments.map(function(x){return esc(x.ref)+" · "+esc(x.mode)+" · "+fmtINR(x.amount)+" · "+esc(x.method)+" · <b>"+esc(x.status)+"</b> · "+esc(x.time);}).join("<br>")+'</div>';
+    state.payments.map(function(x){return esc(x.ref)+" · "+esc(x.mode)+" · "+fmtINR(x.amount)+" · "+esc(x.method)+" · <b>"+esc(x.status)+"</b> · "+esc(x.time)+(x.bookingId?" · "+esc(x.bookingId):"");}).join("<br>")+'</div>';
 }
 /* ---------- GUIDED VOICE ONBOARDING ---------- */
 var OB_PROMPTS=[
@@ -2227,6 +2659,7 @@ function obMic(){
   rec.start();
 }
 function obConfirm(){
+  if(!state.consent.onboard){var m=document.getElementById("obConsentMsg");if(m)m.innerHTML='<div class="dup-notice" role="alert"><b>Consent required:</b> tick the consent box above before creating your profile.</div>';auditLog("user","Onboarding blocked — consent missing","Guided onboarding confirm attempted without consent.");toast("Consent required before onboarding");window.scrollTo(0,0);return;}
   var name=obData.name;
   var existing=ARTISTS.find(function(a){return a.name===name;});
   var id;
@@ -2276,11 +2709,13 @@ function renderDashArtists(){
     ARTISTS.map(function(a){return "<tr><td><b>"+a.name+"</b></td><td>"+a.cat+"</td><td>"+a.loc+"</td><td>"+(a.rating?"★ "+a.rating:"New")+"</td><td>"+verifyLabel(a)+" · trust "+trustScore(a)+"/100</td><td>"+fmtINR(a.fee)+"</td><td><button onclick=\"openProfile("+a.id+");scrollToPhone()\" style=\"background:var(--navy2);color:#fff;border:0;border-radius:999px;padding:7px 16px;font-weight:600;font-size:12px\">Book</button></td></tr>";}).join("");
 }
 function renderDashBookings(){
-  var box=document.getElementById("dashBookings");
-  if(!state.booking){box.innerHTML='<p style="color:var(--mut);font-size:13.5px;margin:4px 0">No live booking in this session yet — book an artist on the phone above and it will appear here. <button onclick="goApp(\'home\');scrollToPhone()" style="background:none;border:0;color:#96590a;font-weight:700;font-size:13.5px">Start a booking →</button></p>';return;}
-  var a=ARTISTS[state.booking.artistId],q=quote(a);
-  box.innerHTML='<table class="dtable"><tr><th>Artist</th><th>Date</th><th>Total</th><th>Artist receives</th><th>Status</th></tr>'+
-    '<tr><td><b>'+a.name+'</b></td><td>'+bookingDate()+'</td><td>'+fmtINR(q.total)+'</td><td>'+fmtINR(q.fee)+'</td><td><span class="chip-ok">'+STAGES[state.booking.stage]+'</span></td></tr></table>';
+  var box=document.getElementById("dashBookings");if(!box)return;
+  if(!state.bookings.length){box.innerHTML='<p style="color:var(--mut);font-size:13.5px;margin:4px 0">No live booking in this session yet — book an artist on the phone above and it will appear here. <button onclick="goApp(\'home\');scrollToPhone()" style="background:none;border:0;color:#96590a;font-weight:700;font-size:13.5px">Start a booking →</button></p>';return;}
+  box.innerHTML='<table class="dtable"><tr><th>Booking</th><th>Artist</th><th>Date</th><th>Total</th><th>Artist receives</th><th>Lifecycle</th></tr>'+
+    state.bookings.slice().reverse().map(function(b){
+      var a=ARTISTS[b.artistId],qq=quoteFor(b.revisedFee||a.fee);
+      return '<tr><td><span class="bid">'+esc(b.id)+'</span></td><td><b>'+esc(a.name)+'</b></td><td>'+futureLabel(b.dateOff)+'</td><td>'+fmtINR(qq.total)+'</td><td>'+fmtINR(qq.fee)+'</td><td>'+lifeChip(b)+'</td></tr>';
+    }).join("")+'</table>';
 }
 
 /* ---------- agents ---------- */
@@ -2328,6 +2763,319 @@ new IntersectionObserver(function(entries){
   entries.forEach(function(e){if(e.isIntersecting&&!counted){counted=true;animateCounters();}});
 },{threshold:0.25}).observe(document.getElementById("dashboard"));
 
+/* ---------- OPERATIONS: reconciliation / admin / audit / privacy / tests / field ---------- */
+function reconciliationCalc(b,payments){
+  var a=b?ARTISTS[b.artistId]:null;
+  var fee=b?(b.revisedFee||(a?a.fee:0)):0;
+  var q=quoteFor(fee);
+  var txns=(payments||[]).filter(function(x){return !b||x.bookingId===b.id||(!x.bookingId&&state.booking&&b.id===state.booking.id);});
+  function sum(pred){return txns.filter(pred).reduce(function(t,x){return t+x.amount;},0);}
+  var advancePaid=sum(function(x){return x.mode==="advance"&&x.statusCode==="confirmed";});
+  var balancePaid=sum(function(x){return x.mode==="balance"&&x.statusCode==="confirmed";});
+  var partialPaid=sum(function(x){return /partial/.test(x.mode)&&(x.statusCode==="partial"||x.statusCode==="confirmed");});
+  var refunded=sum(function(x){return x.mode==="refund"&&x.statusCode==="refunded";});
+  var grossPaid=advancePaid+balancePaid+partialPaid;
+  var lc=b?lifecycleOf(b):"pending";
+  var outstanding=(lc==="cancelled"||lc==="rejected")?0:Math.max(0,q.total-grossPaid);
+  var netPaid=grossPaid-refunded;
+  var splitOk=Math.abs(q.half*2-q.total)<0.01&&q.fee+q.plat===q.total;
+  var moneyOk=(lc==="cancelled"||lc==="rejected")?Math.abs(netPaid)<0.01:Math.abs(grossPaid+outstanding-q.total)<0.01;
+  return{quote:q,txns:txns,advanceDue:q.half,balanceDue:q.half,advancePaid:advancePaid,balancePaid:balancePaid,partialPaid:partialPaid,refunded:refunded,grossPaid:grossPaid,netPaid:netPaid,outstanding:outstanding,reconciled:splitOk&&moneyOk,splitOk:splitOk};
+}
+function reconciliationHTML(b){
+  if(!b)return '<p style="color:var(--mut);font-size:13.5px">No booking in this session yet — approve a quote and pay the simulated advance; every transaction and the reconciliation check will appear here.</p>';
+  var r=reconciliationCalc(b,state.payments),q=r.quote;
+  var rows=r.txns.length?r.txns.map(function(x){
+    return '<tr><td data-label="Reference"><span class="bid">'+esc(x.ref)+'</span></td><td data-label="Type">'+esc(x.mode)+'</td><td data-label="Amount">'+fmtINR(x.amount)+'</td><td data-label="Method">'+esc(x.method)+'</td><td data-label="Status"><b>'+esc(x.status)+'</b></td><td data-label="Time">'+esc(x.time)+'</td></tr>';
+  }).join(""):'<tr><td data-label="Transactions">No transactions yet — advance is due after approval.</td></tr>';
+  return '<p style="font-size:13.5px;margin:0 0 10px">Booking <span class="bid">'+esc(b.id)+'</span> '+lifeChip(b)+' · '+esc(ARTISTS[b.artistId].name)+'</p>'+
+    '<div style="overflow-x:auto"><table class="ops-table"><thead><tr><th>Reference</th><th>Type</th><th>Amount</th><th>Method</th><th>Status</th><th>Time</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div class="ledger"><b>Reconciliation:</b> quoted '+fmtINR(q.total)+' = advance '+fmtINR(r.advanceDue)+' + balance '+fmtINR(r.balanceDue)+' '+(r.splitOk?"✅":"⚠")+
+    '<br>Paid: advance '+fmtINR(r.advancePaid)+' · balance '+fmtINR(r.balancePaid)+(r.partialPaid?" · partial "+fmtINR(r.partialPaid):"")+' · gross '+fmtINR(r.grossPaid)+
+    '<br>Refunded: '+fmtINR(r.refunded)+' · Net paid: '+fmtINR(r.netPaid)+' · Outstanding: <b>'+fmtINR(r.outstanding)+'</b>'+
+    '<br>Artist receives full fee '+fmtINR(q.fee)+' · platform 5% buyer-paid '+fmtINR(q.plat)+
+    '<br>'+(r.reconciled?'<span class="recon-ok">✓ Reconciled — every rupee accounted for (simulated gateway).</span>':'<span class="recon-bad">⚠ Not reconciled — investigate before proceeding.</span>')+'</div>';
+}
+function reconciliationText(b){
+  var r=reconciliationCalc(b,state.payments),q=r.quote;
+  var lines="Reconciliation (simulated gateway):\n"+
+    "  Quoted "+fmtINR(q.total)+" = advance "+fmtINR(r.advanceDue)+" + balance "+fmtINR(r.balanceDue)+"\n"+
+    "  Paid gross "+fmtINR(r.grossPaid)+" (advance "+fmtINR(r.advancePaid)+", balance "+fmtINR(r.balancePaid)+(r.partialPaid?", partial "+fmtINR(r.partialPaid):"")+")\n"+
+    "  Refunded "+fmtINR(r.refunded)+" · Net paid "+fmtINR(r.netPaid)+" · Outstanding "+fmtINR(r.outstanding)+"\n"+
+    "  "+(r.reconciled?"RECONCILED ✓":"NOT RECONCILED ⚠")+"\n";
+  if(r.txns.length)lines+="Transactions:\n"+r.txns.map(function(x){return "  "+x.ref+" · "+x.mode+" · "+fmtINR(x.amount)+" · "+x.method+" · "+x.status+" · "+x.time;}).join("\n")+"\n";
+  return lines;
+}
+function renderOperations(){
+  var admin=document.getElementById("adminBody");if(!admin)return;
+  renderAdmin();
+  var recon=document.getElementById("reconBody");
+  if(recon)recon.innerHTML=reconciliationHTML(state.booking);
+  renderPrivacy();renderAudit();renderField();
+}
+function renderAdmin(){
+  var box=document.getElementById("adminBody");if(!box)return;
+  var vRows=ARTISTS.map(function(a){
+    var meta=state.verifyMeta[a.id];
+    return '<tr><td data-label="Artist"><b>'+esc(a.name)+'</b><br><span style="color:var(--mut)">'+a.cat+' · '+esc(a.loc)+' · sample</span></td>'+
+      '<td data-label="Verification"><b>'+esc(verifyLabel(a))+'</b><br>trust '+trustScore(a)+'/100'+(meta&&meta.reason?'<br><span style="color:var(--mut)">'+esc(meta.reason)+'</span>':"")+
+      '<br><span class="masked">ID doc •••• masked</span></td>'+
+      '<td data-label="Admin actions"><button class="mini-btn gold" onclick="adminVerify(\'approve\','+a.id+')">Approve / advance</button>'+
+      '<button class="mini-btn" onclick="adminVerify(\'docs\','+a.id+')">Request documents</button>'+
+      '<button class="mini-btn danger" onclick="adminVerify(\'reject\','+a.id+')">Reject</button></td></tr>';
+  }).join("");
+  var bRows=state.bookings.length?state.bookings.slice().reverse().map(function(b){
+    var a=ARTISTS[b.artistId],fee=b.revisedFee||a.fee,qq=quoteFor(fee),r=reconciliationCalc(b,state.payments);
+    return '<tr><td data-label="Booking"><span class="bid">'+esc(b.id)+'</span><br><b>'+esc(a.name)+'</b><br><span style="color:var(--mut)">'+futureLabel(b.dateOff)+' · '+esc(a.loc)+'</span></td>'+
+      '<td data-label="Lifecycle">'+lifeChip(b)+'<br><span style="color:var(--mut)">'+STAGES[b.stage]+'</span></td>'+
+      '<td data-label="Amount">'+fmtINR(qq.total)+'<br><span style="color:var(--mut)">paid '+fmtINR(r.grossPaid)+' · out '+fmtINR(r.outstanding)+(r.refunded?" · refunded "+fmtINR(r.refunded):"")+'</span></td>'+
+      '<td data-label="Actions"><button class="mini-btn" onclick="viewBooking(\''+b.id+'\');scrollToPhone()">View</button>'+
+      ((lifecycleOf(b)==="pending"||lifecycleOf(b)==="approved")?'<button class="mini-btn danger" onclick="adminCancel(\''+b.id+'\')">Cancel + refund</button>':"")+
+      (lifecycleOf(b)==="approved"?'<button class="mini-btn" onclick="adminComplete(\''+b.id+'\')">Mark completed</button>':"")+
+      '<button class="mini-btn" onclick="document.getElementById(\'disputeBooking\').value=\''+b.id+'\';document.getElementById(\'disputeDetails\').focus()">Dispute</button></td></tr>';
+  }).join(""):'<tr><td data-label="Bookings">No session bookings yet — book on the phone and monitoring starts here.</td></tr>';
+  var dRows=state.disputes.length?state.disputes.slice().reverse().map(function(d){
+    return '<tr><td data-label="Dispute"><span class="bid">'+esc(d.id)+'</span><br><b>'+esc(d.category)+'</b> · booking <span class="bid">'+esc(d.bookingId)+'</span><br><span style="color:var(--mut)">'+esc(d.details)+'</span></td>'+
+      '<td data-label="Status"><b>'+esc(d.status)+'</b>'+(d.outcome?'<br><span style="color:var(--mut)">Outcome: '+esc(d.outcome)+'</span>':"")+'<br><span style="color:var(--mut)">'+esc(d.time)+'</span></td>'+
+      '<td data-label="Resolve">'+(d.status==="Resolved"?'<span class="recon-ok">✓ Closed</span>':
+        '<select id="outcome-'+d.id+'" aria-label="Dispute outcome" style="border:1.5px solid var(--line);border-radius:10px;padding:8px;font-family:inherit;margin-bottom:6px"><option>Refund issued (simulated)</option><option>Rescheduled with artist</option><option>Partial refund agreed</option><option>No action — explained to both sides</option></select><br><button class="mini-btn gold" onclick="resolveDispute(\''+d.id+'\')">Resolve dispute</button>')+'</td></tr>';
+  }).join(""):'<tr><td data-label="Disputes">No disputes raised in this session.</td></tr>';
+  var bookingOptions=state.bookings.length?state.bookings.map(function(b){return '<option value="'+b.id+'">'+b.id+' · '+esc(ARTISTS[b.artistId].name)+' · '+LIFE_LABEL[lifecycleOf(b)]+'</option>';}).join(""):'<option value="">No booking yet</option>';
+  box.innerHTML=
+    '<h4 style="color:var(--navy2);margin:0 0 8px">Verification queue (sample registry)</h4>'+
+    '<div class="ops-form" style="margin-bottom:12px"><div class="full"><label for="adminReason">Reason (used for document requests / rejections)</label><input id="adminReason" type="text" placeholder="e.g. ID photo unreadable — please re-upload via Saathi facilitator"/></div></div>'+
+    '<table class="ops-table"><thead><tr><th>Artist</th><th>Verification</th><th>Admin actions</th></tr></thead><tbody>'+vRows+'</tbody></table>'+
+    '<h4 style="color:var(--navy2);margin:24px 0 8px">Booking monitoring — all session bookings ('+state.bookings.length+')</h4>'+
+    '<table class="ops-table"><thead><tr><th>Booking</th><th>Lifecycle</th><th>Amount</th><th>Actions</th></tr></thead><tbody>'+bRows+'</tbody></table>'+
+    '<h4 style="color:var(--navy2);margin:24px 0 8px">Disputes — raise → under review → resolved</h4>'+
+    '<form class="ops-form" onsubmit="return raiseDispute(event)">'+
+    '<div><label for="disputeBooking">Booking</label><select id="disputeBooking">'+bookingOptions+'</select></div>'+
+    '<div><label for="disputeCategory">Category</label><select id="disputeCategory"><option>Payment issue</option><option>Artist did not arrive</option><option>Performance quality</option><option>Date / venue change</option><option>Other</option></select></div>'+
+    '<div class="full"><label for="disputeDetails">What happened?</label><input id="disputeDetails" type="text" placeholder="e.g. Balance paid but artist says not received"/></div>'+
+    '<div class="full"><button class="btn-gold" style="padding:12px 24px;font-size:14.5px" type="submit">Raise dispute</button></div></form>'+
+    '<table class="ops-table" style="margin-top:14px"><thead><tr><th>Dispute</th><th>Status</th><th>Resolve</th></tr></thead><tbody>'+dRows+'</tbody></table>';
+}
+function adminVerify(action,id){
+  var a=ARTISTS[id],reason=(document.getElementById("adminReason")||{}).value||"";
+  if(action==="approve"){
+    delete state.verifyMeta[id];
+    state.verifications[id]=Math.min(3,verifyLevel(a)+1);
+    auditLog("admin","Verification approved / advanced",a.name+" → "+verifyLabel(a)+" (trust "+trustScore(a)+"/100, demo admin).");
+    toast(a.name+": "+verifyLabel(a));
+  }else if(action==="docs"){
+    state.verifyMeta[id]={status:"docs",reason:reason||"Documents requested by Saathi/admin (demo)"};
+    auditLog("admin","Verification documents requested",a.name+": "+state.verifyMeta[id].reason);
+    toast("Documents requested from "+a.name);
+  }else{
+    state.verifyMeta[id]={status:"rejected",reason:reason||"Rejected by admin review (demo) — artist may re-apply via Saathi"};
+    auditLog("admin","Verification rejected",a.name+": "+state.verifyMeta[id].reason);
+    toast("Verification rejected: "+a.name);
+  }
+  saveDemo();renderVerify();renderArtists();renderDashArtists();if(state.matches.length)renderMatches();renderOperations();
+  if(typeof renderWorkflow==="function")renderWorkflow();
+}
+function adminCancel(id){
+  var b=state.bookings.filter(function(x){return x.id===id;})[0];if(!b)return;
+  state.booking=b;state.selected=b.artistId;
+  if(cancelBooking("Cancelled by admin/Saathi from monitoring console","admin"))toast("Admin cancelled "+id+" — refund path executed");
+}
+function adminComplete(id){
+  var b=state.bookings.filter(function(x){return x.id===id;})[0];if(!b)return;
+  var r=reconciliationCalc(b,state.payments);
+  if(r.outstanding>0){toast("⛔ Cannot complete — "+fmtINR(r.outstanding)+" still outstanding");auditLog("admin","Completion blocked — outstanding balance","Booking "+id+" has "+fmtINR(r.outstanding)+" outstanding; lifecycle unchanged.",id);return;}
+  if(transitionBooking(b,"completed","admin","Marked completed from admin console after full payment")){
+    b.stage=Math.max(b.stage,8);syncBooking(b);saveDemo();renderOperations();
+    if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();
+    toast("Booking "+id+" completed ✓");
+  }
+}
+function raiseDispute(ev){
+  ev.preventDefault();
+  var bid=document.getElementById("disputeBooking").value;
+  var cat=document.getElementById("disputeCategory").value;
+  var det=document.getElementById("disputeDetails").value.trim();
+  if(!bid){toast("Book first — a dispute needs a booking ID");return false;}
+  if(!det){toast("Describe what happened so Saathi can review");return false;}
+  var d={id:"DSP-"+Math.floor(100000+Math.random()*900000),bookingId:bid,category:cat,details:det,status:"Under review",outcome:"",time:new Date().toLocaleString("en-IN")};
+  state.disputes.push(d);
+  auditLog("user","Dispute raised",d.id+" ("+cat+") on booking "+bid+": "+det,bid);
+  auditLog("admin","Dispute under review",d.id+" assigned to Saathi/admin queue (demo).",bid);
+  saveDemo();renderOperations();
+  toast("Dispute "+d.id+" raised — under review");
+  return false;
+}
+function resolveDispute(id){
+  var d=state.disputes.filter(function(x){return x.id===id;})[0];if(!d)return;
+  var sel=document.getElementById("outcome-"+id);
+  d.outcome=sel?sel.value:"Resolved";
+  d.status="Resolved";
+  auditLog("admin","Dispute resolved",id+" on booking "+d.bookingId+" — outcome: "+d.outcome+".",d.bookingId);
+  if(/Refund issued/.test(d.outcome)){
+    var b=state.bookings.filter(function(x){return x.id===d.bookingId;})[0];
+    if(b){state.booking=b;var r=reconciliationCalc(b,state.payments);
+      if(r.netPaid>0)ledgerAdd("REF-"+Date.now().toString(36).toUpperCase(),"refund",r.netPaid,state.payMethod,"Refunded (simulated gateway)");}
+  }
+  saveDemo();renderOperations();
+  toast("Dispute "+id+" resolved ✓");
+}
+function renderAudit(){
+  var box=document.getElementById("auditLog");if(!box)return;
+  var f=(document.getElementById("auditFilter")||{}).value||"all";
+  var rows=state.audit.filter(function(e){
+    if(f==="all")return true;
+    if(f==="case")return state.booking&&e.bookingId===state.booking.id;
+    return e.actor===f;
+  });
+  var cnt=document.getElementById("auditCount");
+  if(cnt)cnt.textContent=state.audit.length+" total · "+rows.length+" shown";
+  var actorLabel={user:"Organiser/user",agent:"Agent",admin:"Admin/Saathi",system:"System"};
+  box.innerHTML=rows.length?rows.slice().reverse().map(function(e){
+    return '<div><span class="at">'+esc(e.time)+'</span> <span class="actor">'+esc(actorLabel[e.actor]||e.actor)+'</span> <b>'+esc(e.action)+'</b>'+(e.bookingId?' <span class="bid">'+esc(e.bookingId)+'</span>':"")+'<br><span style="color:#b9c8ea">'+esc(e.details)+'</span></div>';
+  }).join(""):'<div class="empty-a">No audit entries match this filter yet — use the phone above and every action lands here.</div>';
+}
+var deleteArmed=false;
+function renderPrivacy(){
+  var box=document.getElementById("privacyBody");if(!box)return;
+  var a=state.booking?ARTISTS[state.booking.artistId]:ARTISTS[state.selected||0];
+  box.innerHTML=
+    '<div class="ledger" style="margin-top:0"><b>Stored in this demo (browser only):</b> bookings + lifecycle, payment ledger (simulated), audit trail, disputes, verification states, pilot feedback — in <span class="masked">localStorage: kalasetu-demo</span> on this device. No server, no database, no account. Refresh keeps it; Reset/Delete erases it.</div>'+
+    '<p style="font-size:13.5px;line-height:1.7;margin:14px 0 0"><b style="color:var(--navy2)">Consent:</b> booking approval and artist onboarding both require an explicit consent tick (data use + contact sharing only after approval). Current booking consent: <b>'+(state.booking&&state.booking.consent?"given ✓":"not given")+'</b>.</p>'+
+    '<p style="font-size:13.5px;line-height:1.7;margin:10px 0 0"><b style="color:var(--navy2)">Contact masking:</b> '+contactHTML(a)+'</p>'+
+    '<p style="font-size:13.5px;line-height:1.7;margin:10px 0 0"><b style="color:var(--navy2)">Secure document access:</b> verification documents show as <span class="masked">ID doc •••• masked</span> everywhere in this demo. Production: documents visible only to Saathi/admin roles via signed, expiring links (role-based auth roadmap) — never to organisers or other artists.</p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">'+
+    '<button class="btn-outline" style="width:auto;padding:12px 20px;border-color:#b42318;color:#b42318" id="deleteDataBtn" onclick="deleteMyData()">'+(deleteArmed?"⚠ Tap again to permanently delete my demo data":"🗑 Delete my demo data")+'</button>'+
+    '<button class="btn-outline" style="width:auto;padding:12px 20px" onclick="resetDemo()">↺ Reset Demo</button></div>'+
+    '<p style="font-size:12px;color:var(--mut);line-height:1.6;margin:10px 0 0">Deletion clears local storage and all session state immediately, then starts a fresh audit trail noting the deletion. Production deletion would erase the account rows in Supabase and revoke document links.</p>';
+}
+function deleteMyData(){
+  if(!deleteArmed){deleteArmed=true;renderPrivacy();toast("Tap again to permanently delete all demo data");setTimeout(function(){deleteArmed=false;renderPrivacy();},5000);return;}
+  deleteArmed=false;
+  try{localStorage.removeItem("kalasetu-demo");sessionStorage.clear();}catch(e){}
+  resetDemo(true);
+  auditLog("user","Data deletion completed","User deleted all demo data (local storage cleared, state reset). Production equivalent: account + document erasure in Supabase.",null,true);
+  renderOperations();
+  document.getElementById("operations").scrollIntoView({behavior:"smooth"});
+  toast("All demo data deleted ✓");
+}
+function renderField(){
+  var box=document.getElementById("fieldBody");if(!box)return;
+  var list=state.feedback.length?state.feedback.slice().reverse().map(function(f){
+    return '<div class="test-row"><span class="test-badge test-idle">'+esc(f.role)+'</span><div><b>'+"★".repeat(f.rating)+"☆".repeat(5-f.rating)+'</b> — '+esc(f.comments)+'<br><span style="color:var(--mut);font-size:12px">Pilot feedback collected in this demo session · '+esc(f.time)+'</span></div></div>';
+  }).join(""):'<p style="color:var(--mut);font-size:13.5px">Pilot feedback collected in this demo session: <b>0</b>. Entries submitted below appear here, labelled as session feedback — never as completed field validation.</p>';
+  box.innerHTML=
+    '<table class="ops-table"><thead><tr><th>Plan</th><th>Detail</th></tr></thead><tbody>'+
+    '<tr><td data-label="Who"><b>Who</b></td><td data-label="Detail">Folk troupes (Dollu Kunitha, Yakshagana, janapada singers/storytellers) + temple-festival, wedding and college cultural-day organisers in Karnataka, via Saathi facilitators.</td></tr>'+
+    '<tr><td data-label="What"><b>What</b></td><td data-label="Detail">Task-based sessions: artist onboards by voice in Kannada; organiser states a brief, reads the quote + approval gate, pays advance (sandbox), tracks to balance. Observe, do not coach.</td></tr>'+
+    '<tr><td data-label="Metrics"><b>Success metrics</b></td><td data-label="Detail">Onboarding completion without typing · brief-to-quote time · quote comprehension (fee split explained back correctly) · trust to pay advance · repeat-booking intent.</td></tr>'+
+    '<tr><td data-label="Status"><b>Status</b></td><td data-label="Detail"><b>NOT done yet.</b> No field sessions, no testimonials, no measured results. This form is pilot-ready capture, starting at 0.</td></tr>'+
+    '</tbody></table>'+
+    '<form class="ops-form" style="margin-top:16px" onsubmit="return submitFeedback(event)">'+
+    '<div><label for="fbRole">I am a…</label><select id="fbRole"><option>Folk artist</option><option>Event organiser</option><option>Saathi facilitator</option><option>Other</option></select></div>'+
+    '<div><label for="fbRating">Rating</label><select id="fbRating"><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select></div>'+
+    '<div class="full"><label for="fbComments">Feedback</label><textarea id="fbComments" rows="3" placeholder="What worked? What confused you? Would you trust the advance payment?"></textarea></div>'+
+    '<div class="full"><button class="btn-gold" style="padding:12px 24px;font-size:14.5px" type="submit">Submit pilot feedback</button> '+
+    '<span style="font-size:13px;color:var(--mut)">Collected this session: <b>'+state.feedback.length+'</b></span></div></form>'+
+    '<div style="margin-top:10px">'+list+'</div>';
+}
+function submitFeedback(ev){
+  ev.preventDefault();
+  var role=document.getElementById("fbRole").value;
+  var rating=+document.getElementById("fbRating").value;
+  var comments=document.getElementById("fbComments").value.trim();
+  if(!comments){toast("Write a line of feedback first");return false;}
+  state.feedback.push({role:role,rating:rating,comments:comments,time:new Date().toLocaleString("en-IN")});
+  auditLog("user","Pilot feedback submitted",role+" rated "+rating+"/5 in this demo session (not field validation).");
+  saveDemo();renderField();renderAudit();
+  toast("Feedback recorded — thank you");
+  return false;
+}
+function paymentTransition(txn,next){
+  var allowed={initiated:["processing","failed"],processing:["confirmed","failed"],failed:["initiated"],confirmed:[],partial:["confirmed"],refunded:[]};
+  if((allowed[txn.statusCode]||[]).indexOf(next)<0)return false;
+  txn.statusCode=next;txn.history=(txn.history||[]).concat([next]);
+  return true;
+}
+function runTests(){
+  var beforeId=state.booking?state.booking.id:null;
+  var beforeBookings=state.bookings.length;
+  var results=[];
+  function check(name,fn){
+    try{var r=fn();results.push({name:name,pass:!!r.pass,detail:r.detail});}
+    catch(e){results.push({name:name,pass:false,detail:"Threw: "+e.message});}
+  }
+  check("1 · Happy-path quote maths (₹15,000 fee)",function(){
+    var q=quoteFor(15000);
+    return{pass:q.plat===750&&q.total===15750&&q.half===7875&&q.fee+q.plat===q.total,
+      detail:"fee "+fmtINR(q.fee)+" + 5% "+fmtINR(q.plat)+" = "+fmtINR(q.total)+", split "+fmtINR(q.half)+" / "+fmtINR(q.half)};
+  });
+  check("2 · Weighted matching ranking changes with the brief",function(){
+    var b1=sampleBrief();
+    var b2={eventType:"School programme",artForm:"Storytelling",specialisation:"folk storytelling",dateOff:4,dateLabel:futureLabel(4),city:"Haveri",audience:200,groupSize:1,durationMins:60,language:"Kannada",budget:3000,source:"test"};
+    var r1=ARTISTS.map(function(a){return scoreArtist(a,b1);}).sort(function(x,y){return y.total-x.total;});
+    var r2=ARTISTS.map(function(a){return scoreArtist(a,b2);}).sort(function(x,y){return y.total-x.total;});
+    return{pass:r1[0].artistId!==r2[0].artistId&&r1[0].parts.length===8,
+      detail:"Dance/Mysuru brief → top "+ARTISTS[r1[0].artistId].name+" ("+r1[0].total+"/100); Storytelling/Haveri brief → top "+ARTISTS[r2[0].artistId].name+" ("+r2[0].total+"/100)"};
+  });
+  check("3 · Duplicate booking blocked (same artist + date + organiser)",function(){
+    var fixture=[{id:"KS-TEST-000001",artistId:0,dateOff:4,organiser:"demo-organiser",lifecycle:"approved",stage:5}];
+    var hit=findDuplicateIn(fixture,0,4,"demo-organiser",null);
+    var miss=findDuplicateIn(fixture,0,7,"demo-organiser",null);
+    return{pass:!!hit&&hit.id==="KS-TEST-000001"&&!miss,
+      detail:"duplicate detected as "+(hit?hit.id:"none")+"; different date correctly allowed"};
+  });
+  check("4 · Unavailable / booked date blocked by the calendar",function(){
+    var a=ARTISTS[0],un=sampleUnavailable(a)[0];
+    var st=slotState(a.id,un);
+    var freeOk=a.availOff.some(function(o){return slotState(a.id,o)==="available";});
+    return{pass:st==="unavailable"&&freeOk,
+      detail:a.name+" on "+futureLabel(un)+" = "+st+" (blocked, availability scores 0); listed free dates remain selectable"};
+  });
+  check("5 · Payment failure → retry, idempotent reference",function(){
+    var txn={ref:"PAY-TEST-1",statusCode:"initiated",history:["initiated"]};
+    var seq=paymentTransition(txn,"processing")&&paymentTransition(txn,"failed")&&paymentTransition(txn,"initiated")&&paymentTransition(txn,"processing")&&paymentTransition(txn,"confirmed");
+    var doubleCharge=paymentTransition(txn,"confirmed");
+    return{pass:seq&&!doubleCharge&&txn.history.length===6,
+      detail:"initiated → processing → failed → initiated → processing → confirmed on one reference; second confirm rejected (no double charge)"};
+  });
+  check("6 · Partial payment shows exact outstanding",function(){
+    var b={id:"KS-TEST-000002",artistId:0,dateOff:4,lifecycle:"approved",stage:7};
+    var txns=[
+      {ref:"PAY-T1",mode:"advance",amount:7875,method:"UPI",statusCode:"confirmed",bookingId:b.id},
+      {ref:"PAY-T2",mode:"balance (partial)",amount:1000,method:"UPI",statusCode:"partial",bookingId:b.id}];
+    var r=reconciliationCalc(b,txns);
+    return{pass:r.outstanding===6875&&r.reconciled,
+      detail:"quoted "+fmtINR(r.quote.total)+", paid "+fmtINR(r.grossPaid)+", outstanding "+fmtINR(r.outstanding)+" — reconciled ✓"};
+  });
+  check("7 · Cancellation after advance → refund reconciles to ₹0",function(){
+    var b={id:"KS-TEST-000003",artistId:0,dateOff:4,lifecycle:"cancelled",stage:5};
+    var txns=[
+      {ref:"PAY-T3",mode:"advance",amount:7875,method:"UPI",statusCode:"confirmed",bookingId:b.id},
+      {ref:"REF-T3",mode:"refund",amount:7875,method:"UPI",statusCode:"refunded",bookingId:b.id}];
+    var r=reconciliationCalc(b,txns);
+    return{pass:r.netPaid===0&&r.outstanding===0&&r.reconciled,
+      detail:"advance "+fmtINR(r.advancePaid)+" − refund "+fmtINR(r.refunded)+" = net "+fmtINR(r.netPaid)+" — reconciled ✓"};
+  });
+  check("8 · Lifecycle invalid transitions blocked",function(){
+    return{pass:lifecycleCan("pending","approved")&&lifecycleCan("approved","completed")&&lifecycleCan("approved","cancelled")&&
+      !lifecycleCan("completed","cancelled")&&!lifecycleCan("pending","completed")&&!lifecycleCan("rejected","approved")&&!lifecycleCan("cancelled","approved"),
+      detail:"Pending→Approved→Completed and →Cancelled allowed; Completed→Cancelled, Pending→Completed, Rejected/Cancelled→Approved all blocked"};
+  });
+  check("9 · Sandbox isolation — your demo booking untouched",function(){
+    var afterId=state.booking?state.booking.id:null;
+    return{pass:beforeId===afterId&&state.bookings.length===beforeBookings,
+      detail:"tests ran on fixtures only; session bookings still "+state.bookings.length+(beforeId?", current "+beforeId:"")};
+  });
+  var passed=results.filter(function(r){return r.pass;}).length;
+  var box=document.getElementById("testResults");
+  box.innerHTML='<p style="font-size:14px;margin:0 0 6px"><b style="color:var(--navy2)">'+passed+" / "+results.length+" passed</b> · run at "+new Date().toLocaleString("en-IN")+" · against the live in-browser engine, sandboxed fixtures</p>"+
+    results.map(function(r){
+      return '<div class="test-row"><span class="test-badge '+(r.pass?"test-pass":"test-fail")+'">'+(r.pass?"✓ PASS":"✕ FAIL")+'</span><div><b>'+esc(r.name)+'</b><br><span style="color:var(--mut)">'+esc(r.detail)+'</span></div></div>';
+    }).join("");
+  auditLog("system","End-to-end tests run",passed+"/"+results.length+" scenarios passed (quote maths, matching, duplicate, calendar, payment retry, partial, refund, lifecycle, sandbox isolation).");
+  toast("Tests: "+passed+"/"+results.length+" passed");
+  return results;
+}
+
 /* ---------- guided 2-minute demo ---------- */
 var tourIdx=-1,tourBusy=false;
 var TOUR=[
@@ -2336,7 +3084,7 @@ var TOUR=[
  {t:"Weighted matching — scored live, explained",x:"Artist Matching just scored every sample artist on 8 weighted criteria (art form 30, specialisation 15, group/availability/location/budget/language 10 each, rating 5). Each card shows points earned per criterion and why it ranked there. Change the budget or city and the ranking moves.",a:function(){runMatching(sampleBrief());goApp("matches");scrollToPhone();hl("phone");}},
  {t:"Artist profile — trust you can see",x:"The top match's full record — languages, rating, duration, group size, availability. This complete record (not a name alone) is what gets passed to Quotation. The badge is honest: community vouching is planned, self-declared today.",a:function(){openProfile(state.matches[0].artistId);scrollToPhone();hl("phone");}},
  {t:"Transparent quote — complete case in, exact quote out",x:"Quotation received the artist record + your brief. ₹15,000 artist fee + ₹750 platform fee (5%, paid by the buyer) = ₹15,750. Travel and food are included within the fee, never added on top. Counter-offer and it recomputes live.",a:function(){selectMatch(state.matches[0].artistId);scrollToPhone();hl("phone");}},
- {t:"Human approval gate",x:"The workflow is paused: nothing is charged until the organiser approves the exact total — the same gate the Lyzr SuperFlow workflow holds before any money action. Watch: approving now.",a:function(){agreeQuote();scrollToPhone();hl("phone");}},
+ {t:"Human approval gate + consent",x:"The workflow is paused at Pending: nothing is charged until the organiser ticks consent (contact shared only after approval) and approves the exact total — lifecycle Pending → Approved, audit-logged. Watch: consenting and approving now.",a:function(){var cb=document.getElementById("bookingConsent");if(cb&&!cb.checked){cb.checked=true;setBookingConsent(true);}agreeQuote();scrollToPhone();hl("phone");}},
  {t:"Pay the 50% advance (simulated)",x:"₹7,875 advance via simulated UPI — clearly labelled, no real money, platform never holds funds. Paying now…",a:function(){tourBusy=true;syncTour();doPay();setTimeout(function(){tourBusy=false;syncTour();},1600);scrollToPhone();hl("phone");}},
  {t:"Booking confirmed — case memory",x:"The tracker remembers the whole case: Draft → Quoted → Agreed → Confirmed, with the balance reminder and a downloadable receipt. Refresh the page — the demo booking survives. Try the artist-decline rescue button too.",a:function(){goApp("tracker");scrollToPhone();hl("phone");}},
  {t:"Live workflow execution — every agent logged",x:"Orchestrator → Event Intelligence → Matching → Quotation → approval → Execution → Impact, each with a timestamp and its real output from your case. This executes in your browser, mirroring the deployed Lyzr SuperFlow workflow structure; production integration will send this case-file format via API.",a:function(){document.getElementById("workflow").scrollIntoView({behavior:"smooth"});hl("workflow");}},
@@ -2346,6 +3094,8 @@ var TOUR=[
  {t:"6 AI agents + Orchestrator",x:"Saathi Onboarding, Profile & Event Intelligence, Artist Matching (weighted rubric, total 100), Quotation & Agreement, Execution & Impact Tracking — executing in this page and deployed on Lyzr SuperFlow for production.",a:function(){document.getElementById("agents").scrollIntoView({behavior:"smooth"});showAgent("matching",document.querySelector('[data-agent="matching"]'));hl("hexGrid");}},
  {t:"Failure handling — decline, rescue, retry",x:"Artist declines? Matching re-runs on the same case and offers a replacement — watch the rescue card appear in the tracker. Payment gateway fails? Retry safely, nothing confirmed. Brief incomplete? Event Intelligence asks instead of guessing.",a:function(){goApp("tracker");scrollToPhone();hl("phone");if(state.booking&&state.booking.stage===5&&!state.booking.rescue)simulateDecline();}},
  {t:"Business model — we earn, artists keep",x:"5% buyer-paid fee, 50/50 advance-balance, target 30–50 artists and 25 bookings in 60 days, scaling district by district with facilitator jobs. Targets, honestly labelled — not results.",a:function(){document.getElementById("business").scrollIntoView({behavior:"smooth"});hl("business");}},
+ {t:"Operations — lifecycle, admin, audit, privacy",x:"Guarded lifecycle (Pending → Approved → Completed, Rejected/Cancelled branches), unique booking IDs with duplicate protection, availability calendar, payment reconciliation with refunds, Saathi/admin console with disputes, a full audit trail, consent + contact masking + delete-my-data. All live on the same session state.",a:function(){document.getElementById("operations").scrollIntoView({behavior:"smooth"});hl("adminCard");renderOperations();}},
+ {t:"Proof — runnable tests + honest field status",x:"End-to-end scenarios execute against the real engine now — quote maths, matching ranking change, duplicate + calendar guards, payment failure/retry, partial outstanding, cancellation refund, lifecycle guard. Field validation is honestly NOT done yet, with the pilot plan and feedback capture ready.",a:function(){document.getElementById("testsCard").scrollIntoView({behavior:"smooth"});hl("testsCard");runTests();}},
  {t:"Voice. Trust. Paid.",x:"Talent should never remain undiscovered because opportunity never reached the village. Team pioneer pixels · Tech4Bharat 2026 · Problem Statement 7.2. Replay the demo or explore freely — Reset Demo is always available.",a:function(){document.getElementById("impact").scrollIntoView({behavior:"smooth"});hl("impact");}}
 ];
 function hl(id){document.querySelectorAll(".tour-hl").forEach(function(e){e.classList.remove("tour-hl");});var el=document.getElementById(id);if(el)el.classList.add("tour-hl");}
@@ -2371,7 +3121,7 @@ function endTour(){document.getElementById("tourBar").classList.remove("on");doc
 
 /* init */
 loadDemo();
-syncBriefForm();renderWorkflow();renderDashboardDynamic();renderVerify();renderOb();if(state.matches.length)renderMatches();
+syncBriefForm();renderWorkflow();renderDashboardDynamic();renderVerify();renderOb();renderOperations();if(state.matches.length)renderMatches();
 document.querySelectorAll("[data-dyn]").forEach(function(el){el.textContent=futureLabel(parseInt(el.dataset.dyn,10));});
 renderCats();renderArtists();renderDashArtists();
 showAgent("orchestrator",document.querySelector('[data-agent="orchestrator"]'));
