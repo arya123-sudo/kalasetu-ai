@@ -1985,6 +1985,105 @@ summary{cursor:pointer}
   .hero-cta .btn-gold,.hero-cta .btn-ghost{min-height:48px}
 }
 </style>
+<style id="mobile-app-home">
+/* ===== MOBILE APP HOME SCREEN + FULL-SCREEN PHONE APP =====
+   The phone frame is a real app: status bar, app header, greeting,
+   Kannada voice search, quick actions, art-form categories, featured
+   artists, this-week shows and the discover list — all inside the
+   phone, end to end. On a real phone (<=760px, Main App) the app
+   fills the viewport like a published app: no desktop landing, no
+   modebar, no duplicate nav; the in-phone bottom nav is the nav.
+   Desktop landing/editorial design is untouched above 760px, and
+   the Judge Console keeps its own mobile layout. */
+.statusbar,.hg-status{align-items:center}
+.sb-time{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.sb-icons{display:inline-flex;align-items:center;gap:6px}
+.screen.dark .statusbar{color:#F7F3EA}
+/* app header + greeting */
+.app-home .home-head{padding:10px 18px 20px;border-radius:0 0 26px 26px}
+.app-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.app-brand{display:flex;align-items:center;gap:9px;font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:600;color:#F7F3EA;letter-spacing:.01em}
+.app-brand b{color:var(--gold2);font-weight:700}
+.app-brand-mark{width:34px;height:23px;color:var(--gold2);flex:0 0 auto}
+.app-head-actions{display:flex;align-items:center;gap:10px}
+.app-icon-btn{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid rgba(247,243,234,.35);background:rgba(247,243,234,.1);color:#F7F3EA;display:grid;place-items:center;cursor:pointer}
+.app-bell-dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--terra);border:2px solid var(--forest)}
+.app-avatar{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold2);background:var(--terra);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;cursor:pointer;padding:0}
+.app-home .namaste{font-size:14px;letter-spacing:.04em}
+.app-home .home-head h3{font-family:"Playfair Display",Georgia,serif;font-size:29px;line-height:1.12;max-width:280px;margin-top:4px}
+.app-home-sub{margin:7px 0 0;font-size:13px;line-height:1.5;color:#d8e2d9;max-width:290px}
+.app-home .searchbar{margin-top:15px}
+.app-home .searchbar>span{display:grid;place-items:center;color:#8a7f68;padding-left:2px}
+.app-home .searchbar button{background:var(--terra);color:#fff;width:42px;height:42px;flex:0 0 42px}
+.app-home .searchbar button.listening{background:var(--gold);color:#111820}
+/* quick actions */
+.quick-actions{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:9px;padding:16px 16px 2px}
+.quick-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:74px;padding:11px 6px;border-radius:18px;border:1.5px solid var(--line);background:#fffdf7;color:var(--forest);font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer}
+.quick-action svg{color:var(--terra)}
+.quick-action.primary{background:var(--forest);border-color:var(--forest);color:#F7F3EA}
+.quick-action.primary svg{color:var(--gold2)}
+.quick-action:active{transform:scale(.98)}
+/* section heads inside the app */
+.app-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 18px 9px}
+.app-sec-head b{font-family:"Playfair Display",Georgia,serif;font-size:20px;color:var(--forest)}
+.app-sec-head button{background:none;border:0;color:var(--terra-d,#9c4a28);font-weight:700;font-size:13px;min-height:44px;padding:0 2px 0 12px;cursor:pointer}
+.app-sec-note{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a7f68}
+.app-home .cats{padding:0 16px 2px;gap:8px}
+.app-home .cat{min-height:66px;border-radius:16px;font-size:11px;padding:10px 3px 8px}
+.app-home .feat-head{padding:20px 18px 8px;scroll-margin-top:8px}
+.app-home .feat-head b{font-family:"Playfair Display",Georgia,serif;font-size:20px}
+/* featured artists: swipeable cards inside the phone */
+.featured-row{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 16px 8px;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.featured-row::-webkit-scrollbar{display:none}
+.featured-card{flex:0 0 172px;scroll-snap-align:start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;cursor:pointer;font-family:inherit}
+.featured-card .ph{position:relative;height:118px}
+.featured-card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.featured-card .sample-tag{top:8px;left:8px;font-size:9.5px;padding:4px 8px}
+.featured-card .vbadge{top:8px;right:0;border-radius:999px 0 0 999px;font-size:9.5px;padding:4px 9px 4px 8px}
+.featured-card .bd{padding:11px 13px 13px}
+.featured-card h4{margin:0;font-size:14.5px;line-height:1.3;color:var(--forest)}
+.featured-card .meta{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:4px}
+.featured-card .fee{margin-top:7px;font-size:13px;color:var(--forest)}
+.featured-card .fee b{font-size:15px}
+/* this week on stage */
+.home-events{display:flex;flex-direction:column;gap:10px;padding:0 16px}
+.home-event{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 14px;text-align:left;width:100%}
+.home-event .when{flex:0 0 52px;text-align:center;background:#f3ecdc;border-radius:13px;padding:8px 2px;color:var(--forest)}
+.home-event .when b{display:block;font-size:15px;line-height:1.1}
+.home-event .when span{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a7f68}
+.home-event .what{flex:1;min-width:0}
+.home-event .what b{display:block;font-size:14.5px;color:var(--forest);line-height:1.3}
+.home-event .what span{display:block;font-size:12px;color:var(--mut);line-height:1.45;margin-top:2px}
+.home-event .join{flex:0 0 auto;background:var(--terra);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:44px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit}
+.app-home-note{font-size:11.5px;color:var(--mut);line-height:1.55;margin:9px 18px 0}
+.app-icon-btn:focus-visible,.app-avatar:focus-visible,.quick-action:focus-visible,.featured-card:focus-visible,.home-event .join:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){
+  /* real phone: the app IS the screen (Main App only) */
+  body.mode-main{padding-bottom:0}
+  body.mode-main .modebar{display:none}
+  body.mode-main #top,body.mode-main #landing,body.mode-main #artistHome,
+  body.mode-main #paymentsInfo,body.mode-main #heritage,body.mode-main footer{display:none!important}
+  body.mode-main #app{padding:0}
+  body.mode-main #app .wrap{padding:0;max-width:none}
+  body.mode-main .app-grid{display:block}
+  body.mode-main .app-grid>div:first-child{display:none}
+  body.mode-main .phone{width:100%;max-width:none;padding:0;border-radius:0;box-shadow:none;background:transparent}
+  body.mode-main .phone:before{display:none}
+  body.mode-main .screen{border-radius:0;height:100svh;height:100dvh;min-height:0}
+  body.mode-main .statusbar{padding:max(10px,env(safe-area-inset-top,0px)) 22px 4px}
+  body.mode-main .phone .bottom-nav{padding:5px 8px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.mode-main .toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.mode-main .tour-bar{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .app-home .home-head{padding:8px 16px 18px}
+  .app-home .home-head h3{font-size:28px}
+  .quick-actions{padding:14px 14px 2px;gap:8px}
+  .quick-action{min-height:72px;font-size:12px}
+  .featured-row{padding-left:14px;padding-right:14px;scroll-padding-left:14px}
+  .home-events{padding:0 14px}
+  .app-sec-head{padding:16px 16px 8px}
+}
+@media(prefers-reduced-motion:reduce){.quick-action:active{transform:none}}
+</style>
 </head>
 <body class="adv-off mode-main role-organiser">
 <div class="modebar" id="modebar">
@@ -2088,7 +2187,7 @@ summary{cursor:pointer}
 </div></section>
 
 <!-- INTERACTIVE PHONE APP -->
-<section class="main-only" id="app" data-mscreen="discover bookings payments profile"><div class="wrap app-grid">
+<section class="main-only" id="app" data-mscreen="home discover bookings payments profile"><div class="wrap app-grid">
   <div>
     <div class="journey-strip organiser-only" aria-label="Organiser journey"><b>Register</b><i>→</i><b>Event brief</b><i>→</i><b>Matches</b><i>→</i><b>Profile</b><i>→</i><b>Quote</b><i>→</i><b>Acceptance</b><i>→</i><b>Advance</b><i>→</i><b>Tracker</b><i>→</i><b>Balance</b><i>→</i><b>Completion</b></div>
     <div class="journey-strip artist-only" aria-label="Artist journey"><b>Register</b><i>→</i><b>Profile</b><i>→</i><b>Verification</b><i>→</i><b>Portfolio</b><i>→</i><b>Availability</b><i>→</i><b>Bookings</b><i>→</i><b>Earnings</b></div>
@@ -2112,33 +2211,50 @@ summary{cursor:pointer}
 
   <div class="phone" id="phone">
     <div class="screen" id="screen">
-      <div class="statusbar"><span>9:41</span><span>▂▄▆ &nbsp;📶 🔋</span></div>
+      <div class="statusbar" aria-hidden="true"><span class="sb-time js-clock">9:41</span><span class="sb-icons" aria-hidden="true"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg><svg width="16" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="25" height="12" viewBox="0 0 27 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.5" height="7.2" rx="1.8" fill="currentColor"/><path d="M24.6 4v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
       <div class="screens" id="screens">
 
-        <!-- HOME -->
-        <div class="pg on" id="pg-home">
+        <!-- HOME: the mobile app front page -->
+        <div class="pg on app-home" id="pg-home">
           <div class="home-head">
-            <div class="namaste">Namaste!</div>
+            <div class="app-brand-row">
+              <div class="app-brand"><svg class="app-brand-mark" viewBox="0 0 140 92" fill="none" aria-hidden="true"><path d="M14 84 C14 44 34 30 52 22 C60 12 66 6 70 2 C74 6 80 12 88 22 C106 30 126 44 126 84" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M4 88 C34 76 106 76 136 88" stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity=".65"/><circle cx="70" cy="34" r="9" fill="currentColor"/></svg><span>KalaSetu <b>AI</b></span></div>
+              <div class="app-head-actions">
+                <button type="button" class="app-icon-btn" id="appBell" onclick="appBell()" aria-label="Notifications"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="app-bell-dot" id="appBellDot" hidden></span></button>
+                <button type="button" class="app-avatar" onclick="appGo('profile')" aria-label="Open your profile">O</button>
+              </div>
+            </div>
+            <div class="namaste">Namaskara!</div>
             <h3>Find your next performance</h3>
+            <p class="app-home-sub" id="appHomeSub">Folk artists near you — bookable by voice, in ಕನ್ನಡ.</p>
             <div class="searchbar">
-              <span aria-hidden="true">🔍</span>
-              <input id="searchInput" type="text" placeholder="Search — or speak ಕನ್ನಡ" oninput="renderArtists()"/>
-              <button type="button" class="mic-mini" id="searchMic" onclick="voiceSearchMic()" aria-label="Voice search in Kannada">🎙</button>
-              <button onclick="renderArtists();toast('Showing matches near Bengaluru')" aria-label="Search near me">◎</button>
+              <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+              <input id="searchInput" type="text" placeholder="Search artists — or speak ಕನ್ನಡ" aria-label="Search artists" oninput="renderArtists()" onkeydown="if(event.key==='Enter'){renderArtists();scrollPhoneTo('discoverArtists');}"/>
+              <button type="button" class="mic-mini" id="searchMic" onclick="voiceSearchMic()" aria-label="Voice search in Kannada"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
             </div>
           </div>
           <div class="voice-live" id="voiceSearchLive" aria-live="polite"></div>
+          <div class="quick-actions" aria-label="Quick actions">
+            <button type="button" class="quick-action primary" onclick="goApp('brief')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v6M9 16h6"/></svg><span>Organise Event</span></button>
+            <button type="button" class="quick-action" onclick="goApp('voice')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Speak in ಕನ್ನಡ</span></button>
+            <button type="button" class="quick-action" onclick="runDemoPreset(0)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Demo Match</span></button>
+          </div>
+          <div class="app-sec-head"><b>Browse by art form</b></div>
           <div class="cats" id="cats"></div>
-          <div style="padding:16px 16px 0"><button class="btn-gold-full" onclick="goApp('brief')">✦ Plan My Event — Run AI Matching</button><p style="font-size:11.5px;color:var(--mut);text-align:center;margin:8px 0 0;line-height:1.5">Event Intelligence → weighted Artist Matching, executed live in your browser. Inside: <b>3 ready demo dates</b> that match an artist in one tap.</p></div>
-          <div class="feat-head"><b>Featured Artists</b><button onclick="clearFilters()">See all →</button></div>
-          <p style="font-size:11.5px;color:var(--mut);margin:0 18px 8px;line-height:1.5">8 sample artists for demo — matching logic is registry-size independent.</p>
+          <div class="app-sec-head"><b>Featured artists</b><button type="button" onclick="appGo('discover')">See all →</button></div>
+          <div class="featured-row" id="featuredRow" aria-label="Featured sample artists"></div>
+          <div class="app-sec-head"><b>This week on stage</b><span class="app-sec-note">Sample shows</span></div>
+          <div class="home-events" id="homeEvents"></div>
+          <p class="app-home-note">Sample shows for the demo — no ticket is issued. Join prefills your event brief for weighted matching.</p>
+          <div class="feat-head" id="discoverArtists"><b>Discover artists</b><button onclick="clearFilters()">See all →</button></div>
+          <p style="font-size:11.5px;color:var(--mut);margin:0 18px 8px;line-height:1.5">8 sample artists for demo — matching logic is registry-size independent. Tap an artist to view their profile and book.</p>
           <div id="artistList"></div><p style="font-size:11px;color:var(--mut);margin:2px 18px 0">*Verification is self-declared in this prototype; sample artists shown.</p>
-          <div style="height:14px"></div>
+          <div style="height:18px"></div>
         </div>
 
         <!-- EVENT BRIEF -->
         <div class="pg" id="pg-brief">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="goApp('home')">‹</button><h3>Plan Your Event</h3></div>
+          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('home')">‹</button><h3>Plan Your Event</h3></div>
           <div class="pg-body">
             <p style="font-size:13px;color:var(--mut);line-height:1.6;margin:2px 0 4px"><b style="color:var(--navy2)">Event Intelligence (specialist 3 of 6).</b> Give the brief once — it is passed, unchanged, to Matching, then Quotation &amp; Agreement and Execution &amp; Impact Tracking as one case file, coordinated by the separate Orchestrator.</p>
             <div class="demo-presets" id="demoPresets">
@@ -2182,7 +2298,7 @@ summary{cursor:pointer}
 
         <!-- MATCHES -->
         <div class="pg" id="pg-matches">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="goApp('brief')">‹</button><h3>AI Matches</h3></div>
+          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('brief')">‹</button><h3>AI Matches</h3></div>
           <div class="pg-body" id="matchesBox"></div>
         </div>
 
@@ -2191,19 +2307,19 @@ summary{cursor:pointer}
 
         <!-- QUOTE -->
         <div class="pg" id="pg-quote">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="goApp('profile')">‹</button><h3>Booking Quote</h3></div>
+          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('profile')">‹</button><h3>Booking Quote</h3></div>
           <div class="pg-body" id="quoteBox"></div>
         </div>
 
         <!-- PAY -->
         <div class="pg" id="pg-pay">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="goApp('quote')">‹</button><h3 id="payTitle">Pay Advance</h3></div>
+          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('quote')">‹</button><h3 id="payTitle">Pay Advance</h3></div>
           <div class="pg-body" id="payBox"></div>
         </div>
 
         <!-- TRACKER -->
         <div class="pg" id="pg-tracker">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="goApp('bookings')">‹</button><h3>Booking Tracker</h3></div>
+          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('bookings')">‹</button><h3>Booking Tracker</h3></div>
           <div class="pg-body" id="trackerBox"></div>
         </div>
 
@@ -2257,7 +2373,7 @@ summary{cursor:pointer}
 
         <!-- ONBOARD -->
         <div class="pg" id="pg-onboard">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="goApp('voice')">‹</button><h3>Artist Onboarding</h3></div>
+          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('voice')">‹</button><h3>Artist Onboarding</h3></div>
           <div class="pg-body">
             <p style="font-size:13.5px;color:var(--mut);line-height:1.6;margin:4px 0 12px"><b style="color:var(--navy2)">Saathi guided voice onboarding.</b> Pick a language (Kannada kn-IN by default), tap 🎙 Speak on each prompt and answer aloud — real browser speech recognition transcribes you, the transcript fills the field, and Profile Intelligence extraction runs on your actual words. No mic / unsupported browser? Type instead — nothing is faked.</p>
             <div class="lang-pills" style="justify-content:flex-start;margin:0 0 14px" id="obLangs">
@@ -2304,6 +2420,7 @@ summary{cursor:pointer}
             <button class="menu-row" onclick="goApp('onboard')"><span class="ic">✍</span>Join as an Artist (Voice)<span class="arr">›</span></button>
             <button class="menu-row" onclick="toast('Saathi facilitators assist artists in their village — demo')"><span class="ic">🤝</span>Saathi Facilitator Support<span class="arr">›</span></button>
             <button class="menu-row" onclick="showModule('verification')"><span class="ic">🛡</span>Trust &amp; Verification (Judge Console)<span class="arr">›</span></button>
+            <button class="menu-row" onclick="showModule('overview')"><span class="ic">▦</span>Judge / Technical Console<span class="arr">›</span></button>
             <button class="menu-row" onclick="toast('Saathi facilitators and the KalaSetu team help artists and organisers — demo')"><span class="ic">?</span>Help &amp; Support<span class="arr">›</span></button>
           </div>
         </div>
@@ -2311,11 +2428,11 @@ summary{cursor:pointer}
       </div>
       <div class="toast" id="toast"></div>
       <nav class="bottom-nav" id="bottomNav" aria-label="Main app navigation">
-        <button data-nav="home" class="on" onclick="roleGo('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
-        <button data-nav="discover" onclick="roleGo('discover')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Discover</button>
-        <button data-nav="bookings" onclick="roleGo('bookings')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bookings</button>
-        <button data-nav="payments" onclick="roleGo('payments')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Payments</button>
-        <button data-nav="profile" onclick="roleGo('profile')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
+        <button type="button" data-nav="home" class="on" onclick="appGo('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
+        <button type="button" data-nav="discover" onclick="appGo('discover')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Discover</button>
+        <button type="button" data-nav="bookings" onclick="appGo('bookings')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bookings</button>
+        <button type="button" data-nav="payments" onclick="appGo('payments')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Payments</button>
+        <button type="button" data-nav="profile" onclick="appGo('profile')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
       </nav>
     </div>
   </div>
@@ -2368,7 +2485,7 @@ summary{cursor:pointer}
   </div>
   <div class="hg-phone" id="heritagePhone">
     <div class="hg-screen">
-      <div class="hg-status"><span>9:41</span><span>▂▄▆ &nbsp;📶 🔋</span></div>
+      <div class="hg-status" aria-hidden="true"><span class="sb-time js-clock">9:41</span><span class="sb-icons" aria-hidden="true"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg><svg width="16" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="25" height="12" viewBox="0 0 27 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.5" height="7.2" rx="1.8" fill="currentColor"/><path d="M24.6 4v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg></span></div>
       <div class="hg-scroll" id="hgScroll"><div id="hgScreen" aria-live="polite"></div></div>
     </div>
   </div>
@@ -3402,7 +3519,7 @@ function resetDemo(keepAuditNote){
   if(typeof supa!=="undefined"){supa.connected=false;supa.lastSync=null;}
   var ss=document.getElementById("supaStatus");if(ss)ss.textContent="Not connected — previously tested 12 Dec (evidence above); enter the runtime key to test again";
   var sl=document.getElementById("supaLastSync");if(sl)sl.textContent="Last synced: never";
-  renderCats();renderArtists();renderDashArtists();
+  appHist=[];renderCats();renderArtists();renderDashArtists();if(typeof renderHomeExtras==="function")renderHomeExtras();
   if(typeof syncBriefForm==="function")syncBriefForm();
   if(typeof renderDemoPresets==="function")renderDemoPresets();
   if(typeof renderMatches==="function")renderMatches();
@@ -4592,6 +4709,62 @@ function econPreset(name){
 
 /* navigation */
 var NAVMAP={home:"home",brief:"discover",matches:"discover",profile:"discover",quote:"bookings",pay:"payments",tracker:"payments",bookings:"bookings",voice:"discover",onboard:"profile",artist:"bookings",me:"profile"};
+/* in-phone navigation history: Back returns to the previous app
+   screen (profile -> home/discover, quote -> profile/matches, …),
+   with a sensible fallback when there is no history. */
+var appHist=[],appBacking=false;
+function currentAppPage(){var on=document.querySelector(".pg.on");return on?on.id.replace("pg-",""):"home";}
+function appBack(fallback){
+  var cur=currentAppPage(),target=null;
+  while(appHist.length){var t=appHist.pop();if(t!==cur&&document.getElementById("pg-"+t)){target=t;break;}}
+  appBacking=true;goApp(target||fallback||"home");appBacking=false;
+  return currentAppPage();
+}
+function scrollPhoneTo(id){
+  var box=document.getElementById("screens"),el=document.getElementById(id);
+  if(!box||!el)return;
+  var top=box.scrollTop+el.getBoundingClientRect().top-box.getBoundingClientRect().top-6;
+  box.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+}
+function updateAppClock(){
+  var d=new Date(),h=d.getHours()%12;if(h===0)h=12;
+  var t=h+":"+String(d.getMinutes()).padStart(2,"0");
+  document.querySelectorAll(".js-clock").forEach(function(el){el.textContent=t;});
+}
+function refreshAppHome(){
+  updateAppClock();
+  var dot=document.getElementById("appBellDot");
+  if(dot)dot.hidden=!state.booking;
+  var sub=document.getElementById("appHomeSub");
+  if(sub)sub.textContent=state.booking
+    ?"Booking "+state.booking.id+" is in progress — tap the bell or Bookings to track it."
+    :"Folk artists near you — bookable by voice, in ಕನ್ನಡ.";
+}
+function appBell(){
+  if(state.booking){goApp("tracker");toast("Booking "+state.booking.id+" — "+STAGES[state.booking.stage]);}
+  else toast("No new notifications — organise an event or try a demo match");
+}
+function renderFeaturedArtists(){
+  var box=document.getElementById("featuredRow");if(!box)return 0;
+  var list=ARTISTS.slice(0,6);
+  box.innerHTML=list.map(function(a){
+    return '<button type="button" class="featured-card" onclick="openProfile('+a.id+')" aria-label="View '+esc(a.name)+'">'+
+      '<div class="ph"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'"/><span class="sample-tag">Sample</span><span class="vbadge">'+(typeof verifyLabel==="function"?verifyLabel(a):"Self-declared*")+'</span></div>'+
+      '<div class="bd"><h4>'+esc(a.name)+'</h4><div class="meta">'+esc(a.cat)+' · '+esc(a.loc)+'<br>'+(a.rating?("★ "+a.rating+" · sample rating"):"New artist")+'</div>'+
+      '<div class="fee"><b>'+fmtINR(a.fee)+'</b> from</div></div></button>';
+  }).join("");
+  return list.length;
+}
+function renderHomeEvents(){
+  var box=document.getElementById("homeEvents");if(!box||typeof HG_EVENTS==="undefined")return 0;
+  box.innerHTML=HG_EVENTS.map(function(e){
+    return '<div class="home-event"><div class="when"><span>'+esc(e.day)+'</span><b>'+esc(e.place)+'</b></div>'+
+      '<div class="what"><b>'+esc(e.title)+'</b><span>'+esc(e.desc)+'</span></div>'+
+      '<button type="button" class="join" onclick="hgJoinEvent(\''+e.id+'\')" aria-label="Join '+esc(e.title)+' in '+esc(e.place)+' — prefill event brief">Join</button></div>';
+  }).join("");
+  return HG_EVENTS.length;
+}
+function renderHomeExtras(){renderFeaturedArtists();renderHomeEvents();refreshAppHome();}
 function goApp(page){
   if(page==="pay"){
     if(state.booking&&["rejected","cancelled","completed"].indexOf(lifecycleOf(state.booking))>-1){toast("Booking "+state.booking.id+" is "+LIFE_LABEL[lifecycleOf(state.booking)]+" — payment is closed");page="tracker";}
@@ -4600,8 +4773,11 @@ function goApp(page){
     else if(state.payMode==="balance"&&state.booking.stage<7){toast("Balance is due after the performance");page="tracker";}
     else if(state.payMode==="balance"&&state.booking.stage>=8){toast("Balance already paid ✓ Artist paid in full");page="tracker";}
   }
+  var prevPage=currentAppPage();
+  if(!appBacking&&prevPage&&prevPage!==page){appHist.push(prevPage);if(appHist.length>24)appHist.shift();}
   document.querySelectorAll(".pg").forEach(function(p){p.classList.remove("on");});
   document.getElementById("pg-"+page).classList.add("on");
+  if(page==="home"&&typeof refreshAppHome==="function")refreshAppHome();
   document.getElementById("screens").scrollTop=0;
   document.getElementById("screen").classList.toggle("dark",page==="voice");
   var nav=NAVMAP[page]||"home";
@@ -4625,7 +4801,7 @@ function renderCats(){
     return '<button class="cat'+(state.cat===c.name?" sel":"")+'" onclick="pickCat(\''+c.name+'\')">'+c.icon+c.name+'</button>';
   }).join("");
 }
-function pickCat(name){state.cat=(state.cat===name?null:name);renderCats();renderArtists();}
+function pickCat(name){state.cat=(state.cat===name?null:name);renderCats();renderArtists();if(state.cat&&currentAppPage()==="home")scrollPhoneTo("discoverArtists");}
 function clearFilters(){state.cat=null;window.__voiceQuery=null;var vl=document.getElementById("voiceSearchLive");if(vl){vl.classList.remove("on");vl.innerHTML="";}document.getElementById("searchInput").value="";renderCats();renderArtists();}
 
 /* ---------- STRICT DISCOVERY ENGINE ----------
@@ -4746,7 +4922,7 @@ function openProfile(id){
   var a=artist();
   document.getElementById("profileBox").innerHTML=
     '<div class="prof-ph"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'"/>'+
-    '<button class="back" aria-label="Back" onclick="goApp(\'home\')">‹</button>'+
+    '<button class="back" aria-label="Back" onclick="appBack(\'home\')">‹</button>'+
     '<button class="heart'+(state.favs[id]?" on":"")+'" id="heartBtn" onclick="toggleFav()" aria-label="Save artist">'+(state.favs[id]?"♥":"♡")+'</button>'+
     '<div class="comm-badge">✓ '+(typeof verifyLabel==="function"?verifyLabel(a):a.badge)+' · trust '+(typeof trustScore==="function"?trustScore(a):40)+'/100 (prototype workflow)</div>'+
     '<div class="prof-body">'+dupNoticeHTML()+'<h3>'+esc(a.name)+'</h3>'+
@@ -5236,6 +5412,7 @@ function voiceSearchMic(){
     onFinal:function(text){
       if(btn)btn.classList.remove("listening");
       var r=applyVoiceSearch(text,true);
+      scrollPhoneTo("discoverArtists");
       var note=speakReply(FOUND_LINE[state.lang](r.count),state.lang);
       if(note&&live)live.innerHTML+="<br><span style=\"color:var(--mut);font-size:12px\">"+esc(note)+"</span>";
     },
@@ -5278,16 +5455,16 @@ function voiceCommand(raw,spoken){
     if(typeof voiceToBrief==="function"&&voiceToBrief(text,t,spoken)){/* handled: brief extracted + matching ran */}
     else if(/story|kathe|ಕಥೆ|कहानी|కథ/.test(t)){
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Found storytelling artists for you — opening matches…");
-      setTimeout(function(){state.cat="Storytelling";renderCats();renderArtists();goApp("home");},900);
+      setTimeout(function(){state.cat="Storytelling";renderCats();renderArtists();goApp("home");scrollPhoneTo("discoverArtists");},900);
     }else if(/guide|heritage|hampi|temple tour|ಮಾರ್ಗದರ್ಶಿ|गाइड|గైడ్/.test(t)){
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Heritage guides near Hampi, from ₹2,000 — opening matches…");
-      setTimeout(function(){state.cat="Heritage Guide";renderCats();renderArtists();goApp("home");},900);
+      setTimeout(function(){state.cat="Heritage Guide";renderCats();renderArtists();goApp("home");scrollPhoneTo("discoverArtists");},900);
     }else if(/music|veena|dollu|drum|song|ಹಾಡು|ಸಂಗೀತ|संगीत|సంగీతం/.test(t)){
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Folk music artists near you — opening matches…");
-      setTimeout(function(){state.cat="Folk Music";renderCats();renderArtists();goApp("home");},900);
+      setTimeout(function(){state.cat="Folk Music";renderCats();renderArtists();goApp("home");scrollPhoneTo("discoverArtists");},900);
     }else if(/dance|troupe|kunitha|ನೃತ್ಯ|नृत्य|నృత్యం/.test(t)){
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>I found <b>3 folk dance troupes</b> near you. Lakshmi Folk Dance Troupe is sample-rated ★4.8 in Mysuru — opening matches…");
-      setTimeout(function(){state.cat="Dance";renderCats();renderArtists();goApp("home");},1000);
+      setTimeout(function(){state.cat="Dance";renderCats();renderArtists();goApp("home");scrollPhoneTo("discoverArtists");},1000);
     }else if(/book|performer|ಬುಕ್|बुक|బుక్/.test(t)){
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Let's book <b>Lakshmi Folk Dance Troupe</b> (sample rating ★4.8, Mysuru). Opening their profile…");
       setTimeout(function(){openProfile(0);},1000);
@@ -5299,7 +5476,7 @@ function voiceCommand(raw,spoken){
     }else if(parseVoiceQuery(text).city){
       var r=applyVoiceSearch(text,spoken);
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Showing "+r.count+" sample artists for <b>"+esc(r.parsed.city)+"</b> — opening results…");
-      setTimeout(function(){goApp("home");},900);
+      setTimeout(function(){goApp("home");scrollPhoneTo("discoverArtists");},900);
     }else{
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>I can find dance troupes, folk music, storytellers and heritage guides — try saying “ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು” or “Find folk dance troupe near me”.");
     }
@@ -7980,9 +8157,16 @@ function runTests(){
     function vis(id){return getComputedStyle(document.getElementById(id)).display!=="none";}
     try{
       setMode("main",false);showScreen("home",false);
-      var homeOk=vis("top")&&vis("landing")&&!vis("app")&&!vis("paymentsInfo")&&!vis("consoleOverview");
+      var mob=window.matchMedia("(max-width:760px)").matches;
+      var appHomeOk=!!document.getElementById("pg-home")&&!!document.getElementById("featuredRow")&&
+        document.querySelectorAll("#featuredRow .featured-card").length>=4&&
+        document.querySelectorAll("#homeEvents .home-event").length===3&&
+        !!document.getElementById("searchInput")&&!!document.getElementById("searchMic")&&
+        (document.querySelector('#bottomNav [data-nav="home"]').getAttribute("onclick")||"").indexOf("appGo('home')")>-1;
+      var homeOk=appHomeOk&&vis("app")&&!vis("paymentsInfo")&&!vis("consoleOverview")&&
+        (mob?!vis("top")&&!vis("landing"):vis("top")&&vis("landing"));
       showScreen("discover",false);
-      var discOk=vis("app")&&vis("heritage")&&!vis("top");
+      var discOk=vis("app")&&(mob||vis("heritage"))&&!vis("top");
       var navClean=!document.querySelector(".hero-nav")&&document.querySelectorAll(".console-nav").length===1&&
         document.getElementById("bottomNav").textContent.replace(/\s+/g," ").trim()==="Home Discover Bookings Payments Profile"&&
         getComputedStyle(document.getElementById("bottomNav")).display!=="none"&&
@@ -7993,7 +8177,7 @@ function runTests(){
       showModule("testing",false);
       var testOk=vis("operations")&&vis("fieldKit")&&!vis("consoleOverview");
       ok=homeOk&&discOk&&navClean&&ovOk&&testOk;
-      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+" overview="+ovOk+" testing="+testOk+". Main App Home shows landing only; Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. State restored after test.";
+      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+" overview="+ovOk+" testing="+testOk+". Main App Home shows the editorial landing with the phone app (its own home screen: header, greeting, Kannada voice search, quick actions, categories, featured artists, this-week shows) below it on desktop, and that app home full-screen with no landing clutter on a real phone; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. State restored after test.";
     }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
@@ -8001,16 +8185,17 @@ function runTests(){
     var prevMode=iaMode,prevRole=iaRole,prevScreen=iaScreen,prevModule=iaModule,prevAdv=!document.body.classList.contains("adv-off"),ok=false,detail="";
     function vis(id){return getComputedStyle(document.getElementById(id)).display!=="none";}
     try{
+      var mob54=window.matchMedia("(max-width:760px)").matches;
       setRole("organiser");showScreen("home",false);
       var orgNav=document.getElementById("roleNavOrganiser").textContent;
       var orgOk=!document.getElementById("roleNavOrganiser").hidden&&document.getElementById("roleNavArtist").hidden&&
         /Home/.test(orgNav)&&/Discover/.test(orgNav)&&/Bookings/.test(orgNav)&&/Payments/.test(orgNav)&&/Profile/.test(orgNav)&&!vis("artistHome");
       roleGo("payments");
-      var orgPay=document.getElementById("pg-tracker").classList.contains("on")&&vis("paymentsInfo");
+      var orgPay=document.getElementById("pg-tracker").classList.contains("on")&&(mob54||vis("paymentsInfo"));
       setRole("artist");showScreen("home",false);
       var artNav=document.getElementById("roleNavArtist").textContent;
       var artOk=document.getElementById("roleNavOrganiser").hidden&&!document.getElementById("roleNavArtist").hidden&&
-        /Home/.test(artNav)&&/Discover/.test(artNav)&&/Bookings/.test(artNav)&&/Payments/.test(artNav)&&/Profile/.test(artNav)&&vis("artistHome");
+        /Home/.test(artNav)&&/Discover/.test(artNav)&&/Bookings/.test(artNav)&&/Payments/.test(artNav)&&/Profile/.test(artNav)&&(mob54||vis("artistHome"));
       roleGo("payments");
       var artPay=document.getElementById("pg-artist").classList.contains("on");
       ok=orgOk&&orgPay&&artOk&&artPay;
@@ -8044,16 +8229,18 @@ function runTests(){
     var prevMode=iaMode,prevScreen=iaScreen,prevModule=iaModule,ok=false,detail="";
     function vis(id){return getComputedStyle(document.getElementById(id)).display!=="none";}
     try{
+      var mob57=window.matchMedia("(max-width:760px)").matches;
       showScreen("home",false);
-      var home=vis("top")&&vis("landing")&&!vis("app")&&!vis("heritage")&&!vis("paymentsInfo")&&!vis("trust")&&!document.getElementById("coreLoop")&&!document.getElementById("journey");
+      var home=vis("app")&&!vis("heritage")&&!vis("paymentsInfo")&&!vis("trust")&&!document.getElementById("coreLoop")&&!document.getElementById("journey")&&
+        (mob57?!vis("top")&&!vis("landing"):vis("top")&&vis("landing"));
       showScreen("bookings",false);
       var book=vis("app")&&!vis("heritage")&&!vis("top")&&!vis("paymentsInfo");
       showScreen("payments",false);
-      var pay=vis("paymentsInfo")&&vis("app")&&!vis("trust")&&!vis("top");
+      var pay=(mob57||vis("paymentsInfo"))&&vis("app")&&!vis("trust")&&!vis("top");
       showScreen("profile",false);
       var prof=!vis("trust")&&vis("app")&&!vis("paymentsInfo")&&!vis("top");
       ok=home&&book&&pay&&prof;
-      detail="Home = landing with duplicate core-loop/journey retired; Bookings = phone tracker only; Payments = transparent payments + tracker (real screen); Profile = phone profile only — the admin evidence queue now lives in Console Verification, not Main App. Navigation shows only the relevant screen.";
+      detail="Home = editorial landing + phone app home screen on desktop, full-screen app home on a real phone, duplicate core-loop/journey retired; Bookings = phone tracker only; Payments = transparent payments + tracker (real screen); Profile = phone profile only — the admin evidence queue now lives in Console Verification, not Main App. Navigation shows only the relevant screen.";
     }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
@@ -9408,7 +9595,9 @@ function showModule(key,scroll){
   return iaModule;
 }
 function ensurePhoneScreen(){
-  if(iaMode!=="main"||iaScreen==="home")showScreen("discover",false);
+  /* the phone (with its home screen) is part of the home screen too,
+     so scrolling to it never has to leave the landing on desktop */
+  if(iaMode!=="main")showScreen("discover",false);
 }
 function enterRole(role){
   setRole(role);
@@ -9425,17 +9614,47 @@ function openArtForm(art,spec,city){
   roleGo("discover");
   prefill(); /* opening the brief re-syncs it from any saved brief; the tapped tile wins */
 }
+/* Bottom-nav destinations: every tap stays inside the phone app.
+   Home is the app front page; Discover is the artist list on that
+   home screen; Bookings / Payments / Profile are in-phone screens. */
+function appGo(key){
+  if(key==="opportunities")key="discover";
+  if(key==="earnings")key="payments";
+  if(MAIN_SCREENS.indexOf(key)<0)key="home";
+  showScreen(key,false);
+  appHist=[];
+  if(key==="home"){goApp("home");scrollToPhone();}
+  else if(key==="discover"){
+    if(iaRole==="artist")goApp("artist");
+    else{goApp("home");scrollPhoneTo("discoverArtists");}
+    scrollToPhone();
+  }
+  else if(key==="bookings"){goApp(iaRole==="artist"?"artist":"bookings");scrollToPhone();}
+  else if(key==="payments"){goApp(iaRole==="artist"?"artist":"tracker");scrollToPhone();}
+  else if(key==="profile"){goApp(iaRole==="artist"?"onboard":"me");scrollToPhone();}
+  syncBottomNav(key); /* tapped tab stays highlighted in the phone */
+  return iaScreen;
+}
+/* Desktop top navigation: Home is the editorial landing front page
+   (the phone with its app home sits below it); Discover Artists
+   opens the organiser brief in the phone, as before. */
 function roleGo(key){
   if(key==="opportunities")key="discover";
   if(key==="earnings")key="payments";
-  showScreen(key,false);
-  if(key==="home"){goApp(iaRole==="artist"?"artist":"home");window.scrollTo({top:0,behavior:"smooth"});}
-  else if(key==="discover"){goApp(iaRole==="artist"?"artist":"brief");scrollToPhone();}
-  else if(key==="bookings"){goApp(iaRole==="artist"?"artist":"bookings");scrollToPhone();}
-  else if(key==="payments"){goApp(iaRole==="artist"?"artist":"tracker");gotoSection("paymentsInfo");}
-  else if(key==="profile"){goApp(iaRole==="artist"?"onboard":"me");if(iaRole==="artist")gotoSection("artistHome");else scrollToPhone();}
-  syncBottomNav(key); /* tapped destination stays highlighted in the phone */
-  return iaScreen;
+  if(key==="home"){
+    showScreen("home",false);appHist=[];
+    goApp(iaRole==="artist"?"artist":"home");
+    window.scrollTo({top:0,behavior:"smooth"});
+    syncBottomNav("home");
+    return iaScreen;
+  }
+  if(key==="discover"){
+    showScreen("discover",false);appHist=[];
+    goApp(iaRole==="artist"?"artist":"brief");
+    scrollToPhone();syncBottomNav("discover");
+    return iaScreen;
+  }
+  return appGo(key);
 }
 function toggleExpand(id,btn){
   var el=document.getElementById(id);if(!el)return false;
@@ -9522,7 +9741,7 @@ function initIA(){
 loadDemo();restoreCaseFromHash();renderEconomics();
 syncBriefForm();renderDemoPresets();renderWorkflow();renderDashboardDynamic();renderVerify();renderOb();renderOperations();renderField();renderVoiceTests();lyzrInit();lyzrAgentInit();if(state.matches.length)renderMatches();
 document.querySelectorAll("[data-dyn]").forEach(function(el){el.textContent=futureLabel(parseInt(el.dataset.dyn,10));});
-renderCats();renderArtists();renderDashArtists();renderHeritage();
+renderCats();renderArtists();renderDashArtists();renderHeritage();renderHomeExtras();updateAppClock();setInterval(updateAppClock,30000);
 showAgent("orchestrator",document.querySelector('[data-agent="orchestrator"]'));initIA();
 </script>
 </body>
