@@ -3979,7 +3979,7 @@ function receiptText(b){
     "Payment-tracking rules: advance tracked here (simulated); in production, provider-approved settlement only, never money held by KalaSetu itself; "+earlyReleaseText(a)+"; the still-held remainder releases when the organiser confirms the performance (proposed rule: release after a 48-hour dispute window, subject to provider approval — no provider holding period claimed); cancellation refunds the still-held portion and early-released travel money follows the recovery rule (non-refundable only if the organiser cancels after release; artist no-show: recoverable from the artist's later payouts, trust level drops, new bookings paused until recovered).\n"+
     "Paid so far   : "+fmtINR(paid)+"\n"+
     "Stage         : "+STAGES[bk.stage]+"\n"+
-    "Lifecycle     : "+LIFE_LABEL[lifecycleOf(bk)]+"\n"+"Escrow        : "+ESCROW_LABEL[escrowState(bk)]+" — advance in payment tracking (simulated); "+earlyReleaseText(a)+"; cancellation refunds the still-held portion, early-released travel money follows the recovery rule. Production: payment provider, never KalaSetu itself.\n"+
+    "Lifecycle     : "+LIFE_LABEL[lifecycleOf(bk)]+"\n"+"Payment       : "+ESCROW_LABEL[escrowState(bk)]+" — advance in payment tracking (simulated); "+earlyReleaseText(a)+"; cancellation refunds the still-held portion, early-released travel money follows the recovery rule. Production: payment provider, never KalaSetu itself.\n"+
     (typeof reconciliationText==="function"?reconciliationText(bk):"")+
     "Audit trail   : "+state.audit.filter(function(x){return x.bookingId===bk.id;}).length+" recorded actions for this booking (see Audit panel)\n"+
     "Case          : "+(bk.id||"—")+" (demo)\n"+
@@ -5651,7 +5651,7 @@ function reconciliationHTML(b){
     '<br>Paid: advance '+fmtINR(r.advancePaid)+' · balance '+fmtINR(r.balancePaid)+(r.partialPaid?" · partial "+fmtINR(r.partialPaid):"")+' · gross '+fmtINR(r.grossPaid)+
     '<br>Refunded: '+fmtINR(r.refunded)+' · Net paid: '+fmtINR(r.netPaid)+' · Outstanding: <b>'+fmtINR(r.outstanding)+'</b>'+
     '<br>Three-party split per tranche: advance organiser '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.organiser)+' = artist '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.guide):"")+' + platform '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.platform)+'; balance organiser '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.organiser)+' = artist '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.guide):"")+' + platform '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.platform)+
-    '<br>Totals: artist receives full fee '+fmtINR(q.fee)+(q.guideFee?' · guide receives full fee '+fmtINR(q.guideFee):"")+' · platform 5% buyer-paid '+fmtINR(q.plat)+' · organiser '+fmtINR(q.total)+'<br>Escrow: '+escrowChip(b)+' advance in payment tracking (simulated; production: regulated payment provider, never KalaSetu itself); '+esc(earlyReleaseText(ARTISTS[b.artistId]))+': '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.travelRelease)+' travel advance on confirmation, '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artistHeld)+' held until performance confirmed; cancellation refunds the still-held portion; early-released travel money follows the recovery rule (non-refundable only if the organiser cancels after release; artist no-show: recoverable from later payouts, trust level drops, new bookings paused until recovered).'+
+    '<br>Totals: artist receives full fee '+fmtINR(q.fee)+(q.guideFee?' · guide receives full fee '+fmtINR(q.guideFee):"")+' · platform 5% buyer-paid '+fmtINR(q.plat)+' · organiser '+fmtINR(q.total)+'<br>'+escrowChip(b)+' advance in payment tracking (simulated; production: regulated payment provider, never KalaSetu itself); '+esc(earlyReleaseText(ARTISTS[b.artistId]))+': '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.travelRelease)+' travel advance on confirmation, '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artistHeld)+' held until performance confirmed; cancellation refunds the still-held portion; early-released travel money follows the recovery rule (non-refundable only if the organiser cancels after release; artist no-show: recoverable from later payouts, trust level drops, new bookings paused until recovered).'+
     '<br>'+(r.reconciled?'<span class="recon-ok">✓ Reconciled — every rupee accounted for (simulated gateway).</span>':'<span class="recon-bad">⚠ Not reconciled — investigate before proceeding.</span>')+'</div>';
 }
 function reconciliationText(b){
@@ -7038,7 +7038,29 @@ function runTests(){
     var dashOk=/Pilot targets/.test(dash)&&/Actual demo activity/.test(dash)&&/illustrative/i.test(dash)&&/sample/i.test(dash);
     var supaOk=/Demo anonymous policies are not production security/.test(document.getElementById("supabaseCard").textContent);
     var firstOk=!!document.getElementById("consoleWorkflowFirst")&&/Orchestrator/.test(document.getElementById("consoleWorkflowFirst").textContent);
-    return{pass:ok&&heritageOk&&dashOk&&supaOk&&firstOk,detail:"parts mainNoEscrow="+!/escrow/i.test(mainText)+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard separates pilot targets, actual demo activity and illustrative calculations with sample labels; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow."};
+    /* Generated Main App content (tracker reconciliation, receipt, payment-tracking note/chip)
+       is absent from the static DOM until a booking exists, so generate it from fixtures in
+       every payment-tracking state and check the visible text (tags/class names stripped). */
+    var genFixtures=[
+      {id:"KS-TEST-GEN-PENDING",artistId:0,dateOff:4,stage:4,lifecycle:"approved"},
+      {id:"KS-TEST-GEN-HELD",artistId:0,dateOff:4,stage:5,lifecycle:"approved"},
+      {id:"KS-TEST-GEN-RELEASED",artistId:0,dateOff:4,stage:8,lifecycle:"completed"},
+      {id:"KS-TEST-GEN-REFUNDED",artistId:0,dateOff:4,stage:5,lifecycle:"cancelled"}];
+    var genSavedBooking=state.booking,genSavedPayments=state.payments,genSavedAudit=state.audit,genText="";
+    try{
+      state.payments=[];state.audit=[];
+      genText=genFixtures.map(function(b){
+        state.booking=b;
+        var holder=document.createElement("div");
+        holder.innerHTML=reconciliationHTML(b)+escrowNoteHTML(b,quoteFor(15000))+escrowChip(b);
+        return holder.textContent+" "+reconciliationText(b)+" "+receiptText(b);
+      }).join(" ");
+    }finally{state.booking=genSavedBooking;state.payments=genSavedPayments;state.audit=genSavedAudit;}
+    var generatedOk=!/escrow/i.test(genText)&&
+      genText.indexOf("✅ Payment tracking: Released to artist (simulated)")>-1&&
+      /Payment tracking: Advance tracked \(simulated\)/.test(genText)&&
+      /Payment tracking: Refunded \(simulated\)/.test(genText);
+    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk,detail:"parts mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard separates pilot targets, actual demo activity and illustrative calculations with sample labels; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow."};
   });
   state.bookedSlots=savedBookedSlots;state.verifications=savedVerifications;state.trustMeta=savedTrustMeta;
   state.bookings=savedSessionBookings;state.booking=savedSessionBooking;state.payments=savedSessionPayments;
