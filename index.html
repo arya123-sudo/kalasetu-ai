@@ -1175,6 +1175,60 @@ pre.code-src{background:#0b1017}
   body.mode-console .role-nav.main-only{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== FINAL POLISH 5:28 PM: one workflow diagram, simple pay, nav ===== */
+.agent-wf{max-width:1120px;margin:6px auto 0;text-align:left}
+.agent-wf-orch{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:var(--gold);color:#111820;border:1.5px solid var(--gold);border-radius:18px;padding:16px 20px;cursor:pointer;min-height:64px}
+.agent-wf-orch:hover{filter:brightness(1.05)}
+.agent-wf-orch.sel{box-shadow:0 0 0 3px rgba(216,192,138,.45)}
+.agent-wf-orch-ic{flex:0 0 auto;display:flex}
+.agent-wf-orch-t{font-size:17px;line-height:1.35}
+.agent-wf-orch-t small{display:block;font-size:13px;line-height:1.5;color:#3d3220;margin-top:2px}
+.agent-wf-rail{display:grid;grid-template-columns:repeat(6,1fr);height:26px;margin:0 8px}
+.agent-wf-rail span{border-left:1.5px dashed rgba(216,192,138,.55);margin-left:50%}
+.agent-wf-nodes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.agent-wf-nodes li{display:flex}
+.agent-wf-node{flex:1;text-align:left;background:#171f29;border:1.5px solid #2a3542;border-radius:16px;padding:14px 14px 12px;color:#dfe5e9;cursor:pointer;min-height:118px;width:100%}
+.agent-wf-node:hover{border-color:var(--gold)}
+.agent-wf-node.sel{background:#1f2b38;border-color:var(--gold);box-shadow:0 0 0 2px rgba(185,154,89,.35)}
+.agent-wf-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--terra);color:#fff;font-weight:800;font-size:13px;margin-bottom:8px}
+.agent-wf-node b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.15;color:#F7F3EA}
+.agent-wf-node small{display:block;font-size:12px;line-height:1.5;color:#aeb9c2;margin-top:5px}
+.agent-wf-arrow{align-items:center;justify-content:center;color:var(--gold2);font-size:18px;font-weight:700;min-width:18px}
+.agent-wf-gate{flex-direction:column;gap:2px}
+.agent-wf-gate small{writing-mode:vertical-rl;font-size:10.5px;letter-spacing:.04em;color:#aeb9c2;font-weight:600}
+.agent-wf-caption{font-size:13.5px;line-height:1.65;color:#c9d4dc;background:rgba(216,192,138,.08);border:1px solid rgba(216,192,138,.4);border-radius:14px;padding:13px 16px;margin:16px 0 0}
+.agent-detail{margin-top:18px}
+.pay-detail{max-width:1120px;margin:0 auto 14px;text-align:left}
+.pay-detail summary{cursor:pointer;font-weight:700;color:var(--gold2);padding:14px 18px;background:#171f29;border:1px solid #2a3542;border-radius:14px;min-height:48px}
+.pay-detail[open] summary{border-radius:14px 14px 0 0}
+.pay-detail .arch-card{border-radius:0 0 14px 14px}
+.pay-summary .earn-row{flex-wrap:wrap;gap:4px 12px}
+/* nav: one visible main navigation per width.
+   Desktop: top role nav is the site nav; the phone frame keeps its own
+   in-device bottom nav. Mobile: the fixed page bottom nav serves all five
+   items, so the in-phone duplicate is hidden. */
+@media(max-width:760px){
+  .phone .bottom-nav{display:none!important}
+  .agent-wf-nodes{grid-template-columns:1fr 1fr;gap:10px}
+  .agent-wf-arrow{display:none}
+  .agent-wf-rail{grid-template-columns:repeat(2,1fr);height:18px}
+  .agent-wf-node{min-height:104px}
+  .agent-wf-orch{padding:14px 16px}
+  .spec-table th,.spec-table td{overflow-wrap:anywhere}
+}
+@media(min-width:761px) and (max-width:1080px){
+  .agent-wf-nodes{grid-template-columns:1fr auto 1fr auto 1fr;row-gap:14px}
+  .agent-wf-rail{grid-template-columns:repeat(3,1fr)}
+}
+/* button accessibility + overflow guards */
+.mini-btn,.pay-m,.cat,.lang-pill{min-height:40px}
+.role-nav button{min-height:44px}
+.console-nav button{min-height:44px}
+.mode-switch button{min-height:44px}
+img,pre,table{max-width:100%}
+.spec-table td,.spec-table th{overflow-wrap:break-word}
+h1,h2,h3,p,li,button{overflow-wrap:break-word}
 </style>
 </head>
 <body class="adv-off mode-main role-organiser">
@@ -1228,9 +1282,9 @@ pre.code-src{background:#0b1017}
     </svg>
     <h1 class="wordmark">KalaSetu <span class="ai">AI</span></h1>
     <p class="land-head">Bridging India's Traditional Artists with Meaningful Opportunities.</p>
-    <p class="land-sub">Folk artists are hard to find and often underpaid. KalaSetu makes them discoverable by voice, bookable with trust — and paid their full fee.</p>
+    <p class="land-sub">Folk artists are hard to find and often underpaid. Discoverable by voice. Bookable with trust. Designed to help artists receive their full agreed fee.</p>
     <div class="voice-trust">Voice. Trust. Paid.</div>
-    <p class="hero-problem">Individual programmes often earn just <b>₹500–₹2,000</b> (team research). Here the artist receives the <b>full fee</b>; the organiser pays a transparent 5% service fee on top. <span style="color:var(--mut)">Prototype: 8 sample artists, simulated payments.</span></p>
+    <p class="hero-problem">Individual programmes often earn just <b>₹500–₹2,000</b> (team research). The design helps the artist receive their <b>full agreed fee</b>; the organiser pays a transparent 5% buyer service fee on top. <span style="color:var(--mut)">Prototype: 8 sample artists, simulated payments.</span></p>
     <div class="role-entry">
       <div class="role-card">
         <h3>I'm an Artist</h3>
@@ -1259,12 +1313,12 @@ pre.code-src{background:#0b1017}
   <div class="sec-head">
     <div class="kicker">Why KalaSetu</div>
     <h2>Discover. Trust. <span class="ai">Book.</span></h2>
-    <p>Discoverable by voice, bookable with trust, paid in full.</p>
+    <p>Discoverable by voice. Bookable with trust. Designed to help artists receive their full agreed fee.</p>
   </div>
   <div class="benefit-grid">
     <div class="benefit-card"><h3>Discover</h3><p>Speak or type your event need; matching scores sample artists on art form, location, date, budget, group size and language — and explains every rank.</p></div>
     <div class="benefit-card"><h3>Trust</h3><p>Verification is earned in levels; no badge unless its check has passed. Sample artists start self-declared, honestly labelled.</p></div>
-    <div class="benefit-card"><h3>Book</h3><p>Transparent quote, human approval before payment, simulated payment tracking to full payment — no real money held or paid out here.</p></div>
+    <div class="benefit-card"><h3>Book</h3><p>Transparent quote, human approval and artist acceptance before the simulated advance — payment tracking only, no real money held or paid out here.</p></div>
   </div>
 </div></section>
 
@@ -1518,12 +1572,12 @@ pre.code-src{background:#0b1017}
 <section class="main-only" id="paymentsInfo" data-mscreen="payments" style="padding-top:20px"><div class="wrap">
   <div class="sec-head">
     <div class="kicker">Transparent Payments</div>
-    <h2>The artist receives <span class="ai">the full fee.</span></h2>
+    <h2>Designed to help artists receive <span class="ai">their full agreed fee.</span></h2>
     <p>Illustrative example — the same worked example used in the live quote, ledger, tracker and receipt:</p>
     <div class="pay-labels"><span class="status-pill st-sim">Simulated payment</span><span class="status-pill st-plan">Proposed provider integration</span><span class="status-pill st-plan">Provider-approved settlement required</span><span class="status-pill st-sim">No real money held or paid out in the prototype</span></div>
   </div>
   <div class="benefit-grid">
-    <div class="benefit-card"><h3>₹15,000 + ₹750 = ₹15,750</h3><p>Artist fee <b>₹15,000</b> (paid to the artist in full) + KalaSetu service fee <b>₹750</b> (5%, paid by the organiser, never deducted from the artist) = <b>₹15,750</b> total. Advance <b>₹7,875</b>, balance <b>₹7,875</b>; each tranche is ₹7,500 artist + ₹375 platform.</p></div>
+    <div class="benefit-card"><h3>₹15,000 + ₹750 = ₹15,750</h3><p>Artist fee <b>₹15,000</b> + buyer service fee <b>₹750</b> (5%, paid by the organiser, never deducted from the artist fee) = <b>₹15,750</b> total. Advance <b>₹7,875</b>, balance <b>₹7,875</b>; each tranche is ₹7,500 artist + ₹375 platform.</p></div>
     <div class="benefit-card"><h3>Payment tracking</h3><p>Advance and balance are tracked as simulated payments here. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.</p></div>
     <div class="benefit-card"><h3>Honest payment states</h3><p>Payments here are <b>simulated</b> and labelled — no real money moves, and KalaSetu does not hold your money; production settlement would require a payment provider's approved arrangement (proposed integration). States stay separate:</p>
     <div class="pay-states"><span class="status-pill st-plan">Initiated</span><span class="status-pill st-plan">Provider-confirmed</span><span class="status-pill st-live">Booking confirmed</span><span class="status-pill st-sim">Payout pending</span><span class="status-pill st-live">Paid</span><span class="status-pill st-sim">Refunded</span><span class="status-pill st-sim">Failed</span></div>
@@ -1560,8 +1614,8 @@ pre.code-src{background:#0b1017}
   <h2>For judges &amp; technical <span class="ai">evaluators.</span></h2>
   <p>Six specialist agents + a separate Orchestrator, what is implemented vs simulated vs planned, and the evidence — concise here, detail in each module.</p>
   <div class="arch-card" id="consoleWorkflowFirst" style="margin-top:24px;text-align:left"><h3>Six specialist agents + Orchestrator — the workflow</h3>
-  <p style="line-height:1.9"><b>Orchestrator</b> (separate coordinator, not counted in the six) → <b>1 · Saathi Onboarding</b> → <b>2 · Profile Intelligence</b> → <b>3 · Event Intelligence</b> → <b>4 · Matching</b> → <b>5 · Quotation &amp; Agreement</b> → organiser approval + artist acceptance → <b>6 · Execution &amp; Impact Tracking</b>.</p>
-  <p>That is the whole system. Detailed payloads, API configuration and source code appear only when you open them: <button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents →</button> <button type="button" class="mini-btn" onclick="showModule('lyzr')">Workflow &amp; execution log →</button> <button type="button" class="mini-btn" onclick="showModule('code')">Code Explorer →</button></p></div>
+  <p>Six specialist agents coordinated by a separate <b>Orchestrator</b> (not counted in the six), passing one case file from onboarding to impact tracking. The single authoritative diagram — with each agent's input, processing, output and failure handling — is in Six Agents; it is not repeated here.</p>
+  <p>Detailed payloads, API configuration and source code appear only when you open them: <button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents →</button> <button type="button" class="mini-btn" onclick="showModule('lyzr')">Workflow &amp; execution log →</button> <button type="button" class="mini-btn" onclick="showModule('code')">Code Explorer →</button></p></div>
   <p><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false" onclick="toggleAdvanced()">Advanced / Dev ▾</button>
   <button type="button" class="btn-gold" style="padding:11px 22px;font-size:14px;margin-left:8px" onclick="resetDemo()">↺ Judge Reset</button>
   <button type="button" class="btn-ghost" style="padding:10px 20px;font-size:14px;margin-left:8px" onclick="gotoSection('operations');runTests()">▶ Run test panel</button></p>
@@ -1601,7 +1655,7 @@ pre.code-src{background:#0b1017}
   <div class="sec-head">
     <div class="kicker" style="color:var(--gold2)">Workflow Integration</div>
     <h2>One case file. <span class="ai">Every agent connected.</span></h2>
-    <p>In this page the six specialist agents + Orchestrator run as <b style="color:var(--gold2)">deterministic matching/extraction services in your browser</b> — not LLM inference. Submit a brief and the nodes light up with the same case file; tap any node for its inputs and outputs.</p>
+    <p>Connector and execution record for the workflow diagrammed once in Six Agents. In this page the agents run as <b style="color:var(--gold2)">deterministic services in your browser</b> — not LLM inference.</p>
   </div>
   <div class="arch-card" id="lyzrIntegrationStatus" style="text-align:left;margin:0 auto 16px;max-width:980px"><h3>Integration status</h3>
   <p><span class="status-pill st-live">Implemented</span> Six specialist agents + Orchestrator run in this page as deterministic in-browser services (extraction, weighted matching, quote maths — not LLM inference), so the demo never breaks. <span class="status-pill st-plan">Proposed</span> Production calls the deployed Lyzr SuperFlow workflow through our server, API keys server-side. The optional connector (API configuration and payloads) is collapsed below and opens only on request; it runs only when the team enters its key at runtime — tab session only, never in code, never auto-run. Sample artists and simulated payments stay labelled.</p></div>
@@ -1741,6 +1795,8 @@ pre.code-src{background:#0b1017}
   </div>
   </details>
   <div class="wf-shell" id="wfShell">
+    <p style="text-align:left;margin:0 0 14px"><button type="button" class="mini-btn gold" onclick="showModule('agents')">Architecture diagram — Six Agents module →</button> <span style="color:#aeb9c2;font-size:13px">This module keeps integration status, execution history and the connector; the live node state below is expandable detail, not a second diagram.</span></p>
+    <details class="pay-detail" id="wfStateDetails"><summary>Live node state for the current case — expand (detail)</summary>
     <div class="wf-toolbar">
       <button class="btn-gold" id="wfRunBtn" style="padding:13px 26px;font-size:15px" onclick="runWorkflowIntegration()">▶ Run Workflow</button>
       <button class="btn-ghost" style="padding:12px 22px;font-size:14.5px" onclick="gotoSection('workflow')">Live execution log ↓</button>
@@ -1749,7 +1805,7 @@ pre.code-src{background:#0b1017}
       <div class="wf-live" id="wfLive">Diagram state: <b>idle</b> — run the workflow or use the phone.</div>
     </div>
     <div class="wf-diagram" id="wfDiagram">
-      <div class="wf-lane-label">Main booking pipeline <span>· organiser brief → paid artist</span></div>
+      <div class="wf-lane-label">Main booking pipeline <span>· organiser brief → payment tracking (simulated)</span></div>
       <div class="wf-main" id="wfMain"></div>
       <div class="wf-lane-label">Artist supply side <span>· feeds Artist Matching</span></div>
       <div class="wf-side" id="wfSide"></div>
@@ -1761,6 +1817,7 @@ pre.code-src{background:#0b1017}
     <noscript><p style="color:#b9c8ea;font-size:13.5px">Enable JavaScript to see the live workflow diagram — the pipeline is: Organiser/Artist → Saathi Voice → Orchestrator (separate coordinator) → six specialist agents: Saathi Onboarding → Profile Intelligence → Event Intelligence → Matching → Quotation &amp; Agreement → Human Approval + Artist Acceptance Gate → Execution &amp; Impact Tracking → Payment Tracking (simulated) → Dashboard.</p></noscript>
   </div>
   <div class="wf-detail" id="wfDetail" aria-live="polite"></div>
+    </details>
 
   <div class="wf-status-grid adv-only" aria-label="Integration status">
     <div class="wf-status"><b>Frontend ↔ Matching engine</b><span class="wf-badge live">● Live in prototype</span><br>Weighted scoring runs in your browser on your brief; rankings move when inputs change.</div>
@@ -1799,7 +1856,7 @@ pre.code-src{background:#0b1017}
   <div class="sec-head">
     <div class="kicker" style="color:var(--gold2)">Execution log · deterministic in-browser services</div>
     <h2>Watch the six specialist agents + Orchestrator <span class="ai">run in your browser</span></h2>
-    <p>Submit an event brief on the phone and this panel lights up as one case file flows Saathi Onboarding / Profile Intelligence (artist side) → Event Intelligence → Matching → Quotation &amp; Agreement → your approval → artist acceptance → Execution &amp; Impact Tracking, coordinated by the separate Orchestrator. What runs here is deterministic matching/extraction code in your browser — the same six roles as the deployed Lyzr workflow, not LLM inference. Integration status and the 12 Dec execution history are stated once in the Lyzr Workflow module.</p>
+    <p>Submit an event brief on the phone and this log lights up as the one case file moves through the six agents + Orchestrator (diagram: Six Agents module). What runs here is deterministic code in your browser — the same six roles as the deployed Lyzr workflow, not LLM inference.</p>
   </div>
   <div class="exec-panel">
     <div style="margin-bottom:14px"><span class="lyzr-mode-chip" data-engine-chip>Engine: In-browser deterministic services (default)</span> <a href="#lyzrConnect" style="color:var(--gold2);font-size:13px;font-weight:600;margin-left:8px">🔌 Lyzr connector (Advanced / Dev) ↑</a></div>
@@ -1855,10 +1912,10 @@ pre.code-src{background:#0b1017}
           <div class="panel" style="margin-top:18px"><h4>My Bookings</h4><div id="dashBookings"></div></div>
         </div>
         <div class="dash-panel" id="dp-payments">
-          <div class="panel" style="margin-top:18px"><h4>Payments (sample ledger) — three-party split, artist always receives the full fee</h4>
+          <div class="panel" style="margin-top:18px"><h4>Payments (sample ledger) — three-party split, designed so the buyer service fee is not deducted from the artist fee</h4>
             <table class="dtable"><tr><th>Booking</th><th>Artist fee</th><th>Platform (5%, buyer)</th><th>Advance tranche: organiser → artist + platform</th><th>Status</th></tr>
             <tr><td>Lakshmi Folk Dance Troupe (sample)</td><td>₹15,000</td><td>₹750</td><td>₹7,875 → ₹7,500 + ₹375</td><td><span class="chip-ok">Confirmed</span></td></tr>
-            <tr><td>Hampi Heritage Guides (sample)</td><td>₹2,000</td><td>₹100</td><td>₹1,050 → ₹1,000 + ₹50</td><td><span class="chip-gold">Paid in full</span></td></tr>
+            <tr><td>Hampi Heritage Guides (sample)</td><td>₹2,000</td><td>₹100</td><td>₹1,050 → ₹1,000 + ₹50</td><td><span class="chip-gold">Paid in full (sample, simulated)</span></td></tr>
             <tr><td>Ramesh Folk Troupe (sample)</td><td>₹15,000</td><td>₹750</td><td>₹7,875 → ₹7,500 + ₹375</td><td><span class="chip-ok">Advance paid</span></td></tr></table><div id="sessionPayment"></div>
             <p style="font-size:12.5px;color:var(--mut);margin:14px 0 0">Demo ledger (sample rows): each tranche splits artist + platform identically — ₹7,500 + ₹7,500 = ₹15,000 to the artist, ₹375 + ₹375 = ₹750 platform; travel-advance amounts appear in the live quote/ledger. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments. Simulated confirmations only; no real money held or payout here.</p>
           </div>
@@ -1890,23 +1947,30 @@ pre.code-src{background:#0b1017}
 <!-- SIX AGENT ROLES -->
 <section class="agents-sec console-only" id="agents" data-cmodule="agents"><div class="wrap">
   <div class="sec-head">
-    <div class="kicker" style="color:var(--gold2)">Under the hood</div>
-    <h2>Six specialist agents + Orchestrator, <span class="ai">run in-browser here</span></h2>
-    <p>Six specialist agents, plus a separate Orchestrator — the Orchestrator coordinates and is not counted in the six. In this page each role runs as a <b style="color:var(--gold2)">deterministic service in your browser</b> (extraction, weighted matching, quote maths — watch the execution log above). Integration status and the 12 Dec execution history are stated once in the Lyzr Workflow module. Tap any role to see what it runs here vs. in production.</p>
-    <p style="max-width:860px;margin:18px auto 0;background:rgba(255,201,77,.1);border:1.5px solid rgba(255,201,77,.45);border-radius:16px;padding:14px 18px;color:#e8eefc;font-size:14px;line-height:1.65;text-align:left"><b style="color:var(--gold2)">“Where is the AI?”</b> The LLM agents are deployed on Lyzr SuperFlow and ran live through Onboarding, Profile Intelligence and Event Intelligence (see Execution history in the Lyzr Workflow module); the browser runs a deterministic mirror of the same six specialist roles + Orchestrator so the demo never breaks; Kannada speech recognition is real ML (browser kn-IN).</p>
+    <div class="kicker" style="color:var(--gold2)">The one workflow diagram</div>
+    <h2>Six specialist agents + Orchestrator, <span class="ai">one case file</span></h2>
+    <p>Tap any agent to expand its input, processing, output and failure handling below. <b style="color:var(--gold2)">In this page</b> each role runs as deterministic matching/extraction services in your browser — not LLM inference. <b style="color:var(--gold2)">On Lyzr SuperFlow</b> the same six roles + Orchestrator are deployed as LLM agents; the 12 Dec live run reached Matching, then credits were exhausted (402) — history stated once in the Lyzr Workflow module, no completed live run claimed.</p>
   </div>
-  <div class="agent-net">
-    <div class="hex-grid" id="hexGrid">
-      <button class="hex" data-agent="onboarding" onclick="showAgent('onboarding',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>1 · Saathi<br>Onboarding</button>
-      <button class="hex" data-agent="profile" onclick="showAgent('profile',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.4"/><path d="M5.5 17c.8-2 2-3 3.5-3s2.7 1 3.5 3M15 9h4M15 13h4"/></svg>2 · Profile<br>Intelligence</button>
-      <button class="hex" data-agent="event" onclick="showAgent('event',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>3 · Event<br>Intelligence</button>
-      <button class="hex" data-agent="matching" onclick="showAgent('matching',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 5a3.5 3.5 0 0 1 0 7M18.5 15.5c1.6.7 2.6 2 3 4.5"/></svg>4 · Matching</button>
-      <button class="hex center sel" data-agent="orchestrator" onclick="showAgent('orchestrator',this)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>Orchestrator<br><small>(separate — not counted in the six)</small></button>
-      <button class="hex" data-agent="quotation" onclick="showAgent('quotation',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 4h12M6 9h12M9 4c5 0 7 2.2 7 5s-2 5-7 5l7 6"/></svg>5 · Quotation<br>&amp; Agreement</button>
-      <span></span>
-      <button class="hex" data-agent="execution" onclick="showAgent('execution',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>6 · Execution<br>&amp; Impact Tracking</button>
-      <span></span>
-    </div>
+  <div class="agent-wf" id="hexGrid" role="group" aria-label="Six specialist agents plus separate Orchestrator workflow">
+    <button type="button" class="agent-wf-orch sel" data-agent="orchestrator" onclick="showAgent('orchestrator',this)" aria-label="Orchestrator, separate coordinator, not counted in the six">
+      <span class="agent-wf-orch-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></span>
+      <span class="agent-wf-orch-t"><b>Orchestrator</b> — separate coordinator, not counted in the six<small>Routes the one case file agent to agent · holds the human approval gates · keeps phone, tracker and dashboard on the same state</small></span>
+    </button>
+    <div class="agent-wf-rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <ol class="agent-wf-nodes">
+      <li><button type="button" class="agent-wf-node" data-agent="onboarding" onclick="showAgent('onboarding',this)"><span class="agent-wf-num">1</span><b>Saathi Onboarding</b><small>Artist joins by voice, Kannada first</small></button></li>
+      <li class="agent-wf-arrow" aria-hidden="true">→</li>
+      <li><button type="button" class="agent-wf-node" data-agent="profile" onclick="showAgent('profile',this)"><span class="agent-wf-num">2</span><b>Profile Intelligence</b><small>Spoken intro → structured, matchable profile</small></button></li>
+      <li class="agent-wf-arrow" aria-hidden="true">→</li>
+      <li><button type="button" class="agent-wf-node" data-agent="event" onclick="showAgent('event',this)"><span class="agent-wf-num">3</span><b>Event Intelligence</b><small>Organiser brief → structured case, clarifies gaps</small></button></li>
+      <li class="agent-wf-arrow" aria-hidden="true">→</li>
+      <li><button type="button" class="agent-wf-node" data-agent="matching" onclick="showAgent('matching',this)"><span class="agent-wf-num">4</span><b>Matching</b><small>Weighted rubric /100, every point explained</small></button></li>
+      <li class="agent-wf-arrow" aria-hidden="true">→</li>
+      <li><button type="button" class="agent-wf-node" data-agent="quotation" onclick="showAgent('quotation',this)"><span class="agent-wf-num">5</span><b>Quotation &amp; Agreement</b><small>Transparent quote, paused at approval gate</small></button></li>
+      <li class="agent-wf-arrow agent-wf-gate" aria-hidden="true">→<small>organiser approval + artist acceptance</small></li>
+      <li><button type="button" class="agent-wf-node" data-agent="execution" onclick="showAgent('execution',this)"><span class="agent-wf-num">6</span><b>Execution &amp; Impact Tracking</b><small>Advance → performance → balance → impact</small></button></li>
+    </ol>
+    <p class="agent-wf-caption">“Where is the AI?” — LLM agents deployed on Lyzr SuperFlow ran live through agents 1–3 to Matching (12 Dec, then 402); this page runs a deterministic mirror so the demo never breaks; Kannada speech recognition is real ML (browser kn-IN). Nothing moves to payment until the organiser approves the exact total <b>and</b> the artist accepts.</p>
   </div>
   <div class="agent-detail">
     <h3 id="agentTitle">Orchestrator</h3>
@@ -1924,7 +1988,6 @@ pre.code-src{background:#0b1017}
       <p style="font-size:12.5px;color:#8fa3cc;margin:6px 0 0">Weighted matching rubric (total 100) — not a location/price filter. Every artist is scored on all eight criteria against your brief, and every score is explained criterion by criterion. Try it: change the budget or city and re-run.</p>
     </div>
   </div>
-  <p class="agents-note">These six specialist agents run here (plus the separate Orchestrator) as <b>deterministic in-browser services</b>; the deployed Lyzr workflow is reached only through the <a href="#lyzrConnect" style="color:var(--gold2);font-weight:600">connector under Advanced / Dev</a> with a runtime team key (session-only, never in code; runs consume workspace credits, so nothing auto-runs). <b>Human approval gates</b> pause the case before money, legal or personal-data actions: here, nothing moves until the organiser taps <b>Agree &amp; Proceed</b> on the exact total.</p>
   <div class="rescue-sec">
     <h3>What if something goes wrong?</h3>
     <p class="sub">Failure recovery executes in this page too — each failure gets its own correct path and logs to the workflow panel. Try the artist-decline rescue live in the booking tracker after confirming a booking.</p>
@@ -1945,15 +2008,7 @@ pre.code-src{background:#0b1017}
     <h2>One case file, <span class="ai">routed in order.</span></h2>
     <p>The Orchestrator is not counted in the six specialist agents. It routes each case, holds the human approval gates, and keeps phone, tracker and dashboard reading the same state.</p>
   </div>
-  <div class="flow-line" aria-label="Orchestrated sequence">
-    <span class="flow-node">1 · Saathi Onboarding</span><span class="flow-arrow">→</span>
-    <span class="flow-node">2 · Profile Intelligence</span><span class="flow-arrow">→</span>
-    <span class="flow-node">3 · Event Intelligence</span><span class="flow-arrow">→</span>
-    <span class="flow-node">4 · Matching</span><span class="flow-arrow">→</span>
-    <span class="flow-node">5 · Quotation &amp; Agreement</span><span class="flow-arrow">→</span>
-    <span class="flow-node">Approval + artist acceptance</span><span class="flow-arrow">→</span>
-    <span class="flow-node">6 · Execution &amp; Impact Tracking</span>
-  </div>
+  <p style="margin:0 0 18px"><button type="button" class="mini-btn gold" onclick="showModule('agents')">See it in the one workflow diagram →</button></p>
   <div class="arch-grid">
     <div class="arch-card"><h3>Inputs → outputs</h3><p><b>Input:</b> artist profile, structured event brief, quote decision, payment-tracking events. <b>Output:</b> one versioned case file passed agent to agent, an execution log, and the booking status every screen reads.</p></div>
     <div class="arch-card"><h3>Human gates &amp; errors</h3><p>Nothing moves to payment until the organiser approves the exact total and the artist accepts. Missing brief fields pause at a clarification gate — never guessed. Artist decline triggers a rescue re-match; payment failure keeps the booking and offers retry.</p></div>
@@ -2024,8 +2079,11 @@ pre.code-src{background:#0b1017}
     <span class="flow-node">Provider / bank settlement arrangement</span><span class="flow-arrow">→</span>
     <span class="flow-node">Artist + platform settlement</span>
   </div>
-  <div class="arch-grid">
+  <div class="arch-card" style="margin-bottom:16px"><h3>Summary — the public screen shows only this</h3><p>Artist fee <b>₹15,000</b> · buyer service fee <b>₹750</b> (5%, organiser-paid) · total <b>₹15,750</b> · advance <b>₹7,875</b> · balance <b>₹7,875</b> · payment status tracked as simulated. <span class="status-pill st-sim">Simulated payment</span><span class="status-pill st-plan">Proposed provider integration</span><span class="status-pill st-sim">No real escrow or actual payout in the prototype</span></p><p>Everything below — early release, dispute, cancellation, recovery and settlement — is detail for judges, expandable on request.</p></div>
+  <details class="pay-detail"><summary>Advance, balance &amp; the proposed 20% early-release rule — expand</summary>
     <div class="arch-card"><h3>Advance &amp; balance</h3><p><span class="status-pill st-sim">Simulated payment</span><span class="status-pill st-plan">Proposed provider integration</span><span class="status-pill st-plan">Provider-approved settlement required</span><span class="status-pill st-sim">No real escrow or actual payout in the prototype</span></p><p>₹15,000 artist fee + ₹750 service fee (5%, buyer-paid) = ₹15,750; advance ₹7,875, balance ₹7,875 (each tranche ₹7,500 artist + ₹375 platform).</p><p><b>Proposed trust-tiered settlement rule — 20% early release (the one detailed explanation; provider-dependent).</b> This is a <b>proposed provider-dependent settlement rule</b> requiring provider approval, not an already supported payment-provider feature, and no provider holding period is claimed: self-declared artists get <b>0% early release</b> — the full ₹7,500 advance share is held until the organiser confirms the performance (₹0 early + ₹7,500 held). Saathi field-checked or above (community endorsed, document checked) get <b>20% of the artist's advance share early as a travel advance</b> on booking confirmation (artist accepts + advance in payment tracking), so a field-checked village artist can fund travel/costume. Worked example assumes a <b>field-checked troupe</b>: <b>₹1,500 releases on confirmation and the remaining ₹6,000 artist share releases after performance confirmation</b> (₹1,500 + ₹6,000 = ₹7,500; balance tranche unchanged).</p><p>Under the proposed rule (provider approval required), after a <b>48-hour dispute window</b> the still-held remainder would release if no dispute is raised. Cancellation <b>refunds the still-held portion; early-released travel money follows the recovery rule</b>: if the organiser cancels after release, that travel advance is <b>non-refundable</b> (it may already be spent on travel/costume) and the still-held portion, including its platform share, is refunded; cancelling before confirmation/release refunds the still-held portion, then the whole advance. <b>Artist no-show:</b> the organiser is refunded the still-held portion, and early-released travel money is <b>recoverable from the artist's later payouts, the artist's trust level drops, and new bookings are paused until it is recovered</b> (settled through dispute, never automatically kept). If the performance happened but confirmation is withheld, the dispute window decides release vs refund. Simulated payment; proposed provider integration; provider-approved settlement required; no real money held or paid out in this prototype — production settlement is a provider-approved settlement arrangement, never money held by KalaSetu itself.</p></div>
+  </details>
+  <details class="pay-detail"><summary>Payment states, dispute window &amp; refund rules — expand</summary>
     <div class="arch-card"><h3>States stay separate</h3><div class="pay-states"><span class="status-pill st-plan">Initiated</span><span class="status-pill st-plan">Provider-confirmed</span><span class="status-pill st-live">Booking confirmed</span><span class="status-pill st-sim">Payout pending</span><span class="status-pill st-live">Paid</span><span class="status-pill st-sim">Refunded</span></div><table class="spec-table" aria-label="Payment status mapping"><tr><th>Status</th><th>Meaning here</th></tr>
 <tr><td><b>Initiated</b></td><td>Quote agreed; simulated advance not yet completed.</td></tr>
 <tr><td><b>Provider confirmed</b></td><td>Production only — requires server-side provider confirmation/webhook. Never claimed in this prototype; the demo shows a labelled simulated confirmation instead.</td></tr>
@@ -2035,8 +2093,10 @@ pre.code-src{background:#0b1017}
 <tr><td><b>Failed</b></td><td>Simulated gateway failure; details are kept and retry is offered — a frontend click alone never marks anything paid.</td></tr>
 <tr><td><b>Refunded</b></td><td>Simulated cancellation refund of the still-held portion under the demo rules.</td></tr></table>
 <p>Simulated references and receipts are labelled simulated. Cancellation, refund and dispute policies are visible on the quote before payment, with a proposed 48-hour dispute window in the demo rules — only if the provider agreement supports it; no provider holding period is claimed.</p></div>
+  </details>
+  <details class="pay-detail"><summary>Settlement &amp; escrow, precisely — expand</summary>
     <div class="arch-card"><h3>Escrow, precisely</h3><p>A <b>regulatory payment-aggregator escrow account</b> is the provider's regulated account under RBI PA/PG rules. A <b>contractual event-based arrangement</b> (hold-until-performance) exists only if the selected provider explicitly supports it. This prototype simulates the behaviour and labels it; it does not promise event-completion-based fund holding as a live capability.</p></div>
-  </div>
+  </details>
 </div></section>
 
 <!-- TRUST -->
@@ -3337,21 +3397,35 @@ function escrowState(b){
   return "pending";
 }
 var ESCROW_LABEL={pending:"Payment tracking: advance tracked on payment (simulated)",held:"🔒 Payment tracking: Advance tracked (simulated)",released:"✅ Payment tracking: Released to artist (simulated)",refunded:"↩ Payment tracking: Refunded (simulated)"};
+/* Public payment summary: five things only — artist fee, buyer service fee,
+   advance, balance, payment status (amounts + simulated label). Detailed
+   early-release / dispute / cancellation / recovery / settlement rules live
+   in expandable Judge Console -> Payments sections, not on this screen. */
+function paySummaryHTML(q,a,b){
+  var L=ledgerSplit(q,a);
+  function tranche(label,t){
+    return '<div class="earn-row"><span>'+label+'</span><b>'+fmtINR(t.organiser)+'</b></div>'+
+      '<div class="earn-row"><span>&nbsp;&nbsp;artist share '+fmtINR(t.artist)+(t.guide?' · guide '+fmtINR(t.guide):'')+' · platform share '+fmtINR(t.platform)+'</span><span></span></div>';
+  }
+  return '<div class="ledger pay-summary" style="margin-top:12px"><b>Payment summary (simulated)</b>'+
+    '<div class="earn-row"><span>Artist fee</span><b>'+fmtINR(q.fee)+'</b></div>'+
+    (q.guideFee?'<div class="earn-row"><span>Heritage guide fee</span><b>'+fmtINR(q.guideFee)+'</b></div>':"")+
+    '<div class="earn-row"><span>Buyer service fee (5%, paid by organiser)</span><b>'+fmtINR(q.plat)+'</b></div>'+
+    '<div class="earn-row"><span><b>Total</b></span><b>'+fmtINR(q.total)+'</b></div>'+
+    tranche("Advance (50%)",L.advance)+tranche("Balance (50%, after performance)",L.balance)+
+    '<div class="earn-row"><span>Payment status</span><span>'+escrowChip(b)+'</span></div>'+
+    '<p style="font-size:12px;color:var(--mut);margin:8px 0 0;line-height:1.55">Simulated payment tracking — no real money moves in this prototype. Settlement detail is in the Judge Console → Payments (expandable).</p></div>';
+}
 function escrowChip(b){var st=escrowState(b);return '<span class="escrow-chip escrow-'+st+'">'+ESCROW_LABEL[st]+'</span>';}
 function escrowNoteHTML(b,q){
   var st=escrowState(b);
   var a=(b&&typeof b.artistId==="number")?ARTISTS[b.artistId]:null;
-  var er=earlyReleaseInfo(a);
-  var line=st==="held"?(er.eligible?
-      "Advance tracked (simulated) — 20% of the artist's advance share releases on confirmation as a travel advance (Saathi field-checked or above); the still-held remainder releases after the organiser confirms the performance.":
-      "Advance tracked (simulated) — 0% early release while self-declared, so the full artist advance share is held until the organiser confirms the performance; a 20% travel advance unlocks at Saathi field-checked or above."):
-    st==="released"?"Advance marked released in payment tracking (simulated) after the organiser confirmed the performance.":
-    st==="refunded"?"Payment tracking settled on cancellation (simulated) — still-held portion refunded to the organiser. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.":
-    (er.eligible?
-      "Advance tracked (simulated) once paid — travel-advance amount below; remainder after performance confirmation. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.":
-      "Advance tracked (simulated) once paid — 0% early release while self-declared; full advance share held until performance confirmation. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.");
+  var line=st==="held"?"Advance tracked (simulated) — balance due after the performance.":
+    st==="released"?"Payment tracking: released to artist (simulated) after performance confirmation.":
+    st==="refunded"?"Payment tracking settled on cancellation (simulated).":
+    "Advance tracked (simulated) once paid — balance after the performance.";
   var split=q?ledgerSplit(q,a):null;
-  return '<div class="escrow-note">🔒 <b>'+line+'</b> '+(q?"Organiser advance tranche "+fmtINR(split.advance.organiser)+" splits into artist "+fmtINR(split.advance.artist)+" ("+fmtINR(split.advance.travelRelease)+" travel advance on confirmation at "+er.pct+"% early release — "+er.tierLabel+" + "+fmtINR(split.advance.artistHeld)+" held until performance confirmed)"+(split.advance.guide?" + guide "+fmtINR(split.advance.guide):"")+" + platform "+fmtINR(split.advance.platform)+"; the balance tranche splits the same way, so the artist receives the full "+fmtINR(q.fee)+" fee and the platform "+fmtINR(q.plat)+" in total. ":"")+'<span style="color:var(--mut)">Simulated payment — no real money held or actual payout; production requires a provider-approved settlement arrangement, never money held by KalaSetu itself. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.</span><br>'+escrowChip(b)+'</div>';
+  return '<div class="escrow-note">🔒 <b>'+line+'</b> '+(q?"Advance "+fmtINR(split.advance.organiser)+" (artist "+fmtINR(split.advance.artist)+(split.advance.guide?" + guide "+fmtINR(split.advance.guide):"")+" + platform "+fmtINR(split.advance.platform)+") · balance "+fmtINR(split.balance.organiser)+" (artist "+fmtINR(split.balance.artist)+(split.balance.guide?" + guide "+fmtINR(split.balance.guide):"")+" + platform "+fmtINR(split.balance.platform)+"). ":"")+'<span style="color:var(--mut)">Simulated payment — no real money held or paid out. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.</span><br>'+escrowChip(b)+'</div>';
 }
 
 function artistEventLabel(b){
@@ -3381,7 +3455,7 @@ function renderArtist(){
   var a=ARTISTS[b.artistId],q=quote(a),lc=lifecycleOf(b),dec=b.artistDecision||"pending";
   var statusLine=dec==="accepted"?"✅ You accepted this booking":dec==="declined"?"✕ You declined — rescue re-match offered to organiser":lc==="cancelled"?"Booking cancelled":lc==="completed"?"✅ Completed — paid in full (acceptance not recorded for this restored demo booking)":b.stage>=5?"⏳ Advance held (simulated) — your acceptance is still pending; performance is blocked until you accept":"⏳ New booking request — please respond (advance unlocks only after you accept)";
   var L=ledgerSplit(q,a),er=earlyReleaseInfo(a);
-  var payLine=b.stage>=8?"Paid in full — "+fmtINR(q.fee)+" received (full fee, no deduction)":
+  var payLine=b.stage>=8?"Paid in full (simulated) — "+fmtINR(q.fee)+" artist fee, no deduction":
     b.stage>=7?"Performance confirmed — your "+fmtINR(L.advance.artist)+" advance share released; balance tranche "+fmtINR(L.balance.organiser)+" due from organiser, of which "+fmtINR(L.balance.artist)+" is yours":
     b.stage>=5?(er.eligible?
       "Organiser advance tranche "+fmtINR(L.advance.organiser)+" in payment tracking (simulated) — your "+fmtINR(L.advance.travelRelease)+" travel advance (20% of your "+fmtINR(L.advance.artist)+" advance share, Saathi field-checked or above) releases on confirmation for travel/costume; the remaining "+fmtINR(L.advance.artistHeld)+" releases after the organiser confirms the performance. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.":
@@ -3968,11 +4042,10 @@ function renderQuote(){
     '<div class="qrow"><span>Travel &amp; Stay</span><span><span class="inc">included within artist fee</span> ≈ '+fmtINR(a.travel)+'</span></div>'+
     '<div class="qrow"><span>Food</span><span><span class="inc">included within artist fee</span> ≈ '+fmtINR(a.food)+'</span></div>'+
     '<p style="font-size:11.5px;color:var(--mut);margin:2px 0 4px">Travel &amp; food are covered within the artist fee above — they are not added on top of the total.</p>'+
-    '<div class="qrow"><span>Platform Fee (5%) ⓘ<br><small>(Paid by Buyer'+(q.guideFee?" · "+fmtINR(q.artistPlat)+" artist + "+fmtINR(q.guidePlat)+" guide":"")+')</small></span><b>'+fmtINR(q.plat)+'</b></div>'+
+    '<div class="qrow"><span>Buyer service fee (5%) ⓘ<br><small>(Paid by organiser'+(q.guideFee?" · "+fmtINR(q.artistPlat)+" artist + "+fmtINR(q.guidePlat)+" guide":"")+')</small></span><b>'+fmtINR(q.plat)+'</b></div>'+
     '<div class="qrow total"><span style="color:var(--navy2)">Total Amount</span><span>'+fmtINR(q.total)+'</span></div>'+
-    '<div class="artist-gets"><span style="font-size:22px">✅</span><div><b>Artist receives full '+fmtINR(q.fee)+'</b><span>Advance is tracked as paid in the payment tracker (simulated). '+esc(earlyReleaseText(a))+'. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments. The 5% fee is paid by the buyer, never deducted from the artist.</span></div></div>'+
-    '<div class="split-row"><span>50% Advance tranche (you pay)</span><b>'+fmtINR(q.half)+'</b></div>'+
-    '<div class="split-row"><span>50% Balance tranche (you pay after performance)</span><b>'+fmtINR(q.half)+'</b></div>'+ledgerSplitHTML(q,a)+escrowNoteHTML(state.booking,q)+guidePanelHTML()+val+
+    '<div class="artist-gets"><span style="font-size:22px">✅</span><div><b>Designed to help the artist receive their full agreed fee — '+fmtINR(q.fee)+'</b><span>The buyer service fee is paid by the organiser, never deducted from the artist fee. Simulated payment tracking; no real money moves.</span></div></div>'+
+    paySummaryHTML(q,a,state.booking)+guidePanelHTML()+val+
     '</div>'+
     '<div class="approval-note">🛡 <b>Human approval gate · lifecycle Pending → Approved:</b> the workflow is paused here. Nothing is charged until you approve this exact total of <b>'+fmtINR(q.total)+'</b> <b>and the artist accepts</b> in the Artist view — only then does the advance unlock. Contact details stay masked until organiser approval + artist acceptance.</div>'+
     '<label class="consent-row"><input type="checkbox" id="bookingConsent" '+(state.booking&&state.booking.consent?"checked":"")+' onchange="setBookingConsent(this.checked)"/><span><b>Consent (required):</b> I agree KalaSetu may use my event details to run matching/quotation, and share my contact with the artist <b>only after I approve</b> this booking. Demo data stays in this browser; I can delete it anytime (Privacy panel).</span></label>'+
@@ -4055,13 +4128,13 @@ function renderPay(){
   document.getElementById("payTitle").textContent=isAdv?"Pay Advance (50%)":"Pay Balance (50%)";
   document.getElementById("payBox").innerHTML=
     '<p style="font-size:13px;margin:0 0 12px">Booking <span class="bid">'+esc(state.booking?state.booking.id:"—")+'</span> '+lifeChip(state.booking)+'</p>'+
-    '<div class="upi-card"><span>'+(isAdv?"Advance tranche for":"Balance tranche for")+' '+esc(a.name)+'</span><div class="amt">'+fmtINR(due)+'</div><span>'+(due<q.half?"remaining on this tranche after partial payment · ":"")+'of '+fmtINR(q.total)+' total · this tranche splits artist '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].guide):"")+' + platform '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].platform)+' · artist receives full '+fmtINR(q.fee)+' across both tranches</span></div>'+ledgerSplitHTML(q,a)+escrowNoteHTML(state.booking,q)+
+    '<div class="upi-card"><span>'+(isAdv?"Advance tranche for":"Balance tranche for")+' '+esc(a.name)+'</span><div class="amt">'+fmtINR(due)+'</div><span>'+(due<q.half?"remaining on this tranche after partial payment · ":"")+'of '+fmtINR(q.total)+' total · this tranche splits artist '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].guide):"")+' + platform '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].platform)+' · artist fee '+fmtINR(q.fee)+' across both tranches</span></div>'+paySummaryHTML(q,a,state.booking)+
     '<div class="field"><label>Pay via (simulated)</label><div class="pay-methods">'+
     ['UPI','Card','NetBanking'].map(function(m){return '<button class="pay-m'+(state.payMethod===m?' sel':'')+'" onclick="pickPay(this,\''+m+'\')">'+m+'</button>';}).join("")+'</div></div>'+
     (isAdv&&state.booking&&state.booking.artistDecision!=="accepted"?'<div class="dup-notice" role="alert" style="margin:12px 0"><b>⏸ Artist acceptance pending.</b> The advance is locked until the artist accepts this booking in the Artist view — no payment can be taken before acceptance. <button class="mini-btn gold" onclick="goApp(\'artist\')">Open Artist view to accept →</button></div>':"")+
     '<div id="payFields"></div><div class="field-error" id="payError" role="alert"></div>'+
     '<button class="btn-gold-full" id="payBtn" style="margin-top:20px" onclick="doPay()">Pay '+fmtINR(due)+' · Simulated</button>'+
-    '<p style="font-size:12px;color:var(--mut);text-align:center;line-height:1.6;margin-top:14px">Simulated gateway — no real money moves. Production verifies via a real UPI gateway webhook.<br>Advance tracked (simulated) — '+esc(earlyReleaseText(a))+'. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments. (Simulated payment tracking — production: payment provider, never KalaSetu itself.)</p>'+
+    '<p style="font-size:12px;color:var(--mut);text-align:center;line-height:1.6;margin-top:14px">Simulated gateway — no real money moves in this prototype. Production payment status would require server-side provider confirmation; settlement detail is in the Judge Console → Payments (expandable).</p>'+
     '<button class="btn-outline" style="margin-top:6px" onclick="state.failNextPay=true;toast(\'Next payment attempt will fail at the simulated gateway — then retry\')">Simulate gateway failure on next attempt</button>';
   renderPayFields();
 }
@@ -5849,12 +5922,12 @@ function agentStatusText(key){
  return "Browser demo: deterministic service, running here. Lyzr SuperFlow: deployed; ran live 12 Dec through Event Intelligence toward Matching (credits then exhausted, 402).";
 }
 function showAgent(key,el){
-  document.querySelectorAll("#hexGrid .hex").forEach(function(h){h.classList.remove("sel");});
+  document.querySelectorAll("#hexGrid [data-agent]").forEach(function(h){h.classList.remove("sel");});
   el.classList.add("sel");
   document.getElementById("agentTitle").textContent=AGENTS[key].t;
   document.getElementById("agentText").innerHTML=AGENTS[key].d+'<br><br><b style="color:var(--gold2)">Runs in this demo:</b> '+AGENTRUNS[key]+'<br><b style="color:var(--gold2)">Production:</b> corresponding agent on Lyzr SuperFlow; the connector under Advanced / Dev sends this case-file format via the SuperFlow API when the team enters its key at runtime (see Execution history in the Lyzr Workflow module).';
   var io=AGENTIO[key];
-  document.getElementById("agentIO").innerHTML='<div><b>Input</b>'+io.i+'</div><div><b>Processing</b>'+io.p+'</div><div><b>Output</b>'+io.o+'</div><div><b>Connected agent</b>'+io.c+'</div><div><b>Error handling</b>'+io.e+'</div><div><b>Execution status</b>'+agentStatusText(key)+'</div>';
+  document.getElementById("agentIO").innerHTML='<div><b>Input</b>'+io.i+'</div><div><b>Processing</b>'+io.p+'</div><div><b>Output</b>'+io.o+'</div><div><b>Connected agent</b>'+io.c+'</div><div><b>Failure handling</b>'+io.e+'</div><div><b>Execution status</b>'+agentStatusText(key)+'</div>';
   document.getElementById("rubric").classList.toggle("on",key==="matching");
 }
 
@@ -7189,7 +7262,7 @@ function runTests(){
   });
   check("56 · Main-app payment transparency + verification honesty (no false badges)",function(){
     var pay=document.getElementById("paymentsInfo").textContent;
-    var ok=/₹15,000 \+ ₹750 = ₹15,750/.test(pay)&&/Advance ₹7,875, balance ₹7,875/.test(pay)&&
+    var ok=/Designed to help artists receive/.test(pay)&&/full agreed fee/.test(pay)&&/₹15,000 \+ ₹750 = ₹15,750/.test(pay)&&/Advance ₹7,875, balance ₹7,875/.test(pay)&&/buyer service fee/.test(pay)&&
       /explained once in Technical Console/.test(pay)&&!/recoverable from/.test(pay)&&
       /simulated/.test(pay)&&/never on a button click alone/.test(pay)&&
       /Initiated/.test(pay)&&/Provider-confirmed/.test(pay)&&/Payout pending/.test(pay)&&/Refunded/.test(pay)&&
@@ -7334,11 +7407,38 @@ function runTests(){
         return holder.textContent+" "+reconciliationText(b)+" "+receiptText(b);
       }).join(" ");
     }finally{state.booking=genSavedBooking;state.payments=genSavedPayments;state.audit=genSavedAudit;}
+    /* 5:28 PM final polish: homepage wording, simple public payment screen,
+       one authoritative diagram, expandable console payment detail */
+    var homeText=document.getElementById("top").textContent+" "+document.getElementById("landing").textContent;
+    var homeOk=/Discoverable by voice\. Bookable with trust\. Designed to help artists receive their full agreed fee\./.test(homeText)&&
+      /Voice\. Trust\. Paid\./.test(homeText)&&!/paid in full/i.test(homeText)&&!/paid their full fee/i.test(homeText);
+    var sumHtml=paySummaryHTML(quoteFor(15000),ARTISTS[0],{id:"KS-TEST-SUM",artistId:0,dateOff:4,stage:5,lifecycle:"approved"});
+    var sumOk=/Artist fee/.test(sumHtml)&&/₹15,000/.test(sumHtml)&&/Buyer service fee/.test(sumHtml)&&/₹750/.test(sumHtml)&&
+      /Advance \(50%\)/.test(sumHtml)&&/Balance \(50%/.test(sumHtml)&&/₹7,875/.test(sumHtml)&&/artist share ₹7,500/.test(sumHtml)&&
+      /platform share ₹375/.test(sumHtml)&&/Payment status/.test(sumHtml)&&/Advance tracked \(simulated\)/.test(sumHtml)&&
+      /no real money moves/.test(sumHtml)&&!/recoverable|dispute window|early release/.test(sumHtml);
+    var paySrcOk=renderPay.toString().indexOf("paySummaryHTML")>-1&&renderPay.toString().indexOf("ledgerSplitHTML")===-1&&
+      renderQuote.toString().indexOf("paySummaryHTML")>-1&&renderQuote.toString().indexOf("ledgerSplitHTML")===-1&&
+      renderQuote.toString().indexOf("full agreed fee")>-1;
+    var payDetails=document.querySelectorAll("#consolePay details.pay-detail");
+    var detailOk=payDetails.length>=3&&Array.prototype.every.call(payDetails,function(d){return d.tagName==="DETAILS"&&!!d.querySelector("summary");})&&
+      /20% early-release/.test(document.getElementById("consolePay").textContent)&&
+      /Summary — the public screen shows only this/.test(document.getElementById("consolePay").textContent);
+    var wfBtns=document.querySelectorAll("#hexGrid [data-agent]");
+    var wfOrder=Array.prototype.map.call(wfBtns,function(b){return b.getAttribute("data-agent");}).join(",");
+    showAgent("matching",document.querySelector('[data-agent="matching"]'));
+    var ioOk=/Input/.test(document.getElementById("agentIO").textContent)&&/Processing/.test(document.getElementById("agentIO").textContent)&&
+      /Output/.test(document.getElementById("agentIO").textContent)&&/Failure handling/.test(document.getElementById("agentIO").textContent);
+    showAgent("orchestrator",document.querySelector('[data-agent="orchestrator"]'));
+    var wfOk=wfBtns.length===7&&wfOrder==="orchestrator,onboarding,profile,event,matching,quotation,execution"&&ioOk&&
+      /not counted in the six/.test(document.getElementById("hexGrid").textContent)&&
+      /deterministic/.test(document.getElementById("agents").textContent)&&/402/.test(document.getElementById("agents").textContent)&&
+      !/Orchestrated sequence/.test(document.getElementById("consoleOrchestrator").innerHTML);
     var generatedOk=!/escrow/i.test(genText)&&
       genText.indexOf("✅ Payment tracking: Released to artist (simulated)")>-1&&
       /Payment tracking: Advance tracked \(simulated\)/.test(genText)&&
       /Payment tracking: Refunded \(simulated\)/.test(genText);
-    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk,detail:"parts ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions from proposed production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow."};
+    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk,detail:"parts homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions from proposed production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the exact honest positioning sentence with tagline preserved and no paid-in-full claim; public quote/pay render only the five-item payment summary (artist fee, buyer service fee, advance, balance, payment status, tranche splits, simulated label — no early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator."};
   });
   state.bookedSlots=savedBookedSlots;state.verifications=savedVerifications;state.trustMeta=savedTrustMeta;
   state.bookings=savedSessionBookings;state.booking=savedSessionBooking;state.payments=savedSessionPayments;
