@@ -2130,6 +2130,58 @@ body>.toast{max-width:min(88vw,392px)}
 .home-event .join.joined{background:#eef6ef;color:#14532d;border:1.5px solid #9fd8b4}
 .brief-note{margin:12px 0 0;background:#fff8ea;border:1px dashed #d9a441;color:#6b4d0d;border-radius:14px;padding:11px 14px;font-size:12.5px;line-height:1.55}
 </style>
+<style id="desktop-hero-dark">
+/* ===== DESKTOP HOME HERO: dark stage, aligned grid =====
+   Desktop only (>=981px): the dancer image goes dark and rich —
+   the ivory wash is replaced by a deep stage overlay, strongest
+   behind the text column on the left and clearing over the dancer
+   on the right. Headline, tagline, description, Artist/Organiser
+   cards and buttons share one left-aligned column; the image is
+   widened so the dancer stands right of that column, uncovered.
+   Tablet and the mobile app (<=980px) are untouched. */
+@media(min-width:981px){
+  .hero{background:#120d0b;color:#F7F3EA}
+  .hero-art{width:124%;height:100%;left:0;right:auto;object-position:50% 24%;filter:brightness(.94) saturate(1.14) contrast(1.07)}
+  .hero:before{background:linear-gradient(90deg,#120d0b 0%,rgba(18,13,11,.96) 34%,rgba(18,13,11,.78) 47%,rgba(18,13,11,.34) 62%,rgba(18,13,11,.06) 78%,rgba(18,13,11,.28) 100%),linear-gradient(0deg,rgba(10,7,6,.72),rgba(10,7,6,0) 30%),linear-gradient(180deg,rgba(10,7,6,.5),rgba(10,7,6,0) 24%)}
+  .hero-in{max-width:1240px;margin:0 auto;padding:46px 24px 60px;text-align:left}
+  .hero .badge{background:transparent;border-top:2px solid var(--gold);border-bottom:1px solid rgba(217,164,65,.55);color:#e3c07f}
+  .hero .wordmark{color:#F7F3EA;margin-top:16px;text-shadow:0 3px 24px rgba(0,0,0,.55)}
+  .hero .wordmark .ai{color:#d9a441}
+  .hero .land-head{color:#F7F3EA;max-width:620px;margin-top:12px;text-shadow:0 3px 24px rgba(0,0,0,.55)}
+  .hero .land-head em{color:#e3b45e}
+  .hero .land-sub{color:#eadfce;max-width:580px;margin-top:14px}
+  .hero .voice-trust{color:#eda87e;margin-top:14px;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+  .hero .voice-trust:before{color:#d9a441}
+  .hero .hero-note{color:#d6c8b0;max-width:580px;margin-top:10px;text-shadow:none}
+  .hero .hero-note b{color:#e3c07f}
+  .hero .role-entry{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin-top:22px;border-top:0}
+  .hero .role-card{display:flex;flex-direction:column;background:rgba(24,17,12,.74);border:1px solid rgba(217,164,65,.38);border-radius:18px;padding:20px 20px 22px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .hero .role-card+.role-card{border-left:1px solid rgba(217,164,65,.38);padding-left:20px}
+  .hero .role-card h3{color:#F7F3EA}
+  .hero .role-card p{color:#dccdb4}
+  .hero .role-card .btn-gold{margin-top:auto;align-self:flex-start;white-space:nowrap}
+  .hero .hero-cta{display:flex;flex-wrap:nowrap;gap:12px;max-width:640px;margin-top:18px}
+  .hero .hero-cta .btn-gold,.hero .hero-cta .btn-ghost{white-space:nowrap;padding:13px 21px;font-size:14.5px}
+  .hero .hero-cta .btn-ghost{background:rgba(18,13,11,.5);color:#F7F3EA;border:1.5px solid rgba(247,243,234,.55)}
+  .hero .hero-cta .btn-ghost:hover{background:rgba(247,243,234,.16);border-color:#e3c07f;color:#F7F3EA}
+  .hero .lang-note{color:#d6c8b0;max-width:640px;margin-top:16px;text-shadow:none}
+  .hero .lang-note b{color:#e3c07f}
+}
+@media(min-width:981px) and (max-width:1180px){
+  /* narrower desktop: text column tightens, dancer moves further right */
+  .hero-art{width:138%}
+  .hero .land-head{font-size:40px;max-width:500px}
+  .hero .land-sub,.hero .hero-note{max-width:500px}
+  .hero .role-entry,.hero .hero-cta,.hero .lang-note{max-width:560px}
+  .hero .role-card{padding:17px 16px 19px}
+  .hero .role-card+.role-card{padding-left:16px}
+  .hero .role-card .btn-gold{padding:12px 16px!important;font-size:13.5px!important}
+  .hero .hero-cta .btn-gold,.hero .hero-cta .btn-ghost{padding:12px 16px;font-size:13.5px}
+}
+@media(min-width:1601px){
+  .hero-art{width:116%}
+}
+</style>
 </head>
 <body class="adv-off mode-main role-organiser">
 <div class="modebar" id="modebar">
