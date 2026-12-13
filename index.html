@@ -1672,7 +1672,7 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
   <button type="button" class="btn-ghost" style="padding:10px 20px;font-size:14px;margin-left:8px" onclick="gotoSection('operations');runTests()">▶ Run test panel</button></p>
     <p style="text-align:left;margin-top:18px">Data stays in this browser session by default; the optional Supabase runtime test is evidenced once in Testing &amp; Evidence → Supabase panel. Payloads, API configuration and source code appear only when you open them (Advanced / Dev, collapsed by default).</p>
   <details class="home-more console-more" style="margin-top:18px"><summary>Security presentation — read before copying anything</summary>
-  <div class="arch-card" id="securityCard" style="margin:0 0 16px"><h3>Security presentation — read before copying anything</h3><p><b>Demo Supabase SQL is throwaway-demo-only:</b> its open anonymous policies exist solely so two phones can sync sample bookings without accounts. <b>Never use open anonymous database policies for real user data</b> — production uses Supabase Auth + per-user row-level security (schema shown beside the demo SQL). <b>No service-role keys or production credentials</b> appear anywhere in this console. <b>API-key handling (the one explanation):</b> runtime keys are entered by the team, held in this tab's sessionStorage only — never in page code, never in the repo, cleared when the tab closes or you disconnect. <b>Browser session storage is not a production secret vault</b>; in production Lyzr API keys stay server-side and the browser must never see a production key. <b>Default demo is browser-only</b> — simulated functionality is never presented as live.</p></div>
+  <div class="arch-card" id="securityCard" style="margin:0 0 16px"><p><b>Demo Supabase SQL is throwaway-demo-only:</b> its open anonymous policies exist solely so two phones can sync sample bookings without accounts. <b>Never use open anonymous database policies for real user data</b> — production uses Supabase Auth + per-user row-level security (schema shown beside the demo SQL). <b>No service-role keys or production credentials</b> appear anywhere in this console. <b>API-key handling (the one explanation):</b> runtime keys are entered by the team, held in this tab's sessionStorage only — never in page code, never in the repo, cleared when the tab closes or you disconnect. <b>Browser session storage is not a production secret vault</b>; in production Lyzr API keys stay server-side and the browser must never see a production key. <b>Default demo is browser-only</b> — simulated functionality is never presented as live.</p></div>
   </details>
   <details class="home-more console-more" style="margin-top:14px"><summary>Case tools, persistence &amp; Judge Reset — expand</summary>
   <div class="arch-card" id="caseTools" style="margin:0 0 16px"><h3>Case tools, persistence &amp; Judge Reset</h3>
@@ -1759,13 +1759,11 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
   <div class="sec-head">
     <div class="kicker">Orchestrator · separate coordinator</div>
     <h2>One case file, <span class="ai">routed in order.</span></h2>
-    <p>Separate coordinator, not counted in the six — see it in the one workflow diagram above.</p>
   </div>
-  <p style="margin:0 0 18px"><button type="button" class="mini-btn gold" onclick="showModule('agents')">See it in the one workflow diagram →</button></p>
   <div class="arch-grid">
     <div class="arch-card"><h3>Inputs → outputs</h3><p><b>Input:</b> artist profile, structured event brief, quote decision, payment-tracking events. <b>Output:</b> one versioned case file passed agent to agent, an execution log, and the booking status every screen reads.</p></div>
     <div class="arch-card"><h3>Human gates &amp; errors</h3><p>Nothing moves to payment until the organiser approves the exact total and the artist accepts. Missing brief fields pause at a clarification gate — never guessed. Artist decline triggers a rescue re-match; payment failure keeps the booking and offers retry.</p></div>
-    <div class="arch-card"><h3>Execution status</h3><p>Explained once below in this module → Integration status + Execution history.</p></div>
+    <div class="arch-card"><h3>Execution status</h3><p>See Integration status + Execution history below.</p></div>
   </div>
   <p style="margin-top:20px"><button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents →</button> <button type="button" class="mini-btn" onclick="showModule('lyzr')">Lyzr status &amp; execution history ↓</button></p>
 </div></section>
