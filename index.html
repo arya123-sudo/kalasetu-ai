@@ -1067,7 +1067,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
     <div class="benefit-card"><h3>Book</h3><p>A transparent quote (artist fee in full + 5% buyer-paid service fee), human approval before any payment, advance shown in a simulated payment tracker to full payment — no real escrow or payout in this prototype.</p></div>
   </div>
   <div class="steps3">
-    <button type="button" class="step3" onclick="enterRole('organiser')"><b>1 · Tell us your event</b><span>Voice or form: art form, city, date, audience, budget. Missing essentials are asked, never guessed.</span></button>
+    <button type="button" class="step3" onclick="enterRole('organiser')"><b>1 · Tell us your event</b><span>Voice or form: art form, city, date, artists needed, budget. Missing essentials are asked, never guessed.</span></button>
     <button type="button" class="step3" onclick="goApp('matches');scrollToPhone()"><b>2 · Compare explained matches</b><span>See why each artist is recommended, open the full profile, and send a booking request.</span></button>
     <button type="button" class="step3" onclick="roleGo('payments')"><b>3 · Approve, pay advance, enjoy</b><span>Nothing is charged until you approve the exact total. Balance after the performance; artist paid in full.</span></button>
   </div>
@@ -1099,7 +1099,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
       <p>Discover a folk troupe, see a transparent quote, agree, pay the 50% advance (simulated UPI) and watch the tracker confirm — exactly as a jury demo would run. Tap a step, or just use the phone.</p>
     </div>
     <div class="journey-steps" id="journeySteps">
-      <button class="jstep active" data-step="brief" onclick="goApp('brief');scrollToPhone()"><span class="n">1</span><span><b>Tell Event Intelligence your brief</b><span>Event type, art form, date, city, audience, group size, language and budget — the agent extracts a structured brief and asks if anything essential is missing.</span></span></button>
+      <button class="jstep active" data-step="brief" onclick="goApp('brief');scrollToPhone()"><span class="n">1</span><span><b>Tell Event Intelligence your brief</b><span>Event type, art form, date, city, group size, language and budget — the agent extracts a structured brief and asks if anything essential is missing.</span></span></button>
       <button class="jstep" data-step="matches" onclick="goApp('matches');scrollToPhone()"><span class="n">2</span><span><b>Weighted AI matching — scored live</b><span>Every sample artist is scored out of 100 against your brief, with a per-criterion breakdown and a plain-language reason for the ranking. Change the brief, re-run, watch the ranking change.</span></span></button>
       <button class="jstep" data-step="quote" onclick="goApp('quote');scrollToPhone()"><span class="n">3</span><span><b>Book &amp; Agree — human approval gate</b><span>Transparent quote — artist fee in full, 5% platform fee paid by the buyer. Optionally add a Heritage Guide (food, stay, transport, sightseeing) as a separate line item. Nothing is charged until the organiser approves the exact total.</span></span></button>
       <button class="jstep" data-step="pay" onclick="goApp('pay');scrollToPhone()"><span class="n">4</span><span><b>Pay Advance (50%)</b><span>Simulated UPI in this prototype, with a downloadable receipt.</span></span></button>
@@ -1152,14 +1152,13 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
                 <div class="field"><label for="bfCity">City / venue</label><input id="bfCity" type="text" value="Mysuru" placeholder="e.g. Mysuru"/></div>
               </div>
               <div class="grid2">
-                <div class="field"><label for="bfAudience">Audience size</label><input id="bfAudience" type="number" min="1" value="300"/></div>
                 <div class="field"><label for="bfGroup">Artists needed</label><input id="bfGroup" type="number" min="1" value="8"/></div>
+                <div class="field"><label for="bfDuration">Duration</label><select id="bfDuration"><option value="45">45 mins</option><option value="60" selected>60 mins</option><option value="90">90 mins</option><option value="180">3 hours</option></select></div>
               </div>
               <div class="grid2">
-                <div class="field"><label for="bfDuration">Duration</label><select id="bfDuration"><option value="45">45 mins</option><option value="60" selected>60 mins</option><option value="90">90 mins</option><option value="180">3 hours</option></select></div>
                 <div class="field"><label for="bfLang">Language</label><select id="bfLang"><option>Kannada</option><option>English</option><option>Telugu</option><option>Hindi</option><option>Tulu</option></select></div>
+                <div class="field"><label for="bfBudget">Budget for artist fee (₹)</label><input id="bfBudget" type="number" min="0" step="100" value="16000"/></div>
               </div>
-              <div class="field"><label for="bfBudget">Budget for artist fee (₹)</label><input id="bfBudget" type="number" min="0" step="100" value="16000"/></div>
               <label class="consent-row" style="margin:4px 0 0"><input type="checkbox" id="bfGuide"/><span><b>🧭 Heritage guide needed</b> — a guide/host to arrange the remaining things alongside the artist. Matching also shortlists guides; you add one at the quote.</span></label>
               <div class="svc-grid" aria-label="Guide services needed">
                 <label><input type="checkbox" id="bfSvc0" checked/> <span>Food arrangements</span></label>
@@ -1522,7 +1521,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
             <option value="execution">Execution &amp; Impact Tracking</option>
           </select>
         </div>
-        <div class="lyzr-field"><label for="lyzrSingleMsg">Message</label><input id="lyzrSingleMsg" type="text" value="Namaste! I need a Dollu Kunitha troupe for a wedding in Mysuru, audience 300, budget ₹16000. Please structure this event brief." autocomplete="off"/></div>
+        <div class="lyzr-field"><label for="lyzrSingleMsg">Message</label><input id="lyzrSingleMsg" type="text" value="Namaste! I need a Dollu Kunitha troupe for a wedding in Mysuru, budget ₹16000. Please structure this event brief." autocomplete="off"/></div>
         <button type="button" class="btn-ghost" id="lyzrSingleBtn" style="padding:12px 24px;font-size:14.5px" onclick="lyzrAskSingle()">Send (uses credits)</button>
       </div>
       <div class="lyzr-confirm" id="lyzrAgentConfirm" role="alertdialog" aria-label="Confirm live agent chat run">
@@ -1594,14 +1593,14 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
       <tbody>
         <tr><td data-label="Handoff"><b>Organiser / Artist → Saathi Voice</b></td><td data-label="Payload"><code>{utterance, language, channel: voice | web}</code></td><td data-label="Trigger">Speak, tap a demo phrase, or type</td><td data-label="If it fails">Mic unavailable → typed + demo-answer fallback; nothing blocks</td></tr>
         <tr><td data-label="Handoff"><b>Saathi Voice → Orchestrator</b></td><td data-label="Payload"><code>{intent, raw_text, language, case_id}</code></td><td data-label="Trigger">Intent recognised (book / onboard / track)</td><td data-label="If it fails">Unclear intent → Saathi asks one clarifying question</td></tr>
-        <tr><td data-label="Handoff"><b>Event Intelligence → Artist Matching</b></td><td data-label="Payload"><code>{event_type, art_form, specialisation, date, city, audience, group_size, duration, language, budget}</code></td><td data-label="Trigger">Complete brief submitted</td><td data-label="If it fails">Missing fields → clarification requested, matching paused, nothing guessed</td></tr>
+        <tr><td data-label="Handoff"><b>Event Intelligence → Artist Matching</b></td><td data-label="Payload"><code>{event_type, art_form, specialisation, date, city, group_size, duration, language, budget}</code></td><td data-label="Trigger">Complete brief submitted</td><td data-label="If it fails">Missing fields → clarification requested, matching paused, nothing guessed</td></tr>
         <tr><td data-label="Handoff"><b>Registry + Verification → Matching</b></td><td data-label="Payload"><code>{artist_id, art_form, fee, availability, languages, trust_score, verification_status}</code></td><td data-label="Trigger">Every matching run reads the live registry</td><td data-label="If it fails">Date already booked → slot conflict blocks selection, alternatives offered</td></tr>
         <tr><td data-label="Handoff"><b>Artist Matching → Quotation</b></td><td data-label="Payload"><code>{artist_id, score, breakdown[8 criteria], fee, availability, complete artist record}</code></td><td data-label="Trigger">Organiser selects a ranked match</td><td data-label="If it fails">No strong match → relax budget / art form and re-run, reasons shown</td></tr>
         <tr><td data-label="Handoff"><b>Quotation → Human Approval Gate</b></td><td data-label="Payload"><code>{total, advance_50, balance_50, artist_receives, platform_fee_5pct}</code></td><td data-label="Trigger">Quote validated (line items + split sum exactly)</td><td data-label="If it fails">Validation fails → quote blocked; counter-offer recomputes through the same pipeline</td></tr>
         <tr><td data-label="Handoff"><b>Quotation → Heritage Guide (parallel)</b></td><td data-label="Payload"><code>{guide_id, services[food|stay|sightseeing|transport], group_size, days, guide_fee}</code> → <code>{guide_decision, escrow_status}</code></td><td data-label="Trigger">Organiser adds a guide at the quote (or brief says guide needed)</td><td data-label="If it fails">Guide declines → guide fee removed from quote/escrow, pick another guide; artist booking untouched</td></tr>
         <tr><td data-label="Handoff"><b>Approval Gate → Booking Execution</b></td><td data-label="Payload"><code>{approved_quote_id, approved_total, approved_at}</code></td><td data-label="Trigger">Organiser taps Agree &amp; Proceed on the exact total</td><td data-label="If it fails">No approval → nothing is charged, workflow stays paused</td></tr>
         <tr><td data-label="Handoff"><b>Execution → Payment Tracking</b></td><td data-label="Payload"><code>{booking_id, amount, mode: advance | balance, method}</code> → <code>{payment_ref, status}</code></td><td data-label="Trigger">Advance due on approval; balance due after performance</td><td data-label="If it fails">Gateway timeout → failed status + safe retry; partial → exact outstanding escalated</td></tr>
-        <tr><td data-label="Handoff"><b>Execution → Impact Tracking</b></td><td data-label="Payload"><code>{booking_id, amount_paid, artist_earnings, platform_fee, audience_reach}</code></td><td data-label="Trigger">Advance confirmed; completed on balance paid</td><td data-label="If it fails">Artist declines → Matching re-runs on the same case (rescue loop), payment untouched</td></tr>
+        <tr><td data-label="Handoff"><b>Execution → Impact Tracking</b></td><td data-label="Payload"><code>{booking_id, amount_paid, artist_earnings, platform_fee}</code></td><td data-label="Trigger">Advance confirmed; completed on balance paid</td><td data-label="If it fails">Artist declines → Matching re-runs on the same case (rescue loop), payment untouched</td></tr>
         <tr><td data-label="Handoff"><b>Impact → Dashboard + Artist</b></td><td data-label="Payload"><code>{dashboard_metrics, artist_confirmation, receipt, review}</code></td><td data-label="Trigger">Booking confirmed / paid / reviewed</td><td data-label="If it fails">Event cancelled → organiser message drafted with reason carried into the summary</td></tr>
       </tbody>
     </table>
@@ -2357,8 +2356,8 @@ function resetDemo(keepAuditNote){
 }
 function inr(n){return "₹"+Math.round(n).toString().replace(/\B(?=(\d{2})+(?!\d))/g,",").replace(/(\d)(?=(\d{2})+,)/,"$1,");}
 function fmtINR(n){var neg=n<0;var s=Math.abs(Math.round(n)).toString();if(s.length<=3)return (neg?"−₹":"₹")+s;var last=s.slice(-3),rest=s.slice(0,-3);rest=rest.replace(/\B(?=(\d{2})+(?!\d))/g,",");return (neg?"−₹":"₹")+rest+","+last;}
-function briefKey(b){if(!b)return "";return [b.eventType,b.artForm,b.specialisation,b.dateOff,b.city,b.audience,b.groupSize,b.durationMins,b.language,b.budget,b.guideNeeded?1:0,(b.guideServices||[]).join(",")].join("|");}
-function cloneBrief(b){return b?JSON.parse(JSON.stringify(b)):null;}
+function briefKey(b){if(!b)return "";return [b.eventType,b.artForm,b.specialisation,b.dateOff,b.city,b.groupSize,b.durationMins,b.language,b.budget,b.guideNeeded?1:0,(b.guideServices||[]).join(",")].join("|");}
+function cloneBrief(b){if(!b)return null;var c=JSON.parse(JSON.stringify(b));delete c.audience;return c;}
 function bookingBrief(b){if(!b)return state.brief;if(b.briefSnapshot)return b.briefSnapshot;if(state.brief&&b.caseId&&state.caseFile&&b.caseId===state.caseFile.id)return state.brief;return null;}
 function bookingCity(b){var bb=bookingBrief(b);return (bb&&bb.city)||(b&&ARTISTS[b.artistId]?ARTISTS[b.artistId].loc:"");}
 function artist(){return ARTISTS[state.selected];}
@@ -2637,7 +2636,7 @@ function guidePanelHTML(){
   return '<div style="margin-top:16px"><h4 style="margin:0;color:var(--navy2);font-size:16px">🧭 Add a Heritage Guide <span style="font-size:12px;color:var(--mut);font-weight:500">(optional)</span></h4>'+
     '<p style="font-size:12.5px;color:var(--mut);line-height:1.6;margin:6px 0 0">Book a heritage guide/host alongside the artist — they arrange the remaining things: <b>food, accommodation, local transport and showing places</b>. Guide fee is a separate line item; the artist fee is unchanged and the 5% buyer-paid platform fee applies to the guide fee too. Sample guides; arrangements are requests to the guide — no real hotel/food booking in this prototype.</p>'+
     cards+'<div class="svc-grid">'+svcs+'</div>'+
-    '<div class="grid2" style="margin-top:10px"><div class="field"><label for="guideGroup">Group size</label><input id="guideGroup" type="number" min="1" max="100" value="'+(state.brief?state.brief.audience||10:10)+'"/></div>'+
+    '<div class="grid2" style="margin-top:10px"><div class="field"><label for="guideGroup">Group size</label><input id="guideGroup" type="number" min="1" max="100" value="10"/></div>'+
     '<div class="field"><label for="guideDays">Days</label><input id="guideDays" type="number" min="1" max="14" value="1"/></div></div>'+
     '<button class="btn-navy" style="width:100%;margin-top:12px" onclick="addGuide()">Add guide to this booking →</button></div>';
 }
@@ -2704,9 +2703,9 @@ var HG_PLACES=[
  {id:"coorg",name:"Coorg",tag:"Hills & homestays",desc:"Coffee estates, waterfalls and misty hills, hosted by families who live there."}
 ];
 var HG_EVENTS=[
- {id:"yakshagana",day:"Fri",weekday:5,weekdayName:"Friday",place:"Hampi",placeId:"hampi",title:"Yakshagana night",art:"yakshagana",desc:"Towering crowns, live himmela music and a prasanga under the lamps.",brief:{eventType:"Heritage tour",artForm:"Dance",specialisation:"Yakshagana",audience:200,groupSize:12,durationMins:180,language:"Kannada",budget:14000}},
- {id:"dollu",day:"Sat",weekday:6,weekdayName:"Saturday",place:"Badami",placeId:"badami",title:"Dollu Kunitha",art:"dollu",desc:"Thunderous dollu drums and dance between the red cliffs.",brief:{eventType:"Temple festival",artForm:"Dance",specialisation:"Dollu Kunitha",audience:300,groupSize:8,durationMins:60,language:"Kannada",budget:16000}},
- {id:"folk",day:"Sun",weekday:0,weekdayName:"Sunday",place:"Mysuru",placeId:"mysuru",title:"Folk songs",art:"lamps",desc:"Janapada songs by lamplight — ektara, dholak and village stories.",brief:{eventType:"Heritage tour",artForm:"Folk Music",specialisation:"Janapada folk songs",audience:150,groupSize:6,durationMins:90,language:"Kannada",budget:16000}}
+ {id:"yakshagana",day:"Fri",weekday:5,weekdayName:"Friday",place:"Hampi",placeId:"hampi",title:"Yakshagana night",art:"yakshagana",desc:"Towering crowns, live himmela music and a prasanga under the lamps.",brief:{eventType:"Heritage tour",artForm:"Dance",specialisation:"Yakshagana",groupSize:12,durationMins:180,language:"Kannada",budget:14000}},
+ {id:"dollu",day:"Sat",weekday:6,weekdayName:"Saturday",place:"Badami",placeId:"badami",title:"Dollu Kunitha",art:"dollu",desc:"Thunderous dollu drums and dance between the red cliffs.",brief:{eventType:"Temple festival",artForm:"Dance",specialisation:"Dollu Kunitha",groupSize:8,durationMins:60,language:"Kannada",budget:16000}},
+ {id:"folk",day:"Sun",weekday:0,weekdayName:"Sunday",place:"Mysuru",placeId:"mysuru",title:"Folk songs",art:"lamps",desc:"Janapada songs by lamplight — ektara, dholak and village stories.",brief:{eventType:"Heritage tour",artForm:"Folk Music",specialisation:"Janapada folk songs",groupSize:6,durationMins:90,language:"Kannada",budget:16000}}
 ];
 var hgScreen="home",hgPlaceId="hampi",hgEventId="yakshagana",hgPerformDone=null;
 function hgPlace(id){return HG_PLACES.filter(function(p){return p.id===id;})[0]||HG_PLACES[0];}
@@ -2913,7 +2912,7 @@ function hgNextWeekday(wd){
 function hgEventBrief(e){
   var off=hgNextWeekday(e.weekday);
   return {eventType:e.brief.eventType,artForm:e.brief.artForm,specialisation:e.brief.specialisation,
-    dateOff:off,dateLabel:futureLabel(off),city:e.place,audience:e.brief.audience,groupSize:e.brief.groupSize,
+    dateOff:off,dateLabel:futureLabel(off),city:e.place,groupSize:e.brief.groupSize,
     durationMins:e.brief.durationMins,language:e.brief.language,budget:e.brief.budget,
     guideNeeded:true,guideServices:["Food arrangements","Sightseeing / showing places"],
     source:"Heritage Guides — sample event interest ("+e.title+", "+e.weekdayName+" in "+e.place+")"};
@@ -2943,20 +2942,20 @@ function hgBookGuide(guideId){
     b=createBooking(0,off);
     if(typeof ensureCase==="function")ensureCase("heritage-guide");
     state.brief={eventType:"Heritage tour",artForm:"Dance",specialisation:"Dollu Kunitha",dateOff:off,dateLabel:futureLabel(off),
-      city:g.loc,audience:20,groupSize:8,durationMins:60,language:"Kannada",budget:16000,
+      city:g.loc,groupSize:8,durationMins:60,language:"Kannada",budget:16000,
       guideNeeded:true,guideServices:["Food arrangements","Sightseeing / showing places"],source:"Heritage Guides interface"};
     b.briefSnapshot=cloneBrief(state.brief);
     auditLog("user","Combined artist + guide booking started","From Heritage Guides ("+g.loc+"): featured sample artist "+ARTISTS[0].name+" on "+futureLabel(off)+" with guide "+g.name+" to be added at the quote. Existing paid/closed bookings untouched.",b.id);
   }else{
     if(b.guide&&b.guide.decision!=="declined")auditLog("user","Heritage Guide changed via Heritage Guides","Guide switched to "+g.name+" ("+g.loc+", sample guide) before advance payment; quote recomputes with the new guide fee.",b.id);
-    if(!state.brief)state.brief={eventType:"Heritage tour",artForm:ARTISTS[b.artistId].cat,specialisation:"",dateOff:b.dateOff,dateLabel:futureLabel(b.dateOff),city:g.loc,audience:20,groupSize:8,durationMins:60,language:"Kannada",budget:16000,guideNeeded:true,guideServices:["Food arrangements","Sightseeing / showing places"],source:"Heritage Guides interface"};
+    if(!state.brief)state.brief={eventType:"Heritage tour",artForm:ARTISTS[b.artistId].cat,specialisation:"",dateOff:b.dateOff,dateLabel:futureLabel(b.dateOff),city:g.loc,groupSize:8,durationMins:60,language:"Kannada",budget:16000,guideNeeded:true,guideServices:["Food arrangements","Sightseeing / showing places"],source:"Heritage Guides interface"};
     state.brief.guideNeeded=true;
     if(!state.brief.guideServices||!state.brief.guideServices.length)state.brief.guideServices=["Food arrangements","Sightseeing / showing places"];
     state.selected=b.artistId;
   }
   __guidePick=g.id;
   goApp("quote");
-  var gg=document.getElementById("guideGroup");if(gg)gg.value=Math.min(20,(state.brief&&state.brief.audience)||20);
+  var gg=document.getElementById("guideGroup");if(gg)gg.value=20;
   var gd=document.getElementById("guideDays");if(gd)gd.value=1;
   GUIDE_SERVICES.forEach(function(sv,i){var c=document.getElementById("gsvc"+i);if(c)c.checked=(state.brief.guideServices||[]).indexOf(sv)>-1;});
   addGuide();
@@ -3185,7 +3184,6 @@ function sanitizeBrief(b){
     dateOff:Math.max(0,Math.min(365,+b.dateOff||4)),
     dateLabel:cleanText(b.dateLabel,30)||futureLabel(Math.max(0,Math.min(365,+b.dateOff||4))),
     city:cleanText(b.city,40)||"Bengaluru",
-    audience:Math.max(1,Math.min(100000,+b.audience||100)),
     groupSize:Math.max(1,Math.min(100,+b.groupSize||5)),
     durationMins:Math.max(5,Math.min(600,+b.durationMins||60)),
     language:langs.indexOf(b.language)>-1?b.language:"Kannada",
@@ -3253,7 +3251,7 @@ function applyCaseState(st,sourceLabel){
     b.artistDecision=["pending","accepted","declined"].indexOf(b.artistDecision)>-1?b.artistDecision:"pending";
     b.revisedFee=b.revisedFee?Math.max(100,Math.min(1000000,+b.revisedFee||0)):null;
     b.rating=Math.max(0,Math.min(5,+b.rating||0));b.consent=!!b.consent;b.rescue=!!b.rescue;
-    b.lifecycleReason=cleanText(b.lifecycleReason,200);b.payRefs={};
+    b.lifecycleReason=cleanText(b.lifecycleReason,200);b.payRefs={};b.briefSnapshot=b.briefSnapshot?sanitizeBrief(b.briefSnapshot):null;
     if(b.guide&&typeof b.guide==="object"){
       if(!guideById(b.guide.guideId))delete b.guide;
       else{b.guide.services=(Array.isArray(b.guide.services)?b.guide.services:[]).filter(function(x){return GUIDE_SERVICES.indexOf(x)>-1;});
@@ -4178,14 +4176,14 @@ function groupRange(a){var m=String(a.group).match(/(\d+)\s*[–-]\s*(\d+)/);if(
 function durMins(a){var m=String(a.dur).match(/(\d+)\s*[–-]\s*(\d+)\s*(hour|mins)/i);if(m)return (+m[2])*(/hour/i.test(m[3])?60:1);m=String(a.dur).match(/(\d+)\s*(hour|mins)/i);return m?(+m[1])*(/hour/i.test(m[2])?60:1):60;}
 function dateOffsetFromInput(v){if(!v)return null;var d=new Date(v+"T12:00:00"),t=new Date();t.setHours(12,0,0,0);return Math.round((d-t)/86400000);}
 function inputDateForOffset(off){var d=new Date();d.setDate(d.getDate()+off);return d.toISOString().slice(0,10);}
-function sampleBrief(){return{eventType:"Wedding",artForm:"Dance",specialisation:"Dollu Kunitha",dateOff:4,dateLabel:futureLabel(4),city:"Mysuru",audience:300,groupSize:8,durationMins:60,language:"Kannada",budget:16000,guideNeeded:true,guideServices:["Food arrangements","Sightseeing / showing places"],source:"sample brief"};}
+function sampleBrief(){return{eventType:"Wedding",artForm:"Dance",specialisation:"Dollu Kunitha",dateOff:4,dateLabel:futureLabel(4),city:"Mysuru",groupSize:8,durationMins:60,language:"Kannada",budget:16000,guideNeeded:true,guideServices:["Food arrangements","Sightseeing / showing places"],source:"sample brief"};}
 function syncBriefForm(briefOverride){
   var src=briefOverride||state.brief;
   var d=document.getElementById("bfDate");if(d&&!d.value)d.value=inputDateForOffset(src?src.dateOff:4);
   if(!src)return;var b=src;
   var set=function(id,v){var e=document.getElementById(id);if(e&&v!=null)e.value=v;};
   set("bfType",b.eventType);set("bfArt",b.artForm);set("bfSpec",b.specialisation);set("bfCity",b.city);
-  set("bfAudience",b.audience);set("bfGroup",b.groupSize);set("bfDuration",b.durationMins);set("bfLang",b.language);set("bfBudget",b.budget);
+  set("bfGroup",b.groupSize);set("bfDuration",b.durationMins);set("bfLang",b.language);set("bfBudget",b.budget);
   var bg=document.getElementById("bfGuide");if(bg)bg.checked=!!b.guideNeeded;
   GUIDE_SERVICES.forEach(function(sv,i){var c=document.getElementById("bfSvc"+i);if(c)c.checked=(b.guideServices||[]).indexOf(sv)>-1;});
   if(d)d.value=inputDateForOffset(b.dateOff);
@@ -4196,7 +4194,7 @@ function readBriefForm(){
   var off=dateOffsetFromInput(g("bfDate"));
   var guideNeeded=document.getElementById("bfGuide").checked;
   var guideServices=GUIDE_SERVICES.filter(function(sv,i){var c=document.getElementById("bfSvc"+i);return c&&c.checked;});
-  return{eventType:g("bfType"),artForm:g("bfArt"),specialisation:g("bfSpec"),dateOff:off,dateLabel:off!=null?futureLabel(off):"",city:g("bfCity"),audience:+g("bfAudience")||0,groupSize:+g("bfGroup")||0,durationMins:+g("bfDuration")||60,language:g("bfLang"),budget:+g("bfBudget")||0,guideNeeded:guideNeeded,guideServices:guideNeeded?guideServices:[],source:"organiser form"};
+  return{eventType:g("bfType"),artForm:g("bfArt"),specialisation:g("bfSpec"),dateOff:off,dateLabel:off!=null?futureLabel(off):"",city:g("bfCity"),groupSize:+g("bfGroup")||0,durationMins:+g("bfDuration")||60,language:g("bfLang"),budget:+g("bfBudget")||0,guideNeeded:guideNeeded,guideServices:guideNeeded?guideServices:[],source:"organiser form"};
 }
 function missingFields(b){
   var m=[];
@@ -4273,7 +4271,7 @@ function scoreArtist(a,b){
   var total=round1(parts.reduce(function(t,p){return t+p[1];},0));
   var strong=parts.slice().sort(function(x,y){return (y[1]/y[2])-(x[1]/x[2]);}).slice(0,2).map(function(p){return p[0].toLowerCase();});
   var weak=parts.slice().sort(function(x,y){return (x[1]/x[2])-(y[1]/y[2]);})[0];
-  var why="For your "+b.eventType.toLowerCase()+" in "+b.city+" ("+b.dateLabel+", "+b.audience+" guests, "+b.language+"), "+a.name+" scores highest on "+strong.join(" and ")+". Weakest point: "+weak[0].toLowerCase()+" — "+weak[3]+".";
+  var why="For your "+b.eventType.toLowerCase()+" in "+b.city+" ("+b.dateLabel+", "+b.groupSize+" artists, "+b.language+"), "+a.name+" scores highest on "+strong.join(" and ")+". Weakest point: "+weak[0].toLowerCase()+" — "+weak[3]+".";
   var gaps=parts.filter(function(x){return x[1]<x[2];}).sort(function(x,y){return (y[2]-y[1])-(x[2]-x[1]);}).slice(0,2)
     .map(function(x){return x[0]+" lost "+(Math.round((x[2]-x[1])*10)/10)+" pts ("+x[3]+")";});
   var whyNot=gaps.length?("Why not higher: "+gaps.join("; ")+"."):"Why not higher: it earned full marks on every criterion.";
@@ -4406,7 +4404,7 @@ function ensureCase(src){
 function caseFileHTML(){
   if(!state.caseFile&&!state.brief&&!state.booking)return"";
   ensureCase("view");
-  var c=JSON.parse(JSON.stringify(state.caseFile));delete c.log;
+  var c=JSON.parse(JSON.stringify(state.caseFile));delete c.log;if(c.brief)delete c.brief.audience;
   return '<details class="casefile"><summary>📁 Case file — data passed agent → agent (tap to inspect)</summary><pre>'+esc(JSON.stringify(c,null,1))+'</pre><p style="margin:8px 0 0;font-size:11px;color:#8fa3cc">The Lyzr connector (Advanced / Dev) sends this case-file format to the deployed SuperFlow workflow via its API when the team key is entered at runtime; otherwise these roles run as deterministic services in your browser. Live run 12 Dec reached Matching, then credits exhausted (402) — completed live run not claimed.</p></details>';
 }
 function quoteContextHTML(a){
@@ -4589,7 +4587,7 @@ function renderDashboardDynamic(){
   }).join("");
   var si=document.getElementById("sessionImpact");
   if(si&&!bk)si.innerHTML="";
-  if(si&&bk)si.innerHTML='<b style="color:var(--navy2)">Current booking (live in this browser):</b> '+esc(a.name)+' — artist fee <b style="color:#12703c">'+fmtINR(q.fee)+'</b> in full'+(q.guideFee?' · heritage guide '+esc(activeGuide(bk).guide.name)+' fee <b style="color:#12703c">'+fmtINR(q.guideFee)+'</b> in full ('+esc(bk.guide.services.join(", "))+')':"")+' · platform fee '+fmtINR(q.plat)+' (buyer-paid) · cultural reach <b>'+(bookingBrief(bk)?bookingBrief(bk).audience.toLocaleString("en-IN"):"—")+'</b> audience · status <b>'+STAGES[bk.stage]+'</b>'+(bk.stage>=8?" · income recorded ✓":" · income recorded after completion");
+  if(si&&bk)si.innerHTML='<b style="color:var(--navy2)">Current booking (live in this browser):</b> '+esc(a.name)+' — artist fee <b style="color:#12703c">'+fmtINR(q.fee)+'</b> in full'+(q.guideFee?' · heritage guide '+esc(activeGuide(bk).guide.name)+' fee <b style="color:#12703c">'+fmtINR(q.guideFee)+'</b> in full ('+esc(bk.guide.services.join(", "))+')':"")+' · platform fee '+fmtINR(q.plat)+' (buyer-paid) · status <b>'+STAGES[bk.stage]+'</b>'+(bk.stage>=8?" · income recorded ✓":" · income recorded after completion");
   var sep=document.getElementById("dashSeparation");
   if(sep){
     sep.innerHTML='<h4>Four kinds of numbers — never mixed</h4>'+
@@ -4600,14 +4598,12 @@ function renderDashboardDynamic(){
   }
   var strip=document.getElementById("sessionStrip");
   if(strip){
-    var currentConfirmed=bk&&(lifecycleOf(bk)==="approved"||lifecycleOf(bk)==="completed")&&bk.stage>=5;
-    var reach=currentConfirmed&&bookingBrief(bk)?bookingBrief(bk).audience:0;
     var byLife=metrics.byLife;
     strip.innerHTML=
       '<div class="stat"><b>'+metrics.total+'</b><span>Bookings — in this browser (live, incl. restored)</span></div>'+
       '<div class="stat"><b>'+fmtINR(metrics.collected)+'</b><span>Collected from organisers — paid, net of refunds (simulated); of which platform share '+fmtINR(metrics.platformShareCollected)+' · artist/guide share '+fmtINR(metrics.artistShareCollected)+'</span></div>'+
       '<div class="stat"><b>'+fmtINR(metrics.artistFeesBooked)+'</b><span>Artist fees booked — confirmed bookings, full fee (live)</span></div>'+
-      '<div class="stat"><b>'+reach.toLocaleString("en-IN")+'</b><span>Cultural reach · audience — current confirmed booking (live)</span></div>';
+      '<div class="stat"><b>'+metrics.confirmedCount+'</b><span>Confirmed bookings — advance paid, in this browser (live)</span></div>';
     strip.innerHTML+='<div class="stat" style="grid-column:1/-1"><b style="font-size:16px">Booking activity — same '+metrics.total+' booking(s) in this browser (live, not sample baseline)</b><span>Pending '+byLife.pending+' · Approved '+byLife.approved+' · Completed '+byLife.completed+' · Rejected '+byLife.rejected+' · Cancelled '+byLife.cancelled+' · Total '+metrics.activityTotal+' · Artists with bookings: '+metrics.artistCount+' · Registry: '+ARTISTS.length+' labelled sample artists · Evidence: '+state.fieldInterviews.length+' real conversation(s) captured</span></div>';
   }
   var sp=document.getElementById("sessionPayment");
@@ -4634,7 +4630,7 @@ function voiceToBrief(text,t,spoken){
     return true;
   }
   if(!parsed.city){
-    var partial={eventType:"Cultural programme",artForm:art,specialisation:spec,dateOff:4,dateLabel:futureLabel(4),city:"",audience:200,groupSize:groupMatch?+groupMatch[1]:(art==="Storytelling"||art==="Heritage Guide"?2:8),durationMins:60,language:langName,budget:budgetMatch?+budgetMatch[1]:16000,source:(spoken?"Saathi voice · real "+LANGCODE[state.lang]+" transcript":"Saathi typed/tapped")+": “"+text+"”"};
+    var partial={eventType:"Cultural programme",artForm:art,specialisation:spec,dateOff:4,dateLabel:futureLabel(4),city:"",groupSize:groupMatch?+groupMatch[1]:(art==="Storytelling"||art==="Heritage Guide"?2:8),durationMins:60,language:langName,budget:budgetMatch?+budgetMatch[1]:16000,source:(spoken?"Saathi voice · real "+LANGCODE[state.lang]+" transcript":"Saathi typed/tapped")+": “"+text+"”"};
     if(state.booking){state.exploreBrief=partial;syncBriefForm(partial);}else{state.brief=partial;syncBriefForm();}
     voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Understood <b>"+esc(spec||art)+"</b> — but <b>which city?</b> I will not guess your venue. The brief form is prefilled; add the city (correct anything else) and run matching.");
     auditLog("agent","Voice brief — clarification asked","Transcript: “"+text+"” → "+art+" / "+spec+" / city missing. Matching paused; organiser asked, nothing guessed.");
@@ -4642,7 +4638,7 @@ function voiceToBrief(text,t,spoken){
     return true;
   }
   var city=parsed.city;
-  var b={eventType:"Cultural programme",artForm:art,specialisation:spec,dateOff:4,dateLabel:futureLabel(4),city:city,audience:200,groupSize:groupMatch?+groupMatch[1]:(art==="Storytelling"||art==="Heritage Guide"?2:8),durationMins:60,language:langName,budget:budgetMatch?+budgetMatch[1]:16000,source:(spoken?"Saathi voice · real "+LANGCODE[state.lang]+" transcript":"Saathi typed/tapped")+": “"+text+"”"};
+  var b={eventType:"Cultural programme",artForm:art,specialisation:spec,dateOff:4,dateLabel:futureLabel(4),city:city,groupSize:groupMatch?+groupMatch[1]:(art==="Storytelling"||art==="Heritage Guide"?2:8),durationMins:60,language:langName,budget:budgetMatch?+budgetMatch[1]:16000,source:(spoken?"Saathi voice · real "+LANGCODE[state.lang]+" transcript":"Saathi typed/tapped")+": “"+text+"”"};
   if(state.booking&&briefKey(b)!==briefKey(bookingBrief(state.booking))){
     /* Exploratory Saathi ask: never mutate the existing booking/case. */
     state.exploreBrief=b;
@@ -4673,13 +4669,13 @@ var WF_NODES={
  user:{ic:"🧑🏽‍🤝‍🧑🏽",t:"Organiser / Artist",sub:"Voice + web entry points",badge:["live","● Live in this prototype"],purpose:"The two humans the system serves. Organisers state an event need; artists state who they are — by voice first, web second, Saathi facilitator assisted where literacy or connectivity is limited.",inp:["event need (spoken / typed)","artist introduction (spoken)"],out:["utterance","language","channel"],prod:"same entry points on entry-level Android + assisted Saathi path.",action:["Open the phone app ↑","goApp('brief');scrollToPhone()"]},
  voice:{ic:"🎙",t:"Saathi Voice Interface",sub:"ಕನ್ನಡ kn-IN · हिन्दी · తెలుగు · English — real browser recognition",badge:["live","● Live · real browser recognition"],purpose:"Listens and speaks in the user's language, recognises intent (book, onboard, track) and hands a clean structured request to the Orchestrator. Demo phrases in this prototype; full localisation is roadmap, labelled as such.",inp:["{utterance, language, channel}"],out:["{intent, raw_text, language, case_id}"],prod:"full multilingual speech via the Lyzr SuperFlow Saathi agent (server-side).",action:["Try Saathi voice ↑","goVoice()"]},
  orchestrator:{ic:"🧭",t:"Orchestrator",sub:"Routes the case, holds approval gates",badge:["live","● Executed in this prototype (in-browser)"],purpose:"The conductor. Opens one case file per booking, routes it agent to agent, holds human approval gates before money or personal-data actions, and keeps phone, tracker, dashboard and this diagram reading the same state.",inp:["{intent, raw_text, language}"],out:["case_id","routed task → specialist agent","gate decisions"],prod:"Orchestrator agent on Lyzr SuperFlow — connect live from the panel above with the team key; production reaches it via our server."},
- event:{ic:"📅",t:"Event Intelligence",sub:"Parses the brief, asks if incomplete",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Turns 'folk dance for my wedding in Mysuru' into a structured brief. If budget, date, city, group size or language is missing it asks a clarification instead of guessing — matching stays paused until the brief is complete.",inp:["{intent, raw_text} or organiser form"],out:["{event_type, art_form, specialisation, date, city, audience, group_size, duration, language, budget}"],prod:"Event Intelligence agent on Lyzr SuperFlow (server-side API).",action:["Give a brief on the phone ↑","goApp('brief');scrollToPhone()"]},
- matching:{ic:"🎯",t:"Artist Matching",sub:"Weighted scoring, explained — total 100",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Scores every registry artist against the brief on 8 weighted criteria (art form 30 · specialisation 15 · group, availability, location, budget, language 10 each · rating/trust 5), ranks them and explains every point. Change the budget or city and re-run — the ranking moves.",inp:["{event_type, art_form, specialisation, date, city, audience, group_size, duration, language, budget}","{artist_id, art_form, fee, availability, languages, trust_score, verification_status}"],out:["ranked matches [{artist_id, score, breakdown[8], why}]"],prod:"Matching agent on Lyzr SuperFlow; rubric aligned server-side.",action:["Change brief & re-run ↑","goApp('brief');scrollToPhone()"]},
- quotation:{ic:"₹",t:"Quotation & Agreement",sub:"Complete record in, exact quote out",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Receives the complete artist record plus brief — nothing re-typed, nothing missing — validates that line items and the 50/50 split sum exactly, and computes fee + 5% buyer-paid platform fee. Counter-offers recompute through the same pipeline.",inp:["{artist_id, score, breakdown[8 criteria], fee, availability, complete artist record}","{event_type, date, city, audience, group_size, duration, language, budget}"],out:["{total, advance_50, balance_50, artist_receives, platform_fee_5pct}"],prod:"Quotation & Agreement agent on Lyzr SuperFlow (server-side API)."},
+ event:{ic:"📅",t:"Event Intelligence",sub:"Parses the brief, asks if incomplete",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Turns 'folk dance for my wedding in Mysuru' into a structured brief. If budget, date, city, group size or language is missing it asks a clarification instead of guessing — matching stays paused until the brief is complete.",inp:["{intent, raw_text} or organiser form"],out:["{event_type, art_form, specialisation, date, city, group_size, duration, language, budget}"],prod:"Event Intelligence agent on Lyzr SuperFlow (server-side API).",action:["Give a brief on the phone ↑","goApp('brief');scrollToPhone()"]},
+ matching:{ic:"🎯",t:"Artist Matching",sub:"Weighted scoring, explained — total 100",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Scores every registry artist against the brief on 8 weighted criteria (art form 30 · specialisation 15 · group, availability, location, budget, language 10 each · rating/trust 5), ranks them and explains every point. Change the budget or city and re-run — the ranking moves.",inp:["{event_type, art_form, specialisation, date, city, group_size, duration, language, budget}","{artist_id, art_form, fee, availability, languages, trust_score, verification_status}"],out:["ranked matches [{artist_id, score, breakdown[8], why}]"],prod:"Matching agent on Lyzr SuperFlow; rubric aligned server-side.",action:["Change brief & re-run ↑","goApp('brief');scrollToPhone()"]},
+ quotation:{ic:"₹",t:"Quotation & Agreement",sub:"Complete record in, exact quote out",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Receives the complete artist record plus brief — nothing re-typed, nothing missing — validates that line items and the 50/50 split sum exactly, and computes fee + 5% buyer-paid platform fee. Counter-offers recompute through the same pipeline.",inp:["{artist_id, score, breakdown[8 criteria], fee, availability, complete artist record}","{event_type, date, city, group_size, duration, language, budget}"],out:["{total, advance_50, balance_50, artist_receives, platform_fee_5pct}"],prod:"Quotation & Agreement agent on Lyzr SuperFlow (server-side API)."},
  approval:{ic:"🛡",t:"Human Approval Gate",sub:"Nothing charged until organiser approves",badge:["live","● Executed in this prototype · human gate"],purpose:"The workflow deliberately pauses here. No payment request exists until the organiser approves the exact total — the same gate the deployed SuperFlow workflow holds before any money action.",inp:["{total, advance_50, balance_50}"],out:["{approved_quote_id, approved_total, approved_at}"],prod:"identical approval gate inside Lyzr SuperFlow before payment tools run."},
  execution:{ic:"🧾",t:"Booking Execution",sub:"Advance, tracker, reminders, rescue",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Drives the booking lifecycle Draft → Quoted → Agreed → Confirmed → Performed → Paid → Reviewed, keeps case memory across refresh, sends balance reminders and routes failures to the rescue paths below.",inp:["{approved_quote_id, approved_total}"],out:["{booking_id, stage, reminders}","{amount_paid, artist_earnings} → Impact"],prod:"Booking Execution agent on Lyzr SuperFlow + persistent cases table (Supabase).",action:["Open booking tracker ↑","goApp('tracker');scrollToPhone()"]},
  payment:{ic:"💳",t:"Payment Tracking",sub:"Simulated gateway + ledger",badge:["sim","● Simulated gateway"],purpose:"Tracks each payment through initiated → confirmed/failed with a reference ID in the ledger. Gateway failure is safe to retry (booking never half-confirmed); partial payments escalate with the exact outstanding amount. No real money moves here.",inp:["{booking_id, amount, mode: advance|balance, method}"],out:["{payment_ref, status, ledger entry}"],prod:"real UPI gateway with webhook verification; advance held by a regulated escrow partner, never by KalaSetu itself."},
- impact:{ic:"📈",t:"Impact Tracking",sub:"Artist income + cultural reach",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Records what actually happened: artist earnings in full, platform fee, audience reached and review — from the completed case file, not from pitch numbers.",inp:["{booking_id, amount_paid, artist_earnings, audience_reach}"],out:["{impact record, dashboard_metrics}"],prod:"Execution & Impact Tracking agent on Lyzr SuperFlow feeding Supabase analytics."},
+ impact:{ic:"📈",t:"Impact Tracking",sub:"Artist income + platform fee",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Records what actually happened: artist earnings in full, platform fee, booking status and review — from the completed case file, not from pitch numbers.",inp:["{booking_id, amount_paid, artist_earnings, platform_fee, status}"],out:["{impact record, dashboard_metrics}"],prod:"Execution & Impact Tracking agent on Lyzr SuperFlow feeding Supabase analytics."},
  dashboard:{ic:"▦",t:"Dashboard / Artist Confirmation",sub:"Organiser view + artist gets paid",badge:["live","● Live in this prototype"],purpose:"The organiser dashboard derives its live count, activity breakdown and collected revenue from the same bookings in this browser (restored demo bookings included; baselines stay labelled demo/target; pending bookings collect ₹0) and the artist side closes the loop: full fee received, receipt downloadable, review attached to the case.",inp:["{dashboard_metrics, artist_confirmation, receipt}"],out:["updated dashboard","artist paid in full"],prod:"role-based dashboards (organiser / artist / Saathi / admin) on Supabase auth.",action:["See dashboard update ↓","gotoSection('dashboard')"]},
  onboarding:{ic:"🎤",t:"Saathi Onboarding",sub:"Guided voice registration",badge:["live","● Live · real browser recognition"],purpose:"Six guided prompts (name → art form → region → group size → fee → languages) with structured extraction and confidence shown live, review-and-confirm, and the new artist is matchable immediately as Self-declared.",inp:["spoken / typed answers, 6 prompts"],out:["{name, art_form, region, group_size, fee, languages}"],prod:"Saathi Onboarding agent on Lyzr SuperFlow, facilitator-assisted in villages.",action:["Start voice onboarding ↑","goApp('onboard');scrollToPhone()"]},
  profile:{ic:"🪪",t:"Profile Intelligence",sub:"Spoken intro → structured profile",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Structures each artist record — art form, specialisation, group, duration, languages, fee, availability, verification status — into exactly the fields Matching and Quotation consume.",inp:["{onboarding answers}"],out:["structured artist record"],prod:"Profile Intelligence agent on Lyzr SuperFlow (server-side API)."},
@@ -4763,7 +4759,7 @@ function wfLiveValues(id){
   var c=wfCtx(),bk=c.bk,b=c.b;
   var sample=function(rows){return{live:false,rows:rows};};
   var live=function(rows){return{live:true,rows:rows};};
-  if(id==="user")return b?live([["Event",b.eventType+" · "+b.city],["Audience",b.audience+" guests"],["Budget",fmtINR(b.budget)]]):sample([["Event","Wedding · Mysuru"],["Audience","300 guests"],["Budget",fmtINR(16000)]]);
+  if(id==="user")return b?live([["Event",b.eventType+" · "+b.city],["Artists needed",b.groupSize+" artists"],["Budget",fmtINR(b.budget)]]):sample([["Event","Wedding · Mysuru"],["Artists needed","8 artists"],["Budget",fmtINR(16000)]]);
   if(id==="voice")return b?live([["Source",b.source||"organiser form"],["Language",b.language]]):sample([["Source","Saathi voice"],["Language","Kannada (kn-IN)"]]);
   if(id==="orchestrator")return state.caseFile?live([["Case",state.caseFile.id],["Stage",bk?STAGES[bk.stage]:"brief / matching"],["Log entries",(state.caseFile.log||[]).length+" agent outputs"]]):sample([["Case","KS-YYYY-XXXXXX (issued on booking)"],["Stage","Idle"]]);
   if(id==="event")return b?live([["Art form",b.artForm+(b.specialisation?" · "+b.specialisation:"")],["City / date",b.city+" · "+b.dateLabel],["Group / language",b.groupSize+" artists · "+b.language],["Budget",fmtINR(b.budget)]]):sample([["Art form","Dance · Dollu Kunitha"],["City / date","Mysuru · "+futureLabel(4)],["Budget",fmtINR(16000)]]);
@@ -4772,7 +4768,7 @@ function wfLiveValues(id){
   if(id==="approval")return bk?live([["Exact total",fmtINR(c.q.total)],["Approved",bk.stage>=4?"Yes — gate cleared":"Not yet — workflow paused"]]):sample([["Exact total",fmtINR(15750)],["Approved","Waiting for organiser tap"]]);
   if(id==="execution")return bk?live([["Booking",bk.id+" · "+c.a.name],["Status",STAGES[bk.stage]],["Event date",bookingDate()]]):sample([["Status","Confirmed (after advance)"],["Event date",futureLabel(4)]]);
   if(id==="payment")return c.lastPay?live([["Reference",c.lastPay.ref],["Amount",fmtINR(c.lastPay.amount)+" · "+c.lastPay.mode+" · "+c.lastPay.method],["Status",c.lastPay.status],["Ledger entries",state.payments.length]]):sample([["Reference","PAY-… generated on payment"],["Amount",fmtINR(7875)+" advance"],["Status","Simulated gateway"]]);
-  if(id==="impact")return bk?live([["Artist income",fmtINR(c.q.fee)+" in full"],["Platform fee",fmtINR(c.q.plat)+" buyer-paid"],["Cultural reach",b?b.audience+" audience":"—"],["Status",STAGES[bk.stage]]]):sample([["Artist income",fmtINR(15000)+" in full"],["Platform fee",fmtINR(750)+" buyer-paid"],["Cultural reach","300 audience"]]);
+  if(id==="impact")return bk?live([["Artist income",fmtINR(c.q.fee)+" in full"],["Platform fee",fmtINR(c.q.plat)+" buyer-paid"],["Status",STAGES[bk.stage]]]):sample([["Artist income",fmtINR(15000)+" in full"],["Platform fee",fmtINR(750)+" buyer-paid"],["Status","Recorded after completion"]]);
   if(id==="dashboard"){var dm2=dashboardMetrics(state.bookings,state.payments);return dm2.total?live([["Bookings in this browser",dm2.total+" (pending "+dm2.byLife.pending+" · approved "+dm2.byLife.approved+" · completed "+dm2.byLife.completed+")"],["Collected from organisers (paid, net)",fmtINR(dm2.collected)+" (platform share "+fmtINR(dm2.platformShareCollected)+")"],["Artist fees booked (confirmed)",fmtINR(dm2.artistFeesBooked)],["Targets (formula)","25 bookings/60 days · 25 × ₹750 = ₹18,750 illustrative platform fees, separate from live"]]):sample([["Bookings in this browser","0 — book an artist"],["Targets (formula)","25 bookings/60 days · 25 × ₹750 = ₹18,750 illustrative, not earned"]]);}
   if(id==="onboarding")return state.customArtists.length?live([["Onboarded",state.customArtists.map(function(x){return x.name;}).join(", ")],["Status","Self-declared · matchable now"]]):sample([["Demo artist","Kavya Dollu Kunitha Troupe"],["Extraction","6 fields · confidence shown"]]);
   if(id==="profile")return live([["Structured profiles",ARTISTS.length+" (sample + session)"],["Fields","art form · group · fee · languages · availability · verification"]]);
@@ -5411,7 +5407,7 @@ var AGENTS={
  orchestrator:{t:"Orchestrator",d:"The conductor of the deployed Lyzr SuperFlow workflow. It routes every request — onboarding, matching, quotation, payment, rescue — to the right specialist agent, holds the human approval gates before money or personal-data actions, and keeps the whole booking case in one consistent state (the tracker you see on this page)."},
  onboarding:{t:"Saathi Artist Onboarding",d:"Listens and speaks in Kannada, Hindi and English in the deployed workflow (real browser recognition on this page — kn-IN default, hi-IN/te-IN/en-IN selectable). Artists onboard by simply talking — no forms, no typing — with a Saathi facilitator's help where literacy or connectivity is limited."},
  profile:{t:"Profile Intelligence",d:"Turns a spoken introduction into a structured artist profile — art form, specialisation, group size, location, languages — and gathers contact and community vouching. Verification is self-declared today; document checks are future scope, stated honestly."},
- event:{t:"Event Intelligence",d:"Understands the organiser's brief — event type, date, venue, audience, budget — asks a clarification only when something essential is missing, and merges the answers back into the case so nothing is asked twice."},
+ event:{t:"Event Intelligence",d:"Understands the organiser's brief — event type, date, venue, group size, budget — asks a clarification only when something essential is missing, and merges the answers back into the case so nothing is asked twice."},
  matching:{t:"Artist Matching",d:"Scores every artist against the event brief — and also matches heritage guides/hosts when the brief needs one (food, accommodation, transport, sightseeing arranged alongside the performance) — with a weighted, explainable rubric (max 100) — art form, specialisation, group size, availability, location, budget fit, language and rating — so a match is never a black box or a simple location/price filter."},
  quotation:{t:"Booking Quotation & Agreement",d:"Builds the transparent quote: artist fee in full, travel and food included within it, 5% platform fee paid by the buyer, 50% advance / 50% balance — and pauses at a human approval gate before any payment. Handles revisions: a ₹15,000 quote renegotiated to ₹14,000 re-computes cleanly to ₹14,700."},
  execution:{t:"Booking Execution & Impact Tracking",d:"Tracks advance and balance, sends reminders, and recovers when things fail: artist decline triggers a rescue re-match, cancellation drafts the organiser message, partial or over-payments escalate with the exact outstanding amount. The advance is held in escrow (simulated in this demo; in production, held by a regulated escrow partner, never by KalaSetu itself) with trust-tiered early release — self-declared 0%, Saathi field-checked or above 20% travel advance on confirmation, recoverable from later payouts on no-show — and the artist receives the full fee."}
@@ -5911,7 +5907,7 @@ function runTests(){
   });
   check("2 · Weighted matching ranking changes with the brief",function(){
     var b1=sampleBrief();
-    var b2={eventType:"School programme",artForm:"Storytelling",specialisation:"folk storytelling",dateOff:4,dateLabel:futureLabel(4),city:"Haveri",audience:200,groupSize:1,durationMins:60,language:"Kannada",budget:3000,source:"test"};
+    var b2={eventType:"School programme",artForm:"Storytelling",specialisation:"folk storytelling",dateOff:4,dateLabel:futureLabel(4),city:"Haveri",groupSize:1,durationMins:60,language:"Kannada",budget:3000,source:"test"};
     var r1=ARTISTS.map(function(a){return scoreArtist(a,b1);}).sort(function(x,y){return y.total-x.total;});
     var r2=ARTISTS.map(function(a){return scoreArtist(a,b2);}).sort(function(x,y){return y.total-x.total;});
     return{pass:r1[0].artistId!==r2[0].artistId&&r1[0].parts.length===8,
@@ -6212,7 +6208,7 @@ function runTests(){
 
   /* ---- FINAL VALIDATION: the 12 named scenarios, strict engine ---- */
   function briefFor(art,spec,city,dateOff,group,budget){
-    return{eventType:"Cultural programme",artForm:art,specialisation:spec,dateOff:dateOff,dateLabel:futureLabel(dateOff),city:city,audience:300,groupSize:group,durationMins:60,language:"Kannada",budget:budget,source:"validation"};
+    return{eventType:"Cultural programme",artForm:art,specialisation:spec,dateOff:dateOff,dateLabel:futureLabel(dateOff),city:city,groupSize:group,durationMins:60,language:"Kannada",budget:budget,source:"validation"};
   }
   function rankedFor(b){
     return ARTISTS.map(function(a){return scoreArtist(a,b);}).sort(function(x,y){
@@ -6320,7 +6316,7 @@ function runTests(){
       detail:"capture records stakeholder category, consent timestamp, interview date, problem described, task result, genuine would-use feedback, suggested improvement and an evidence reference (notebook/photo/audio you hold); quotes without permission are never stored; Export evidence JSON downloads exactly what was captured this session. Counter still starts at 0 — no interview is invented."};
   });
   check("42 · Score explainability — breakdown reconciles to headline (Dollu Kunitha / Mysuru)",function(){
-    var brief={eventType:"Wedding",artForm:"Dance",specialisation:"Dollu Kunitha",dateOff:4,dateLabel:futureLabel(4),city:"Mysuru",audience:300,groupSize:8,durationMins:60,language:"Kannada",budget:16000,source:"validation"};
+    var brief={eventType:"Wedding",artForm:"Dance",specialisation:"Dollu Kunitha",dateOff:4,dateLabel:futureLabel(4),city:"Mysuru",groupSize:8,durationMins:60,language:"Kannada",budget:16000,source:"validation"};
     var r=rankedFor(brief);
     var lines=r.map(function(m){
       var rec=matchReconciliation(m);
@@ -6453,7 +6449,7 @@ function runTests(){
     return{pass:ok,detail:"₹15,000 + ₹750 = ₹15,750 unchanged; advance tranche ₹7,875 = ₹7,500 artist + ₹375 platform. Trust-tiered early release: field-checked/community-endorsed/document-checked (levels 1–3) split the artist share ₹1,500 travel advance on confirmation (20% of ₹7,500) + ₹6,000 held; self-declared (level 0) splits ₹0 early + full ₹7,500 held — both reconcile to ₹7,500, balance tranche unchanged, totals artist ₹15,000 + platform ₹750 = organiser ₹15,750. With a ₹2,000 guide: advance ₹8,925 = artist ₹7,500 (₹1,500+₹6,000 field-checked, ₹0+₹7,500 self-declared) + guide ₹1,000 + platform ₹425. Copy states the worked example assumes a field-checked troupe, cancellation refunds the still-held portion with early-released travel money following the recovery rule (non-refundable only on organiser cancellation after release; artist no-show recoverable from later payouts, trust level drops, new bookings paused until recovered), 48-hour dispute/auto-release window, and simulated escrow held in production by a regulated partner, never KalaSetu itself. No absolute 'no advance cash' or 'held tranche refunded in full' line remains in the generated escrow copy."};
   });
   check("45 · Matching tiers, hard-constraint wording and gated alternatives",function(){
-    var brief={eventType:"Wedding",artForm:"Dance",specialisation:"Dollu Kunitha",dateOff:4,dateLabel:futureLabel(4),city:"Mysuru",audience:300,groupSize:8,durationMins:60,language:"Kannada",budget:16000,source:"validation"};
+    var brief={eventType:"Wedding",artForm:"Dance",specialisation:"Dollu Kunitha",dateOff:4,dateLabel:futureLabel(4),city:"Mysuru",groupSize:8,durationMins:60,language:"Kannada",budget:16000,source:"validation"};
     var r=rankedFor(brief);
     var rank={exact:0,statewide:1,nearby:2,alternative:3};
     var tierOrder=r.every(function(m,i){return i===0||rank[r[i-1].tier]<rank[m.tier]||(rank[r[i-1].tier]===rank[m.tier]&&r[i-1].total>=m.total);});
@@ -6824,7 +6820,7 @@ function runTests(){
 var tourIdx=-1,tourBusy=false;
 var TOUR=[
  {t:"Core loop — discovered by voice → booked → escrow → paid",x:"Start with the product, not the extras: speak Kannada to discover, approve a transparent quote, advance held in escrow (simulated), artist paid in full. Guides, heritage, admin and dashboards support this loop. Sample artists; verification starts self-declared.",a:function(){setMode("main",false);gotoSection("coreLoop");hl("coreLoop");}},
- {t:"Event Intelligence — give the brief once",x:"Event type, art form, specialisation, date, city, audience, group size, language, budget. Leave the budget blank and the agent asks a clarification instead of guessing. Watch it run with a complete brief…",a:function(){setMode("main",false);goApp("brief");syncBriefForm();scrollToPhone();hl("phone");}},
+ {t:"Event Intelligence — give the brief once",x:"Event type, art form, specialisation, date, city, group size, language, budget. Leave the budget blank and the agent asks a clarification instead of guessing. Watch it run with a complete brief…",a:function(){setMode("main",false);goApp("brief");syncBriefForm();scrollToPhone();hl("phone");}},
  {t:"Weighted matching — scored live, explained",x:"Artist Matching just scored every sample artist on 8 weighted criteria (art form 30, specialisation 15, group/availability/location/budget/language 10 each, rating/trust 5). Each card shows points earned per criterion and why it ranked there. Change the budget or city and the ranking moves.",a:function(){setMode("main",false);runMatching(sampleBrief());goApp("matches");scrollToPhone();hl("phone");}},
  {t:"Artist profile — trust you can see",x:"The top match's full record — languages, rating, duration, group size, availability. This complete record (not a name alone) is what gets passed to Quotation. The badge is honest: community vouching is planned, self-declared today.",a:function(){setMode("main",false);openProfile(state.matches[0].artistId);scrollToPhone();hl("phone");}},
  {t:"Transparent quote — complete case in, exact quote out",x:"Quotation received the artist record + your brief. ₹15,000 artist fee + ₹750 platform fee (5%, paid by the buyer) = ₹15,750 artist-only. Travel and food are included within the fee, never added on top. Counter-offer and it recomputes live.",a:function(){setMode("main",false);selectMatch(state.matches[0].artistId);scrollToPhone();hl("phone");}},
@@ -7077,12 +7073,12 @@ function lyzrBuildTrigger(){
     ". required_specialisations: "+reqSpecs+
     ". Venue: "+venue+". City: "+b.city+
     ". Event date: "+fd.label+" ("+fd.iso+"), a confirmed future date"+
-    ". Audience size: "+b.audience+" people. Required group size: "+b.groupSize+" artists"+
+    ". Required group size: "+b.groupSize+" artists"+
     ". Performance duration: "+b.durationMins+" minutes. Language: "+b.language+
     ". Artist-fee budget: INR "+b.budget+" (confirmed)"+
     (a?". Preferred artist: "+a.name+", performance fee: "+fee+" INR":"")+
     ". Travel, food and accommodation: included within the artist fee as stated in artist_details; organiser provides stage, sound and green-room space at the venue"+
-    ". All essential details for this future booking request are complete \u2014 date, venue, city, audience, duration, group size, language, budget, required_specialisations and organiser contact are confirmed above."
+    ". All essential details for this future booking request are complete \u2014 date, venue, city, duration, group size, language, budget, required_specialisations and organiser contact are confirmed above."
   );
   var summary="KalaSetu AI future booking request. "+eventRequest;
   return{
@@ -7105,8 +7101,6 @@ function lyzrBuildTrigger(){
     event_date:fd.iso,
     event_date_label:fd.label,
     city:b.city,
-    audience:b.audience,
-    audience_size:b.audience,
     group_size:b.groupSize,
     duration_mins:b.durationMins,
     duration:b.durationMins+" minutes",
@@ -7140,7 +7134,6 @@ function lyzrClarificationText(){
     "; organiser mobile: "+t.organiser_mobile+
     "; event type: "+t.event_type+
     "; city: "+t.city+
-    "; audience: "+t.audience+
     "; group size: "+t.group_size+" artists"+
     "; duration: "+t.duration_mins+" minutes"+
     "; language: "+t.language+
@@ -7332,7 +7325,6 @@ function lyzrApprovalPrefill(field,inputData){
   if(/city|location/.test(n))return trig().city;
   if(/artist/.test(n))return trig().artist_name;
   if(/event/.test(n))return trig().event_name;
-  if(/audience/.test(n))return trig().audience;
   if(/group/.test(n))return trig().group_size;
   if(/duration/.test(n))return trig().duration_mins;
   if(/language/.test(n))return trig().language;
@@ -7660,7 +7652,7 @@ var LYZR_AGENTS=[
   {key:"event",label:"Event Intelligence",node:"event",agent:"event",task:"Parse the organiser request into a structured event brief; ask for anything essential that is missing instead of guessing."},
   {key:"matching",label:"Artist Matching",node:"matching",agent:"matching",task:"Rank suitable artists for this brief and explain the match (art form, group size, availability, location, budget, language)."},
   {key:"quotation",label:"Quotation & Agreement",node:"quotation",agent:"quotation",task:"Produce the transparent quotation: artist fee in full + 5% buyer-paid platform fee, 50/50 advance/balance. State that organiser approval is required before any payment."},
-  {key:"execution",label:"Execution & Impact Tracking",node:"execution",agent:"execution",task:"Summarise booking execution next steps and the impact record (artist income, platform fee, cultural reach) once approved and paid."}
+  {key:"execution",label:"Execution & Impact Tracking",node:"execution",agent:"execution",task:"Summarise booking execution next steps and the impact record (artist income, platform fee, booking status) once approved and paid."}
 ];
 var lyzrSessions={},lyzrAgentPending=null,lyzrAgentRunning=false;
 function lyzrTab(mode){
