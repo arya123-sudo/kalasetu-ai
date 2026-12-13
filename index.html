@@ -1013,7 +1013,7 @@ body.mode-console .role-nav button:hover{background:#1a232e;color:var(--gold2)}
 body.mode-console .role-nav button.on{color:var(--gold2);box-shadow:inset 0 0 0 1.5px var(--gold)}
 /* hero: editorial ivory, cultural visual right */
 .hero{background:linear-gradient(90deg,#F7F3EA 58%,rgba(247,243,234,.25)),var(--cream);color:var(--ink)}
-.hero-art{left:auto;right:0;top:0;width:min(470px,40vw);height:100%;object-position:center;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.hero-art{left:auto;right:0;top:0;width:min(580px,44vw);height:min(560px,74%);object-position:60% 26%;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(180deg,#000 72%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(180deg,#000 72%,transparent 99%);mask-composite:intersect}
 .hero-temple,.skyline{display:none}
 .hero-in{text-align:left;max-width:1240px;margin:0 auto;padding:30px 20px 40px}
 .badge{background:transparent;border:1px solid var(--gold);color:#8a6d35}
@@ -1105,6 +1105,13 @@ body.mode-console .expand-btn{background:#171f29;border-color:#2a3542;color:#F7F
 body.mode-console .expand-btn span{color:#aeb9c2}
 body.mode-console .btn-ghost{color:#F7F3EA;border-color:#3a4a5c}
 body.mode-console .btn-ghost:hover{background:#1a232e}
+/* pale inner panels inside the charcoal console keep dark ink (WCAG AA);
+   headings directly on charcoal stay ivory via the sec-head/arch-card rules above */
+body.mode-console .ops-card,body.mode-console .kit-card,body.mode-console .verify-panel,body.mode-console .trust-card,body.mode-console .econ-panel,body.mode-console .case-link-box,body.mode-console .panel,body.mode-console .stat{color:var(--ink)}
+body.mode-console .ops-card h3,body.mode-console .ops-card h4,body.mode-console .kit-card h3,body.mode-console .kit-card h4,body.mode-console .verify-panel h3,body.mode-console .verify-panel h4,body.mode-console .trust-card h3,body.mode-console .econ-panel h3,body.mode-console .econ-panel h4,body.mode-console .panel h4,body.mode-console .dash-top h3{color:var(--forest)}
+body.mode-console .masked{color:var(--forest)}
+body.mode-console .check-list label{color:var(--ink)}
+body.mode-console .inline-form input{color:var(--ink);background:#fff}
 .console-nav button .cnum{color:var(--gold2)}
 .hex{clip-path:none;border-radius:18px;background:#171f29;border:1px solid #2a3542;color:#dfe5e9;width:168px;height:138px}
 .hex svg{color:var(--gold2)}
@@ -1131,7 +1138,7 @@ pre.code-src{background:#0b1017}
 .agent-io b{display:block;color:var(--gold2);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
 @media(max-width:860px){.agent-io{grid-template-columns:1fr}.spec-table th,.spec-table td{padding:9px 8px}}
 @media(max-width:760px){
-  .hero-art{width:100vw;opacity:.13}
+  .hero-art{width:100vw;height:320px;object-position:58% 24%;opacity:.16;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%),linear-gradient(180deg,#000 62%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 18%),linear-gradient(180deg,#000 62%,transparent 99%);mask-composite:intersect}
   .hero-in{padding:18px 20px 30px}
   .hero .logo-arch{display:none}
   .hero .badge{font-size:11px;padding:5px 12px}
