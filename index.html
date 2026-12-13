@@ -1570,6 +1570,356 @@ footer{background:var(--forest)}
   .hero .lang-note{display:inline-block;background:rgba(247,243,234,.92);border-radius:999px;padding:8px 14px}
 }
 </style>
+<style id="mobile-first-audit">
+/* ===== MOBILE-FIRST RESPONSIVE AUDIT: targeted CSS/layout only =====
+   Presentation layer only — no markup, IDs, handlers, data, matching
+   weights, payment maths, APIs or agent logic touched. Goals: shorter
+   homepage, premium discovery cards, reachable search + Kannada voice,
+   44px+ touch targets, readable matching/booking/payment progress,
+   bottom nav that never covers content, no horizontal overflow. */
+html,body{overflow-x:clip;max-width:100%}
+img,svg,video{max-width:100%}
+pre{max-width:100%}
+code,.bid,.masked{overflow-wrap:anywhere}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+summary{cursor:pointer}
+.field input,.field select,.field textarea{min-width:0}
+.match-head>div,.artist-card .bd>div,.qrow>span,.split-row>span,.earn-row>span{min-width:0}
+.ops-grid>*,.kit-grid>*,.econ-grid>*,.trust-controls>*,.biz-grid>*,
+.benefit-grid>*,.arch-grid>*,.artist-home-grid>*,.core-steps>*,.steps3>*,
+.forms-grid>*,.dash-cols>*,.stat-grid>*,.agent-io>*,.wf-io>*,.code-meta>*,
+.trust-grid>*,.impact-grid>*,.rescue-grid>*,.verify-steps>*,.prod-grid>*,
+.session-strip>*,.econ-streams>*,.calc-grid>*,.ops-form>*,.grid2>*,.svc-grid>*,
+.cats>*,.pay-methods>*,.hex-grid>*,.pipe>*,.wf-main>*,.wf-side>*,
+.agent-wf-nodes>*,.role-entry>*,.hero-cta>*{min-width:0}
+.svc-grid label span{min-width:0;overflow-wrap:break-word}
+.test-row>div{min-width:0;overflow-wrap:anywhere}
+.ops-card,.kit-card,.econ-panel,.arch-card,.benefit-card{overflow-wrap:break-word}
+
+@media(max-width:980px){
+  /* tablet: compact masthead + hero so the first screen carries the actions */
+  .modebar-in{padding:7px 16px;gap:8px 12px}
+  .mb-brand{font-size:21px}
+  .mode-switch button{padding:8px 13px;font-size:12.5px;min-height:42px}
+  .role-nav{margin-left:0;width:100%;justify-content:space-between}
+  .role-nav button{padding:8px 10px;font-size:12px;min-height:42px}
+  body.mode-console .role-nav{width:auto;justify-content:flex-start}
+  .hero-in{padding:26px 20px 72px}
+  .hero .wordmark{font-size:38px}
+  .hero .land-head{font-size:36px;max-width:620px}
+  .hero .land-sub{font-size:15px;max-width:600px}
+  .role-entry,.hero-cta{max-width:620px}
+  .forms-grid{gap:14px}
+  .form-tile img{height:208px}
+  .app-grid{gap:30px}
+  .hg-grid{gap:30px}
+}
+
+@media(max-width:760px){
+  /* ---- global touch + type ---- */
+  button{min-height:44px}
+  .mini-btn,.cat,.lang-pill,.pay-m,.date-chip,.console-nav button,.mode-switch button,.role-nav button{min-height:44px}
+  input,select,textarea{font-size:16px}
+  input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:0 0 22px}
+  select{max-width:100%;min-height:48px}
+  summary{min-height:44px}
+  .wrap{padding:0 16px}
+  section{padding:32px 0}
+  .sec-head{margin-bottom:22px}
+  .sec-head h2{font-size:33px;line-height:1.08}
+  .sec-head p{font-size:14.5px;line-height:1.6}
+  .benefit-card,.arch-card,.trust-card,.biz-card{padding:20px 18px;border-radius:14px}
+  .ops-card,.kit-card,.econ-panel,.verify-panel{padding:20px 16px;border-radius:16px}
+  .exec-panel,.wf-shell,.wf-contract,.wf-detail,.lyzr-panel{padding:18px 14px;border-radius:18px}
+  .expand-btn{padding:15px 16px;min-height:56px}
+  .home-more summary,.journey-more summary,.dash-more summary,
+  .code-panel summary,.pay-detail summary{display:flex;align-items:center;min-height:48px}
+  .casefile summary,.ledger summary{display:flex;align-items:center;min-height:44px}
+  .jstep{padding:13px 14px;gap:12px}
+  .demo-note{padding:12px 14px}
+  .case-tools button{flex:1 1 140px;min-width:0;min-height:48px}
+  .reset-btn{min-height:48px}
+  .flow-line,.life-flow{gap:6px}
+  .flow-node{padding:10px 13px;font-size:12.5px}
+  .life-step{padding:8px 12px;font-size:12px;min-height:40px;display:inline-flex;align-items:center}
+  .journey-strip{gap:5px;font-size:11.5px}
+  .journey-strip b{padding:5px 9px}
+  table td,table th{overflow-wrap:anywhere}
+  .bid{white-space:normal}
+  /* stacked dashboard table instead of sideways scroll */
+  table.dtable,table.dtable tbody,table.dtable tr,table.dtable td{display:block;width:100%}
+  table.dtable thead{display:none}
+  table.dtable tr{border:1px solid var(--line);border-radius:14px;padding:6px 4px;margin-bottom:10px;background:#fff}
+  table.dtable td{border-bottom:1px solid #f5eedd;padding:8px 10px}
+  table.dtable td:last-child{border-bottom:0}
+  .dash-main{padding:18px 14px 20px}
+  .dash-side{padding:12px;gap:6px}
+  .dash-side button{width:auto;min-height:44px;padding:10px 13px}
+  .stat-grid{gap:10px}
+  .stat{padding:14px}
+  .stat b{font-size:30px}
+  .panel{padding:16px}
+  .laptop{padding:9px 9px 0;border-radius:18px}
+  .foot-in{padding:40px 16px 34px}
+  .honest{padding:16px}
+  .calc-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .calc-grid label{font-size:11.5px}
+  .calc-grid input{min-height:48px;padding:11px}
+  .inline-form input{flex:1 1 150px;min-width:0;min-height:48px}
+  .inline-form button{min-height:48px}
+  .check-list label,.consent-row{min-height:48px;align-items:center}
+  .ops-form input,.ops-form select,.ops-form textarea,
+  .lyzr-field input,.lyzr-field select,.lyzr-field textarea{min-height:50px}
+  .lyzr-actions button,.exec-actions button{flex:1 1 auto;min-height:48px}
+  .lyzr-seg button{min-height:44px}
+  .lyzr-tabs button{min-height:46px;padding:10px 15px}
+  .lyzr-check{min-height:48px;align-items:center}
+  .wf-toolbar button{min-height:44px}
+  .wf-main,.wf-side{grid-template-columns:1fr 1fr;gap:12px}
+  .agent-wf-node{padding:12px;min-height:100px}
+  .agent-wf-node b{font-size:19px}
+  .agent-wf-orch{padding:14px 16px;gap:12px}
+  .agent-wf-orch-t{min-width:0}
+  .hex{width:28vw;height:118px;font-size:10.5px;padding:8px}
+  .hex.center{width:30vw;height:130px;font-size:13px}
+  .rubric-row{grid-template-columns:92px 1fr 42px;gap:8px;font-size:12px}
+  .pipe-step{padding:13px}
+  .tour-bar{width:calc(100vw - 24px);bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:calc(100svh - 170px);overflow-y:auto;padding:16px}
+  .tour-btn{min-height:48px;padding:11px 18px}
+  .toast{max-width:calc(100vw - 32px);bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-radius:16px;padding:11px 16px;line-height:1.45}
+
+  /* ---- masthead: one compact row; console nav not sticky-tall ---- */
+  .modebar-in{flex-wrap:nowrap;padding:5px 12px;gap:10px}
+  .mode-switch{padding:2px}
+  .app-grid,.hg-grid{grid-template-columns:minmax(0,1fr)}
+  .app-grid>*,.hg-grid>*{min-width:0}
+  .phone,.hg-phone{max-width:100%}
+  .mb-brand{font-size:19px;flex:0 0 auto}
+  .mode-switch{flex:1 1 auto;min-width:0}
+  .mode-switch button{flex:1 1 0;min-width:0;padding:5px 5px;font-size:11.5px;line-height:1.2;min-height:44px;white-space:nowrap}
+  .mode-switch button:last-child{flex:1.55 1 0}
+  body.mode-console .modebar{position:static}
+  body.mode-console .modebar-in{flex-wrap:wrap}
+  body.mode-console .console-nav{width:100%;margin-left:0;gap:6px}
+  body.mode-console .console-nav{gap:5px}
+  body.mode-console .console-nav button{font-size:10.5px;letter-spacing:.02em;padding:7px 9px;min-height:40px}
+  section,#phone,#heritagePhone{scroll-margin-top:72px}
+  body.mode-console section{scroll-margin-top:16px}
+
+  /* ---- fixed bottom nav: even height, content never hidden under it ---- */
+  body.mode-main{padding-bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .role-nav.main-only{padding:5px 4px calc(5px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .role-nav.main-only button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 2px;font-size:11px;line-height:1.15}
+
+  /* ---- homepage hero: attractive, far less scrolling ---- */
+  .hero{min-height:calc(100svh - 57px)}
+  .hero-in{padding:16px 18px 84px}
+  .hero .badge{font-size:10.5px;letter-spacing:.1em;white-space:normal;line-height:1.45;padding:6px 10px}
+  .hero .wordmark{font-size:33px;margin-top:8px}
+  .hero .land-head{font-size:31px;line-height:1.08;margin-top:7px}
+  .hero .land-sub{font-size:14px;line-height:1.52;margin-top:8px}
+  .hero .voice-trust{font-size:22px;margin-top:7px}
+  .hero .role-entry{margin-top:13px;gap:0}
+  .role-card{display:flex;flex-direction:column;padding:13px 12px 14px 14px}
+  .role-card+.role-card{padding-left:14px}
+  .role-card h3{font-size:22px;line-height:1.08}
+  .role-card p{font-size:12.5px;line-height:1.45;margin:5px 0 11px;flex:1}
+  .role-card .btn-gold{width:100%;min-height:48px;padding:11px 8px!important;font-size:13px!important;line-height:1.3}
+  .hero .hero-cta{margin-top:12px;gap:9px}
+  .hero-cta .btn-gold,.hero-cta .btn-ghost{flex:1 1 44%;min-height:50px;padding:12px 12px;font-size:14px;line-height:1.3}
+  .hero .lang-note{margin-top:11px;font-size:12px;line-height:1.5;padding:8px 13px}
+  .forms-strip{margin-bottom:30px}
+  .forms-grid{gap:12px;margin-top:16px}
+  .form-tile{border-radius:110px 110px 10px 10px}
+  .form-tile img{height:168px}
+  .form-cap{padding:28px 13px 12px}
+  .form-cap b{font-size:21px}
+  .cap{padding:15px 0 2px}
+  .cap .cap-n{font-size:32px}
+  .cap h3{font-size:25px}
+  .cap p{font-size:13px}
+  .cap button{min-height:48px}
+
+  /* ---- phone frame fits the real viewport ---- */
+  .app-grid{gap:24px}
+  .phone{width:min(392px,100%);padding:8px;border-radius:42px}
+  .phone:before{top:8px;width:96px;height:22px}
+  .screen{border-radius:35px;height:min(760px,calc(100svh - 138px));min-height:540px}
+  .statusbar{padding:8px 22px 2px}
+  .pg-head{padding:10px 16px 6px}
+  .pg-head h3{font-size:25px}
+  .back,.heart{width:44px;height:44px;flex:0 0 44px}
+  .pg-body{padding:8px 16px 28px}
+  .btn-navy,.btn-gold-full,.btn-outline{min-height:52px;padding:14px 16px;line-height:1.35}
+  .role-seg button{min-height:46px}
+
+  /* ---- discovery: premium marketplace, search + voice in reach ---- */
+  .home-head{padding:6px 16px 18px}
+  .home-head h3{font-size:28px;max-width:250px}
+  .searchbar{margin-top:13px;padding:4px 4px 4px 14px;gap:6px;border:1.5px solid var(--gold)}
+  .searchbar input{font-size:15.5px;letter-spacing:-.01em;min-height:44px}
+  .searchbar button{width:44px;height:44px;flex:0 0 44px;font-size:17px}
+  .voice-live{margin:10px 14px 0}
+  .cats{padding:14px 14px 2px;gap:7px}
+  .cat{min-height:60px;padding:9px 2px;font-size:11px;line-height:1.25}
+  .feat-head{padding:16px 16px 8px}
+  .feat-head b{font-size:25px}
+  .feat-head button{min-height:44px;padding:0 2px 0 10px}
+  .artist-card{margin:0 14px 16px;width:calc(100% - 28px);border-radius:14px}
+  .artist-card .ph{height:172px}
+  .artist-card .bd{padding:14px 16px 16px;gap:12px}
+  .artist-card h4{font-size:22px}
+  .artist-card .meta{font-size:12.5px;line-height:1.55}
+  .price b{font-size:23px}
+  .empty{margin:10px 14px 18px;padding:20px 16px}
+
+  /* ---- artist profile ---- */
+  .prof-ph{height:252px}
+  .prof-body{padding:30px 18px 22px}
+  .prof-body h3{font-size:30px}
+  .rate-row{gap:8px 14px}
+  .date-chip{min-height:44px;padding:10px 14px}
+  .book-bar{flex-wrap:wrap;gap:12px;padding:14px}
+  .book-bar .p{flex:1 1 104px}
+  .book-bar button{flex:2 1 168px;min-height:52px}
+
+  /* ---- event form: compact, readable, touch-friendly ---- */
+  .brief-form .field{margin-top:12px}
+  .field label{font-size:13px;margin-bottom:6px}
+  .field input,.field select{width:100%;min-height:50px;padding:12px 14px;border-radius:12px}
+  .grid2{gap:10px}
+  .grid2 .field label{min-height:36px;display:flex;align-items:flex-end;margin-bottom:0;padding-bottom:6px;line-height:1.3}
+  .grid2 .field input,.grid2 .field select{padding:12px 11px}
+  .demo-presets{padding:13px;margin-top:12px}
+  .demo-preset{padding:12px;min-height:44px}
+  .demo-preset b.dp-title{font-size:14px}
+  .consent-row{padding:12px 13px;gap:10px}
+  .svc-grid{gap:8px}
+  .svc-grid label{min-height:50px;align-items:center;padding:10px 11px;font-size:12.5px}
+  .svc-grid input{margin-top:0}
+  .guide-card{padding:13px 14px;min-height:52px}
+
+  /* ---- matching comparison on small screens ---- */
+  .match-card{padding:15px;margin-bottom:14px}
+  .match-head{gap:10px}
+  .match-head img{width:48px;height:48px;flex:0 0 48px}
+  .match-head b{line-height:1.3}
+  .score-badge{min-width:62px;padding:7px 10px}
+  .score-badge b{font-size:25px}
+  .crit{margin-top:11px}
+  .crit-row{grid-template-columns:94px 1fr 47px;gap:7px;font-size:11.5px;line-height:1.4;margin-bottom:7px}
+  .crit-bar{height:8px;align-self:center}
+  .why{font-size:12.5px;padding:11px 12px}
+  .match-card .btn-navy,.match-card .btn-outline{min-height:50px}
+  .clarify,.approval-note,.dup-notice,.rescue-card{padding:13px 14px;line-height:1.6}
+  .clarify button,.rescue-card button{min-height:48px}
+  .extract-box,.casefile,.ledger{padding:13px 14px}
+  .field-fill{gap:12px}
+  .field-fill b{text-align:right;overflow-wrap:anywhere}
+
+  /* ---- quote / payment / tracker progress ---- */
+  .quote-card{padding:16px}
+  .quote-artist{gap:11px}
+  .quote-artist img{width:48px;height:48px;flex:0 0 48px}
+  .qrow{gap:14px;padding:9px 0;line-height:1.5}
+  .qrow b,.qrow .inc{text-align:right;overflow-wrap:anywhere}
+  .artist-gets{padding:13px 14px}
+  .split-row{flex-wrap:wrap;gap:4px 14px;padding:12px 14px;line-height:1.5}
+  .upi-card{padding:18px 16px}
+  .upi-card .amt{font-size:38px;line-height:1.1}
+  .pay-methods{gap:8px}
+  .pay-m{min-height:52px;padding:10px 2px;font-size:12.5px}
+  .confirm-banner{padding:14px;gap:11px}
+  .tl-item{padding:0 0 16px 32px}
+  .tl-item .t{gap:6px 12px;flex-wrap:wrap;line-height:1.45}
+  .tl-item .t span{white-space:nowrap}
+  .tracker-actions{gap:9px}
+  .stars button{min-width:44px;min-height:44px}
+  .booking-card{padding:15px}
+  .menu-row{min-height:56px;padding:13px 14px}
+  .menu-row .ic{width:38px;height:38px;flex:0 0 38px}
+  .artist-req{padding:15px}
+  .earn-row{flex-wrap:nowrap;gap:3px 12px;line-height:1.5}
+  .earn-row b{flex:0 0 auto;text-align:right}
+  .demo-phrase{padding:13px 14px;min-height:52px}
+
+  /* ---- voice ---- */
+  .voice-pg{padding:14px 18px 26px}
+  .voice-pg h3{font-size:40px}
+  .greeting{font-size:16px;line-height:1.5;margin-top:16px}
+  .mic-wrap{width:150px;height:150px;margin:20px auto 6px}
+  .mic-btn{inset:30px}
+  .suggest button{min-height:50px;padding:12px 16px;line-height:1.45}
+  .lang-pill{min-height:44px;padding:10px 15px}
+  .voice-type{padding:4px 4px 4px 15px}
+  .voice-type input{font-size:16px;min-height:44px}
+  .voice-type button{min-height:44px;padding:0 18px}
+  .join-artist{min-height:52px;padding:13px}
+
+  /* ---- in-phone bottom nav: compact, always clear of content ---- */
+  .phone .bottom-nav{padding:4px 6px calc(6px + max(env(safe-area-inset-bottom,0px),0px))}
+  .phone .bottom-nav button{min-height:48px;padding:4px 0;font-size:10.5px;gap:2px}
+  .phone .bottom-nav button svg{width:21px;height:21px}
+
+  /* ---- heritage phone ---- */
+  .heritage-sec{padding:34px 0}
+  .hg-grid{gap:24px}
+  .hg-copy h2{font-size:37px}
+  .hg-phone{width:min(412px,100%);padding:8px;border-radius:42px}
+  .hg-phone:before{top:8px;width:96px;height:22px}
+  .hg-screen{border-radius:35px;height:min(780px,calc(100svh - 138px));min-height:550px}
+  .hg-actions{gap:10px}
+  .hg-btn-amber,.hg-btn-outline{min-height:52px;padding:14px 10px;font-size:14.5px;line-height:1.3}
+  .hg-back{min-height:44px;padding:10px 18px}
+  .hg-guide-row{flex-wrap:wrap}
+  .hg-book{min-height:48px;padding:12px 20px;margin-left:auto}
+  .hg-event-txt{flex-wrap:wrap}
+  .hg-form input{min-height:54px;font-size:16px}
+  .hg-form .hg-btn-amber{min-height:56px}
+  .hg-detail-link{min-height:44px;padding:10px 2px 2px}
+}
+
+@media(max-width:560px){
+  .wf-main,.wf-side{grid-template-columns:1fr}
+  .wf-node{padding:14px}
+  .verify-steps,.prod-grid{grid-template-columns:1fr}
+  .session-strip{grid-template-columns:1fr 1fr;gap:10px}
+}
+
+@media(max-width:430px){
+  .mb-brand{font-size:18px}
+  .mode-switch button{font-size:10.5px;letter-spacing:-.01em}
+  .mode-switch button:last-child{flex:1.75 1 0}
+  .hero-in{padding:14px 16px 82px}
+  .hero .badge{font-size:10px;letter-spacing:.07em}
+  .hero .wordmark{font-size:31px}
+  .hero .land-head{font-size:29px}
+  .hero .land-sub{font-size:13.5px}
+  .role-card{padding:12px 10px 13px 12px}
+  .role-card+.role-card{padding-left:12px}
+  .role-card h3{font-size:21px}
+  .role-card p{font-size:12px}
+  .role-card .btn-gold{font-size:12.5px!important}
+  .hero-cta .btn-gold,.hero-cta .btn-ghost{font-size:13.5px;padding:11px 10px}
+  .role-nav.main-only button{font-size:10.5px}
+  .form-tile img{height:150px}
+  .form-cap b{font-size:20px}
+  .phone{padding:7px;border-radius:40px}
+  .screen{border-radius:34px;min-height:520px}
+  .artist-card .ph{height:158px}
+  .artist-card h4{font-size:21px}
+  .prof-ph{height:238px}
+  .grid2{gap:8px}
+  .match-head img{width:44px;height:44px;flex-basis:44px}
+  .score-badge{min-width:58px}
+  .score-badge b{font-size:23px}
+  .crit-row{grid-template-columns:88px 1fr 45px}
+  .hg-phone{padding:7px;border-radius:40px}
+  .hg-screen{border-radius:34px;min-height:530px}
+  .hg-home-title{font-size:34px}
+  .hg-place-title{font-size:42px}
+}
+</style>
 </head>
 <body class="adv-off mode-main role-organiser">
 <div class="modebar" id="modebar">
