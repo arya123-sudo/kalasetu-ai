@@ -3542,13 +3542,28 @@ var state={selected:0,cat:null,dateOff:null,booking:null,bookings:[],audit:[],di
 function futureLabel(off){var d=new Date();d.setDate(d.getDate()+off);return d.toLocaleDateString("en-IN",{month:"short",day:"numeric"});}
 function availLabels(a){return a.availOff.map(futureLabel);}
 function ratingText(a){return a.rating?("★ "+a.rating+" ("+a.events+"+ events · sample data)"):"New artist · no ratings yet";}
-function saveDemo(){try{localStorage.setItem("kalasetu-demo",JSON.stringify({booking:state.booking,bookings:state.bookings,audit:state.audit,disputes:state.disputes,feedback:state.feedback,verifyMeta:state.verifyMeta,consent:state.consent,favs:state.favs,selected:state.selected,onboarded:state.onboarded,brief:state.brief,matches:state.matches,caseFile:state.caseFile,verifications:state.verifications,payments:state.payments,bookedSlots:state.bookedSlots,customArtists:state.customArtists,performRequests:state.performRequests,trustMeta:state.trustMeta,guideBookings:state.guideBookings,rsvps:state.rsvps}));}catch(e){}}
+/* Removed brief field guard: legacy saved/imported data must never
+   resurface the deleted field or its wording in cards, summaries,
+   the case file or any payload. Keys are dropped and matching text
+   is stripped from copies; current briefs never carry the field. */
+function scrubRemovedBriefText(s){return String(s).replace(/\b\d[\d,]*\s+(?:guests?|audience)\b/gi,"").replace(/\b(?:guests?|audience)(?:\s+size)?\s*[:=]?\s*\d[\d,]*\b/gi,"").replace(/\b(?:guests?|audience)\b/gi,"").replace(/\s+([,.;:])/g,"$1").replace(/(?:\s*·\s*){2,}/g," · ").replace(/\s{2,}/g," ").trim();}
+function scrubRemovedBriefFields(v){
+  if(typeof v==="string")return scrubRemovedBriefText(v);
+  if(Array.isArray(v))return v.map(scrubRemovedBriefFields);
+  if(v&&typeof v==="object"){var o={};Object.keys(v).forEach(function(k){if(/^(?:audience|guests?)(?:size|count)?$/i.test(k))return;o[k]=scrubRemovedBriefFields(v[k]);});return o;}
+  return v;
+}
+function saveDemo(){try{localStorage.setItem("kalasetu-demo",JSON.stringify(scrubRemovedBriefFields({booking:state.booking,bookings:state.bookings,audit:state.audit,disputes:state.disputes,feedback:state.feedback,verifyMeta:state.verifyMeta,consent:state.consent,favs:state.favs,selected:state.selected,onboarded:state.onboarded,brief:state.brief,matches:state.matches,caseFile:state.caseFile,verifications:state.verifications,payments:state.payments,bookedSlots:state.bookedSlots,customArtists:state.customArtists,performRequests:state.performRequests,trustMeta:state.trustMeta,guideBookings:state.guideBookings,rsvps:state.rsvps})));}catch(e){}}
 function loadDemo(){try{var d=JSON.parse(localStorage.getItem("kalasetu-demo")||"null");if(!d)return;
   state.favs=d.favs||{};state.selected=d.selected||0;state.onboarded=d.onboarded||[];state.brief=d.brief||null;state.matches=(d.matches||[]).map(function(m){return (typeof normalizeMatch==="function")?normalizeMatch(m):m;});state.caseFile=d.caseFile||null;state.verifications=d.verifications||{};state.payments=d.payments||[];state.bookedSlots=d.bookedSlots||[];state.customArtists=d.customArtists||[];state.performRequests=d.performRequests||[];state.trustMeta=d.trustMeta||{};state.guideBookings=Array.isArray(d.guideBookings)?d.guideBookings.slice(-20):[];state.rsvps=Array.isArray(d.rsvps)?d.rsvps.slice(-20):[];state.bookings=d.bookings||[];state.audit=d.audit||[];state.disputes=d.disputes||[];state.feedback=d.feedback||[];state.verifyMeta=d.verifyMeta||{};state.consent=d.consent||{booking:false,onboard:false};state.customArtists=state.customArtists.map(sanitizeImportedArtist).filter(Boolean);state.trustMeta=sanitizeTrustMeta(state.trustMeta);state.brief=sanitizeBrief(state.brief);state.audit=sanitizeAudit(state.audit);state.verifyMeta=sanitizeVerifyMeta(state.verifyMeta);state.customArtists.forEach(function(ca){if(!ARTISTS.some(function(x){return x.id===ca.id;}))ARTISTS.push(ca);});
+  state.bookings=(state.bookings||[]).map(function(b){if(b&&b.briefSnapshot)b.briefSnapshot=sanitizeBrief(b.briefSnapshot);return scrubRemovedBriefFields(b);});
+  state.matches=scrubRemovedBriefFields(state.matches||[]);
+  state.caseFile=scrubRemovedBriefFields(state.caseFile);
+  if(state.caseFile&&state.caseFile.brief)state.caseFile.brief=sanitizeBrief(state.caseFile.brief);
   state.onboarded.forEach(function(i){addOnboarded(i,true);});
   if(d.booking&&ARTISTS[d.booking.artistId]){state.booking=d.booking;state.selected=d.booking.artistId;}
   state.bookings.forEach(function(b){if(!b.lifecycle)b.lifecycle=deriveLifecycle(b);});
-  if(state.booking){if(!state.booking.lifecycle)state.booking.lifecycle=deriveLifecycle(state.booking);
+  if(state.booking){if(state.booking.briefSnapshot)state.booking.briefSnapshot=sanitizeBrief(state.booking.briefSnapshot);state.booking=scrubRemovedBriefFields(state.booking);if(!state.booking.lifecycle)state.booking.lifecycle=deriveLifecycle(state.booking);
     var cur=state.bookings.filter(function(b){return b.id===state.booking.id;})[0];
     if(cur)state.booking=cur;else state.bookings.push(state.booking);}
  }catch(e){}}
@@ -3603,7 +3618,7 @@ function resetDemo(keepAuditNote){
 function inr(n){return "₹"+Math.round(n).toString().replace(/\B(?=(\d{2})+(?!\d))/g,",").replace(/(\d)(?=(\d{2})+,)/,"$1,");}
 function fmtINR(n){var neg=n<0;var s=Math.abs(Math.round(n)).toString();if(s.length<=3)return (neg?"−₹":"₹")+s;var last=s.slice(-3),rest=s.slice(0,-3);rest=rest.replace(/\B(?=(\d{2})+(?!\d))/g,",");return (neg?"−₹":"₹")+rest+","+last;}
 function briefKey(b){if(!b)return "";return [b.eventType,b.artForm,b.specialisation,b.dateOff,b.city,b.groupSize,b.durationMins,b.language,b.budget,b.guideNeeded?1:0,(b.guideServices||[]).join(",")].join("|");}
-function cloneBrief(b){if(!b)return null;var c=JSON.parse(JSON.stringify(b));delete c.audience;return c;}
+function cloneBrief(b){if(!b)return null;return scrubRemovedBriefFields(JSON.parse(JSON.stringify(b)));}
 function bookingBrief(b){if(!b)return state.brief;if(b.briefSnapshot)return b.briefSnapshot;if(state.brief&&b.caseId&&state.caseFile&&b.caseId===state.caseFile.id)return state.brief;return null;}
 function bookingCity(b){var bb=bookingBrief(b);return (bb&&bb.city)||(b&&ARTISTS[b.artistId]?ARTISTS[b.artistId].loc:"");}
 function artist(){return ARTISTS[state.selected];}
@@ -4516,9 +4531,9 @@ function artistDecline(){
 }
 
 function caseSnapshot(){
-  return {app:"kalasetu-ai-prototype",kind:"demo-case",version:1,exportedAt:new Date().toISOString(),
+  return scrubRemovedBriefFields({app:"kalasetu-ai-prototype",kind:"demo-case",version:1,exportedAt:new Date().toISOString(),
     note:"Demo persistence only — sample artists, simulated payment tracking. No API key is ever exported.",
-    state:{booking:state.booking,bookings:state.bookings,audit:state.audit,disputes:state.disputes,feedback:state.feedback,verifyMeta:state.verifyMeta,consent:state.consent,favs:state.favs,selected:state.selected,onboarded:state.onboarded,brief:state.brief,matches:state.matches,caseFile:state.caseFile,verifications:state.verifications,payments:state.payments,bookedSlots:state.bookedSlots,customArtists:state.customArtists,performRequests:state.performRequests,trustMeta:state.trustMeta}};
+    state:{booking:state.booking,bookings:state.bookings,audit:state.audit,disputes:state.disputes,feedback:state.feedback,verifyMeta:state.verifyMeta,consent:state.consent,favs:state.favs,selected:state.selected,onboarded:state.onboarded,brief:state.brief,matches:state.matches,caseFile:state.caseFile,verifications:state.verifications,payments:state.payments,bookedSlots:state.bookedSlots,customArtists:state.customArtists,performRequests:state.performRequests,trustMeta:state.trustMeta}});
 }
 function exportCase(){
   var blob=new Blob([JSON.stringify(caseSnapshot(),null,2)],{type:"application/json"});
@@ -4570,7 +4585,7 @@ function sanitizeAudit(rows){
   return (Array.isArray(rows)?rows:[]).slice(-100).map(function(e){
     e=e||{};return{ts:cleanText(e.ts,40),time:cleanText(e.time,30),
       actor:actors.indexOf(e.actor)>-1?e.actor:"system",
-      action:cleanText(e.action,120),details:cleanText(e.details,500),
+      action:scrubRemovedBriefText(cleanText(e.action,120)),details:scrubRemovedBriefText(cleanText(e.details,500)),
       bookingId:e.bookingId?cleanText(e.bookingId,40):null,fixture:!!e.fixture};
   });
 }
@@ -4680,13 +4695,13 @@ function importCase(input){
 /* shareable case link fragment: compact, size-safe, no keys */
 function compactCaseSnapshot(){
   var bookings=state.bookings.slice(-5),ids=bookings.map(function(b){return b.id;});
-  return{app:"kalasetu-ai-prototype",kind:"demo-case-link",version:1,
+  return scrubRemovedBriefFields({app:"kalasetu-ai-prototype",kind:"demo-case-link",version:1,
     state:{booking:state.booking,bookings:bookings,
       payments:state.payments.filter(function(x){return ids.indexOf(x.bookingId)>-1;}).slice(-20),
       audit:state.audit.slice(-20),disputes:state.disputes.slice(-5),feedback:[],
       verifyMeta:state.verifyMeta,consent:state.consent,favs:state.favs,selected:state.selected,
       onboarded:[],brief:state.brief,caseFile:null,verifications:state.verifications,
-      bookedSlots:state.bookedSlots,customArtists:state.customArtists,performRequests:[],trustMeta:state.trustMeta}};
+      bookedSlots:state.bookedSlots,customArtists:state.customArtists,performRequests:[],trustMeta:state.trustMeta}});
 }
 function encodeCaseLink(snapshot){
   var json=JSON.stringify(snapshot||compactCaseSnapshot());
@@ -5741,7 +5756,7 @@ var DEMO_PRESETS=[
 function demoPresetBrief(i){
   var p=DEMO_PRESETS[i],b=JSON.parse(JSON.stringify(p.brief));
   b.dateLabel=futureLabel(b.dateOff);b.source="sample demo brief (demo preset "+p.id+")";
-  return b;
+  return cloneBrief(b);
 }
 function presetDateLabel(off){
   var d=new Date();d.setDate(d.getDate()+off);
@@ -5989,7 +6004,7 @@ function ensureCase(src){
     state.caseFile={id:"KS-CASE-"+new Date().getFullYear()+"-"+state.caseSeq+"-"+Math.floor(1000+Math.random()*9000),version:1,lastUpdate:"case opened (v1)",updatedAt:new Date().toISOString(),briefKey:briefKey(state.brief),log:[]};
   }
   var c=state.caseFile;
-  if(state.brief&&(!state.booking||!state.booking.briefSnapshot||briefKey(state.brief)===briefKey(state.booking.briefSnapshot)))c.brief=state.brief;
+  if(state.brief&&(!state.booking||!state.booking.briefSnapshot||briefKey(state.brief)===briefKey(state.booking.briefSnapshot)))c.brief=cloneBrief(state.brief);
   if(state.booking){c.bookingId=state.booking.id;if(!state.booking.caseId)state.booking.caseId=c.id;}
   if(state.matches.length)c.matching={artistsScored:ARTISTS.length,top:state.matches.slice(0,3).map(function(m){return{artist:ARTISTS[m.artistId].name,score:m.total};})};
   if(state.booking){
@@ -6007,7 +6022,7 @@ function ensureCase(src){
 function caseFileHTML(){
   if(!state.caseFile&&!state.brief&&!state.booking)return"";
   ensureCase("view");
-  var c=JSON.parse(JSON.stringify(state.caseFile));delete c.log;if(c.brief)delete c.brief.audience;
+  var c=scrubRemovedBriefFields(state.caseFile);delete c.log;if(c.brief)c.brief=sanitizeBrief(c.brief);
   return '<details class="casefile"><summary>📁 Case file v'+(c.version||1)+(c.lastUpdate?' · '+esc(c.lastUpdate):"")+' — data passed agent → agent (tap to inspect)</summary><pre>'+esc(JSON.stringify(c,null,1))+'</pre><p style="margin:8px 0 0;font-size:11px;color:#8fa3cc">The Lyzr connector (Advanced / Dev) sends this case-file format to the deployed SuperFlow workflow via its API when the team key is entered at runtime; otherwise these roles run as deterministic services in your browser. See Execution history in the Six Agents + Orchestrator module.</p></details>';
 }
 function quoteContextHTML(a){
@@ -7500,7 +7515,7 @@ function supaPullBookings(){
     var seen={};state.bookings.forEach(function(b){seen[b.id]=true;});
     parsed.slice(1).forEach(function(item){
       (item.state.bookings||[]).forEach(function(b){
-        if(b&&b.id&&!seen[b.id]&&ARTISTS.some(function(a){return a.id===b.artistId;})){state.bookings.push(b);seen[b.id]=true;}
+        if(b&&b.id&&!seen[b.id]&&ARTISTS.some(function(a){return a.id===b.artistId;})){if(b.briefSnapshot)b.briefSnapshot=sanitizeBrief(b.briefSnapshot);state.bookings.push(scrubRemovedBriefFields(b));seen[b.id]=true;}
       });
     });
     saveDemo();renderBookings();renderArtist();renderOperations();syncDashboard();
@@ -8487,7 +8502,8 @@ function runTests(){
     return{pass:genuine&&metaOk&&runOk&&terms,detail:"Code Explorer renders "+panels.length+" panels from live function objects (scoreArtist/ledgerSplit/discoverArtists source byte-identical to function.toString()), each with file path index.html, function, purpose, input, output, related agent and a working run/test. Verification uses the exact three levels with Saathi/endorsement/document review as separate evidence, never Aadhaar-equivalent; payments carry simulated/proposed/provider-approved/no-real-money-held labels with the 20% rule proposed, not provider-supported; demo SQL is throwaway-only, session storage is not a vault, Lyzr keys stay server-side in production."};
   });
   check("60 · Three judge demo presets — ready dates each land a Tier 1 exact match",function(){
-    var savedBookings=state.bookings;state.bookings=[];
+    var savedBookings=state.bookings,savedBrief60=state.brief,savedCase60=state.caseFile,savedMatches60=state.matches,savedBooking60=state.booking;
+    state.bookings=[];
     try{
       renderDemoPresets();
       var cards=document.querySelectorAll("#demoPresetCards .demo-preset");
@@ -8506,11 +8522,31 @@ function runTests(){
           cards[i].textContent.indexOf(ARTISTS[x.preset.artistId].name)===-1;
       });
       var defaultOk=briefKey(sampleBrief())===briefKey(demoPresetBrief(0));
-      return{pass:DEMO_PRESETS.length===3&&new Set(dates).size===3&&rows.every(function(x){return x.ok;})&&cardsOk&&defaultOk,
+      /* Removed-field regression guard: the deleted brief field and its
+         wording must not appear on preset cards, in the brief form, in
+         the matching summary, in the case file, or in any payload —
+         including when legacy saved data still carries it. */
+      var forbidden=/\b(?:guests?|audience)\b/i;
+      var legacyBrief=demoPresetBrief(0);legacyBrief.audience=300;legacyBrief.guestCount=300;legacyBrief.note="300 guests";
+      state.brief=legacyBrief;state.booking=null;state.caseFile=null;state.matches=rankedFor(demoPresetBrief(0));
+      renderMatches();
+      var surfacesOk=!forbidden.test(document.getElementById("demoPresetCards").textContent)&&
+        !forbidden.test(document.getElementById("briefForm").textContent)&&
+        !forbidden.test(document.getElementById("matchesBox").textContent)&&
+        !forbidden.test(caseFileHTML())&&
+        !forbidden.test(JSON.stringify(DEMO_PRESETS))&&
+        !forbidden.test(JSON.stringify(rows.map(function(x){return x.brief;})))&&
+        !forbidden.test(JSON.stringify(lyzrBuildTrigger()))&&
+        !forbidden.test(JSON.stringify(caseSnapshot()))&&
+        !forbidden.test(JSON.stringify(compactCaseSnapshot()))&&
+        !forbidden.test(JSON.stringify(sanitizeBrief(legacyBrief)))&&
+        !forbidden.test(JSON.stringify(cloneBrief(legacyBrief)))&&
+        !document.getElementById("bfAudience");
+      return{pass:DEMO_PRESETS.length===3&&new Set(dates).size===3&&rows.every(function(x){return x.ok;})&&cardsOk&&defaultOk&&surfacesOk,
         detail:"Three one-tap presets on three distinct listed-free dates, each ranked #1 Tier 1 exact with zero failed constraints: "+
           rows.map(function(x){return presetDateLabel(x.brief.dateOff)+" "+x.brief.specialisation+"/"+x.brief.city+" → "+ARTISTS[x.top.artistId].name+" ("+x.top.total+"/100 exact)";}).join("; ")+
-          ". Cards show date, art form and city as a labelled sample demo brief without spoiling the expected match name before the run; the default brief is preset 1 (Dollu Kunitha/Mysuru). Other briefs keep the honest no-result — presets change no dataset or weights."};
-    }finally{state.bookings=savedBookings;}
+          ". Cards show date, art form and city as a labelled sample demo brief without spoiling the expected match name before the run; the default brief is preset 1 (Dollu Kunitha/Mysuru). Other briefs keep the honest no-result — presets change no dataset or weights. Removed-field guard="+surfacesOk+": preset cards, brief form, matching summary, case file, Lyzr payload, case export and case-link/Supabase snapshot are all scanned and must carry neither the deleted field nor its wording, even from a legacy fixture that still contains it."};
+    }finally{state.bookings=savedBookings;state.brief=savedBrief60;state.caseFile=savedCase60;state.matches=savedMatches60;state.booking=savedBooking60;renderDemoPresets();renderMatches();}
   });
   check("61 · Blueprint fixes: card draft, acceptance gates, guide-only, earnings, nav, claim truth",function(){
     var cardOk=typeof fillDemoCard==="function"&&typeof capturePayDraft==="function"&&validatePay.toString().indexOf("clearPayError")>-1;
@@ -8523,8 +8559,42 @@ function runTests(){
     var claimOk=ratingText(ARTISTS[0]).indexOf("sample data")>-1&&lyzrBuildTrigger.toString().indexOf("verifyLabel(a)")>-1&&lyzrBuildTrigger.toString().indexOf("sample_artist:true")>-1;
     var codeOk=runCodeExample(0).indexOf("95.4")>-1;
     var dupOk=dupNoticeHTML.toString().indexOf("viewExistingBooking")>-1;
-    return{pass:cardOk&&gateOk&&trustOk&&guideOk&&earnOk&&navOk&&claimOk&&codeOk&&dupOk,
-      detail:"parts card="+cardOk+" gates="+gateOk+" trustConsole="+trustOk+" guideOnly="+guideOk+" earnings="+earnOk+" nav="+navOk+" claims="+claimOk+" codeFixture95.4="+codeOk+" dupLink="+dupOk+". Card spaces stripped, draft kept after simulated failure, errors clear on input/success; advance/performed/balance/review/contact/admin-complete all require artist acceptance; admin evidence queue in Console Verification with reset clearing ticks+endorsements and a testable duplicate sample; guide-only booking with date/group/days/budget validation (no silent cap/bundling), combined ₹17,850 optional; earnings itemise artist+guide+platform=total; five-destination role nav plus the restored in-phone bottom nav visible inside the phone frame; sample ratings labelled, Lyzr payload carries the same verification truth; Code Explorer score run fixture-isolated to 95.4; duplicate notice links to the existing booking + Judge Reset."};
+    /* Payments tab regression guard: fresh and with a persisted booking,
+       the phone Payments tab must open the payments list/history first —
+       never the Booking Tracker directly. Tracker only via View tracker. */
+    var payTabOk=false,payFreshOk=false,payListOk=false,payTrackerOk=false;
+    var _svRole=iaRole,_svScreen=iaScreen,_svMode=iaMode,_svPage=currentAppPage(),_svHist=appHist.slice();
+    var _svBookings=state.bookings,_svBooking=state.booking,_svPayments=state.payments,_svSelected=state.selected,_svStored=null;
+    try{_svStored=localStorage.getItem("kalasetu-demo");}catch(e){}
+    try{
+      setRole("organiser");
+      state.bookings=[];state.booking=null;state.payments=[];
+      appGo("payments");
+      payFreshOk=currentAppPage()==="payments"&&document.getElementById("pg-payments").classList.contains("on")&&
+        !document.getElementById("pg-tracker").classList.contains("on")&&
+        /No payments yet/.test(document.getElementById("paymentsBox").textContent);
+      var _fixture={id:"KS-TEST-PAYTAB",artistId:0,dateOff:4,stage:5,lifecycle:"approved",organiser:"demo-organiser",artistDecision:"accepted",consent:true,created:Date.now(),stageTimes:{},rating:0,payRefs:{},briefSnapshot:demoPresetBrief(0)};
+      state.bookings=[_fixture];state.booking=_fixture;
+      state.payments=[{ref:"PAY-TEST-PAYTAB",mode:"advance",amount:7875,method:"UPI",status:"Paid (simulated)",bookingId:_fixture.id}];
+      appGo("home");appGo("payments");
+      payListOk=currentAppPage()==="payments"&&document.getElementById("pg-payments").classList.contains("on")&&
+        !document.getElementById("pg-tracker").classList.contains("on")&&
+        /Advance \(50%\)/.test(document.getElementById("paymentsBox").textContent)&&
+        /History/.test(document.getElementById("paymentsBox").textContent)&&
+        /View tracker/.test(document.getElementById("paymentsBox").textContent);
+      viewBooking(_fixture.id);
+      payTrackerOk=currentAppPage()==="tracker"&&document.getElementById("pg-tracker").classList.contains("on");
+      payTabOk=payFreshOk&&payListOk&&payTrackerOk;
+    }finally{
+      state.bookings=_svBookings;state.booking=_svBooking;state.payments=_svPayments;state.selected=_svSelected;
+      try{if(_svStored)localStorage.setItem("kalasetu-demo",_svStored);else localStorage.removeItem("kalasetu-demo");}catch(e){}
+      setRole(_svRole);iaScreen=_svScreen;iaMode=_svMode;applyScreens();
+      document.querySelectorAll(".pg").forEach(function(pg){pg.classList.toggle("on",pg.id==="pg-"+_svPage);});
+      syncBottomNav(NAVMAP[_svPage]||"home");appHist=_svHist;
+      renderPaymentsList();renderTracker();renderBookings();
+    }
+    return{pass:cardOk&&gateOk&&trustOk&&guideOk&&earnOk&&navOk&&claimOk&&codeOk&&dupOk&&payTabOk,
+      detail:"parts card="+cardOk+" gates="+gateOk+" trustConsole="+trustOk+" guideOnly="+guideOk+" earnings="+earnOk+" nav="+navOk+" claims="+claimOk+" codeFixture95.4="+codeOk+" dupLink="+dupOk+" paymentsTabListFirst="+payTabOk+"(fresh="+payFreshOk+" persisted="+payListOk+" viewTracker="+payTrackerOk+"). Phone Payments tab opens the payments list/history first in both fresh and persisted-booking states, never the Booking Tracker directly; the tracker opens only via View tracker. Card spaces stripped, draft kept after simulated failure, errors clear on input/success; advance/performed/balance/review/contact/admin-complete all require artist acceptance; admin evidence queue in Console Verification with reset clearing ticks+endorsements and a testable duplicate sample; guide-only booking with date/group/days/budget validation (no silent cap/bundling), combined ₹17,850 optional; earnings itemise artist+guide+platform=total; five-destination role nav plus the restored in-phone bottom nav visible inside the phone frame; sample ratings labelled, Lyzr payload carries the same verification truth; Code Explorer score run fixture-isolated to 95.4; duplicate notice links to the existing booking + Judge Reset."};
   });
   check("62 · Structural correction: payment tracking, one Lyzr record, statuses not percentages, heritage optional",function(){
     var clone=document.body.cloneNode(true);clone.querySelectorAll("script,style").forEach(function(n){n.remove();});
@@ -8646,8 +8716,8 @@ function runTests(){
       /Kannada voice discovery/.test(caps.textContent)&&/Explainable matching/.test(caps.textContent)&&
       /Trust & verification/.test(caps.textContent)&&/Booking \+ payment tracking/.test(caps.textContent)&&
       !!document.getElementById("dashSecondary")&&/Artist opportunities/.test(document.getElementById("dashboard").textContent)&&
-      !document.getElementById("bfAudience")&&!/Audience size/.test(document.getElementById("briefForm").textContent);
-    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk&&simpleOk,detail:"parts simplification="+simpleOk+" release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" navFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the exact honest positioning sentence with tagline preserved and no paid-in-full claim; public quote/pay render only the five-item payment summary (artist fee, buyer service fee, advance, balance, payment status, tranche splits, simulated label — no early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. Micro-fix: the three unsupported statistics are removed from prominent homepage/dashboard displays (homepage sentence, dashboard stat cards + footnote), with no substitute statistic; remaining labelled preliminary-estimate discussion stays only in technical/business expandables and the voice reply (no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures no longer appear as prominent homepage/dashboard statistics, with no invented citation; the five-destination role navigation and the restored in-phone bottom nav (inside the phone frame) are both visible, and Home/Discover/Bookings/Payments/Profile each activate their screen with the active destination highlighted in both navs; Evidence Kit still starts at 0 with field validation not done. Final simplification: main nav is exactly Home | Discover Artists | Bookings | Payments | Profile; homepage first screen carries headline, short description, cultural visual, Artist entry, Organiser entry, Discover Artists, Kannada voice and a 1-minute demo match (long research text collapsed); four core capabilities are prioritised with working actions; dashboard leads with upcoming/requests/payment status/artist opportunities and secondary separation/income collapsed; Judge Console is six areas with Lyzr, Code Explorer and roadmap consolidated into expandables, implemented/simulated/tested/planned distinguished; Heritage stays optional; no audience-size field. Correction 3: System Overview leads with a 30-second judge summary (what / how the six agents + Orchestrator work together / works / simulated / planned) and carries no 402 or backend-scaffold repetition; the Lyzr four states, deterministic browser execution, deployment, 12 Dec partial/402 history and planned production backend/proxy are explained once in Six Agents + Orchestrator (Integration status + Execution history), with one-line pointers in Overview, Orchestrator, workflow log, Code Explorer, Testing report, roadmap and production plan; workflow diagram + separate Orchestrator unchanged; Advanced/Dev API configuration and contract remain collapsed details, evidence preserved."};
+      !document.getElementById("bfAudience")&&!/\b(?:guests?|audience)\b/i.test(document.getElementById("briefForm").textContent+" "+document.getElementById("demoPresets").textContent);
+    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk&&simpleOk,detail:"parts simplification="+simpleOk+" release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" navFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the exact honest positioning sentence with tagline preserved and no paid-in-full claim; public quote/pay render only the five-item payment summary (artist fee, buyer service fee, advance, balance, payment status, tranche splits, simulated label — no early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. Micro-fix: the three unsupported statistics are removed from prominent homepage/dashboard displays (homepage sentence, dashboard stat cards + footnote), with no substitute statistic; remaining labelled preliminary-estimate discussion stays only in technical/business expandables and the voice reply (no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures no longer appear as prominent homepage/dashboard statistics, with no invented citation; the five-destination role navigation and the restored in-phone bottom nav (inside the phone frame) are both visible, and Home/Discover/Bookings/Payments/Profile each activate their screen with the active destination highlighted in both navs; Evidence Kit still starts at 0 with field validation not done. Final simplification: main nav is exactly Home | Discover Artists | Bookings | Payments | Profile; homepage first screen carries headline, short description, cultural visual, Artist entry, Organiser entry, Discover Artists, Kannada voice and a 1-minute demo match (long research text collapsed); four core capabilities are prioritised with working actions; dashboard leads with upcoming/requests/payment status/artist opportunities and secondary separation/income collapsed; Judge Console is six areas with Lyzr, Code Explorer and roadmap consolidated into expandables, implemented/simulated/tested/planned distinguished; Heritage stays optional; no removed brief field. Correction 3: System Overview leads with a 30-second judge summary (what / how the six agents + Orchestrator work together / works / simulated / planned) and carries no 402 or backend-scaffold repetition; the Lyzr four states, deterministic browser execution, deployment, 12 Dec partial/402 history and planned production backend/proxy are explained once in Six Agents + Orchestrator (Integration status + Execution history), with one-line pointers in Overview, Orchestrator, workflow log, Code Explorer, Testing report, roadmap and production plan; workflow diagram + separate Orchestrator unchanged; Advanced/Dev API configuration and contract remain collapsed details, evidence preserved."};
   });
   state.bookedSlots=savedBookedSlots;state.verifications=savedVerifications;state.trustMeta=savedTrustMeta;
   state.bookings=savedSessionBookings;state.booking=savedSessionBooking;state.payments=savedSessionPayments;
@@ -8889,7 +8959,7 @@ function lyzrTestConnection(){
   });
 }
 function lyzrBuildTrigger(){
-  var b=state.brief||sampleBrief();
+  var b=cloneBrief(state.brief||sampleBrief());
   ensureCase("lyzr");
   var bk=state.booking;
   var a=bk?ARTISTS[bk.artistId]:(state.matches.length?ARTISTS[state.matches[0].artistId]:ARTISTS[state.selected||0]);
