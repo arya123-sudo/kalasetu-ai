@@ -2353,6 +2353,14 @@ body>.toast{max-width:min(88vw,392px)}
 }
 .home-demo-video{display:block;width:calc(100% - 32px);margin:12px 16px 2px;min-height:50px;border-radius:999px;border:1.5px dashed var(--terra,#C66A45);background:#fff8ee;color:#8a3d1e;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;padding:12px 16px}
 @media(prefers-reduced-motion:reduce){.demo-scene,.demo-progress i{transition:none}}
+/* Discover browse tools: search + art-form filters sit directly above
+   the artist list so Discover Artists lands on a usable list. */
+.discover-tools{margin:0 16px 10px}
+.discover-tools .searchbar{margin-top:0}
+.discover-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.discover-chip{border:1.5px solid var(--line);background:#fff;color:var(--forest);border-radius:999px;padding:8px 13px;min-height:38px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.discover-chip.sel{background:var(--forest);border-color:var(--forest);color:#F7F3EA}
+.discover-chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body class="adv-off mode-main role-organiser">
@@ -2570,6 +2578,14 @@ body>.toast{max-width:min(88vw,392px)}
           <div id="rsvpNote"></div>
           <p class="app-home-note">Sample shows for the demo — Join saves your interest (RSVP) for that show. No ticket is issued and no event brief is created.</p>
           <div class="feat-head" id="discoverArtists"><b id="discoverHeading">Discover artists</b><button onclick="clearFilters()">See all →</button></div>
+          <div class="discover-tools">
+            <div class="searchbar">
+              <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+              <input id="discoverSearchInput" type="text" placeholder="Search artists, art forms, cities…" aria-label="Search artists in Discover" oninput="discoverSearch(this.value)"/>
+              <button type="button" class="mic-mini" onclick="voiceSearchMic()" aria-label="Voice search in Kannada"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+            </div>
+            <div class="discover-chips" id="discoverCats" aria-label="Filter artists by art form"></div>
+          </div>
           <div class="filter-bar" id="filterBar" aria-live="polite"></div>
           <p style="font-size:11.5px;color:var(--mut);margin:0 18px 8px;line-height:1.5">8 sample artists for demo — matching logic is registry-size independent. Tap an artist to view their profile and book.</p>
           <div id="artistList"></div><p style="font-size:11px;color:var(--mut);margin:2px 18px 0">*Badges show each artist's demo verification state — sample artists; simulated/mock checks are labelled, never real verification.</p>
@@ -5216,9 +5232,14 @@ function renderCats(){
   document.getElementById("cats").innerHTML=CATS.map(function(c){
     return '<button class="cat'+(state.cat===c.name?" sel":"")+'" onclick="pickCat(\''+c.name+'\')">'+c.icon+c.name+'</button>';
   }).join("");
+  var dc=document.getElementById("discoverCats");
+  if(dc)dc.innerHTML=CATS.map(function(c){
+    return '<button type="button" class="discover-chip'+(state.cat===c.name?" sel":"")+'" aria-pressed="'+(state.cat===c.name)+'" onclick="pickCat(\''+c.name+'\')">'+c.name+'</button>';
+  }).join("");
 }
 function pickCat(name){state.cat=(state.cat===name?null:name);renderCats();renderArtists();if(state.cat&&currentAppPage()==="home")scrollPhoneTo("discoverArtists");}
-function clearFilters(){state.cat=null;window.__voiceQuery=null;var vl=document.getElementById("voiceSearchLive");if(vl){vl.classList.remove("on");vl.innerHTML="";}document.getElementById("searchInput").value="";renderCats();renderArtists();}
+function discoverSearch(v){var s=document.getElementById("searchInput");if(s)s.value=v;renderArtists();}
+function clearFilters(){state.cat=null;window.__voiceQuery=null;var vl=document.getElementById("voiceSearchLive");if(vl){vl.classList.remove("on");vl.innerHTML="";}document.getElementById("searchInput").value="";var ds=document.getElementById("discoverSearchInput");if(ds)ds.value="";renderCats();renderArtists();}
 
 /* ---------- STRICT DISCOVERY ENGINE ----------
    Hard constraints first (art form / specialisation / location tier),
@@ -5284,6 +5305,8 @@ function discoverArtists(query,catFilter){
 }
 function renderArtists(){
   var q=(document.getElementById("searchInput").value||"").trim();
+  var ds=document.getElementById("discoverSearchInput");
+  if(ds&&document.activeElement!==ds&&ds.value!==q)ds.value=q;
   var res=discoverArtists(q,state.cat);
   var box=document.getElementById("artistList");
   var head=document.getElementById("discoverHeading"),bar=document.getElementById("filterBar");
@@ -9593,8 +9616,10 @@ function runTests(){
     return{pass:ok,detail:detail};
   });
 
-  check("53 · Two experiences: screen-based Main App, module-based console",function(){
+  check("53 · Two experiences: screen-based Main App, module-based console, hero/top-nav Discover opens artist list from fresh state",function(){
     var prevMode=iaMode,prevRole=iaRole,prevScreen=iaScreen,prevModule=iaModule,prevAdv=!document.body.classList.contains("adv-off"),ok=false,detail="";
+    var prevSession=state.session,prevPage=currentAppPage(),prevHist=appHist.slice(),prevStored=null;
+    try{prevStored=localStorage.getItem("kalasetu-demo");}catch(e){}
     function vis(id){return getComputedStyle(document.getElementById(id)).display!=="none";}
     try{
       setMode("main",false);showScreen("home",false);
@@ -9619,9 +9644,35 @@ function runTests(){
       var ovOk=document.body.classList.contains("mode-console")&&vis("consoleOverview")&&!vis("app")&&!vis("agents")&&!vis("operations");
       showModule("testing",false);
       var testOk=vis("operations")&&vis("fieldKit")&&!vis("consoleOverview");
-      ok=homeOk&&discOk&&navClean&&ovOk&&testOk;
-      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+". Main App Home shows the editorial landing with the phone app (its own home screen: header, greeting, Kannada voice search, quick actions, categories, featured artists, this-week shows) below it on desktop, and that app home full-screen with no landing clutter on a real phone; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. State restored after test.";
-    }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();}
+      /* Hero + top-nav Discover target, from a fresh / Judge Reset
+         state (no session, phone on the login screen): both buttons
+         must auto-enter the organiser demo and open the Discover
+         artist list (8 sample artists, search + filters) directly —
+         never Plan Your Event (pg-brief) and never the login gate. */
+      function discoverLanded(){
+        return iaScreen==="discover"&&currentAppPage()==="home"&&
+          !document.getElementById("pg-brief").classList.contains("on")&&
+          !document.getElementById("pg-login").classList.contains("on")&&
+          document.querySelectorAll("#artistList .artist-card").length===8&&
+          !!document.getElementById("discoverSearchInput")&&
+          document.querySelectorAll("#discoverCats .discover-chip").length>=4&&
+          !!state.session&&state.session.role==="organiser";
+      }
+      setMode("main",false);setRole("organiser");showScreen("home",false);
+      state.session=null;goApp("login");
+      var heroBtn=document.querySelector(".hero-cta .btn-gold");
+      if(heroBtn)heroBtn.click();
+      var heroDiscoverOk=!!heroBtn&&/Discover Artists/.test(heroBtn.textContent)&&discoverLanded();
+      state.session=null;showScreen("home",false);goApp("login");
+      var navBtn=document.querySelector('#roleNavOrganiser [data-rnav="discover"]');
+      if(navBtn)navBtn.click();
+      var navDiscoverOk=!!navBtn&&discoverLanded();
+      ok=homeOk&&discOk&&navClean&&ovOk&&testOk&&heroDiscoverOk&&navDiscoverOk;
+      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" topNavDiscoverFresh="+navDiscoverOk+". Main App Home shows the editorial landing with the phone app (its own home screen: header, greeting, Kannada voice search, quick actions, categories, featured artists, this-week shows) below it on desktop, and that app home full-screen with no landing clutter on a real phone; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. Hero Discover Artists and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enter the organiser demo and open the Discover list directly — 8 sample artists with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. State restored after test.";
+    }finally{state.session=prevSession;try{if(prevStored)localStorage.setItem("kalasetu-demo",prevStored);else localStorage.removeItem("kalasetu-demo");}catch(e){}
+      iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();
+      document.querySelectorAll(".pg").forEach(function(pg){pg.classList.toggle("on",pg.id==="pg-"+prevPage);});
+      syncBottomNav(NAVMAP[prevPage]||"home");appHist=prevHist;clearFilters();}
     return{pass:ok,detail:detail};
   });
   check("54 · Role journeys: same categories, role-specific content",function(){
@@ -11125,34 +11176,54 @@ function openArtForm(art,spec,city){
    Home is the app front page; Discover is the artist list on that
    home screen; Bookings / Payments / Profile are in-phone screens. */
 function appGo(key){
-  if(!state.session){showScreen("home",false);goApp("login");scrollToPhone();toast("Log in first (demo) — Artist or Organiser");return iaScreen;}
   if(key==="opportunities")key="discover";
+  /* Browsing artists never hits the login gate: Discover auto-enters
+     the organiser demo (see openDiscoverArtists) in fresh/reset state. */
+  if(key==="discover")return openDiscoverArtists();
+  if(!state.session){showScreen("home",false);goApp("login");scrollToPhone();toast("Log in first (demo) — Artist or Organiser");return iaScreen;}
   if(key==="earnings")key="payments";
   if(MAIN_SCREENS.indexOf(key)<0)key="home";
   showScreen(key,false);
   appHist=[];
   if(key==="home"){clearFilters();goApp("home");scrollToPhone();}
-  else if(key==="discover"){
-    if(iaRole==="artist")goApp("artist");
-    else{goApp("home");scrollPhoneTo("discoverArtists");}
-    scrollToPhone();
-  }
   else if(key==="bookings"){goApp(iaRole==="artist"?"artist":"bookings");scrollToPhone();}
   else if(key==="payments"){goApp(iaRole==="artist"?"artist":"payments");scrollToPhone();}
   else if(key==="profile"){goApp("me");scrollToPhone();}
   syncBottomNav(key); /* tapped tab stays highlighted in the phone */
   return iaScreen;
 }
-/* Discover Artists opens the artist list in the phone (home screen
-   scrolled to the Discover artists list) — never Plan Your Event.
-   Booking-intent buttons use openPlanEvent() for the brief instead. */
+/* Discover Artists (hero, top nav, bottom nav) opens the artist list
+   directly — 8 sample artists with search + art-form filters above
+   them — never Plan Your Event and never the login gate. In a fresh /
+   Judge Reset state (no session) this browse action auto-enters the
+   organiser demo. Booking-intent buttons use openPlanEvent() instead. */
 function openDiscoverArtists(){
+  if(!state.session){
+    state.session={role:"organiser",contact:"",via:"Discover Artists browse (demo)"};
+    setRole("organiser");saveDemo();
+  }
   showScreen("discover",false);appHist=[];
   clearFilters();renderArtists();
   goApp("home");
-  scrollToPhone();
-  requestAnimationFrame(function(){requestAnimationFrame(function(){scrollPhoneTo("discoverArtists");});});
   syncBottomNav("discover");
+  /* Land on the list deterministically: instant scrolls (no smooth
+     race), repeated once after layout settles — but only while the
+     user is still on this Discover view. */
+  var land=function(){
+    if(iaScreen!=="discover"||currentAppPage()!=="home")return;
+    var phone=document.getElementById("phone");
+    if(phone)phone.scrollIntoView({behavior:"auto",block:"start"});
+    var box=document.getElementById("screens"),el=document.getElementById("discoverArtists");
+    if(box&&el){
+      window.__phoneScrollTarget=Date.now();
+      clearTimeout(window.__phoneScrollClear);
+      window.__phoneScrollClear=setTimeout(function(){window.__phoneScrollTarget=null;},700);
+      box.scrollTop=Math.max(0,box.scrollTop+el.getBoundingClientRect().top-box.getBoundingClientRect().top-6);
+    }
+  };
+  land();
+  requestAnimationFrame(function(){requestAnimationFrame(land);});
+  setTimeout(land,350);
   return iaScreen;
 }
 function openPlanEvent(){
