@@ -1221,6 +1221,51 @@ pre.code-src{background:#0b1017}
   .agent-wf-nodes{grid-template-columns:1fr auto 1fr auto 1fr;row-gap:14px}
   .agent-wf-rail{grid-template-columns:repeat(3,1fr)}
 }
+
+/* ===== FINAL PRODUCT SIMPLIFICATION: smaller, cleaner, judge-easy ===== */
+section{padding:44px 0}
+.hero-in{padding:24px 20px 34px}
+.hero .logo-arch{display:none}
+.wordmark{font-size:clamp(38px,4.6vw,54px)}
+.land-head{font-size:clamp(27px,3.4vw,40px);max-width:560px}
+.hero-note{color:var(--mut);font-size:13px;line-height:1.55;margin:10px 0 0;max-width:540px}
+.hero-note b{color:var(--forest)}
+.role-entry{margin-top:18px}
+.role-card{padding:16px 18px}
+.role-card p{margin:4px 0 12px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-cta .btn-gold{padding:12px 22px;font-size:15px;border:0;cursor:pointer;font-weight:700}
+.core-caps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:1120px;margin:0 auto;border-top:1.5px solid var(--forest)}
+.cap{padding:18px 18px 6px 0;border-bottom:1px solid var(--line)}
+.cap+.cap{padding-left:18px;border-left:1px solid var(--line)}
+.cap .cap-n{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--terra);line-height:1}
+.cap h3{color:var(--forest);font-size:24px;margin:6px 0 6px;line-height:1.15}
+.cap p{color:var(--mut);font-size:13.5px;line-height:1.6;margin:0 0 12px}
+.cap button{margin:0 0 16px}
+.home-more{max-width:1120px;margin:22px auto 0;border:1px solid var(--line);border-radius:14px;background:#fffdf7;padding:0 18px}
+.home-more summary{cursor:pointer;font-weight:700;color:var(--forest);padding:14px 0;min-height:48px}
+.home-more p{color:var(--mut);font-size:14px;line-height:1.65;margin:0 0 14px}
+.journey-more{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:#fffdf7;padding:0 16px}
+.journey-more summary{cursor:pointer;font-weight:700;color:var(--forest);padding:13px 0;min-height:48px}
+.journey-more .journey-steps{margin-bottom:14px}
+.dash-more{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:0 16px;background:#fffdf7}
+.dash-more summary{cursor:pointer;font-weight:700;color:var(--forest);padding:13px 0;min-height:48px}
+body.mode-console .console-more{background:#171f29;border-color:#2a3542}
+body.mode-console .console-more summary{color:var(--gold2)}
+body.mode-console .console-more p{color:#aeb9c2}
+.heritage-sec{padding:40px 0}
+.hg-points{gap:8px}
+@media(max-width:980px){.core-caps{grid-template-columns:1fr 1fr}.cap:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:760px){
+  .hero-in{padding:16px 20px 26px}
+  .wordmark{font-size:36px}.land-head{font-size:28px}
+  .hero-note{display:none}.voice-trust{font-size:24px;margin-top:6px}.land-sub{font-size:14.5px}
+  .role-nav.main-only button{font-size:11.5px;line-height:1.15;padding:8px 1px}
+  .core-caps{grid-template-columns:1fr}
+  .cap{padding:14px 0 2px}.cap+.cap{padding-left:0;border-left:0}
+  section{padding:34px 0}
+}
+
 /* button accessibility + overflow guards */
 .mini-btn,.pay-m,.cat,.lang-pill{min-height:40px}
 .role-nav button{min-height:44px}
@@ -1241,29 +1286,25 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
     </div>
     <nav class="role-nav main-only" id="roleNavOrganiser" aria-label="Organiser navigation">
       <button type="button" data-rnav="home" class="on" onclick="roleGo('home')">Home</button>
-      <button type="button" data-rnav="discover" onclick="roleGo('discover')" aria-label="Discover artists and heritage guides">Discover</button>
+      <button type="button" data-rnav="discover" onclick="roleGo('discover')" aria-label="Discover artists and heritage guides">Discover Artists</button>
       <button type="button" data-rnav="bookings" onclick="roleGo('bookings')" aria-label="My bookings and booking tracker">Bookings</button>
       <button type="button" data-rnav="payments" onclick="roleGo('payments')">Payments</button>
       <button type="button" data-rnav="profile" onclick="roleGo('profile')">Profile</button>
     </nav>
     <nav class="role-nav main-only artist-only" id="roleNavArtist" aria-label="Artist navigation" hidden>
       <button type="button" data-rnav="home" class="on" onclick="roleGo('home')">Home</button>
-      <button type="button" data-rnav="discover" onclick="roleGo('discover')" aria-label="Discover opportunities and booking requests">Discover</button>
+      <button type="button" data-rnav="discover" onclick="roleGo('discover')" aria-label="Discover opportunities and booking requests">Discover Artists</button>
       <button type="button" data-rnav="bookings" onclick="roleGo('bookings')" aria-label="My bookings and availability">Bookings</button>
       <button type="button" data-rnav="payments" onclick="roleGo('payments')" aria-label="Payments and earnings">Payments</button>
       <button type="button" data-rnav="profile" onclick="roleGo('profile')">Profile</button>
     </nav>
     <nav class="role-nav console-only console-nav" aria-label="Technical console navigation">
       <button type="button" data-cnav="overview" onclick="showModule('overview')"><span class="cnum">1</span>System Overview</button>
-      <button type="button" data-cnav="agents" onclick="showModule('agents')"><span class="cnum">2</span>Six AI Agents</button>
-      <button type="button" data-cnav="orchestrator" onclick="showModule('orchestrator')"><span class="cnum">3</span>Orchestrator</button>
-      <button type="button" data-cnav="lyzr" onclick="showModule('lyzr')"><span class="cnum">4</span>Lyzr Workflow</button>
-      <button type="button" data-cnav="matching" onclick="showModule('matching')"><span class="cnum">5</span>Matching Engine</button>
-      <button type="button" data-cnav="verification" onclick="showModule('verification')"><span class="cnum">6</span>Artist Verification</button>
-      <button type="button" data-cnav="payments" onclick="showModule('payments')"><span class="cnum">7</span>Payment Architecture</button>
-      <button type="button" data-cnav="code" onclick="showModule('code')"><span class="cnum">8</span>Code Explorer</button>
-      <button type="button" data-cnav="testing" onclick="showModule('testing')"><span class="cnum">9</span>Testing &amp; Evidence</button>
-      <button type="button" data-cnav="roadmap" onclick="showModule('roadmap')"><span class="cnum">10</span>Production Roadmap</button>
+      <button type="button" data-cnav="agents" onclick="showModule('agents')"><span class="cnum">2</span>Six Agents + Orchestrator</button>
+      <button type="button" data-cnav="matching" onclick="showModule('matching')"><span class="cnum">3</span>Matching Engine</button>
+      <button type="button" data-cnav="verification" onclick="showModule('verification')"><span class="cnum">4</span>Artist Verification</button>
+      <button type="button" data-cnav="payments" onclick="showModule('payments')"><span class="cnum">5</span>Payment Architecture</button>
+      <button type="button" data-cnav="testing" onclick="showModule('testing')"><span class="cnum">6</span>Testing &amp; Evidence</button>
       <button type="button" onclick="setMode('main')">← Main App</button>
     </nav>
   </div>
@@ -1284,42 +1325,48 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
     <p class="land-head">Bridging India's Traditional Artists with Meaningful Opportunities.</p>
     <p class="land-sub">Folk artists are hard to find and often underpaid. Discoverable by voice. Bookable with trust. Designed to help artists receive their full agreed fee.</p>
     <div class="voice-trust">Voice. Trust. Paid.</div>
-    <p class="hero-problem">The team's preliminary estimate is <b>₹500–₹2,000</b> per individual programme (preliminary team research estimate — source to be verified before finale). The design helps the artist receive their <b>full agreed fee</b>; the organiser pays a transparent 5% buyer service fee on top. <span style="color:var(--mut)">Prototype: 8 sample artists, simulated payments.</span></p>
+    <p class="hero-note"><b>8 sample artists</b> · simulated payments · artist receives the full agreed fee, organiser pays 5% on top.</p>
     <div class="role-entry">
       <div class="role-card">
         <h3>I'm an Artist</h3>
-        <p>Join by voice with Saathi, build your profile and receive booking requests.</p>
+        <p>Join by voice with Saathi. Get booking requests.</p>
         <button class="btn-gold" style="padding:13px 26px;font-size:15px" onclick="enterRole('artist')">Start Artist Onboarding →</button>
       </div>
       <div class="role-card">
         <h3>I'm an Organiser</h3>
-        <p>Describe your event, compare explained matches, book with a transparent quote.</p>
-        <button class="btn-gold" style="padding:13px 26px;font-size:15px" onclick="enterRole('organiser')">Discover Artists →</button>
+        <p>Describe your event. Compare explained matches. Book transparently.</p>
+        <button class="btn-gold" style="padding:13px 26px;font-size:15px" onclick="enterRole('organiser')">Plan my event →</button>
       </div>
     </div>
     <div class="hero-cta">
+      <button class="btn-gold" onclick="roleGo('discover')">Discover Artists →</button>
       <button class="btn-ghost" onclick="goVoice()">🎙&nbsp; Speak in ಕನ್ನಡ</button>
-      <button class="btn-ghost" onclick="startDemo()">▶&nbsp; 2-minute demo</button>
+      <button class="btn-ghost" onclick="showScreen('discover',false);runDemoPreset(0);scrollToPhone()">▶&nbsp; 1-minute demo match</button>
     </div>
-    <p class="lang-note">Voice-first in <b>ಕನ್ನಡ</b> · English · తెలుగు · हिन्दी <span style="font-size:12px">— real Kannada speech recognition (kn-IN, Chrome/Edge); typed fallback everywhere</span></p>
+    <p class="lang-note">Voice-first in <b>ಕನ್ನಡ</b> · English · తెలుగు · हिन्दी — real kn-IN recognition (Chrome/Edge), typed fallback everywhere.</p>
   </div>
   <svg class="skyline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#050f28" d="M0 90 L0 72 L60 72 L60 58 L84 58 L84 44 L104 44 L104 30 L118 16 L132 30 L132 44 L152 44 L152 58 L176 58 L176 72 L300 72 L300 60 L330 60 L330 46 L352 46 L352 32 L366 18 L380 32 L380 46 L402 46 L402 60 L432 60 L432 72 L560 72 L560 56 L592 56 L592 40 L618 40 L618 24 L636 6 L654 24 L654 40 L680 40 L680 56 L712 56 L712 72 L850 72 L850 60 L880 60 L880 46 L902 46 L902 32 L916 18 L930 32 L930 46 L952 46 L952 60 L982 60 L982 72 L1110 72 L1110 58 L1134 58 L1134 44 L1154 44 L1154 30 L1168 16 L1182 30 L1182 44 L1202 44 L1202 58 L1226 58 L1226 72 L1330 72 L1330 62 L1356 62 L1356 48 L1372 34 L1388 48 L1388 62 L1440 62 L1440 90 Z"/>
   </svg>
 </header>
 
-<!-- LANDING: benefits + how it works -->
-<section class="main-only" id="landing" data-mscreen="home" style="padding-top:44px"><div class="wrap">
+<!-- LANDING: four core capabilities -->
+<section class="main-only" id="landing" data-mscreen="home" style="padding-top:36px"><div class="wrap">
   <div class="sec-head">
     <div class="kicker">Why KalaSetu</div>
-    <h2>Discover. Trust. <span class="ai">Book.</span></h2>
+    <h2>Four things, <span class="ai">done well.</span></h2>
     <p>Discoverable by voice. Bookable with trust. Designed to help artists receive their full agreed fee.</p>
   </div>
-  <div class="benefit-grid">
-    <div class="benefit-card"><h3>Discover</h3><p>Speak or type your event need; matching scores sample artists on art form, location, date, budget, group size and language — and explains every rank.</p></div>
-    <div class="benefit-card"><h3>Trust</h3><p>Verification is earned in levels; no badge unless its check has passed. Sample artists start self-declared, honestly labelled.</p></div>
-    <div class="benefit-card"><h3>Book</h3><p>Transparent quote, human approval and artist acceptance before the simulated advance — payment tracking only, no real money held or paid out here.</p></div>
+  <div class="core-caps" id="coreCaps">
+    <div class="cap"><div class="cap-n">1</div><h3>Kannada voice discovery</h3><p>Speak “ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು” — real kn-IN recognition filters sample artists live. Typed fallback everywhere.</p><span class="status-pill st-live">Implemented</span><p style="margin-top:10px"><button class="btn-gold" style="padding:11px 20px;font-size:14px" onclick="goVoice()">🎙 Speak in ಕನ್ನಡ →</button></p></div>
+    <div class="cap"><div class="cap-n">2</div><h3>Explainable matching</h3><p>Every match scored /100 from your brief, criterion by criterion — strengths, weakest point, honest no-result.</p><span class="status-pill st-live">Implemented</span> <span class="status-pill st-sim">Sample artists</span><p style="margin-top:10px"><button class="btn-gold" style="padding:11px 20px;font-size:14px" onclick="showScreen('discover',false);runDemoPreset(0);scrollToPhone()">▶ 1-minute demo match →</button></p></div>
+    <div class="cap"><div class="cap-n">3</div><h3>Trust &amp; verification</h3><p>Three levels, earned separately. No badge unless its check has passed; sample artists start self-declared.</p><span class="status-pill st-sim">Simulated / mock identity</span><p style="margin-top:10px"><button class="btn-gold" style="padding:11px 20px;font-size:14px" onclick="showModule('verification')">See verification →</button></p></div>
+    <div class="cap"><div class="cap-n">4</div><h3>Booking + payment tracking</h3><p>Transparent quote, organiser approval, artist acceptance, then simulated advance and balance — tracked to completion.</p><span class="status-pill st-sim">Simulated payments</span><p style="margin-top:10px"><button class="btn-gold" style="padding:11px 20px;font-size:14px" onclick="roleGo('bookings')">Open bookings →</button></p></div>
   </div>
+  <details class="home-more"><summary>Why this matters — preliminary research &amp; guided tour</summary>
+    <p>The team's preliminary estimate is <b>₹500–₹2,000</b> per individual programme (preliminary team research estimate — source to be verified before finale). The design helps the artist receive their <b>full agreed fee</b>; the organiser pays a transparent 5% buyer service fee on top. Prototype: 8 sample artists, simulated payments, no real money held or paid out.</p>
+    <p><button class="btn-ghost" style="padding:10px 20px;font-size:14px" onclick="startDemo()">▶ Guided tour</button></p>
+  </details>
 </div></section>
 
 <!-- INTERACTIVE PHONE APP -->
@@ -1330,8 +1377,9 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
     <div class="sec-head" style="text-align:left;margin:0">
       <div class="kicker">The Prototype · Try it live</div>
       <h2>One phone. The whole <span class="ai">booking journey.</span></h2>
-      <p>Brief → explained matches → quote → simulated advance → tracker. Tap a step, or just use the phone.</p>
+      <p>Brief → explained matches → quote → simulated advance → tracker. Start with a ready demo date in the phone.</p>
     </div>
+    <details class="journey-more"><summary>How the journey works — 6 steps</summary>
     <div class="journey-steps" id="journeySteps">
       <button class="jstep active" data-step="brief" onclick="goApp('brief');scrollToPhone()"><span class="n">1</span><span><b>Tell Event Intelligence your brief</b><span>Art form, date, city, group size, language, budget — missing essentials are asked, never guessed.</span></span></button>
       <button class="jstep" data-step="matches" onclick="goApp('matches');scrollToPhone()"><span class="n">2</span><span><b>Weighted AI matching — scored live</b><span>Scored out of 100 with a per-criterion breakdown and plain-language reasons.</span></span></button>
@@ -1339,7 +1387,7 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
       <button class="jstep" data-step="pay" onclick="goApp('pay');scrollToPhone()"><span class="n">4</span><span><b>Pay Advance (50%)</b><span>Simulated UPI in this prototype, with a downloadable receipt.</span></span></button>
       <button class="jstep" data-step="tracker" onclick="goApp('tracker');scrollToPhone()"><span class="n">5</span><span><b>Track to Get Paid (50%)</b><span>Draft → Confirmed → Performed → Paid → Reviewed.</span></span></button>
       <button class="jstep" data-step="voice" onclick="goApp('voice');scrollToPhone()"><span class="n">🎙</span><span><b>Or just speak to Saathi</b><span>“ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು” — real kn-IN recognition filters artists live.</span></span></button>
-    </div>
+    </div></details>
     <div class="demo-note"><b>Honest demo note:</b> 8 <b>sample artists</b>; simulated payments, no real money moves; self-declared verification; demo booking kept in this browser only.</div>
     <div class="case-tools"><button class="reset-btn" style="margin:0" onclick="gotoSection('caseTools')">Case tools &amp; Judge Reset — in the Technical Console →</button></div>
   </div>
@@ -1546,7 +1594,7 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
       <div class="toast" id="toast"></div>
       <nav class="bottom-nav" id="bottomNav" aria-label="Main app navigation">
         <button data-nav="home" class="on" onclick="roleGo('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
-        <button data-nav="discover" onclick="roleGo('discover')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Discover</button>
+        <button data-nav="discover" onclick="roleGo('discover')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Discover Artists</button>
         <button data-nav="bookings" onclick="roleGo('bookings')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bookings</button>
         <button data-nav="payments" onclick="roleGo('payments')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Payments</button>
         <button data-nav="profile" onclick="roleGo('profile')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
@@ -1591,7 +1639,7 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
   <div class="hg-copy">
     <div class="kicker">Heritage Experience · independent &amp; optional</div>
     <h2>Karnataka, after <span class="ai">the lamps come on.</span></h2>
-    <p>An independent cultural experience, separate from artist booking: <b>Destinations → Guides → Experiences → Optional Booking</b>. Booking a guide is never required to book an artist (and vice versa); combining them at the quote is an optional add-on.</p>
+    <p>Optional and independent: <b>Destinations → Guides → Experiences → Optional Booking</b>. A guide is never required to book an artist.</p>
     <div class="hg-points">
       <button type="button" class="hg-point" onclick="hgGo('home');scrollToHeritage()"><span class="n">1</span><span><b>1 · Destinations</b><span>Hampi, Badami, Mysuru, Coorg — open a place to meet its sample guides.</span></span></button>
       <button type="button" class="hg-point" onclick="hgOpenPlace('hampi');scrollToHeritage()"><span class="n">2</span><span><b>2 · Guides → 4 · Optional booking</b><span>Guide-only booking (date/group/days/budget) — no artist silently attached.</span></span></button>
@@ -1615,7 +1663,7 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
   <p>Six specialist agents + a separate Orchestrator, what is implemented vs simulated vs planned, and the evidence — concise here, detail in each module.</p>
   <div class="arch-card" id="consoleWorkflowFirst" style="margin-top:24px;text-align:left"><h3>Six specialist agents + Orchestrator — the workflow</h3>
   <p>Six specialist agents coordinated by a separate <b>Orchestrator</b> (not counted in the six), passing one case file from onboarding to impact tracking. The single authoritative diagram — with each agent's input, processing, output and failure handling — is in Six Agents; it is not repeated here.</p>
-  <p>Detailed payloads, API configuration and source code appear only when you open them: <button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents →</button> <button type="button" class="mini-btn" onclick="showModule('lyzr')">Workflow &amp; execution log →</button> <button type="button" class="mini-btn" onclick="showModule('code')">Code Explorer →</button></p></div>
+  <p>Detailed payloads, API configuration and source code appear only when you open them: <button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents →</button> <button type="button" class="mini-btn" onclick="showModule('lyzr')">Lyzr status &amp; execution log →</button> <button type="button" class="mini-btn" onclick="showModule('code')">Code Explorer (in Matching) →</button></p></div>
   <p><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false" onclick="toggleAdvanced()">Advanced / Dev ▾</button>
   <button type="button" class="btn-gold" style="padding:11px 22px;font-size:14px;margin-left:8px" onclick="resetDemo()">↺ Judge Reset</button>
   <button type="button" class="btn-ghost" style="padding:10px 20px;font-size:14px;margin-left:8px" onclick="gotoSection('operations');runTests()">▶ Run test panel</button></p>
@@ -1627,8 +1675,11 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
       <span class="status-pill st-sim">Simulated / sample</span> 8 sample artists, payments (simulated tracking), verification ladder demo actions, identity check (mock).<br>
       <span class="status-pill st-plan">Planned</span> production auth + RLS, real payment provider settlement, authorised identity provider, field validation (counter 0).</p></div>
   </div>
-  <div class="arch-card" id="securityCard" style="margin-top:18px"><h3>Security presentation — read before copying anything</h3><p><b>Demo Supabase SQL is throwaway-demo-only:</b> its open anonymous policies exist solely so two phones can sync sample bookings without accounts. <b>Never use open anonymous database policies for real user data</b> — production uses Supabase Auth + per-user row-level security (schema shown beside the demo SQL). <b>No service-role keys or production credentials</b> appear anywhere in this console. <b>Browser session storage is not a production secret vault</b> — runtime keys here are a demo convenience, cleared with the tab. <b>In planned production, Lyzr API keys would stay server-side</b> behind a deployed production backend/proxy (planned, not implemented); the browser must never see them. <b>Default demo is browser-only</b> — simulated functionality is never presented as live.</p></div>
-  <div class="arch-card" id="caseTools" style="margin-top:18px"><h3>Case tools, persistence &amp; Judge Reset</h3>
+  <details class="home-more console-more" style="margin-top:18px"><summary>Security presentation — read before copying anything</summary>
+  <div class="arch-card" id="securityCard" style="margin:0 0 16px"><h3>Security presentation — read before copying anything</h3><p><b>Demo Supabase SQL is throwaway-demo-only:</b> its open anonymous policies exist solely so two phones can sync sample bookings without accounts. <b>Never use open anonymous database policies for real user data</b> — production uses Supabase Auth + per-user row-level security (schema shown beside the demo SQL). <b>No service-role keys or production credentials</b> appear anywhere in this console. <b>Browser session storage is not a production secret vault</b> — runtime keys here are a demo convenience, cleared with the tab. <b>In planned production, Lyzr API keys would stay server-side</b> behind a deployed production backend/proxy (planned, not implemented); the browser must never see them. <b>Default demo is browser-only</b> — simulated functionality is never presented as live.</p></div>
+  </details>
+  <details class="home-more console-more" style="margin-top:14px"><summary>Case tools, persistence &amp; Judge Reset — expand</summary>
+  <div class="arch-card" id="caseTools" style="margin:0 0 16px"><h3>Case tools, persistence &amp; Judge Reset</h3>
 <div class="demo-note"><b>Honest demo note:</b> the 8 artists below are clearly labelled <b>sample artists</b> — 8 sample artists for demo; matching logic is registry-size independent (it scores whoever is in the registry, see the scale test under Advanced / Dev). The team's preliminary estimate for an individual programme in Karnataka is ₹500–₹2,000 (preliminary team research estimate — source to be verified before finale); featured troupes are priced as full-event bookings. Payments are simulated and tracked — no real money is held, verification is self-declared. <b>Persistence:</b> demo state is kept in this browser only, so a refresh here keeps your booking, but switching devices does not — use the case link fragment / export-import JSON below, or the optional Supabase runtime test (evidence stated once in Testing &amp; Evidence → Supabase panel). Until the team enters a runtime key, this page stays browser-only.</div>
     <div class="case-tools">
       <button class="reset-btn" style="margin:0" onclick="exportCase()">⬇ Export case JSON</button>
@@ -1647,11 +1698,83 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
       <p style="font-size:11.5px;color:var(--mut);line-height:1.6;margin:9px 0 0">Compact booking state only (recent audit entries, no API keys, no interview notes). If it grows too long for a link, use Export case JSON instead. Opening a <span class="masked">#case=…</span> link restores the same booking on that device.</p>
     </div>
     <div id="caseToolMsg" aria-live="polite"></div>
+  </div></details>
+</div></section>
+
+<!-- SIX AGENT ROLES -->
+<section class="agents-sec console-only" id="agents" data-cmodule="agents"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" style="color:var(--gold2)">The one workflow diagram</div>
+    <h2>Six specialist agents + Orchestrator, <span class="ai">one case file</span></h2>
+    <p>Tap any agent to expand its input, processing, output and failure handling below. <b style="color:var(--gold2)">In this page</b> each role runs as deterministic matching/extraction services in your browser — not LLM inference. <b style="color:var(--gold2)">On Lyzr SuperFlow</b> the same six roles + Orchestrator are deployed as LLM agents; the 12 Dec live run reached Matching, then credits were exhausted (402) — history stated once below in this module, no completed live run claimed.</p>
+  </div>
+  <div class="agent-wf" id="hexGrid" role="group" aria-label="Six specialist agents plus separate Orchestrator workflow">
+    <button type="button" class="agent-wf-orch sel" data-agent="orchestrator" onclick="showAgent('orchestrator',this)" aria-label="Orchestrator, separate coordinator, not counted in the six">
+      <span class="agent-wf-orch-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></span>
+      <span class="agent-wf-orch-t"><b>Orchestrator</b> — separate coordinator, not counted in the six<small>Routes the one case file agent to agent · holds the human approval gates · keeps phone, tracker and dashboard on the same state</small></span>
+    </button>
+    <div class="agent-wf-rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <ol class="agent-wf-nodes">
+      <li><button type="button" class="agent-wf-node" data-agent="onboarding" onclick="showAgent('onboarding',this)"><span class="agent-wf-num">1</span><b>Saathi Onboarding</b><small>Artist joins by voice, Kannada first</small></button></li>
+      <li class="agent-wf-arrow" aria-hidden="true">→</li>
+      <li><button type="button" class="agent-wf-node" data-agent="profile" onclick="showAgent('profile',this)"><span class="agent-wf-num">2</span><b>Profile Intelligence</b><small>Spoken intro → structured, matchable profile</small></button></li>
+      <li class="agent-wf-arrow" aria-hidden="true">→</li>
+      <li><button type="button" class="agent-wf-node" data-agent="event" onclick="showAgent('event',this)"><span class="agent-wf-num">3</span><b>Event Intelligence</b><small>Organiser brief → structured case, clarifies gaps</small></button></li>
+      <li class="agent-wf-arrow" aria-hidden="true">→</li>
+      <li><button type="button" class="agent-wf-node" data-agent="matching" onclick="showAgent('matching',this)"><span class="agent-wf-num">4</span><b>Matching</b><small>Weighted rubric /100, every point explained</small></button></li>
+      <li class="agent-wf-arrow" aria-hidden="true">→</li>
+      <li><button type="button" class="agent-wf-node" data-agent="quotation" onclick="showAgent('quotation',this)"><span class="agent-wf-num">5</span><b>Quotation &amp; Agreement</b><small>Transparent quote, paused at approval gate</small></button></li>
+      <li class="agent-wf-arrow agent-wf-gate" aria-hidden="true">→<small>organiser approval + artist acceptance</small></li>
+      <li><button type="button" class="agent-wf-node" data-agent="execution" onclick="showAgent('execution',this)"><span class="agent-wf-num">6</span><b>Execution &amp; Impact Tracking</b><small>Advance → performance → balance → impact</small></button></li>
+    </ol>
+    <p class="agent-wf-caption">“Where is the AI?” — LLM agents deployed on Lyzr SuperFlow ran live through agents 1–3 to Matching (12 Dec, then 402); this page runs a deterministic mirror so the demo never breaks; Kannada speech recognition is real ML (browser kn-IN). Nothing moves to payment until the organiser approves the exact total <b>and</b> the artist accepts.</p>
+  </div>
+  <div class="agent-detail">
+    <h3 id="agentTitle">Orchestrator</h3>
+    <p id="agentText"></p>
+    <div class="agent-io" id="agentIO"></div>
+    <div class="rubric" id="rubric">
+      <div class="rubric-row"><span>Art form fit</span><div class="rubric-bar"><i style="width:100%"></i></div><b>30</b></div>
+      <div class="rubric-row"><span>Specialisation</span><div class="rubric-bar"><i style="width:50%"></i></div><b>15</b></div>
+      <div class="rubric-row"><span>Group size</span><div class="rubric-bar"><i style="width:33%"></i></div><b>10</b></div>
+      <div class="rubric-row"><span>Availability</span><div class="rubric-bar"><i style="width:33%"></i></div><b>10</b></div>
+      <div class="rubric-row"><span>Location</span><div class="rubric-bar"><i style="width:33%"></i></div><b>10</b></div>
+      <div class="rubric-row"><span>Budget fit</span><div class="rubric-bar"><i style="width:33%"></i></div><b>10</b></div>
+      <div class="rubric-row"><span>Language</span><div class="rubric-bar"><i style="width:33%"></i></div><b>10</b></div>
+      <div class="rubric-row"><span>Rating / experience</span><div class="rubric-bar"><i style="width:17%"></i></div><b>5</b></div>
+      <p style="font-size:12.5px;color:#8fa3cc;margin:6px 0 0">Weighted matching rubric (total 100) — not a location/price filter. Every artist is scored on all eight criteria against your brief, and every score is explained criterion by criterion. Try it: change the budget or city and re-run.</p>
+    </div>
+  </div>
+  <div class="rescue-sec">
+    <h3>What if something goes wrong?</h3>
+    <p class="sub">Failure recovery executes in this page too — each failure gets its own correct path and logs to the workflow panel. Try the artist-decline rescue live in the booking tracker after confirming a booking.</p>
+    <div class="rescue-grid">
+      <div class="rescue-item"><div class="ic">🎭</div><h4>Artist declines</h4><p>A rescue plan is generated and matching re-runs, offering real replacements from the artist registry with the replacement fee shown — the quote changes only if the organiser accepts the re-match, so there is no dead end.</p></div>
+      <div class="rescue-item"><div class="ic">📅</div><h4>Event cancelled</h4><p>The rescue agent drafts the organiser message with the cancellation reason carried into the final summary, so both sides hear it clearly and early.</p></div>
+      <div class="rescue-item"><div class="ic">💳</div><h4>Partial / over-payment</h4><p>Payment issues escalate with the exact outstanding amount flagged (over-payments clamped and called out) — matching is never restarted by mistake.</p></div>
+    </div>
   </div>
 </div></section>
 
+
+
+<!-- CONSOLE: orchestrator + matching engine -->
+<section class="console-only" id="consoleOrchestrator" data-cmodule="agents"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker">Orchestrator · separate coordinator</div>
+    <h2>One case file, <span class="ai">routed in order.</span></h2>
+    <p>The Orchestrator is not counted in the six specialist agents. It routes each case, holds the human approval gates, and keeps phone, tracker and dashboard reading the same state.</p>
+  </div>
+  <p style="margin:0 0 18px"><button type="button" class="mini-btn gold" onclick="showModule('agents')">See it in the one workflow diagram →</button></p>
+  <div class="arch-grid">
+    <div class="arch-card"><h3>Inputs → outputs</h3><p><b>Input:</b> artist profile, structured event brief, quote decision, payment-tracking events. <b>Output:</b> one versioned case file passed agent to agent, an execution log, and the booking status every screen reads.</p></div>
+    <div class="arch-card"><h3>Human gates &amp; errors</h3><p>Nothing moves to payment until the organiser approves the exact total and the artist accepts. Missing brief fields pause at a clarification gate — never guessed. Artist decline triggers a rescue re-match; payment failure keeps the booking and offers retry.</p></div>
+    <div class="arch-card"><h3>Execution status, honestly</h3><p><span class="status-pill st-live">Implemented</span> deterministic in-browser routing — not live LLM inference. Deployed Lyzr workflow and its 12 Dec partial execution: stated once below in this module.</p></div>
+  </div>
+  <p style="margin-top:20px"><button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents →</button> <button type="button" class="mini-btn" onclick="showModule('lyzr')">Lyzr status &amp; execution history ↓</button></p>
+</div></section>
 <!-- WORKFLOW INTEGRATION -->
-<section class="integration-sec console-only" id="integration" data-cmodule="lyzr"><div class="wrap">
+<section class="integration-sec console-only" id="integration" data-cmodule="agents"><div class="wrap">
   <div class="sec-head">
     <div class="kicker" style="color:var(--gold2)">Workflow Integration</div>
     <h2>One case file. <span class="ai">Every agent connected.</span></h2>
@@ -1852,7 +1975,7 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
   <p class="integration-note adv-only"><b>Credibility, in one place:</b> what executes here is real in-browser logic on your inputs; simulated items are labelled on the node itself; integration status and execution history are stated once at the top of this module. Planned production would swap the transport — browser → deployed production backend/proxy → Lyzr SuperFlow API — keeping this case-file contract; that backend/proxy is not implemented yet.</p>
 </div></section>
 <!-- LIVE WORKFLOW EXECUTION -->
-<section class="workflow-sec console-only" id="workflow" data-cmodule="lyzr testing"><div class="wrap">
+<section class="workflow-sec console-only" id="workflow" data-cmodule="agents testing"><div class="wrap">
   <div class="sec-head">
     <div class="kicker" style="color:var(--gold2)">Execution log · deterministic in-browser services</div>
     <h2>Watch the six specialist agents + Orchestrator <span class="ai">run in your browser</span></h2>
@@ -1869,10 +1992,11 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
       <button class="btn-ghost" style="padding:12px 24px;font-size:15px" onclick="resetDemo()">↺ Judge Reset</button>
     </div>
   </div>
-  <p class="integration-note"><b>Integration, honestly:</b> deterministic in-browser services by default — not live LLM inference. Lyzr status and history are stated once in the Lyzr Workflow module.</p>
+  <p class="integration-note"><b>Integration, honestly:</b> deterministic in-browser services by default — not live LLM inference. Lyzr status and history are stated once in the Six Agents + Orchestrator module.</p>
 </div></section>
 <!-- ORGANISER DASHBOARD -->
-<section class="dash-sec console-only" id="dashboard" data-cmodule="overview"><div class="wrap">
+<div class="expand-bar console-only" data-cmodule="overview"><button type="button" class="expand-btn" aria-expanded="false" onclick="toggleExpand('dashboard',this)">Organiser dashboard — expand<span>Upcoming bookings, requests, payment status and artist opportunities first; secondary stats collapsed inside.</span></button></div>
+<section class="dash-sec console-only exp-off" id="dashboard" data-cmodule="overview"><div class="wrap">
   <div class="sec-head">
     <div class="kicker" style="color:var(--gold2)">For Organisers</div>
     <h2>The organiser <span class="ai">dashboard</span></h2>
@@ -1894,15 +2018,16 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
 
         <div class="dash-panel on" id="dp-overview">
           <h4 style="margin:18px 0 8px;color:var(--navy2)">Actual demo activity — current bookings &amp; payment tracking (this browser only)</h4>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px"><button type="button" class="btn-gold" style="padding:11px 20px;font-size:14px" onclick="dashTab('discover',document.querySelectorAll('#dashSide button')[1])">🔍 Discover Artists</button><button type="button" class="btn-outline" style="width:auto;padding:11px 20px" onclick="dashTab('bookings',document.querySelectorAll('#dashSide button')[2])">📅 Upcoming bookings</button><button type="button" class="btn-outline" style="width:auto;padding:11px 20px" onclick="dashTab('payments',document.querySelectorAll('#dashSide button')[3])">💳 Payment tracking</button></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px"><button type="button" class="btn-gold" style="padding:11px 20px;font-size:14px" onclick="dashTab('discover',document.querySelectorAll('#dashSide button')[1])">🔍 Discover Artists</button><button type="button" class="btn-outline" style="width:auto;padding:11px 20px" onclick="dashTab('bookings',document.querySelectorAll('#dashSide button')[2])">📅 Upcoming bookings</button><button type="button" class="btn-outline" style="width:auto;padding:11px 20px" onclick="dashTab('payments',document.querySelectorAll('#dashSide button')[3])">💳 Payment status</button><button type="button" class="btn-outline" style="width:auto;padding:11px 20px" onclick="setRole('artist');roleGo('bookings')">🎭 Artist opportunities</button></div>
           <div class="session-strip" id="sessionStrip"></div>
           <div class="dash-cols">
             <div class="panel"><h4>Current &amp; upcoming demo bookings · payment tracking <span style="color:var(--mut);font-weight:500;font-size:12px">(this browser only — sample rows never counted)</span></h4><div id="sessionBooking"></div>
             </div>
           </div>
-          <h4 style="margin:18px 0 8px;color:var(--navy2)">What these numbers are — and are not</h4>
+          <details class="dash-more" id="dashSecondary"><summary>Secondary — what these numbers are, sample separation &amp; income</summary>
+          <h4 style="margin:14px 0 8px;color:var(--navy2)">What these numbers are — and are not</h4>
           <div class="panel" id="dashSeparation" style="margin-top:14px" aria-live="polite"></div>
-          <div class="panel" style="margin-top:14px"><h4>Current booking income (this browser)</h4><div id="sessionImpact" style="font-size:12.5px;line-height:1.6;color:var(--mut)"></div></div>
+          <div class="panel" style="margin:14px 0"><h4>Current booking income (this browser)</h4><div id="sessionImpact" style="font-size:12.5px;line-height:1.6;color:var(--mut)"></div></div></details>
         </div>
 
         <div class="dash-panel" id="dp-discover">
@@ -1944,78 +2069,6 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
   </div>
   <p class="dash-note">Demo activity only (this browser) · targets &amp; illustrative maths in Business Model · Simulated payments</p>
 </div></section>
-<!-- SIX AGENT ROLES -->
-<section class="agents-sec console-only" id="agents" data-cmodule="agents"><div class="wrap">
-  <div class="sec-head">
-    <div class="kicker" style="color:var(--gold2)">The one workflow diagram</div>
-    <h2>Six specialist agents + Orchestrator, <span class="ai">one case file</span></h2>
-    <p>Tap any agent to expand its input, processing, output and failure handling below. <b style="color:var(--gold2)">In this page</b> each role runs as deterministic matching/extraction services in your browser — not LLM inference. <b style="color:var(--gold2)">On Lyzr SuperFlow</b> the same six roles + Orchestrator are deployed as LLM agents; the 12 Dec live run reached Matching, then credits were exhausted (402) — history stated once in the Lyzr Workflow module, no completed live run claimed.</p>
-  </div>
-  <div class="agent-wf" id="hexGrid" role="group" aria-label="Six specialist agents plus separate Orchestrator workflow">
-    <button type="button" class="agent-wf-orch sel" data-agent="orchestrator" onclick="showAgent('orchestrator',this)" aria-label="Orchestrator, separate coordinator, not counted in the six">
-      <span class="agent-wf-orch-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></span>
-      <span class="agent-wf-orch-t"><b>Orchestrator</b> — separate coordinator, not counted in the six<small>Routes the one case file agent to agent · holds the human approval gates · keeps phone, tracker and dashboard on the same state</small></span>
-    </button>
-    <div class="agent-wf-rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <ol class="agent-wf-nodes">
-      <li><button type="button" class="agent-wf-node" data-agent="onboarding" onclick="showAgent('onboarding',this)"><span class="agent-wf-num">1</span><b>Saathi Onboarding</b><small>Artist joins by voice, Kannada first</small></button></li>
-      <li class="agent-wf-arrow" aria-hidden="true">→</li>
-      <li><button type="button" class="agent-wf-node" data-agent="profile" onclick="showAgent('profile',this)"><span class="agent-wf-num">2</span><b>Profile Intelligence</b><small>Spoken intro → structured, matchable profile</small></button></li>
-      <li class="agent-wf-arrow" aria-hidden="true">→</li>
-      <li><button type="button" class="agent-wf-node" data-agent="event" onclick="showAgent('event',this)"><span class="agent-wf-num">3</span><b>Event Intelligence</b><small>Organiser brief → structured case, clarifies gaps</small></button></li>
-      <li class="agent-wf-arrow" aria-hidden="true">→</li>
-      <li><button type="button" class="agent-wf-node" data-agent="matching" onclick="showAgent('matching',this)"><span class="agent-wf-num">4</span><b>Matching</b><small>Weighted rubric /100, every point explained</small></button></li>
-      <li class="agent-wf-arrow" aria-hidden="true">→</li>
-      <li><button type="button" class="agent-wf-node" data-agent="quotation" onclick="showAgent('quotation',this)"><span class="agent-wf-num">5</span><b>Quotation &amp; Agreement</b><small>Transparent quote, paused at approval gate</small></button></li>
-      <li class="agent-wf-arrow agent-wf-gate" aria-hidden="true">→<small>organiser approval + artist acceptance</small></li>
-      <li><button type="button" class="agent-wf-node" data-agent="execution" onclick="showAgent('execution',this)"><span class="agent-wf-num">6</span><b>Execution &amp; Impact Tracking</b><small>Advance → performance → balance → impact</small></button></li>
-    </ol>
-    <p class="agent-wf-caption">“Where is the AI?” — LLM agents deployed on Lyzr SuperFlow ran live through agents 1–3 to Matching (12 Dec, then 402); this page runs a deterministic mirror so the demo never breaks; Kannada speech recognition is real ML (browser kn-IN). Nothing moves to payment until the organiser approves the exact total <b>and</b> the artist accepts.</p>
-  </div>
-  <div class="agent-detail">
-    <h3 id="agentTitle">Orchestrator</h3>
-    <p id="agentText"></p>
-    <div class="agent-io" id="agentIO"></div>
-    <div class="rubric" id="rubric">
-      <div class="rubric-row"><span>Art form fit</span><div class="rubric-bar"><i style="width:100%"></i></div><b>30</b></div>
-      <div class="rubric-row"><span>Specialisation</span><div class="rubric-bar"><i style="width:50%"></i></div><b>15</b></div>
-      <div class="rubric-row"><span>Group size</span><div class="rubric-bar"><i style="width:33%"></i></div><b>10</b></div>
-      <div class="rubric-row"><span>Availability</span><div class="rubric-bar"><i style="width:33%"></i></div><b>10</b></div>
-      <div class="rubric-row"><span>Location</span><div class="rubric-bar"><i style="width:33%"></i></div><b>10</b></div>
-      <div class="rubric-row"><span>Budget fit</span><div class="rubric-bar"><i style="width:33%"></i></div><b>10</b></div>
-      <div class="rubric-row"><span>Language</span><div class="rubric-bar"><i style="width:33%"></i></div><b>10</b></div>
-      <div class="rubric-row"><span>Rating / experience</span><div class="rubric-bar"><i style="width:17%"></i></div><b>5</b></div>
-      <p style="font-size:12.5px;color:#8fa3cc;margin:6px 0 0">Weighted matching rubric (total 100) — not a location/price filter. Every artist is scored on all eight criteria against your brief, and every score is explained criterion by criterion. Try it: change the budget or city and re-run.</p>
-    </div>
-  </div>
-  <div class="rescue-sec">
-    <h3>What if something goes wrong?</h3>
-    <p class="sub">Failure recovery executes in this page too — each failure gets its own correct path and logs to the workflow panel. Try the artist-decline rescue live in the booking tracker after confirming a booking.</p>
-    <div class="rescue-grid">
-      <div class="rescue-item"><div class="ic">🎭</div><h4>Artist declines</h4><p>A rescue plan is generated and matching re-runs, offering real replacements from the artist registry with the replacement fee shown — the quote changes only if the organiser accepts the re-match, so there is no dead end.</p></div>
-      <div class="rescue-item"><div class="ic">📅</div><h4>Event cancelled</h4><p>The rescue agent drafts the organiser message with the cancellation reason carried into the final summary, so both sides hear it clearly and early.</p></div>
-      <div class="rescue-item"><div class="ic">💳</div><h4>Partial / over-payment</h4><p>Payment issues escalate with the exact outstanding amount flagged (over-payments clamped and called out) — matching is never restarted by mistake.</p></div>
-    </div>
-  </div>
-</div></section>
-
-
-
-<!-- CONSOLE: orchestrator + matching engine -->
-<section class="console-only" id="consoleOrchestrator" data-cmodule="orchestrator"><div class="wrap">
-  <div class="sec-head">
-    <div class="kicker">Orchestrator · separate coordinator</div>
-    <h2>One case file, <span class="ai">routed in order.</span></h2>
-    <p>The Orchestrator is not counted in the six specialist agents. It routes each case, holds the human approval gates, and keeps phone, tracker and dashboard reading the same state.</p>
-  </div>
-  <p style="margin:0 0 18px"><button type="button" class="mini-btn gold" onclick="showModule('agents')">See it in the one workflow diagram →</button></p>
-  <div class="arch-grid">
-    <div class="arch-card"><h3>Inputs → outputs</h3><p><b>Input:</b> artist profile, structured event brief, quote decision, payment-tracking events. <b>Output:</b> one versioned case file passed agent to agent, an execution log, and the booking status every screen reads.</p></div>
-    <div class="arch-card"><h3>Human gates &amp; errors</h3><p>Nothing moves to payment until the organiser approves the exact total and the artist accepts. Missing brief fields pause at a clarification gate — never guessed. Artist decline triggers a rescue re-match; payment failure keeps the booking and offers retry.</p></div>
-    <div class="arch-card"><h3>Execution status, honestly</h3><p><span class="status-pill st-live">Implemented</span> deterministic in-browser routing — not live LLM inference. Deployed Lyzr workflow and its 12 Dec partial execution: stated once in the Lyzr Workflow module.</p></div>
-  </div>
-  <p style="margin-top:20px"><button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents →</button> <button type="button" class="mini-btn" onclick="showModule('lyzr')">Lyzr Workflow &amp; execution history →</button></p>
-</div></section>
 <section class="console-only" id="consoleMatching" data-cmodule="matching"><div class="wrap">
   <div class="sec-head">
     <div class="kicker">Matching Engine · explainable, not invented AI</div>
@@ -2043,8 +2096,9 @@ h1,h2,h3,p,li,button{overflow-wrap:break-word}
   </div>
 </div></section>
 
-<!-- CONSOLE: code, verification, payment architecture -->
-<section class="console-only" id="consoleCode" data-cmodule="code"><div class="wrap">
+<!-- CONSOLE: code (expandable, in Matching/Testing), verification, payment architecture -->
+<div class="expand-bar console-only" data-cmodule="matching testing"><button type="button" class="expand-btn" aria-expanded="false" onclick="toggleExpand('consoleCode',this)">Code Explorer — genuine source, expand<span>Real functions rendered live from index.html, each with a run/test button. Nothing here is a mock listing.</span></button></div>
+<section class="console-only exp-off" id="consoleCode" data-cmodule="matching testing"><div class="wrap">
   <div class="sec-head">
     <div class="kicker">Code Explorer · genuine source</div>
     <h2>Actual functions, <span class="ai">rendered live.</span></h2>
@@ -2258,7 +2312,7 @@ create policy "parties update own" on public.bookings
       <h3>📋 Implementation report — strict discovery &amp; validation upgrade</h3>
       <p class="sub"><b>Files changed:</b> <code>index.html</code> only (this prototype). Branding, navigation, screens, sample artist dataset and all six Lyzr specialist agents + Orchestrator and SuperFlow architecture preserved; no feature removed, no paid API added.</p>
       <p class="sub"><b>Improved:</b> strict art-form/specialisation matching with exact → statewide → nearby → labelled-alternative tiers and accurate no-result reasons; budget/group/availability hard checks in matching; unique registry IDs (KS-ART-001…) consistent across discovery, profile, matching, quote, dashboard and case file; idempotent booking creation (same request returns the same booking ID) with a quote snapshot on the booking record; confirmation only after approval + advance; Kannada/mixed-language extraction with clarification instead of guessed cities and manual Correct-Saathi controls; Lyzr GET retry with backoff, no auto-retry of credit-spending POSTs, empty agent replies treated as failure; evidence capture with stakeholder category, consent timestamp, would-use feedback and JSON export; production Supabase Auth + per-user RLS schema alongside the demo policies; dashboard headline count, activity breakdown, recent rows and collected revenue all derived from one deduplicated booking collection in this browser (restored bookings included; pending/unpaid bookings collect ₹0; sample/target baselines kept separate); Judge Reset clears every dashboard line in-page immediately (current-booking, rows, payment) with no reload; Evidence Kit also captures problem described, suggested improvement and an evidence reference; a partial payment reduces the balance tranche so overpayment is impossible and the downloadable receipt is generated from the same ledger; running the test panel snapshot/restores all session state so captured evidence is never destroyed by the reset check.</p>
-      <p class="sub"><b>Still simulated / not re-run:</b> payments (simulated payment tracking; production needs a payment provider and gateway webhooks); sample artists with self-declared verification; field validation not done (evidence counter 0); Kannada recognition is the browser's kn-IN and dialect/noise accuracy is unproven until real entries exist; Lyzr live run not repeated (see Execution history in the Lyzr Workflow module); Supabase two-device sync proven 12 Dec 2026 on the team project, not re-run without the runtime key.</p>
+      <p class="sub"><b>Still simulated / not re-run:</b> payments (simulated payment tracking; production needs a payment provider and gateway webhooks); sample artists with self-declared verification; field validation not done (evidence counter 0); Kannada recognition is the browser's kn-IN and dialect/noise accuracy is unproven until real entries exist; Lyzr live run not repeated (see Execution history in the Six Agents + Orchestrator module); Supabase two-device sync proven 12 Dec 2026 on the team project, not re-run without the runtime key.</p>
       <p class="sub"><b>Integration still required for production:</b> server-side Lyzr proxy holding the API key (never in frontend), Supabase Auth + production RLS above, real payment gateway + payment provider, artist verification operations, and field validation with real artists/organisers.</p>
       <p class="sub"><b>Deployment:</b> this page is a single static <code>index.html</code> + <code>assets/</code>. Publish by committing it to the GitHub repo and pushing both <code>main</code> and <code>gh-pages</code> (Pages serves from gh-pages), then verify the live URL shows the new test count before submitting. No build step, no secrets in code: Lyzr and Supabase keys are entered at runtime only.</p>
     </div>
@@ -2266,8 +2320,8 @@ create policy "parties update own" on public.bookings
 </div></section>
 
 <!-- IMPLEMENTATION ROADMAP: ORDER OF WORK -->
-<div class="expand-bar console-only" data-cmodule="roadmap" style="display:none"><button type="button" class="expand-btn" aria-expanded="true" onclick="toggleExpand('roadmap',this)">Implementation roadmap<span>Order of work, what is live in the prototype, what is production-next, and how each piece is tested.</span></button></div>
-<section class="roadmap-sec console-only" id="roadmap" data-cmodule="roadmap"><div class="wrap">
+<div class="expand-bar console-only" data-cmodule="overview"><button type="button" class="expand-btn" aria-expanded="false" onclick="toggleExpand('roadmap',this)">Production roadmap — expand<span>Order of work, what is live in the prototype, what is production-next, and how each piece is tested.</span></button></div>
+<section class="roadmap-sec console-only exp-off" id="roadmap" data-cmodule="overview"><div class="wrap">
   <div class="sec-head">
     <div class="kicker">The order in which we work</div>
     <h2>Implementation Roadmap — <span class="ai">Order of Work</span></h2>
@@ -2278,8 +2332,8 @@ create policy "parties update own" on public.bookings
     <button type="button" class="road-row" onclick="roadmapGo('lyzrConnect')" aria-label="Step 1: Existing six-agent SuperFlow integration. See it: Lyzr connector (Advanced / Dev) →">
       <span class="road-num">1</span>
       <span class="road-title">Existing six-agent SuperFlow integration</span>
-      <span class="road-badge road-part">Implemented in-browser + connector · live history in Lyzr Workflow module</span>
-      <span class="road-line"><b>In prototype:</b> all six specialist agents + Orchestrator run one shared case file end-to-end as deterministic in-browser services, and the connector under Advanced / Dev executes the deployed Lyzr SuperFlow workflow via its official API (execute → poll → approval gate) once the team enters its API key at runtime — key in tab session only, never in code. <b>Planned production:</b> a deployed production backend/proxy would call the SuperFlow API — keys server-side, credits budgeted per booking; <code>backend/lyzr_client.py</code> is only an existing client scaffold today. <b>Tested:</b> execution history is stated once in the Lyzr Workflow module; the connector contract (preferred_language, contact_information.email, required_specialisations, future-only brief, prefilled clarification, list-form approval schemas) is covered by mocked tests in the test panel.</span>
+      <span class="road-badge road-part">Implemented in-browser + connector · live history in Six Agents + Orchestrator module</span>
+      <span class="road-line"><b>In prototype:</b> all six specialist agents + Orchestrator run one shared case file end-to-end as deterministic in-browser services, and the connector under Advanced / Dev executes the deployed Lyzr SuperFlow workflow via its official API (execute → poll → approval gate) once the team enters its API key at runtime — key in tab session only, never in code. <b>Planned production:</b> a deployed production backend/proxy would call the SuperFlow API — keys server-side, credits budgeted per booking; <code>backend/lyzr_client.py</code> is only an existing client scaffold today. <b>Tested:</b> execution history is stated once in the Six Agents + Orchestrator module; the connector contract (preferred_language, contact_information.email, required_specialisations, future-only brief, prefilled clarification, list-form approval schemas) is covered by mocked tests in the test panel.</span>
       <span class="road-pct">Status: Implemented (in-browser + connector) · Planned (server-side live completion)</span>
       <span class="road-go">See it: Lyzr connector (Advanced / Dev) →</span>
     </button>
@@ -2547,7 +2601,7 @@ create policy "parties update own" on public.bookings
     <div class="script">KalaSetu AI</div>
     <div class="bridge">Bridging Heritage with Opportunity</div>
     <details class="honest"><summary style="cursor:pointer;font-weight:700">Honest prototype notes — expand</summary>
-      <b>Honest prototype notes:</b> hackathon prototype. The 8 artists are labelled sample artists, not a real registry; verification starts self-declared (no real document or identity checks yet). Payments are simulated and tracked — no real money is held or paid out; production settlement would require a payment provider's approved arrangement. The demo is browser-only by default (Judge Reset clears it; export/import case JSON or a case link fragment carries it across devices; Supabase sync evidence is stated once in the Technical Console). Field validation has not been done (Evidence Kit counter starts at 0). Pilot targets and illustrative maths live in the Business Model section; the dashboard counts this browser only. The six specialist agents + Orchestrator run here as deterministic in-browser services; integration status and execution history are stated once in the Judge / Technical Console (Lyzr Workflow module). Saathi uses real browser speech recognition (Kannada kn-IN default; Hindi/Telugu/English selectable; Chrome/Edge) with typed fallback.
+      <b>Honest prototype notes:</b> hackathon prototype. The 8 artists are labelled sample artists, not a real registry; verification starts self-declared (no real document or identity checks yet). Payments are simulated and tracked — no real money is held or paid out; production settlement would require a payment provider's approved arrangement. The demo is browser-only by default (Judge Reset clears it; export/import case JSON or a case link fragment carries it across devices; Supabase sync evidence is stated once in the Technical Console). Field validation has not been done (Evidence Kit counter starts at 0). Pilot targets and illustrative maths live in the Business Model section; the dashboard counts this browser only. The six specialist agents + Orchestrator run here as deterministic in-browser services; integration status and execution history are stated once in the Judge / Technical Console (Six Agents + Orchestrator module). Saathi uses real browser speech recognition (Kannada kn-IN default; Hindi/Telugu/English selectable; Chrome/Edge) with typed fallback.
     </details>
     <p class="team">Team <b>pioneer pixels</b> · Sanjana T D (team leader) · Arya Yaligar · G Vajresh Shenoy · Sanika<br/>Tech4Bharat 2026 · Problem Statement 7.2 · Voice. Trust. Paid.</p>
     <button class="btn-gold" onclick="goVoice()">🎙 Continue with Voice</button>
@@ -4874,7 +4928,7 @@ function caseFileHTML(){
   if(!state.caseFile&&!state.brief&&!state.booking)return"";
   ensureCase("view");
   var c=JSON.parse(JSON.stringify(state.caseFile));delete c.log;if(c.brief)delete c.brief.audience;
-  return '<details class="casefile"><summary>📁 Case file v'+(c.version||1)+(c.lastUpdate?' · '+esc(c.lastUpdate):"")+' — data passed agent → agent (tap to inspect)</summary><pre>'+esc(JSON.stringify(c,null,1))+'</pre><p style="margin:8px 0 0;font-size:11px;color:#8fa3cc">The Lyzr connector (Advanced / Dev) sends this case-file format to the deployed SuperFlow workflow via its API when the team key is entered at runtime; otherwise these roles run as deterministic services in your browser. See Execution history in the Lyzr Workflow module.</p></details>';
+  return '<details class="casefile"><summary>📁 Case file v'+(c.version||1)+(c.lastUpdate?' · '+esc(c.lastUpdate):"")+' — data passed agent → agent (tap to inspect)</summary><pre>'+esc(JSON.stringify(c,null,1))+'</pre><p style="margin:8px 0 0;font-size:11px;color:#8fa3cc">The Lyzr connector (Advanced / Dev) sends this case-file format to the deployed SuperFlow workflow via its API when the team key is entered at runtime; otherwise these roles run as deterministic services in your browser. See Execution history in the Six Agents + Orchestrator module.</p></details>';
 }
 function quoteContextHTML(a){
   ensureCase("quote");
@@ -5927,7 +5981,7 @@ function showAgent(key,el){
   document.querySelectorAll("#hexGrid [data-agent]").forEach(function(h){h.classList.remove("sel");});
   el.classList.add("sel");
   document.getElementById("agentTitle").textContent=AGENTS[key].t;
-  document.getElementById("agentText").innerHTML=AGENTS[key].d+'<br><br><b style="color:var(--gold2)">Runs in this demo:</b> '+AGENTRUNS[key]+'<br><b style="color:var(--gold2)">Production:</b> corresponding agent on Lyzr SuperFlow; the connector under Advanced / Dev sends this case-file format via the SuperFlow API when the team enters its key at runtime (see Execution history in the Lyzr Workflow module).';
+  document.getElementById("agentText").innerHTML=AGENTS[key].d+'<br><br><b style="color:var(--gold2)">Runs in this demo:</b> '+AGENTRUNS[key]+'<br><b style="color:var(--gold2)">Production:</b> corresponding agent on Lyzr SuperFlow; the connector under Advanced / Dev sends this case-file format via the SuperFlow API when the team enters its key at runtime (see Execution history in the Six Agents + Orchestrator module).';
   var io=AGENTIO[key];
   document.getElementById("agentIO").innerHTML='<div><b>Input</b>'+io.i+'</div><div><b>Processing</b>'+io.p+'</div><div><b>Output</b>'+io.o+'</div><div><b>Connected agent</b>'+io.c+'</div><div><b>Failure handling</b>'+io.e+'</div><div><b>Execution status</b>'+agentStatusText(key)+'</div>';
   document.getElementById("rubric").classList.toggle("on",key==="matching");
@@ -7221,14 +7275,14 @@ function runTests(){
       showScreen("discover",false);
       var discOk=vis("app")&&vis("heritage")&&!vis("top");
       var navClean=!document.querySelector(".hero-nav")&&document.querySelectorAll(".console-nav").length===1&&
-        document.getElementById("bottomNav").textContent.replace(/\s+/g," ").trim()==="Home Discover Bookings Payments Profile"&&
+        document.getElementById("bottomNav").textContent.replace(/\s+/g," ").trim()==="Home Discover Artists Bookings Payments Profile"&&
         document.body.textContent.indexOf("Bridging India's Artists with the World.")>-1;
       showModule("overview",false);
       var ovOk=document.body.classList.contains("mode-console")&&vis("consoleOverview")&&!vis("app")&&!vis("agents")&&!vis("operations");
       showModule("testing",false);
       var testOk=vis("operations")&&vis("fieldKit")&&!vis("consoleOverview");
       ok=homeOk&&discOk&&navClean&&ovOk&&testOk;
-      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+" overview="+ovOk+" testing="+testOk+". Main App Home shows landing only; Discover shows phone + heritage. One visible nav per experience: hero duplicate nav and console duplicate nav removed, duplicate in-phone bottom nav hidden so only Home|Discover|Bookings|Payments|Profile shows once. Console Overview/Testing show only their module. State restored after test.";
+      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+" overview="+ovOk+" testing="+testOk+". Main App Home shows landing only; Discover shows phone + heritage. One visible nav per experience: hero duplicate nav and console duplicate nav removed, duplicate in-phone bottom nav hidden so only Home|Discover Artists|Bookings|Payments|Profile shows once. Console Overview/Testing show only their module. State restored after test.";
     }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
@@ -7249,7 +7303,7 @@ function runTests(){
       roleGo("payments");
       var artPay=document.getElementById("pg-artist").classList.contains("on");
       ok=orgOk&&orgPay&&artOk&&artPay;
-      detail="both roles use Home | Discover | Bookings | Payments | Profile, with role-specific content: organiser Home hides the artist dashboard and Payments opens the tracker; artist Home shows the artist dashboard (Register → Profile → Verification → Portfolio → Availability → Bookings → Earnings) and Payments opens artist earnings. Role/screen restored after test.";
+      detail="both roles use Home | Discover Artists | Bookings | Payments | Profile, with role-specific content: organiser Home hides the artist dashboard and Payments opens the tracker; artist Home shows the artist dashboard (Register → Profile → Verification → Portfolio → Availability → Bookings → Earnings) and Payments opens artist earnings. Role/screen restored after test.";
     }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
@@ -7292,28 +7346,36 @@ function runTests(){
     }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
-  check("58 · Console modules: 10 modules (Overview, Six Agents, Orchestrator, Lyzr, Matching, Verification, Payments, Code, Testing, Roadmap), expandable business/production",function(){
+  check("58 · Console: 6 areas (Overview, Six Agents + Orchestrator, Matching, Verification, Payments, Testing), Lyzr/Code/Roadmap consolidated in expandables",function(){
     var prevMode=iaMode,prevScreen=iaScreen,prevModule=iaModule,ok=false,detail="";
     function vis(id){return getComputedStyle(document.getElementById(id)).display!=="none";}
     try{
-      var nav=document.querySelector(".console-nav").textContent;
-      var navOk=["System Overview","Six AI Agents","Orchestrator","Lyzr Workflow","Matching Engine","Artist Verification","Payment Architecture","Code Explorer","Testing & Evidence","Production Roadmap"].every(function(x){return nav.indexOf(x)>-1;});
-      showModule("agents",false);var a=vis("agents")&&!vis("integration")&&!vis("consoleCode");
-      showModule("lyzr",false);var l=vis("integration")&&!vis("agents");
-      showModule("code",false);var c=vis("consoleCode")&&!vis("consoleVerify");
+      var nav=document.querySelector(".console-nav");
+      var navOk=document.querySelectorAll(".console-nav [data-cnav]").length===6&&
+        ["System Overview","Six Agents + Orchestrator","Matching Engine","Artist Verification","Payment Architecture","Testing & Evidence"].every(function(x){return nav.textContent.indexOf(x)>-1;})&&
+        CONSOLE_MODULES.join(",")==="overview,agents,matching,verification,payments,testing";
+      showModule("agents",false);var a=vis("agents")&&vis("consoleOrchestrator")&&vis("integration")&&!vis("consoleCode")&&!vis("consoleVerify");
+      showModule("lyzr",false);var l=iaModule==="agents"&&vis("integration")&&!!document.getElementById("lyzrIntegrationStatus")&&!!document.getElementById("lyzrExecutionHistory");
+      showModule("orchestrator",false);var o2=iaModule==="agents"&&vis("consoleOrchestrator");
+      document.getElementById("consoleCode").classList.add("exp-off");
+      showModule("matching",false);var m2=vis("consoleMatching")&&!vis("consoleCode")&&!vis("consoleOrchestrator");
+      showModule("code",false);var c=iaModule==="matching"&&vis("consoleCode")&&document.querySelectorAll("#consoleCode details.code-panel").length>=6;
+      document.getElementById("consoleCode").classList.add("exp-off");
       showModule("verification",false);var v=vis("consoleVerify")&&!vis("consolePay");
       showModule("payments",false);var p2=vis("consolePay")&&!vis("consoleVerify");
-      showModule("orchestrator",false);var o2=vis("consoleOrchestrator")&&!vis("agents");
-      showModule("matching",false);var m2=vis("consoleMatching")&&!vis("consoleOrchestrator");
-      showModule("roadmap",false);var r2=vis("roadmap")&&!vis("consoleMatching");
-      showModule("overview",false);
+      showModule("testing",false);var t2=vis("operations")&&vis("fieldKit")&&vis("workflow");
+      document.getElementById("roadmap").classList.add("exp-off");
       document.getElementById("business").classList.add("exp-off");
-      var collapsed=!vis("business")&&!vis("roadmap")&&!vis("production");
+      document.getElementById("dashboard").classList.add("exp-off");
+      showModule("overview",false);
+      var collapsed=vis("consoleOverview")&&!vis("roadmap")&&!vis("business")&&!vis("production")&&!vis("dashboard");
       toggleExpand("business",null);var opened=vis("business");
       toggleExpand("business",null);var reclosed=!vis("business");
-      ok=navOk&&a&&l&&c&&v&&p2&&o2&&m2&&r2&&collapsed&&opened&&reclosed;
-      detail="parts nav="+navOk+" agents="+a+" lyzr="+l+" code="+c+" verify="+v+" pay="+p2+" orchestrator="+o2+" matching="+m2+" roadmap="+r2+" collapsed="+collapsed+" opened="+opened+" reclosed="+reclosed+". Console nav is exactly System Overview | Six AI Agents | Orchestrator | Lyzr Workflow | Matching Engine | Artist Verification | Payment Architecture | Code Explorer | Testing & Evidence | Production Roadmap; each module shows only its sections; business model and production plan start collapsed as labelled expandables and open/close on demand.";
-    }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);applyScreens();}
+      showModule("roadmap",false);var r2=iaModule==="overview"&&vis("roadmap");
+      document.getElementById("roadmap").classList.add("exp-off");
+      ok=navOk&&a&&l&&o2&&m2&&c&&v&&p2&&t2&&collapsed&&opened&&reclosed&&r2;
+      detail="parts nav6="+navOk+" agents+orch+lyzr="+a+" lyzrAlias="+l+" orchestratorAlias="+o2+" matchingCodeCollapsed="+m2+" codeAliasOpens="+c+" verify="+v+" pay="+p2+" testing="+t2+" overviewCollapsed="+collapsed+" businessOpen="+opened+" businessReclose="+reclosed+" roadmapAlias="+r2+". Console nav is exactly System Overview | Six Agents + Orchestrator | Matching Engine | Artist Verification | Payment Architecture | Testing & Evidence. Orchestrator and the Lyzr status/history/connector live inside Six Agents; Code Explorer is a collapsed expandable in Matching/Testing with genuine source; Production Roadmap, dashboard, business model and production plan are collapsed expandables in Overview. Old module keys (lyzr/orchestrator/code/roadmap) still route via aliases, so no working feature was deleted.";
+    }finally{document.getElementById("consoleCode").classList.add("exp-off");document.getElementById("roadmap").classList.add("exp-off");document.getElementById("business").classList.add("exp-off");document.getElementById("dashboard").classList.add("exp-off");iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
   check("59 · Code Explorer genuine + verification/payment/security terminology",function(){
@@ -7475,7 +7537,20 @@ function runTests(){
     }finally{iaScreen=navPrevScreen;iaModule=navPrevModule;setMode(navPrevMode,false);setRole(navPrevRole);setAdvanced(navPrevAdv,false);applyScreens();}
     var evidenceOk=/counter starts at 0/.test(document.getElementById("fieldKit").textContent)&&/Field validation: not done yet/.test(document.getElementById("fieldKit").textContent);
     var releaseOk=backendOk&&unsupportedOk&&navReleaseOk&&evidenceOk;
-    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk,detail:"parts release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" oneNavFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the exact honest positioning sentence with tagline preserved and no paid-in-full claim; public quote/pay render only the five-item payment summary (artist fee, buyer service fee, advance, balance, payment status, tranche splits, simulated label — no early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. 5:45 PM QC: 73 days / ~40% leakage / ₹500–₹2,000 labelled preliminary team research estimate — source to be verified before finale at every appearance (hero, demo note, stat cards + footnote, business model, voice reply; no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures are explicitly listed for removal/replacement before final submission if no reliable source is added (73 days, ~40% tourism value leakage, ₹500–₹2,000) with no invented citation; exactly one five-destination main navigation is visible and Home/Discover/Bookings/Payments/Profile each activate their screen, with the duplicate in-phone nav hidden; Evidence Kit still starts at 0 with field validation not done."};
+    /* Final product simplification: 5 nav, 5-second home, 4 capabilities, 6 console areas */
+    var navLabels=Array.prototype.map.call(document.querySelectorAll("#roleNavOrganiser [data-rnav]"),function(b){return b.textContent.trim();}).join("|");
+    var caps=document.getElementById("coreCaps");
+    var simpleOk=navLabels==="Home|Discover Artists|Bookings|Payments|Profile"&&
+      document.querySelectorAll(".console-nav [data-cnav]").length===6&&
+      /I'm an Artist/.test(document.getElementById("top").textContent)&&/I'm an Organiser/.test(document.getElementById("top").textContent)&&
+      /Discover Artists/.test(document.getElementById("top").textContent)&&/Speak in ಕನ್ನಡ/.test(document.getElementById("top").textContent)&&
+      /1-minute demo match/.test(document.getElementById("top").textContent)&&
+      !!caps&&caps.querySelectorAll(".cap").length===4&&
+      /Kannada voice discovery/.test(caps.textContent)&&/Explainable matching/.test(caps.textContent)&&
+      /Trust & verification/.test(caps.textContent)&&/Booking \+ payment tracking/.test(caps.textContent)&&
+      !!document.getElementById("dashSecondary")&&/Artist opportunities/.test(document.getElementById("dashboard").textContent)&&
+      !document.getElementById("bfAudience")&&!/Audience size/.test(document.getElementById("briefForm").textContent);
+    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk&&simpleOk,detail:"parts simplification="+simpleOk+" release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" oneNavFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the exact honest positioning sentence with tagline preserved and no paid-in-full claim; public quote/pay render only the five-item payment summary (artist fee, buyer service fee, advance, balance, payment status, tranche splits, simulated label — no early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. 5:45 PM QC: 73 days / ~40% leakage / ₹500–₹2,000 labelled preliminary team research estimate — source to be verified before finale at every appearance (hero, demo note, stat cards + footnote, business model, voice reply; no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures are explicitly listed for removal/replacement before final submission if no reliable source is added (73 days, ~40% tourism value leakage, ₹500–₹2,000) with no invented citation; exactly one five-destination main navigation is visible and Home/Discover/Bookings/Payments/Profile each activate their screen, with the duplicate in-phone nav hidden; Evidence Kit still starts at 0 with field validation not done. Final simplification: main nav is exactly Home | Discover Artists | Bookings | Payments | Profile; homepage first screen carries headline, short description, cultural visual, Artist entry, Organiser entry, Discover Artists, Kannada voice and a 1-minute demo match (long research text collapsed); four core capabilities are prioritised with working actions; dashboard leads with upcoming/requests/payment status/artist opportunities and secondary separation/income collapsed; Judge Console is six areas with Lyzr, Code Explorer and roadmap consolidated into expandables, implemented/simulated/tested/planned distinguished; Heritage stays optional; no audience-size field."};
   });
   state.bookedSlots=savedBookedSlots;state.verifications=savedVerifications;state.trustMeta=savedTrustMeta;
   state.bookings=savedSessionBookings;state.booking=savedSessionBooking;state.payments=savedSessionPayments;
@@ -7514,7 +7589,7 @@ var TOUR=[
  {t:"Lyzr connector (Advanced / Dev)",x:"The connector to our deployed six-specialist-agent + Orchestrator workflow, kept behind Advanced / Dev with a runtime team key. Integration status and execution history are stated once in that module. The payload now carries preferred_language, contact_information.email and required_specialisations up front (preview it free). Enter the team API key (tab session only, never in code), Test Connection free, then Run Six Specialist Agents + Orchestrator Live. No key or no credits, the in-browser engine is the full fallback.",a:function(){setMode("console",false);revealAdvanced();gotoSection("lyzrConnect");hl("lyzrConnect");}},
  {t:"Dashboard reflects YOUR booking",x:"Every booking in this browser — including one restored from demo storage — is in Recent Bookings with its real status, and the headline count, activity breakdown and collected revenue all derive from that same collection (a pending booking counts as 1 and collects ₹0 until paid). Baseline figures stay labelled demo/target.",a:function(){setMode("console",false);gotoSection("dashboard");hl("dashboard");}},
  {t:"Saathi — speak in Kannada, type if needed",x:"ನಮಸ್ಕಾರ! Tap the mic and say “ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು” — real browser speech recognition (kn-IN, Chrome/Edge) transcribes you live, Event Intelligence extracts the brief and matching runs. Hindi/Telugu/English selectable; typed fallback if mic is denied. Artists onboard by voice the same way.",a:function(){setMode("main",false);goApp("voice");scrollToPhone();hl("phone");voiceReply("Try a suggestion below — I will extract your brief and run weighted matching live.");}},
- {t:"Six specialist agents + Orchestrator",x:"The six specialists are Saathi Onboarding, Profile Intelligence, Event Intelligence, Matching (weighted rubric, total 100; also matches heritage guides), Quotation & Agreement, and Execution & Impact Tracking — plus the separate Orchestrator, not counted in the six — running here as deterministic in-browser services; deployed on Lyzr SuperFlow (see Execution history in the Lyzr Workflow module).",a:function(){setMode("console",false);gotoSection("agents");showAgent("matching",document.querySelector('[data-agent="matching"]'));hl("hexGrid");}},
+ {t:"Six specialist agents + Orchestrator",x:"The six specialists are Saathi Onboarding, Profile Intelligence, Event Intelligence, Matching (weighted rubric, total 100; also matches heritage guides), Quotation & Agreement, and Execution & Impact Tracking — plus the separate Orchestrator, not counted in the six — running here as deterministic in-browser services; deployed on Lyzr SuperFlow (see Execution history in the Six Agents + Orchestrator module).",a:function(){setMode("console",false);gotoSection("agents");showAgent("matching",document.querySelector('[data-agent="matching"]'));hl("hexGrid");}},
  {t:"Failure handling — decline, rescue, retry",x:"Artist declines? Matching re-runs on the same case and offers a replacement — watch the rescue card appear in the tracker. Payment gateway fails? Retry safely, nothing confirmed. Brief incomplete? Event Intelligence asks instead of guessing.",a:function(){setMode("main",false);goApp("tracker");scrollToPhone();hl("phone");if(state.booking&&state.booking.stage===5&&!state.booking.rescue)simulateDecline();}},
  {t:"Unit economics — honest about ₹75",x:"A ₹1,500 solo programme earns ₹75 at 5%; a ₹2,000 booking earns ₹100; the ₹15,000 troupe earns ₹750. Sustainability comes from volume, festival/heritage bundles raising average ticket, guide attach, partner-paid listings, organiser premium and sponsored Saathi onboarding. Try the calculator — every figure is a labelled projection, not results.",a:function(){setMode("console",false);gotoSection("business");hl("unitEconomics");renderEconomics();}},
  {t:"Operations — lifecycle, admin, audit, privacy",x:"Guarded lifecycle (Pending → Approved → Completed, Rejected/Cancelled branches), unique booking IDs with duplicate protection, availability calendar, payment reconciliation with refunds, Saathi/admin console with disputes, Supabase cross-device connector (runtime URL + anon key, push/pull the same booking), a full audit trail, consent + contact masking + delete-my-data. All live on the same session state.",a:function(){setMode("console",false);revealAdvanced();gotoSection("operations");hl("adminCard");renderOperations();}},
@@ -7564,7 +7639,7 @@ function lyzrOrganiserMobile(){var e=lyzrEl("lyzrOrganiserMobile");var v=e?e.val
 function lyzrVenue(city){var e=lyzrEl("lyzrVenue");var v=e?e.value.trim():"";var known=["Mysuru","Bengaluru","Udupi","Haveri","Hampi","Badami","Coorg","Chennai"];var other=known.filter(function(c){return city&&c.toLowerCase()!==String(city).toLowerCase()&&v.toLowerCase().indexOf(c.toLowerCase())>-1;})[0];if(!v||other)v="Main event venue, "+city;else if(city&&v.toLowerCase().indexOf(String(city).toLowerCase())<0)v=v+", "+city;return v;}
 function lyzrArtistEmail(){var e=lyzrEl("lyzrArtistEmail");var v=e?e.value.trim():"";return v||"artist.demo@example.com";}
 function lyzrArtistLanguage(){var e=lyzrEl("lyzrArtistLanguage");var v=e?e.value.trim():"";return v||"Kannada";}
-var LYZR_LIVE_STATUS="Integration status: the in-browser engine is the full fallback; the deployed SuperFlow workflow runs only with the team key entered at runtime. See Execution history in the Lyzr Workflow module.";
+var LYZR_LIVE_STATUS="Integration status: the in-browser engine is the full fallback; the deployed SuperFlow workflow runs only with the team key entered at runtime. See Execution history in the Six Agents + Orchestrator module.";
 function lyzrIsCreditsError(s){return /402|credits exhausted|insufficient credits|out of credits/i.test(String(s||""));}
 function lyzrFutureDate(off){
   var n=(typeof off==="number"&&isFinite(off)&&off>=1)?Math.round(off):14;
@@ -8183,7 +8258,7 @@ function lyzrFinish(parsed){
   }else{
     var failText=(parsed.error?lyzrPretty(parsed.error):"")+" "+parsed.nodes.map(function(n){return n.name+" "+n.status+" "+(n.output!=null?lyzrPretty(n.output):"");}).join(" ");
     if(lyzrIsCreditsError(failText)){
-      lyzrMsg('<span class="err">⛔ Lyzr run stopped: credits exhausted (402).</span> '+esc(lyzrDiagnose(402,""))+'<br><span style="color:#8fa3cc">Agents that already ran above are real. See Execution history in the Lyzr Workflow module; use in-browser execution plus SuperFlow screenshots.</span>');
+      lyzrMsg('<span class="err">⛔ Lyzr run stopped: credits exhausted (402).</span> '+esc(lyzrDiagnose(402,""))+'<br><span style="color:#8fa3cc">Agents that already ran above are real. See Execution history in the Six Agents + Orchestrator module; use in-browser execution plus SuperFlow screenshots.</span>');
     }else{
       lyzrMsg('<span class="err">✕ Lyzr run ended: '+esc(parsed.status)+'.</span> '+(parsed.error?esc(lyzrPretty(parsed.error).slice(0,300))+" ":"")+
         'Checks: API key &amp; workspace, workflow_id (Test Connection lists them), credit balance (exhausted on 12 Dec; no top-up planned), environment live vs test, and whether the workflow draft is deployed. The in-browser engine is untouched \u2014 your demo booking and dashboard remain valid as fallback.');
@@ -8320,7 +8395,7 @@ function lyzrInit(){
   try{
     var recorded=(state.audit||[]).some(function(e){return e.action==="Lyzr live run reached Matching \u2014 credits exhausted (12 Dec)";});
     if(!recorded&&typeof auditLog==="function"){
-      auditLog("system","Lyzr live run reached Matching \u2014 credits exhausted (12 Dec)","Recorded once in Execution history (Lyzr Workflow module): execution e0a7076e38c63e8a30b26fbf5ac5200b, 12 Dec 2026. Full completion not claimed.");
+      auditLog("system","Lyzr live run reached Matching \u2014 credits exhausted (12 Dec)","Recorded once in Execution history (Six Agents + Orchestrator module): execution e0a7076e38c63e8a30b26fbf5ac5200b, 12 Dec 2026. Full completion not claimed.");
     }
   }catch(e){}
 }
@@ -8555,7 +8630,8 @@ function lyzrRunAgentsSequential(){
 /* ---------- two experiences: screen-based Main App / module-based Console ---------- */
 var iaMode="main",iaRole="organiser",iaScreen="home",iaModule="overview";
 var MAIN_SCREENS=["home","discover","bookings","payments","profile"];
-var CONSOLE_MODULES=["overview","agents","orchestrator","lyzr","matching","verification","payments","code","testing","roadmap"];
+var CONSOLE_MODULES=["overview","agents","matching","verification","payments","testing"];
+var CONSOLE_ALIASES={orchestrator:{m:"agents",id:"consoleOrchestrator"},lyzr:{m:"agents",id:"integration"},code:{m:"matching",id:"consoleCode"},roadmap:{m:"overview",id:"roadmap"}};
 function applyScreens(){
   document.querySelectorAll("[data-mscreen],[data-cmodule]").forEach(function(el){
     var ms=(el.getAttribute("data-mscreen")||"").split(/\s+/),cm=(el.getAttribute("data-cmodule")||"").split(/\s+/);
@@ -8598,8 +8674,15 @@ function showScreen(key,scroll){
   return iaScreen;
 }
 function showModule(key,scroll){
+  var alias=CONSOLE_ALIASES[key];
+  if(alias)key=alias.m;
   if(CONSOLE_MODULES.indexOf(key)<0)key="overview";
   iaModule=key;setMode("console",false);applyScreens();
+  if(alias){
+    var el=document.getElementById(alias.id);
+    if(el&&el.classList.contains("exp-off")){el.classList.remove("exp-off");document.querySelectorAll(".expand-btn").forEach(function(b){if((b.getAttribute("onclick")||"").indexOf("'"+alias.id+"'")>-1)b.setAttribute("aria-expanded","true");});}
+    if(el&&scroll!==false){el.scrollIntoView({behavior:"smooth",block:"start"});return iaModule;}
+  }
   if(scroll!==false)window.scrollTo({top:0,behavior:"smooth"});
   return iaModule;
 }
@@ -8669,7 +8752,7 @@ var CODE_EXPLORER=[
  {fn:"ledgerSplit",title:"Three-party ledger — every rupee reconciles",agent:"Quotation & Agreement (Agent 5) / Execution (Agent 6)",purpose:"Each ₹7,875 tranche splits ₹7,500 artist + ₹375 platform; the advance artist share splits by the proposed rule (₹1,500 early + ₹6,000 held field-checked; ₹0 + ₹7,500 self-declared). Simulated payment; no real money held or paid out in the prototype.",input:"quote object + artist/evidence level",output:"{advance, balance, totals, earlyRelease, reconciles}",run:function(){var a=ledgerSplit(quoteFor(15000),1),b=ledgerSplit(quoteFor(15000),0);return "field-checked advance: organiser ₹"+a.advance.organiser+" = artist ₹"+a.advance.artist+" (₹"+a.advance.travelRelease+" early + ₹"+a.advance.artistHeld+" held) + platform ₹"+a.advance.platform+"; reconciles="+a.reconciles+"\nself-declared advance: ₹"+b.advance.travelRelease+" early + ₹"+b.advance.artistHeld+" held; reconciles="+b.reconciles;}},
  {fn:"lifecycleCan",title:"Booking lifecycle guard",agent:"Execution & Impact Tracking (Agent 6)",purpose:"Only legal lifecycle transitions are allowed (pending → approved/rejected/cancelled; approved → cancelled/completed). Confirmation additionally requires approval + artist acceptance + advance in createBooking/agreeQuote.",input:"from-state, to-state",output:"boolean",run:function(){return "pending→approved: "+lifecycleCan("pending","approved")+" · completed→pending: "+lifecycleCan("completed","pending")+" · approved→completed: "+lifecycleCan("approved","completed");}},
  {fn:"canAdvanceVerify",title:"Evidence gates — never identity verification",agent:"Saathi Onboarding (Agent 1) / Profile Intelligence (Agent 2)",purpose:"Blocks evidence-state advance until Saathi field-check checklist / two distinct endorsements / masked document review exist. These are evidence mechanisms, never Aadhaar-equivalent; Level 2 identity is mock-only here.",input:"artist record",output:"{ok, next} or {ok:false, reason}",run:function(){var sv=state.verifications,st=state.trustMeta;state.verifications={};state.trustMeta={};try{return ARTISTS[0].name+" (fixture: fresh self-declared) → "+JSON.stringify(canAdvanceVerify(ARTISTS[0]));}finally{state.verifications=sv;state.trustMeta=st;}}},
- {fn:"lyzrBuildTrigger",title:"Lyzr SuperFlow trigger contract",agent:"Orchestrator → all six specialist agents",purpose:"Builds the deployed workflow payload: artist_details (preferred_language, contact_information.email), event_request (future-booking wording, required_specialisations), organiser_email — so approval gates render prefilled, never resolved empty. See Execution history in the Lyzr Workflow module.",input:"current case file (brief, booking, matches) + runtime contact fields",output:"SuperFlow trigger payload object (key entered at runtime; production keys server-side)",run:function(){var src=lyzrBuildTrigger.toString();return "contract fields present in source: "+["preferred_language","contact_information.email","required_specialisations","organiser_email"].map(function(k){return k+"="+(src.indexOf(k)>-1);}).join(", ")+" (payload preview in Lyzr Workflow module; no credits spent)";}},
+ {fn:"lyzrBuildTrigger",title:"Lyzr SuperFlow trigger contract",agent:"Orchestrator → all six specialist agents",purpose:"Builds the deployed workflow payload: artist_details (preferred_language, contact_information.email), event_request (future-booking wording, required_specialisations), organiser_email — so approval gates render prefilled, never resolved empty. See Execution history in the Six Agents + Orchestrator module.",input:"current case file (brief, booking, matches) + runtime contact fields",output:"SuperFlow trigger payload object (key entered at runtime; production keys server-side)",run:function(){var src=lyzrBuildTrigger.toString();return "contract fields present in source: "+["preferred_language","contact_information.email","required_specialisations","organiser_email"].map(function(k){return k+"="+(src.indexOf(k)>-1);}).join(", ")+" (payload preview in Six Agents + Orchestrator module; no credits spent)";}},
  {fn:"validateSupaConfig",title:"Supabase connector boundary + demo-SQL warning",agent:"Execution & Impact Tracking (Agent 6) / data layer",purpose:"Validates runtime URL/key shape before any REST call. Demo SQL with open anonymous policies is throwaway-demo-only — never for real user data; production uses Auth + per-user RLS and no service-role key in the browser.",input:"project URL + runtime anon/publishable key",output:"{ok, base, key} or {ok:false, error}",run:function(){return "valid shape → ok="+validateSupaConfig("https://demo-ref.supabase.co","anon-key-demo-1234567890").ok+" · invalid → ok="+validateSupaConfig("not-a-url","x").ok+" (mocked; live sync proven 12 Dec on team project)";}}
 ];
 function renderCodeExplorer(){
