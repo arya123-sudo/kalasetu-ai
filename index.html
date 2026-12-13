@@ -493,6 +493,21 @@ footer{background:var(--navy);color:#cdd9f5;position:relative;overflow:hidden}
 .tour-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .4s ease}
 .tour-hl{outline:3px solid var(--gold2)!important;outline-offset:6px;transition:outline-color .3s}
 .brief-form .field{margin-top:13px}.brief-form select,.brief-form input{width:100%}
+.demo-presets{background:#fff8ea;border:1.5px solid #ecd9a8;border-radius:18px;padding:14px;margin:14px 0 4px}
+.demo-presets h4{margin:0;color:var(--navy2);font-size:15.5px}
+.demo-presets>p{margin:5px 0 11px;font-size:12.5px;line-height:1.55;color:var(--mut)}
+.demo-preset{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid #f0e6d2;border-radius:15px;padding:12px 13px;margin-top:9px;cursor:pointer;color:var(--navy2)}
+.demo-preset:hover{border-color:var(--gold)}
+.demo-preset:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.demo-preset.sel{border-color:var(--gold);background:#fffaf0;box-shadow:0 6px 18px rgba(22,35,63,.08)}
+.demo-preset .dp-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demo-preset .dp-date{background:var(--navy2);color:var(--gold2);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.demo-preset .dp-match{font-size:11.5px;font-weight:700;color:#1c7c43}
+.demo-preset .dp-match.booked{color:#b42318}
+.demo-preset b.dp-title{display:block;margin-top:8px;font-size:14.5px}
+.demo-preset .dp-meta{display:block;margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--mut)}
+.demo-preset .dp-expect{display:block;margin-top:7px;font-size:12.5px;line-height:1.55}
+.demo-preset .dp-expect b{color:var(--navy2)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .match-card{background:#fff;border:1.5px solid #f0e6d2;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(22,35,63,.07)}
 .match-card.top{border-color:var(--gold);background:#fffaf0}
@@ -1130,7 +1145,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
           </div>
           <div class="voice-live" id="voiceSearchLive" aria-live="polite"></div>
           <div class="cats" id="cats"></div>
-          <div style="padding:16px 16px 0"><button class="btn-gold-full" onclick="goApp('brief')">✦ Plan My Event — Run AI Matching</button><p style="font-size:11.5px;color:var(--mut);text-align:center;margin:8px 0 0;line-height:1.5">Event Intelligence → weighted Artist Matching, executed live in your browser.</p></div>
+          <div style="padding:16px 16px 0"><button class="btn-gold-full" onclick="goApp('brief')">✦ Plan My Event — Run AI Matching</button><p style="font-size:11.5px;color:var(--mut);text-align:center;margin:8px 0 0;line-height:1.5">Event Intelligence → weighted Artist Matching, executed live in your browser. Inside: <b>3 ready demo dates</b> that match an artist in one tap.</p></div>
           <div class="feat-head"><b>Featured Artists</b><button onclick="clearFilters()">See all →</button></div>
           <p style="font-size:11.5px;color:var(--mut);margin:0 18px 8px;line-height:1.5">8 sample artists for demo — matching logic is registry-size independent. Speak an art form or city (e.g. ಡೊಳ್ಳು ಕುಣಿತ, ಯಕ್ಷಗಾನ, ಮೈಸೂರು) and results re-rank live.</p>
           <div id="artistList"></div><p style="font-size:11px;color:var(--mut);margin:2px 18px 0">*Verification is self-declared in this prototype; sample artists shown.</p>
@@ -1142,6 +1157,11 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
           <div class="pg-head"><button class="back" aria-label="Back" onclick="goApp('home')">‹</button><h3>Plan Your Event</h3></div>
           <div class="pg-body">
             <p style="font-size:13px;color:var(--mut);line-height:1.6;margin:2px 0 4px"><b style="color:var(--navy2)">Event Intelligence (specialist 3 of 6).</b> Give the brief once — it is passed, unchanged, to Matching, then Quotation &amp; Agreement and Execution &amp; Impact Tracking as one case file, coordinated by the separate Orchestrator.</p>
+            <div class="demo-presets" id="demoPresets">
+              <h4>Try a demo match — 3 ready dates</h4>
+              <p>New here? Tap one. Each date is a day that sample artist is listed free, so matching runs straight to a real exact match — no guessing, no dead end. Or fill in your own brief below; if nothing truly fits, we will say so honestly instead of forcing a match.</p>
+              <div id="demoPresetCards"></div>
+            </div>
             <form class="brief-form" id="briefForm" onsubmit="return submitBrief(event)">
               <div class="grid2">
                 <div class="field"><label for="bfType">Event type</label><select id="bfType"><option>Wedding</option><option>Temple festival</option><option>College cultural day</option><option>Corporate event</option><option>Heritage tour</option><option>School programme</option><option>Housewarming</option></select></div>
@@ -1160,7 +1180,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
                 <div class="field"><label for="bfLang">Language</label><select id="bfLang"><option>Kannada</option><option>English</option><option>Telugu</option><option>Hindi</option><option>Tulu</option></select></div>
                 <div class="field"><label for="bfBudget">Budget for artist fee (₹)</label><input id="bfBudget" type="number" min="0" step="100" value="16000"/></div>
               </div>
-              <label class="consent-row" style="margin:4px 0 0"><input type="checkbox" id="bfGuide"/><span><b>🧭 Heritage guide needed</b> — a guide/host to arrange the remaining things alongside the artist. Matching also shortlists guides; you add one at the quote.</span></label>
+              <label class="consent-row" style="margin:4px 0 0"><input type="checkbox" id="bfGuide" checked/><span><b>🧭 Heritage guide needed</b> — a guide/host to arrange the remaining things alongside the artist. Matching also shortlists guides; you add one at the quote.</span></label>
               <div class="svc-grid" aria-label="Guide services needed">
                 <label><input type="checkbox" id="bfSvc0" checked/> <span>Food arrangements</span></label>
                 <label><input type="checkbox" id="bfSvc1"/> <span>Accommodation</span></label>
@@ -2340,6 +2360,7 @@ function resetDemo(keepAuditNote){
   var sl=document.getElementById("supaLastSync");if(sl)sl.textContent="Last synced: never";
   renderCats();renderArtists();renderDashArtists();
   if(typeof syncBriefForm==="function")syncBriefForm();
+  if(typeof renderDemoPresets==="function")renderDemoPresets();
   if(typeof renderMatches==="function")renderMatches();
   if(typeof renderTracker==="function")renderTracker();
   if(typeof renderBookings==="function")renderBookings();
@@ -3484,7 +3505,7 @@ function goApp(page){
   if(page==="bookings")renderBookings();
   if(page==="artist")renderArtist();
   if(page==="matches"&&typeof renderMatches==="function")renderMatches();
-  if(page==="brief"&&typeof syncBriefForm==="function")syncBriefForm();
+  if(page==="brief"&&typeof syncBriefForm==="function"){syncBriefForm();if(typeof renderDemoPresets==="function")renderDemoPresets();}
   if(page==="onboard"&&typeof renderOb==="function")renderOb();
 }
 function scrollToPhone(){if(typeof ensurePhoneScreen==="function")ensurePhoneScreen();document.getElementById("phone").scrollIntoView({behavior:"smooth",block:"start"});}
@@ -4219,7 +4240,55 @@ function groupRange(a){var m=String(a.group).match(/(\d+)\s*[–-]\s*(\d+)/);if(
 function durMins(a){var m=String(a.dur).match(/(\d+)\s*[–-]\s*(\d+)\s*(hour|mins)/i);if(m)return (+m[2])*(/hour/i.test(m[3])?60:1);m=String(a.dur).match(/(\d+)\s*(hour|mins)/i);return m?(+m[1])*(/hour/i.test(m[2])?60:1):60;}
 function dateOffsetFromInput(v){if(!v)return null;var d=new Date(v+"T12:00:00"),t=new Date();t.setHours(12,0,0,0);return Math.round((d-t)/86400000);}
 function inputDateForOffset(off){var d=new Date();d.setDate(d.getDate()+off);return d.toISOString().slice(0,10);}
-function sampleBrief(){return{eventType:"Wedding",artForm:"Dance",specialisation:"Dollu Kunitha",dateOff:4,dateLabel:futureLabel(4),city:"Mysuru",groupSize:8,durationMins:60,language:"Kannada",budget:16000,guideNeeded:true,guideServices:["Food arrangements","Sightseeing / showing places"],source:"sample brief"};}
+/* Three judge demo presets: ready briefs whose dates are listed free
+   days for the expected sample artist (availOff), with art form,
+   specialisation, home city, group size, language and budget all
+   inside that artist's real registry record — so each one lands on a
+   Tier 1 exact match instead of an accidental no-result. Dates are
+   relative offsets, so they stay in the future whenever a judge
+   opens the prototype. The dataset and matching weights are
+   untouched; any other brief still gets the honest no-result. */
+var DEMO_PRESETS=[
+ {id:"dollu-mysuru",artistId:0,brief:{eventType:"Wedding",artForm:"Dance",specialisation:"Dollu Kunitha",dateOff:4,city:"Mysuru",groupSize:8,durationMins:60,language:"Kannada",budget:16000,guideNeeded:true,guideServices:["Food arrangements","Sightseeing / showing places"]}},
+ {id:"yakshagana-udupi",artistId:4,brief:{eventType:"Temple festival",artForm:"Dance",specialisation:"Yakshagana",dateOff:7,city:"Udupi",groupSize:12,durationMins:180,language:"Kannada",budget:14000,guideNeeded:false,guideServices:[]}},
+ {id:"storytelling-haveri",artistId:5,brief:{eventType:"School programme",artForm:"Storytelling",specialisation:"folk storytelling",dateOff:10,city:"Haveri",groupSize:1,durationMins:60,language:"Kannada",budget:3000,guideNeeded:false,guideServices:[]}}
+];
+function demoPresetBrief(i){
+  var p=DEMO_PRESETS[i],b=JSON.parse(JSON.stringify(p.brief));
+  b.dateLabel=futureLabel(b.dateOff);b.source="judge demo preset: "+p.id;
+  return b;
+}
+function presetDateLabel(off){
+  var d=new Date();d.setDate(d.getDate()+off);
+  return d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+}
+function sampleBrief(){var b=demoPresetBrief(0);b.source="sample brief";return b;}
+function renderDemoPresets(){
+  var box=document.getElementById("demoPresetCards");if(!box)return;
+  box.innerHTML=DEMO_PRESETS.map(function(p,i){
+    var b=demoPresetBrief(i),a=ARTISTS[p.artistId];
+    var slot=(typeof slotState==="function")?slotState(p.artistId,b.dateOff):"open";
+    var booked=slot==="booked"||slot==="unavailable";
+    var sel=state.brief&&briefKey(state.brief)===briefKey(b);
+    return '<button type="button" class="demo-preset'+(sel?" sel":"")+'" onclick="runDemoPreset('+i+')" aria-label="Run demo match '+(i+1)+': '+esc(b.specialisation)+' in '+esc(b.city)+' on '+esc(presetDateLabel(b.dateOff))+'">'+
+      '<span class="dp-top"><span class="dp-date">📅 '+esc(presetDateLabel(b.dateOff))+'</span>'+
+      (booked?'<span class="dp-match booked">Already booked in this demo — Judge Reset to replay</span>':'<span class="dp-match">✓ Exact match expected</span>')+'</span>'+
+      '<b class="dp-title">'+(i+1)+' · '+esc(b.eventType)+' — '+esc(b.specialisation)+'</b>'+
+      '<span class="dp-meta">'+esc(b.artForm)+' · 📍 '+esc(b.city)+' · '+b.groupSize+' artist'+(b.groupSize===1?"":"s")+' needed · '+esc(b.language)+' · budget '+fmtINR(b.budget)+'</span>'+
+      '<span class="dp-expect">Expected match: <b>'+esc(a.name)+'</b> (sample artist, '+fmtINR(a.fee)+' fee) → tap to fill this brief &amp; run matching</span>'+
+      '</button>';
+  }).join("");
+}
+function runDemoPreset(i){
+  var b=demoPresetBrief(i),a=ARTISTS[DEMO_PRESETS[i].artistId];
+  syncBriefForm(b);
+  var msg=document.getElementById("briefMsg");if(msg)msg.innerHTML="";
+  auditLog("user","Judge demo preset tried",b.eventType+" · "+b.specialisation+" · "+b.city+" · "+presetDateLabel(b.dateOff)+" · budget "+fmtINR(b.budget)+" — ready brief on a listed free date for "+a.name+" (sample artist).");
+  runMatching(b);
+  renderDemoPresets();
+  goApp("matches");
+  toast("Demo match run — "+a.name+" expected on "+presetDateLabel(b.dateOff));
+}
 function syncBriefForm(briefOverride){
   var src=briefOverride||state.brief;
   var d=document.getElementById("bfDate");if(d&&!d.value)d.value=inputDateForOffset(src?src.dateOff:4);
@@ -6863,6 +6932,29 @@ function runTests(){
       /not a production secret vault/.test(text)&&/Lyzr API keys stay server-side/.test(text);
     return{pass:genuine&&metaOk&&runOk&&terms,detail:"Code Explorer renders "+panels.length+" panels from live function objects (scoreArtist/ledgerSplit/discoverArtists source byte-identical to function.toString()), each with file path index.html, function, purpose, input, output, related agent and a working run/test. Verification uses the exact three levels with Saathi/endorsement/document review as separate evidence, never Aadhaar-equivalent; payments carry simulated/proposed/provider-approved/no-real-escrow labels with the 20% rule proposed, not provider-supported; demo SQL is throwaway-only, session storage is not a vault, Lyzr keys stay server-side in production."};
   });
+  check("60 · Three judge demo presets — ready dates each land a Tier 1 exact match",function(){
+    var savedBookings=state.bookings;state.bookings=[];
+    try{
+      renderDemoPresets();
+      var cards=document.querySelectorAll("#demoPresetCards .demo-preset");
+      var rows=DEMO_PRESETS.map(function(p,i){
+        var b=demoPresetBrief(i),r=rankedFor(b),top=r[0];
+        return{preset:p,brief:b,top:top,
+          ok:top.artistId===p.artistId&&top.tier==="exact"&&top.fails.length===0&&
+            ARTISTS[p.artistId].availOff.indexOf(b.dateOff)>-1&&slotState(p.artistId,b.dateOff)==="available"};
+      });
+      var dates=rows.map(function(x){return x.brief.dateOff;});
+      var cardsOk=cards.length===3&&rows.every(function(x,i){
+        return cards[i].textContent.indexOf(presetDateLabel(x.brief.dateOff))>-1&&
+          cards[i].textContent.indexOf(ARTISTS[x.preset.artistId].name)>-1;
+      });
+      var defaultOk=briefKey(sampleBrief())===briefKey(demoPresetBrief(0));
+      return{pass:DEMO_PRESETS.length===3&&new Set(dates).size===3&&rows.every(function(x){return x.ok;})&&cardsOk&&defaultOk,
+        detail:"Three one-tap presets on three distinct listed-free dates, each ranked #1 Tier 1 exact with zero failed constraints: "+
+          rows.map(function(x){return presetDateLabel(x.brief.dateOff)+" "+x.brief.specialisation+"/"+x.brief.city+" → "+ARTISTS[x.top.artistId].name+" ("+x.top.total+"/100 exact)";}).join("; ")+
+          ". Cards show date, brief, budget and expected sample artist; the default brief is preset 1 (Dollu Kunitha/Mysuru). Other briefs keep the honest no-result — presets change no dataset or weights."};
+    }finally{state.bookings=savedBookings;}
+  });
   state.bookedSlots=savedBookedSlots;
   var passed=results.filter(function(r){return r.pass;}).length;
   var box=document.getElementById("testResults");
@@ -8083,7 +8175,7 @@ function initIA(){
 
 /* init */
 loadDemo();restoreCaseFromHash();renderEconomics();
-syncBriefForm();renderWorkflow();renderDashboardDynamic();renderVerify();renderOb();renderOperations();renderField();renderVoiceTests();lyzrInit();lyzrAgentInit();if(state.matches.length)renderMatches();
+syncBriefForm();renderDemoPresets();renderWorkflow();renderDashboardDynamic();renderVerify();renderOb();renderOperations();renderField();renderVoiceTests();lyzrInit();lyzrAgentInit();if(state.matches.length)renderMatches();
 document.querySelectorAll("[data-dyn]").forEach(function(el){el.textContent=futureLabel(parseInt(el.dataset.dyn,10));});
 renderCats();renderArtists();renderDashArtists();renderHeritage();
 showAgent("orchestrator",document.querySelector('[data-agent="orchestrator"]'));initIA();
