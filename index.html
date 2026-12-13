@@ -223,7 +223,7 @@ section{padding:64px 0}
 .bottom-nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;color:#8a93a8;padding:6px 0;border-radius:14px}
 .bottom-nav button.on{color:var(--navy2)}
 .bottom-nav button.on svg{color:var(--gold)}
-.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,16px);background:var(--navy2);color:#fff;font-size:13px;font-weight:500;border-radius:999px;padding:11px 20px;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:88%;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--navy2);color:#fff;font-size:13px;font-weight:500;border-radius:999px;padding:11px 20px;opacity:0;pointer-events:none;transition:.3s;z-index:300;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:min(88vw,540px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- Lyzr SuperFlow live connector ---------- */
@@ -514,6 +514,7 @@ footer{background:var(--navy);color:#cdd9f5;position:relative;overflow:hidden}
 .pipe-step b{display:block;color:#dbe5fb;font-size:13px;margin-bottom:5px}
 .pipe-step .st{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .pipe-step.done{border-color:rgba(74,222,128,.65);color:#b9e8c9}.pipe-step.done .st{color:#4ade80}
+.pipe-orch{grid-column:1/-1;border:1.5px dashed rgba(255,201,60,.65);background:rgba(255,201,60,.08);border-radius:16px;padding:12px 16px;font-size:13px;line-height:1.55;color:#ffe9bd}.pipe-orch b{color:#fff}
 .pipe-step.now{border-color:var(--gold2);color:#ffe9bd;box-shadow:0 0 0 2px rgba(255,201,60,.25)}.pipe-step.now .st{color:var(--gold2)}
 .exec-log{margin-top:18px;background:rgba(0,0,0,.28);border-radius:16px;padding:16px 18px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.75;color:#cdd9f5;max-height:260px;overflow-y:auto}
 .exec-log .ok{color:#4ade80}.exec-log .wait{color:var(--gold2)}
@@ -988,7 +989,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
     </nav>
     <nav class="role-nav console-only console-nav" aria-label="Technical console navigation">
       <button type="button" data-cnav="overview" onclick="showModule('overview')"><span class="cnum">1</span>Overview</button>
-      <button type="button" data-cnav="agents" onclick="showModule('agents')"><span class="cnum">2</span>Six Agents</button>
+      <button type="button" data-cnav="agents" onclick="showModule('agents')"><span class="cnum">2</span>Six specialist agents + Orchestrator</button>
       <button type="button" data-cnav="lyzr" onclick="showModule('lyzr')"><span class="cnum">3</span>Lyzr Workflow</button>
       <button type="button" data-cnav="code" onclick="showModule('code')"><span class="cnum">4</span>Code Explorer</button>
       <button type="button" data-cnav="verification" onclick="showModule('verification')"><span class="cnum">5</span>Verification</button>
@@ -1040,7 +1041,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
     <nav class="hero-nav" aria-label="Main app screens">
       <a href="#landing" onclick="roleGo('home');return false">Home</a><a href="#app" onclick="roleGo('discover');return false">Discover</a><a href="#app" onclick="roleGo('bookings');return false">Bookings</a><a href="#paymentsInfo" onclick="roleGo('payments');return false">Payments</a><a href="#trust" onclick="roleGo('profile');return false">Profile</a>
     </nav>
-    <p style="font-size:12px;color:#8fa3cc;margin:10px 0 0">This is the Main App for artists and organisers. Judges: the separate <b>Judge / Technical Console</b> (top bar) holds the six agents, Lyzr workflow, code, architecture, tests and evidence kit.</p>
+    <p style="font-size:12px;color:#8fa3cc;margin:10px 0 0">This is the Main App for artists and organisers. Judges: the separate <b>Judge / Technical Console</b> (top bar) holds the six specialist agents + Orchestrator, Lyzr workflow, code, architecture, tests and evidence kit.</p>
   </div>
   <svg class="skyline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#050f28" d="M0 90 L0 72 L60 72 L60 58 L84 58 L84 44 L104 44 L104 30 L118 16 L132 30 L132 44 L152 44 L152 58 L176 58 L176 72 L300 72 L300 60 L330 60 L330 46 L352 46 L352 32 L366 18 L380 32 L380 46 L402 46 L402 60 L432 60 L432 72 L560 72 L560 56 L592 56 L592 40 L618 40 L618 24 L636 6 L654 24 L654 40 L680 40 L680 56 L712 56 L712 72 L850 72 L850 60 L880 60 L880 46 L902 46 L902 32 L916 18 L930 32 L930 46 L952 46 L952 60 L982 60 L982 72 L1110 72 L1110 58 L1134 58 L1134 44 L1154 44 L1154 30 L1168 16 L1182 30 L1182 44 L1202 44 L1202 58 L1226 58 L1226 72 L1330 72 L1330 62 L1356 62 L1356 48 L1372 34 L1388 48 L1388 62 L1440 62 L1440 90 Z"/>
@@ -1140,7 +1141,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
         <div class="pg" id="pg-brief">
           <div class="pg-head"><button class="back" aria-label="Back" onclick="goApp('home')">‹</button><h3>Plan Your Event</h3></div>
           <div class="pg-body">
-            <p style="font-size:13px;color:var(--mut);line-height:1.6;margin:2px 0 4px"><b style="color:var(--navy2)">Event Intelligence agent.</b> Give the brief once — it is passed, unchanged, to Artist Matching, then Quotation, Execution and Impact Tracking as one case file.</p>
+            <p style="font-size:13px;color:var(--mut);line-height:1.6;margin:2px 0 4px"><b style="color:var(--navy2)">Event Intelligence (specialist 3 of 6).</b> Give the brief once — it is passed, unchanged, to Matching, then Quotation &amp; Agreement and Execution &amp; Impact Tracking as one case file, coordinated by the separate Orchestrator.</p>
             <form class="brief-form" id="briefForm" onsubmit="return submitBrief(event)">
               <div class="grid2">
                 <div class="field"><label for="bfType">Event type</label><select id="bfType"><option>Wedding</option><option>Temple festival</option><option>College cultural day</option><option>Corporate event</option><option>Heritage tour</option><option>School programme</option><option>Housewarming</option></select></div>
@@ -1370,13 +1371,13 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
 <section class="console-hero console-only" id="consoleOverview" data-cmodule="overview"><div class="wrap">
   <div class="kicker" style="color:var(--gold2);font-weight:700;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase">KalaSetu Intelligence &amp; Technical Console</div>
   <h2>For judges &amp; technical <span class="ai">evaluators.</span></h2>
-  <p>Everything technical lives here, separate from the Main App: system overview, the six real Lyzr SuperFlow agents, workflow orchestration, code and implementation, verification and payment architecture, execution monitor, tests, evidence kit, dashboard and business model. The Main App stays clean for artists and organisers.</p>
+  <p>Everything technical lives here, separate from the Main App: system overview, the six real Lyzr SuperFlow specialist agents + Orchestrator, workflow orchestration, code and implementation, verification and payment architecture, execution monitor, tests, evidence kit, dashboard and business model. The Main App stays clean for artists and organisers.</p>
   <p><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false" onclick="toggleAdvanced()">Advanced / Dev ▾</button>
   <button type="button" class="btn-gold" style="padding:11px 22px;font-size:14px;margin-left:8px" onclick="resetDemo()">↺ Judge Reset</button>
   <button type="button" class="btn-ghost" style="padding:10px 20px;font-size:14px;margin-left:8px" onclick="gotoSection('operations');runTests()">▶ Run test panel</button></p>
   <nav class="console-nav" aria-label="Console modules">
     <button type="button" onclick="showModule('overview')">1 · Overview</button>
-    <button type="button" onclick="showModule('agents')">2 · Six Agents</button>
+    <button type="button" onclick="showModule('agents')">2 · Six specialist agents + Orchestrator</button>
     <button type="button" onclick="showModule('lyzr')">3 · Lyzr Workflow</button>
     <button type="button" onclick="showModule('code')">4 · Code Explorer</button>
     <button type="button" onclick="showModule('verification')">5 · Verification</button>
@@ -1385,7 +1386,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
   </nav>
   <p style="font-size:13px;color:#b9c8ea;margin:12px 0 0">Business model, roadmap and production plan are expandable sections at the end of this Overview module. Only the selected module is shown — no long scroll.</p>
   <div class="arch-grid" style="margin-top:30px">
-    <div class="arch-card"><h3>Architecture</h3><p><b>Frontend:</b> this single-page prototype (phone app + heritage interface + this console), classic scripts, no build step. <b>Agent layer:</b> six roles run in-browser as deterministic services mirroring the deployed Lyzr SuperFlow workflow; the connector calls SuperFlow / Agent Chat with a runtime team key (tab session only, never in code). <b>Data:</b> browser session by default; optional Supabase push/pull with a runtime key — cross-device sync proven 12 Dec on the team's project.</p></div>
+    <div class="arch-card"><h3>Architecture</h3><p><b>Frontend:</b> this single-page prototype (phone app + heritage interface + this console), classic scripts, no build step. <b>Agent layer:</b> six specialist agents + Orchestrator run in-browser as deterministic services mirroring the deployed Lyzr SuperFlow workflow; the connector calls SuperFlow / Agent Chat with a runtime team key (tab session only, never in code). <b>Data:</b> browser session by default; optional Supabase push/pull with a runtime key — cross-device sync proven 12 Dec on the team's project.</p></div>
     <div class="arch-card"><h3>Data flow</h3><p>Event brief → structured extraction → strict tier matching (exact → statewide → nearby → labelled alternatives) → explained scores → quote + consent + approval gate → artist accept/decline → simulated advance → tracker → balance → impact. One shared case file; every step logs to the execution monitor.</p></div>
     <div class="arch-card"><h3>Implemented vs simulated vs planned</h3><p>
       <span class="status-pill st-live">Implemented</span> matching, quote/ledger maths, lifecycle guards, voice recognition (kn-IN), case export/import, test panel.<br>
@@ -1420,15 +1421,15 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
   <div class="sec-head">
     <div class="kicker" style="color:var(--gold2)">Workflow Integration</div>
     <h2>One case file. <span class="ai">Every agent connected.</span></h2>
-    <p>This is the whole system on one screen — and it is wired to the phone above, not a picture. In this page the six agent roles run as <b style="color:var(--gold2)">deterministic matching/extraction services in your browser</b> (weighted rubric, structured extraction, quote maths — not LLM inference). Submit a brief, select a match, approve, pay: the nodes below light up in sync with the execution log and the same case file. Tap any node to see its exact inputs, outputs and the values from your case.</p>
+    <p>This is the whole system on one screen — and it is wired to the phone above, not a picture. In this page the six specialist agents + Orchestrator run as <b style="color:var(--gold2)">deterministic matching/extraction services in your browser</b> (weighted rubric, structured extraction, quote maths — not LLM inference). Submit a brief, select a match, approve, artist accepts, then pay: the nodes below light up in sync with the execution log and the same case file. Tap any node to see its exact inputs, outputs and the values from your case.</p>
   </div>
-  <p class="integration-note"><b>Lyzr, honestly:</b> The six-agent workflow is deployed on Lyzr SuperFlow; the live run on 12 Dec executed Onboarding + Profile Intelligence + Event Intelligence, resolved the clarification gate, reached Matching, then workspace credits were exhausted (402). No top-up is planned, and a completed live run is not claimed. In-browser execution plus SuperFlow screenshots carry the submission story. The connector, workflow ID, demo contacts and API-key entry are kept behind <b>Advanced / Dev</b> only — the key is entered at runtime by the team, held in the tab session, never in page code, and production would call Lyzr through a server-side proxy.</p>
+  <p class="integration-note"><b>Lyzr, honestly:</b> The six-specialist-agent + Orchestrator workflow is deployed on Lyzr SuperFlow; the live run on 12 Dec executed Onboarding + Profile Intelligence + Event Intelligence, resolved the clarification gate, reached Matching, then workspace credits were exhausted (402). No top-up is planned, and a completed live run is not claimed. In-browser execution plus SuperFlow screenshots carry the submission story. The connector, workflow ID, demo contacts and API-key entry are kept behind <b>Advanced / Dev</b> only — the key is entered at runtime by the team, held in the tab session, never in page code, and production would call Lyzr through a server-side proxy.</p>
   <div class="lyzr-panel adv-only" id="lyzrConnect">
     <div class="lyzr-head">
       <h3>🔌 Lyzr Connector (Advanced / Dev) — <span class="ai">SuperFlow workflow</span></h3>
       <span class="lyzr-status" id="lyzrStatusBadge">● Not connected — optional connector (Advanced / Dev only)</span>
     </div>
-    <p class="lyzr-sub">This panel is a <b style="color:#ffe9bd">real connector</b> to our deployed 6-agent workflow on Lyzr SuperFlow (official SuperFlow API: <code>POST /workflows/execute</code> → poll <code>GET /executions/{id}</code> → human approval via <code>/approvals</code>). Two live modes: <b style="color:#ffe9bd">SuperFlow</b> executes the whole deployed workflow by workflow_id; <b style="color:#ffe9bd">Agent Chat</b> calls each agent individually via Lyzr's inference API, chaining responses agent → agent. Enter the team API key from Sanjana's workspace, test the connection (free), then run the six agents live on your current case file — outputs stream back here and light up the diagram below. The trigger sends the workflow's exact required contract — <code>artist_details</code> (including <code>preferred_language</code> and <code>contact_information.email</code>), <code>event_request</code> (a future booking request only, including <code>required_specialisations</code>) and <code>organiser_email</code> — and approval gates render their required form fields here instead of resolving empty. Without a key, the full demo still runs on the in-browser engine.</p>
+    <p class="lyzr-sub">This panel is a <b style="color:#ffe9bd">real connector</b> to our deployed six-specialist-agent + Orchestrator workflow on Lyzr SuperFlow (official SuperFlow API: <code>POST /workflows/execute</code> → poll <code>GET /executions/{id}</code> → human approval via <code>/approvals</code>). Two live modes: <b style="color:#ffe9bd">SuperFlow</b> executes the whole deployed workflow by workflow_id; <b style="color:#ffe9bd">Agent Chat</b> calls each agent individually via Lyzr's inference API, chaining responses agent → agent. Enter the team API key from Sanjana's workspace, test the connection (free), then run the six specialist agents + Orchestrator live on your current case file — outputs stream back here and light up the diagram below. The trigger sends the workflow's exact required contract — <code>artist_details</code> (including <code>preferred_language</code> and <code>contact_information.email</code>), <code>event_request</code> (a future booking request only, including <code>required_specialisations</code>) and <code>organiser_email</code> — and approval gates render their required form fields here instead of resolving empty. Without a key, the full demo still runs on the in-browser engine.</p>
     <div class="lyzr-record"><b>Live run 12 Dec: Onboarding + Profile + Event Intelligence executed on Lyzr, clarification resolved, reached Matching — then Lyzr workspace credits exhausted (402). No top-up is planned or needed for submission; in-browser execution plus SuperFlow screenshots carry the story. In-browser engine remains full fallback.</b> Execution <code>e0a7076e38c63e8a30b26fbf5ac5200b</code> (12 Dec 2026) ran Saathi Onboarding → Profile Intelligence → Event Intelligence → Merge → Inputs Complete; the clarification loop (missing <code>preferred_language</code>, <code>contact_information.email</code>, <code>required_specialisations</code>) was resolved with exact <code>field: value;</code> answers, advancing to Prepare Matching Context, where Artist Matching failed with platform 402 “Credits exhausted”. This connector now sends those fields up front. <b>Full completion is not claimed</b> — a full live run remains unavailable unless credits are provided without purchase; no top-up is planned.</div>
     <div class="lyzr-mode">
       <span><b>Engine:</b></span>
@@ -1439,8 +1440,8 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
       <span id="lyzrModeNote" style="color:#8fa3cc;font-size:12.5px">Judges without a key get the complete demo on the in-browser engine. Nothing runs on Lyzr automatically.</span>
     </div>
     <div class="lyzr-tabs" role="tablist" aria-label="Lyzr connection mode">
-      <button type="button" id="lyzrTabSuperflow" class="on" onclick="lyzrTab('superflow')">⚡ SuperFlow Workflow (all 6 agents)</button>
-      <button type="button" id="lyzrTabAgents" onclick="lyzrTab('agents')">💬 Agent Chat (6 agent IDs)</button>
+      <button type="button" id="lyzrTabSuperflow" class="on" onclick="lyzrTab('superflow')">⚡ SuperFlow Workflow (six specialist agents + Orchestrator)</button>
+      <button type="button" id="lyzrTabAgents" onclick="lyzrTab('agents')">💬 Agent Chat (six specialist agent IDs)</button>
     </div>
     <div class="lyzr-grid">
       <div class="lyzr-field" id="lyzrWfField">
@@ -1497,18 +1498,18 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
       </div>
     </div>
     <div class="lyzr-agent-sec" id="lyzrAgentSection">
-      <p style="color:#b9c8ea;font-size:13.5px;line-height:1.65;margin:0 0 14px"><b style="color:#ffe9bd">Honest note:</b> our 6 agents currently live inside the SuperFlow workflow — SuperFlow mode above needs only workflow_id + key. Agent Chat mode works if/when each agent is also published individually in Lyzr Studio: paste each agent's <code>agent_id</code> here (runtime only, sessionStorage, never in code) and this panel calls <code>POST agent-prod.studio.lyzr.ai/v3/inference/chat/</code> per agent, chaining each response into the next agent's message. Agents left blank are skipped with a clear note.</p>
+      <p style="color:#b9c8ea;font-size:13.5px;line-height:1.65;margin:0 0 14px"><b style="color:#ffe9bd">Honest note:</b> our six specialist agents (+ Orchestrator) currently live inside the SuperFlow workflow — SuperFlow mode above needs only workflow_id + key. Agent Chat mode works if/when each agent is also published individually in Lyzr Studio: paste each agent's <code>agent_id</code> here (runtime only, sessionStorage, never in code) and this panel calls <code>POST agent-prod.studio.lyzr.ai/v3/inference/chat/</code> per agent, chaining each response into the next agent's message. Agents left blank are skipped with a clear note.</p>
       <div class="lyzr-agent-grid">
         <div class="lyzr-field"><label for="lyzrAgent_onboarding">1 · Saathi Onboarding — agent_id</label><input id="lyzrAgent_onboarding" type="text" placeholder="agent_id (optional)" autocomplete="off" spellcheck="false"/></div>
         <div class="lyzr-field"><label for="lyzrAgent_profile">2 · Profile Intelligence — agent_id</label><input id="lyzrAgent_profile" type="text" placeholder="agent_id (optional)" autocomplete="off" spellcheck="false"/></div>
         <div class="lyzr-field"><label for="lyzrAgent_event">3 · Event Intelligence — agent_id</label><input id="lyzrAgent_event" type="text" placeholder="agent_id (optional)" autocomplete="off" spellcheck="false"/></div>
-        <div class="lyzr-field"><label for="lyzrAgent_matching">4 · Artist Matching — agent_id</label><input id="lyzrAgent_matching" type="text" placeholder="agent_id (optional)" autocomplete="off" spellcheck="false"/></div>
+        <div class="lyzr-field"><label for="lyzrAgent_matching">4 · Matching — agent_id</label><input id="lyzrAgent_matching" type="text" placeholder="agent_id (optional)" autocomplete="off" spellcheck="false"/></div>
         <div class="lyzr-field"><label for="lyzrAgent_quotation">5 · Quotation &amp; Agreement — agent_id</label><input id="lyzrAgent_quotation" type="text" placeholder="agent_id (optional)" autocomplete="off" spellcheck="false"/></div>
         <div class="lyzr-field"><label for="lyzrAgent_execution">6 · Execution &amp; Impact Tracking — agent_id</label><input id="lyzrAgent_execution" type="text" placeholder="agent_id (optional)" autocomplete="off" spellcheck="false"/></div>
         <div class="lyzr-field"><label for="lyzrUserId">user_id</label><input id="lyzrUserId" type="text" value="kalasetu-demo-organiser" autocomplete="off" spellcheck="false"/><div class="hint">Sent with every agent chat call. Session IDs are auto-generated per agent and kept stable for this tab session.</div></div>
       </div>
       <div class="lyzr-actions">
-        <button type="button" class="btn-gold" id="lyzrAgentRunBtn" style="padding:13px 26px;font-size:15px" onclick="lyzrAskAgentRun()">▶ Run 6 Agents Sequentially (Live Chat)</button>
+        <button type="button" class="btn-gold" id="lyzrAgentRunBtn" style="padding:13px 26px;font-size:15px" onclick="lyzrAskAgentRun()">▶ Run Six Specialist Agents Sequentially (Live Chat)</button>
       </div>
       <div class="lyzr-single">
         <div class="lyzr-field"><label for="lyzrSingleAgent">Single-agent test</label>
@@ -1516,7 +1517,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
             <option value="onboarding">Saathi Onboarding</option>
             <option value="profile">Profile Intelligence</option>
             <option value="event" selected>Event Intelligence</option>
-            <option value="matching">Artist Matching</option>
+            <option value="matching">Matching</option>
             <option value="quotation">Quotation &amp; Agreement</option>
             <option value="execution">Execution &amp; Impact Tracking</option>
           </select>
@@ -1533,16 +1534,16 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
         </div>
       </div>
     </div>
-    <div class="lyzr-warn">⚠️ <b>Check credits before running:</b> the 12 Dec live run reached Artist Matching and then failed with <b>402 “Credits exhausted”</b> — no top-up is planned or needed for submission, so another full live run remains unavailable unless credits are provided without purchase. Test Connection and payload preview consume <b>no</b> credits. Your key is sent only to Lyzr's own hosts from this tab — <code>inference.studio.lyzr.ai</code> (SuperFlow mode) and <code>agent-prod.studio.lyzr.ai</code> (Agent Chat mode) — and stored only in sessionStorage (a demo convenience, not a production secret vault). In production the key lives server-side (our <code>backend/lyzr_client.py</code>) and the browser never sees it.</div>
+    <div class="lyzr-warn">⚠️ <b>Check credits before running:</b> the 12 Dec live run reached Matching (specialist 4 of 6) and then failed with <b>402 “Credits exhausted”</b> — no top-up is planned or needed for submission, so another full live run remains unavailable unless credits are provided without purchase. Test Connection and payload preview consume <b>no</b> credits. Your key is sent only to Lyzr's own hosts from this tab — <code>inference.studio.lyzr.ai</code> (SuperFlow mode) and <code>agent-prod.studio.lyzr.ai</code> (Agent Chat mode) — and stored only in sessionStorage (a demo convenience, not a production secret vault). In production the key lives server-side (our <code>backend/lyzr_client.py</code>) and the browser never sees it.</div>
     <div class="lyzr-actions">
       <button type="button" class="btn-ghost" id="lyzrTestBtn" style="padding:12px 24px;font-size:14.5px" onclick="lyzrTestConnection()">Test Connection (no credits)</button>
       <button type="button" class="btn-ghost" style="padding:12px 24px;font-size:14.5px" onclick="lyzrPreviewPayload()">Preview exact payload (no credits)</button>
-      <button type="button" class="btn-gold" id="lyzrRunBtn" style="padding:13px 26px;font-size:15px" onclick="lyzrAskRun()">▶ Run 6 Agents Live on Lyzr</button>
+      <button type="button" class="btn-gold" id="lyzrRunBtn" style="padding:13px 26px;font-size:15px" onclick="lyzrAskRun()">▶ Run Six Specialist Agents + Orchestrator Live on Lyzr</button>
       <button type="button" class="btn-ghost" id="lyzrStopBtn" style="padding:12px 22px;font-size:14.5px;display:none" onclick="lyzrStopPolling(true)">■ Stop polling</button>
       <button type="button" class="btn-danger-ghost" onclick="lyzrDisconnect()">Disconnect &amp; forget key</button>
     </div>
     <div class="lyzr-confirm" id="lyzrConfirm" role="alertdialog" aria-label="Confirm live Lyzr run">
-      <b>Run the 6 agents live on Lyzr SuperFlow?</b><br>
+      <b>Run the six specialist agents + Orchestrator live on Lyzr SuperFlow?</b><br>
       <span id="lyzrConfirmText">Check Lyzr credits first — the workspace hit 402 “Credits exhausted” at Matching on 12 Dec. No top-up is planned or needed for submission; a live run would stop there again unless credits become available.</span>
       <details class="lyzr-payload" open><summary>Exact trigger payload that will be sent — check before confirming</summary><pre id="lyzrPayloadPreview"></pre></details>
       <div class="lyzr-actions" style="margin-top:12px">
@@ -1572,7 +1573,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
       <div class="wf-rescue" id="wfRescue"></div>
       <div id="wfPacket" aria-hidden="true"></div>
     </div>
-    <noscript><p style="color:#b9c8ea;font-size:13.5px">Enable JavaScript to see the live workflow diagram — the pipeline is: Organiser/Artist → Saathi Voice → Orchestrator → Event Intelligence → Artist Matching → Quotation &amp; Agreement → Human Approval Gate → Booking Execution → Payment Tracking (simulated) → Impact Tracking → Dashboard.</p></noscript>
+    <noscript><p style="color:#b9c8ea;font-size:13.5px">Enable JavaScript to see the live workflow diagram — the pipeline is: Organiser/Artist → Saathi Voice → Orchestrator (separate coordinator) → six specialist agents: Saathi Onboarding → Profile Intelligence → Event Intelligence → Matching → Quotation &amp; Agreement → Human Approval + Artist Acceptance Gate → Execution &amp; Impact Tracking → Payment Tracking (simulated) → Dashboard.</p></noscript>
   </div>
   <div class="wf-detail" id="wfDetail" aria-live="polite"></div>
 
@@ -1581,7 +1582,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
     <div class="wf-status"><b>Frontend ↔ Quotation · Execution · Impact</b><span class="wf-badge live">● Live in prototype</span><br>Quote maths, approval gate, tracker and dashboard all compute from the one case file.</div>
     <div class="wf-status"><b>Voice ↔ Onboarding extraction</b><span class="wf-badge live">● Live · real browser recognition</span><br>Real kn-IN speech recognition (Chrome/Edge) fills each prompt; extraction runs on the actual transcript, confidence shown. Typed fallback; production uses vernacular speech models.</div>
     <div class="wf-status"><b>Payments</b><span class="wf-badge sim">● Simulated gateway</span><br>Reference IDs, initiated → confirmed/failed lifecycle, failure + retry, and a payment ledger.</div>
-    <div class="wf-status"><b>Lyzr SuperFlow (6 agents + Orchestrator)</b><span class="wf-badge prod" id="lyzrMatrixBadge">● Live run 12 Dec reached Matching — credits exhausted (402)</span><br><span id="lyzrMatrixText">Live run 12 Dec: Onboarding + Profile + Event Intelligence executed on Lyzr, clarification resolved, reached Matching — then Lyzr workspace credits exhausted (402). No top-up is planned or needed for submission; in-browser execution plus SuperFlow screenshots carry the story. In-browser engine remains full fallback. Enter the team API key at runtime to run it from this page; no key is in the code.</span></div>
+    <div class="wf-status"><b>Lyzr SuperFlow (six specialist agents + Orchestrator)</b><span class="wf-badge prod" id="lyzrMatrixBadge">● Live run 12 Dec reached Matching — credits exhausted (402)</span><br><span id="lyzrMatrixText">Live run 12 Dec: Onboarding + Profile + Event Intelligence executed on Lyzr, clarification resolved, reached Matching — then Lyzr workspace credits exhausted (402). No top-up is planned or needed for submission; in-browser execution plus SuperFlow screenshots carry the story. In-browser engine remains full fallback. Enter the team API key at runtime to run it from this page; no key is in the code.</span></div>
     <div class="wf-status"><b>Database · Auth</b><span class="wf-badge live">● Cross-device sync proven 12 Dec on team's Supabase project · auth roadmap</span><br>Cross-device sync proven 12 Dec on team's Supabase project — we'll demonstrate this live; key entered at runtime by the team (not embedded, so the demo database can't be spammed). Evidence: team project ‘kalasetu-ai-demo’ (Mumbai, ap-south-1), bookings table (id text primary key, payload jsonb) with demo RLS policies — REST push HTTP 201 (KS-DEMO-SYNC-1, ₹15,750, Pending) → pull from a second client HTTP 200, same booking → artist-accept update to Approved. Default demo is still browser-only until URL + publishable key are entered at runtime in Advanced (key never embedded); role-based auth remains roadmap.</div>
   </div>
 
@@ -1598,7 +1599,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
         <tr><td data-label="Handoff"><b>Artist Matching → Quotation</b></td><td data-label="Payload"><code>{artist_id, score, breakdown[8 criteria], fee, availability, complete artist record}</code></td><td data-label="Trigger">Organiser selects a ranked match</td><td data-label="If it fails">No strong match → relax budget / art form and re-run, reasons shown</td></tr>
         <tr><td data-label="Handoff"><b>Quotation → Human Approval Gate</b></td><td data-label="Payload"><code>{total, advance_50, balance_50, artist_receives, platform_fee_5pct}</code></td><td data-label="Trigger">Quote validated (line items + split sum exactly)</td><td data-label="If it fails">Validation fails → quote blocked; counter-offer recomputes through the same pipeline</td></tr>
         <tr><td data-label="Handoff"><b>Quotation → Heritage Guide (parallel)</b></td><td data-label="Payload"><code>{guide_id, services[food|stay|sightseeing|transport], group_size, days, guide_fee}</code> → <code>{guide_decision, escrow_status}</code></td><td data-label="Trigger">Organiser adds a guide at the quote (or brief says guide needed)</td><td data-label="If it fails">Guide declines → guide fee removed from quote/escrow, pick another guide; artist booking untouched</td></tr>
-        <tr><td data-label="Handoff"><b>Approval Gate → Booking Execution</b></td><td data-label="Payload"><code>{approved_quote_id, approved_total, approved_at}</code></td><td data-label="Trigger">Organiser taps Agree &amp; Proceed on the exact total</td><td data-label="If it fails">No approval → nothing is charged, workflow stays paused</td></tr>
+        <tr><td data-label="Handoff"><b>Approval + Artist Acceptance Gate → Execution &amp; Impact Tracking</b></td><td data-label="Payload"><code>{approved_quote_id, approved_total, approved_at}</code></td><td data-label="Trigger">Organiser approves the exact total, then the artist accepts</td><td data-label="If it fails">No approval → nothing is charged, workflow stays paused</td></tr>
         <tr><td data-label="Handoff"><b>Execution → Payment Tracking</b></td><td data-label="Payload"><code>{booking_id, amount, mode: advance | balance, method}</code> → <code>{payment_ref, status}</code></td><td data-label="Trigger">Advance due on approval; balance due after performance</td><td data-label="If it fails">Gateway timeout → failed status + safe retry; partial → exact outstanding escalated</td></tr>
         <tr><td data-label="Handoff"><b>Execution → Impact Tracking</b></td><td data-label="Payload"><code>{booking_id, amount_paid, artist_earnings, platform_fee}</code></td><td data-label="Trigger">Advance confirmed; completed on balance paid</td><td data-label="If it fails">Artist declines → Matching re-runs on the same case (rescue loop), payment untouched</td></tr>
         <tr><td data-label="Handoff"><b>Impact → Dashboard + Artist</b></td><td data-label="Payload"><code>{dashboard_metrics, artist_confirmation, receipt, review}</code></td><td data-label="Trigger">Booking confirmed / paid / reviewed</td><td data-label="If it fails">Event cancelled → organiser message drafted with reason carried into the summary</td></tr>
@@ -1611,8 +1612,8 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
 <section class="workflow-sec console-only" id="workflow" data-cmodule="agents testing"><div class="wrap">
   <div class="sec-head">
     <div class="kicker" style="color:var(--gold2)">Execution log · deterministic in-browser services</div>
-    <h2>Watch the six agent roles <span class="ai">run in your browser</span></h2>
-    <p>Submit an event brief on the phone and this panel lights up as one case file flows Event Intelligence → weighted Artist Matching → Quotation → your approval → Booking Execution → Impact Tracking. What runs here is deterministic matching/extraction code in your browser — the same six roles as the deployed Lyzr workflow, not LLM inference. The six-agent workflow is deployed on Lyzr SuperFlow; the live run on 12 Dec executed Onboarding + Profile Intelligence + Event Intelligence, resolved the clarification gate, reached Matching, then workspace credits were exhausted (402). No top-up is planned, and a completed live run is not claimed.</p>
+    <h2>Watch the six specialist agents + Orchestrator <span class="ai">run in your browser</span></h2>
+    <p>Submit an event brief on the phone and this panel lights up as one case file flows Saathi Onboarding / Profile Intelligence (artist side) → Event Intelligence → Matching → Quotation &amp; Agreement → your approval → artist acceptance → Execution &amp; Impact Tracking, coordinated by the separate Orchestrator. What runs here is deterministic matching/extraction code in your browser — the same six roles as the deployed Lyzr workflow, not LLM inference. The six-specialist-agent + Orchestrator workflow is deployed on Lyzr SuperFlow; the live run on 12 Dec executed Onboarding + Profile Intelligence + Event Intelligence, resolved the clarification gate, reached Matching, then workspace credits were exhausted (402). No top-up is planned, and a completed live run is not claimed.</p>
   </div>
   <div class="exec-panel">
     <div style="margin-bottom:14px"><span class="lyzr-mode-chip" data-engine-chip>Engine: In-browser deterministic services (default)</span> <a href="#lyzrConnect" style="color:var(--gold2);font-size:13px;font-weight:600;margin-left:8px">🔌 Lyzr connector (Advanced / Dev) ↑</a></div>
@@ -1625,7 +1626,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
       <button class="btn-ghost" style="padding:12px 24px;font-size:15px" onclick="resetDemo()">↺ Judge Reset</button>
     </div>
   </div>
-  <p class="integration-note"><b>Integration, honestly:</b> by default this panel runs the six agent roles as <b>deterministic services in your browser</b>, mirroring our deployed workflow on <b>Lyzr SuperFlow</b> (same roles and approval-gate principle; the weighted rubric shown here is this prototype's, to be aligned in the deployed workflow). The six-agent workflow is deployed on Lyzr SuperFlow; the live run on 12 Dec executed Onboarding + Profile Intelligence + Event Intelligence, resolved the clarification gate, reached Matching, then workspace credits were exhausted (402). No top-up is planned, and a completed live run is not claimed. The <a href="#lyzrConnect" style="color:var(--gold2);font-weight:600">Lyzr connector</a> sits under Advanced / Dev and runs that deployed workflow via the SuperFlow API only when the team enters its API key at runtime — never in this code, tab session only, never auto-run. Sample artists and simulated payments remain labelled as such.</p>
+  <p class="integration-note"><b>Integration, honestly:</b> by default this panel runs the six specialist agents + Orchestrator as <b>deterministic services in your browser</b>, mirroring our deployed workflow on <b>Lyzr SuperFlow</b> (same six specialist roles + separate Orchestrator and approval-gate principle; the weighted rubric shown here is this prototype's, to be aligned in the deployed workflow). The six-specialist-agent + Orchestrator workflow is deployed on Lyzr SuperFlow; the live run on 12 Dec executed Onboarding + Profile Intelligence + Event Intelligence, resolved the clarification gate, reached Matching, then workspace credits were exhausted (402). No top-up is planned, and a completed live run is not claimed. The <a href="#lyzrConnect" style="color:var(--gold2);font-weight:600">Lyzr connector</a> sits under Advanced / Dev and runs that deployed workflow via the SuperFlow API only when the team enters its API key at runtime — never in this code, tab session only, never auto-run. Sample artists and simulated payments remain labelled as such.</p>
 </div></section>
 <!-- ORGANISER DASHBOARD -->
 <section class="dash-sec console-only" id="dashboard" data-cmodule="overview"><div class="wrap">
@@ -1730,20 +1731,20 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
 <section class="agents-sec console-only" id="agents" data-cmodule="agents"><div class="wrap">
   <div class="sec-head">
     <div class="kicker" style="color:var(--gold2)">Under the hood</div>
-    <h2>Six agent roles, <span class="ai">run in-browser here</span></h2>
-    <p>One orchestrator, six specialists. In this page each role runs as a <b style="color:var(--gold2)">deterministic service in your browser</b> (extraction, weighted matching, quote maths — watch the execution log above). The six-agent workflow is deployed on Lyzr SuperFlow; the live run on 12 Dec executed Onboarding + Profile Intelligence + Event Intelligence, resolved the clarification gate, reached Matching, then workspace credits were exhausted (402). No top-up is planned, and a completed live run is not claimed. Tap any role to see what it runs here vs. in production.</p>
-    <p style="max-width:860px;margin:18px auto 0;background:rgba(255,201,77,.1);border:1.5px solid rgba(255,201,77,.45);border-radius:16px;padding:14px 18px;color:#e8eefc;font-size:14px;line-height:1.65;text-align:left"><b style="color:var(--gold2)">“Where is the AI?”</b> The LLM agents are deployed on Lyzr SuperFlow and ran live through Onboarding, Profile Intelligence and Event Intelligence (reached Matching, credits exhausted); the browser runs a deterministic mirror of the same six roles so the demo never breaks; Kannada speech recognition is real ML (browser kn-IN).</p>
+    <h2>Six specialist agents + Orchestrator, <span class="ai">run in-browser here</span></h2>
+    <p>Six specialist agents, plus a separate Orchestrator — the Orchestrator coordinates and is not counted in the six. In this page each role runs as a <b style="color:var(--gold2)">deterministic service in your browser</b> (extraction, weighted matching, quote maths — watch the execution log above). The six-specialist-agent + Orchestrator workflow is deployed on Lyzr SuperFlow; the live run on 12 Dec executed Onboarding + Profile Intelligence + Event Intelligence, resolved the clarification gate, reached Matching, then workspace credits were exhausted (402). No top-up is planned, and a completed live run is not claimed. Tap any role to see what it runs here vs. in production.</p>
+    <p style="max-width:860px;margin:18px auto 0;background:rgba(255,201,77,.1);border:1.5px solid rgba(255,201,77,.45);border-radius:16px;padding:14px 18px;color:#e8eefc;font-size:14px;line-height:1.65;text-align:left"><b style="color:var(--gold2)">“Where is the AI?”</b> The LLM agents are deployed on Lyzr SuperFlow and ran live through Onboarding, Profile Intelligence and Event Intelligence (reached Matching, credits exhausted); the browser runs a deterministic mirror of the same six specialist roles + Orchestrator so the demo never breaks; Kannada speech recognition is real ML (browser kn-IN).</p>
   </div>
   <div class="agent-net">
     <div class="hex-grid" id="hexGrid">
-      <button class="hex" data-agent="onboarding" onclick="showAgent('onboarding',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Saathi Artist<br>Onboarding</button>
-      <button class="hex" data-agent="profile" onclick="showAgent('profile',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.4"/><path d="M5.5 17c.8-2 2-3 3.5-3s2.7 1 3.5 3M15 9h4M15 13h4"/></svg>Profile<br>Intelligence</button>
-      <button class="hex" data-agent="event" onclick="showAgent('event',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Event<br>Intelligence</button>
-      <button class="hex" data-agent="matching" onclick="showAgent('matching',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 5a3.5 3.5 0 0 1 0 7M18.5 15.5c1.6.7 2.6 2 3 4.5"/></svg>Artist<br>Matching</button>
-      <button class="hex center sel" data-agent="orchestrator" onclick="showAgent('orchestrator',this)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>Orchestrator</button>
-      <button class="hex" data-agent="quotation" onclick="showAgent('quotation',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 4h12M6 9h12M9 4c5 0 7 2.2 7 5s-2 5-7 5l7 6"/></svg>Booking Quotation<br>&amp; Agreement</button>
+      <button class="hex" data-agent="onboarding" onclick="showAgent('onboarding',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>1 · Saathi<br>Onboarding</button>
+      <button class="hex" data-agent="profile" onclick="showAgent('profile',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.4"/><path d="M5.5 17c.8-2 2-3 3.5-3s2.7 1 3.5 3M15 9h4M15 13h4"/></svg>2 · Profile<br>Intelligence</button>
+      <button class="hex" data-agent="event" onclick="showAgent('event',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>3 · Event<br>Intelligence</button>
+      <button class="hex" data-agent="matching" onclick="showAgent('matching',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 5a3.5 3.5 0 0 1 0 7M18.5 15.5c1.6.7 2.6 2 3 4.5"/></svg>4 · Matching</button>
+      <button class="hex center sel" data-agent="orchestrator" onclick="showAgent('orchestrator',this)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>Orchestrator<br><small>(separate — not counted in the six)</small></button>
+      <button class="hex" data-agent="quotation" onclick="showAgent('quotation',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 4h12M6 9h12M9 4c5 0 7 2.2 7 5s-2 5-7 5l7 6"/></svg>5 · Quotation<br>&amp; Agreement</button>
       <span></span>
-      <button class="hex" data-agent="execution" onclick="showAgent('execution',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Booking Execution<br>&amp; Impact Tracking</button>
+      <button class="hex" data-agent="execution" onclick="showAgent('execution',this)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>6 · Execution<br>&amp; Impact Tracking</button>
       <span></span>
     </div>
   </div>
@@ -1762,7 +1763,7 @@ section,#phone,#heritagePhone{scroll-margin-top:118px}
       <p style="font-size:12.5px;color:#8fa3cc;margin:6px 0 0">Weighted matching rubric (total 100) — not a location/price filter. Every artist is scored on all eight criteria against your brief, and every score is explained criterion by criterion. Try it: change the budget or city and re-run.</p>
     </div>
   </div>
-  <p class="agents-note">These six roles run here as <b>deterministic in-browser services</b>; the deployed Lyzr workflow is reached only through the <a href="#lyzrConnect" style="color:var(--gold2);font-weight:600">connector under Advanced / Dev</a> with a runtime team key (session-only, never in code; runs consume workspace credits, so nothing auto-runs). <b>Human approval gates</b> pause the case before money, legal or personal-data actions: here, nothing moves until the organiser taps <b>Agree &amp; Proceed</b> on the exact total.</p>
+  <p class="agents-note">These six specialist agents run here (plus the separate Orchestrator) as <b>deterministic in-browser services</b>; the deployed Lyzr workflow is reached only through the <a href="#lyzrConnect" style="color:var(--gold2);font-weight:600">connector under Advanced / Dev</a> with a runtime team key (session-only, never in code; runs consume workspace credits, so nothing auto-runs). <b>Human approval gates</b> pause the case before money, legal or personal-data actions: here, nothing moves until the organiser taps <b>Agree &amp; Proceed</b> on the exact total.</p>
   <div class="rescue-sec">
     <h3>What if something goes wrong?</h3>
     <p class="sub">Failure recovery executes in this page too — each failure gets its own correct path and logs to the workflow panel. Try the artist-decline rescue live in the booking tracker after confirming a booking.</p>
@@ -1974,7 +1975,7 @@ create policy "parties update own" on public.bookings
     </div>
     <div class="ops-card" id="implReportCard">
       <h3>📋 Implementation report — strict discovery &amp; validation upgrade</h3>
-      <p class="sub"><b>Files changed:</b> <code>index.html</code> only (this prototype). Branding, navigation, screens, sample artist dataset and all six Lyzr agents + SuperFlow architecture preserved; no feature removed, no paid API added.</p>
+      <p class="sub"><b>Files changed:</b> <code>index.html</code> only (this prototype). Branding, navigation, screens, sample artist dataset and all six Lyzr specialist agents + Orchestrator and SuperFlow architecture preserved; no feature removed, no paid API added.</p>
       <p class="sub"><b>Improved:</b> strict art-form/specialisation matching with exact → statewide → nearby → labelled-alternative tiers and accurate no-result reasons; budget/group/availability hard checks in matching; unique registry IDs (KS-ART-001…) consistent across discovery, profile, matching, quote, dashboard and case file; idempotent booking creation (same request returns the same booking ID) with a quote snapshot on the booking record; confirmation only after approval + advance; Kannada/mixed-language extraction with clarification instead of guessed cities and manual Correct-Saathi controls; Lyzr GET retry with backoff, no auto-retry of credit-spending POSTs, empty agent replies treated as failure; evidence capture with stakeholder category, consent timestamp, would-use feedback and JSON export; production Supabase Auth + per-user RLS schema alongside the demo policies; dashboard headline count, activity breakdown, recent rows and collected revenue all derived from one deduplicated booking collection in this browser (restored bookings included; pending/unpaid bookings collect ₹0; sample/target baselines kept separate); Judge Reset clears every dashboard line in-page immediately (current-booking, rows, payment) with no reload; Evidence Kit also captures problem described, suggested improvement and an evidence reference; a partial payment reduces the balance tranche so overpayment is impossible and the downloadable receipt is generated from the same ledger; running the test panel snapshot/restores all session state so captured evidence is never destroyed by the reset check.</p>
       <p class="sub"><b>Still simulated / not re-run:</b> payments and escrow (labelled simulated; production needs a regulated escrow/payment partner and gateway webhooks); sample artists with self-declared verification; field validation not done (evidence counter 0); Kannada recognition is the browser's kn-IN and dialect/noise accuracy is unproven until real entries exist; Lyzr live run not repeated (workspace credits exhausted 12 Dec, no top-up planned — in-browser six-agent execution plus SuperFlow screenshots carry the story); Supabase two-device sync proven 12 Dec 2026 on the team project, not re-run without the runtime key.</p>
       <p class="sub"><b>Integration still required for production:</b> server-side Lyzr proxy holding the API key (never in frontend), Supabase Auth + production RLS above, real payment gateway + escrow partner, artist verification operations, and field validation with real artists/organisers.</p>
@@ -1997,7 +1998,7 @@ create policy "parties update own" on public.bookings
       <span class="road-num">1</span>
       <span class="road-title">Existing six-agent SuperFlow integration</span>
       <span class="road-badge road-part">Live run 12 Dec reached Matching · credits exhausted (402) — no top-up planned</span>
-      <span class="road-line"><b>In prototype:</b> all six agent roles + Orchestrator run one shared case file end-to-end as deterministic in-browser services, and the connector under Advanced / Dev executes the deployed Lyzr SuperFlow workflow via its official API (execute → poll → approval gate) once the team enters its API key at runtime — key in tab session only, never in code. <b>Production:</b> our server calls the SuperFlow API — keys stay server-side, credits budgeted per booking. <b>Tested:</b> Live run 12 Dec: Onboarding + Profile + Event Intelligence executed on Lyzr, clarification resolved, reached Matching — then Lyzr workspace credits exhausted (402). No top-up is planned or needed for submission; in-browser execution plus SuperFlow screenshots carry the story. In-browser engine remains full fallback. The connector now sends <code>preferred_language</code> + <code>contact_information.email</code> in artist_details and <code>required_specialisations</code> in a future-only event_request, prefills clarification in exact <code>field: value;</code> format, and renders list-form approval schemas — all covered by mocked tests in the test panel.</span>
+      <span class="road-line"><b>In prototype:</b> all six specialist agents + Orchestrator run one shared case file end-to-end as deterministic in-browser services, and the connector under Advanced / Dev executes the deployed Lyzr SuperFlow workflow via its official API (execute → poll → approval gate) once the team enters its API key at runtime — key in tab session only, never in code. <b>Production:</b> our server calls the SuperFlow API — keys stay server-side, credits budgeted per booking. <b>Tested:</b> Live run 12 Dec: Onboarding + Profile + Event Intelligence executed on Lyzr, clarification resolved, reached Matching — then Lyzr workspace credits exhausted (402). No top-up is planned or needed for submission; in-browser execution plus SuperFlow screenshots carry the story. In-browser engine remains full fallback. The connector now sends <code>preferred_language</code> + <code>contact_information.email</code> in artist_details and <code>required_specialisations</code> in a future-only event_request, prefills clarification in exact <code>field: value;</code> format, and renders list-form approval schemas — all covered by mocked tests in the test panel.</span>
       <span class="road-prog"><span class="road-track"><span class="road-fill" style="width:75%"></span></span><span class="road-pct">≈75% to production</span></span>
       <span class="road-go">See it: Lyzr connector (Advanced / Dev) →</span>
     </button>
@@ -2113,7 +2114,7 @@ create policy "parties update own" on public.bookings
     <div class="prod-card"><h3>🤖 Secure Lyzr SuperFlow API</h3>Prototype: <a href="#lyzrConnect" style="color:var(--gold2);font-weight:600">live connector panel</a> calls SuperFlow with the team key entered at runtime (tab session only). Production: Frontend → our server → Lyzr SuperFlow, <b style="color:#fff">API keys server-side, never in the browser</b>; credits budgeted per booking; approval gates and rescue routing in the deployed workflow.</div>
     <div class="prod-card"><h3>💳 Payment gateway</h3>Real UPI gateway with webhook verification replaces the simulated gateway: reference IDs, initiated → confirmed/failed lifecycle and ledger you saw here map 1:1 onto gateway events. The advance is held by a regulated escrow partner, never by KalaSetu itself; early release is trust-tiered — self-declared artists 0% (full advance share held until performance), Saathi field-checked or above 20% as a travel advance on confirmation, the still-held remainder after performance confirmation. Cancellation refunds the still-held portion; early-released travel money follows the recovery rule (no-show: recoverable from later payouts, trust dropped, new bookings paused until recovered).</div>
   </div>
-  <p style="text-align:center;color:var(--mut);font-size:13px;margin:20px auto 0;max-width:760px;line-height:1.65">Honest status: Cross-device sync proven 12 Dec on team's Supabase project — we'll demonstrate this live; key entered at runtime by the team (not embedded, so the demo database can't be spammed); until then this page is browser-only; production auth and real payment are not live yet. The Lyzr SuperFlow connector is built and live-capable — it executes the deployed 6-agent workflow when the team enters its API key at runtime, and honestly shows “not connected” until then. Everything else on this page executes for real in your browser.</p>
+  <p style="text-align:center;color:var(--mut);font-size:13px;margin:20px auto 0;max-width:760px;line-height:1.65">Honest status: Cross-device sync proven 12 Dec on team's Supabase project — we'll demonstrate this live; key entered at runtime by the team (not embedded, so the demo database can't be spammed); until then this page is browser-only; production auth and real payment are not live yet. The Lyzr SuperFlow connector is built and live-capable — it executes the deployed six-specialist-agent + Orchestrator workflow when the team enters its API key at runtime, and honestly shows “not connected” until then. Everything else on this page executes for real in your browser.</p>
 </div></section>
 <!-- BUSINESS MODEL -->
 <div class="expand-bar console-only" data-cmodule="overview"><button type="button" class="expand-btn" aria-expanded="false" onclick="toggleExpand('business',this)">Business model &amp; unit economics — expand<span>5% buyer-paid fee, honest ₹75/₹100/₹750 examples and the labelled projection calculator.</span></button></div>
@@ -2246,7 +2247,7 @@ create policy "parties update own" on public.bookings
     <div class="script">KalaSetu AI</div>
     <div class="bridge">Bridging Heritage with Opportunity</div>
     <details class="honest"><summary style="cursor:pointer;font-weight:700">Honest prototype notes — expand</summary>
-      <b>Honest prototype notes:</b> This is a hackathon prototype. The 8 artists are labelled sample artists, not a real registry. Payments and escrow are simulated — no real money moves; the advance is labelled “held in escrow (simulated)” and production would use a regulated escrow/payment partner. Verification starts self-declared with a gated demo ladder (no real document checks yet), the default demo is browser-only until the publishable key is entered at runtime in Advanced — Cross-device sync proven 12 Dec on team's Supabase project — we'll demonstrate this live; key entered at runtime by the team (not embedded, so the demo database can't be spammed) (evidence: team project ‘kalasetu-ai-demo’, Mumbai ap-south-1; push HTTP 201 KS-DEMO-SYNC-1 ₹15,750 Pending → second-client pull HTTP 200 → artist-accept Approved; production needs Auth + per-user RLS), and field validation has not been done (Evidence Kit counter starts at 0). Dashboard top tiles are formula-labelled targets, not earned traction; the live strip counts this browser only. The six agent roles run in this page as deterministic in-browser services (brief extraction, weighted matching, quotation, approval gate, execution and impact tracking all compute from your inputs); the workflow is deployed on Lyzr SuperFlow — live run 12 Dec executed Onboarding + Profile Intelligence + Event Intelligence, clarification resolved, reached Matching, then credits exhausted (402); no top-up planned and a completed live run is not claimed. The Lyzr SuperFlow connector (under Advanced / Dev) runs the deployed workflow only when the team enters its API key at runtime (tab session only, never in code; it never auto-runs). Saathi uses real browser speech recognition (Kannada kn-IN by default, Hindi/Telugu/English selectable; Chrome/Edge) for search and onboarding, with typed fallback; production uses vernacular speech models. Your demo booking is kept in this browser only (Judge Reset clears it); export/import case JSON or a case link fragment carries it to another device, and the Advanced Supabase connector push/pulls the same booking across devices — Cross-device sync proven 12 Dec on team's Supabase project — we'll demonstrate this live; key entered at runtime by the team (not embedded, so the demo database can't be spammed).
+      <b>Honest prototype notes:</b> This is a hackathon prototype. The 8 artists are labelled sample artists, not a real registry. Payments and escrow are simulated — no real money moves; the advance is labelled “held in escrow (simulated)” and production would use a regulated escrow/payment partner. Verification starts self-declared with a gated demo ladder (no real document checks yet), the default demo is browser-only until the publishable key is entered at runtime in Advanced — Cross-device sync proven 12 Dec on team's Supabase project — we'll demonstrate this live; key entered at runtime by the team (not embedded, so the demo database can't be spammed) (evidence: team project ‘kalasetu-ai-demo’, Mumbai ap-south-1; push HTTP 201 KS-DEMO-SYNC-1 ₹15,750 Pending → second-client pull HTTP 200 → artist-accept Approved; production needs Auth + per-user RLS), and field validation has not been done (Evidence Kit counter starts at 0). Dashboard top tiles are formula-labelled targets, not earned traction; the live strip counts this browser only. The six specialist agents + Orchestrator run in this page as deterministic in-browser services (brief extraction, weighted matching, quotation, approval gate, execution and impact tracking all compute from your inputs); the workflow is deployed on Lyzr SuperFlow — live run 12 Dec executed Onboarding + Profile Intelligence + Event Intelligence, clarification resolved, reached Matching, then credits exhausted (402); no top-up planned and a completed live run is not claimed. The Lyzr SuperFlow connector (under Advanced / Dev) runs the deployed workflow only when the team enters its API key at runtime (tab session only, never in code; it never auto-runs). Saathi uses real browser speech recognition (Kannada kn-IN by default, Hindi/Telugu/English selectable; Chrome/Edge) for search and onboarding, with typed fallback; production uses vernacular speech models. Your demo booking is kept in this browser only (Judge Reset clears it); export/import case JSON or a case link fragment carries it to another device, and the Advanced Supabase connector push/pulls the same booking across devices — Cross-device sync proven 12 Dec on team's Supabase project — we'll demonstrate this live; key entered at runtime by the team (not embedded, so the demo database can't be spammed).
     </details>
     <p class="team">Team <b>pioneer pixels</b> · Sanjana T D (team leader) · Arya Yaligar · G Vajresh Shenoy · Sanika<br/>Tech4Bharat 2026 · Problem Statement 7.2 · Voice. Trust. Paid.</p>
     <button class="btn-gold" onclick="goVoice()">🎙 Continue with Voice</button>
@@ -2353,6 +2354,7 @@ function resetDemo(keepAuditNote){
   if(typeof renderEconomics==="function")renderEconomics();
   goApp("home");
   auditLog("system","Demo reset","Judge reset: all session state cleared atomically (bookings, case, workflow log, payments, audit, disputes, feedback, voice, brief form, connector keys, restored storage). Panels agree on the deterministic first-run state; this entry starts the fresh audit trail.",null,true);
+  toast("↺ Judge Reset ✓ Demo cleared — fresh first-run state");
 }
 function inr(n){return "₹"+Math.round(n).toString().replace(/\B(?=(\d{2})+(?!\d))/g,",").replace(/(\d)(?=(\d{2})+,)/,"$1,");}
 function fmtINR(n){var neg=n<0;var s=Math.abs(Math.round(n)).toString();if(s.length<=3)return (neg?"−₹":"₹")+s;var last=s.slice(-3),rest=s.slice(0,-3);rest=rest.replace(/\B(?=(\d{2})+(?!\d))/g,",");return (neg?"−₹":"₹")+rest+","+last;}
@@ -2458,6 +2460,25 @@ var LIFE_TRANSITIONS={pending:["approved","rejected","cancelled"],approved:["can
 function lifecycleCan(from,to){return (LIFE_TRANSITIONS[from]||[]).indexOf(to)>-1;}
 function deriveLifecycle(b){if(!b)return"pending";if(b.lifecycle)return b.lifecycle;if(b.stage>=8)return"completed";if(b.stage>=4)return"approved";return"pending";}
 function lifecycleOf(b){return b?deriveLifecycle(b):"pending";}
+function recordStages(b,stages){if(!b)return;b.stageTimes=b.stageTimes||{};var now=Date.now();(stages||[]).forEach(function(s){b.stageTimes[s]=now;});}
+function artistDecisionLabel(b){
+  if(!b)return"pending — no booking yet";
+  var d=b.artistDecision||"pending";
+  if(d==="accepted")return"accepted ✓ (recorded in Artist view, demo)";
+  if(d==="declined")return"declined — rescue re-match offered";
+  if(b.stage>=8)return"pending — acceptance was not recorded for this restored/completed demo booking";
+  if(b.stage>=5)return"pending — replacement/legacy acceptance not yet recorded; performance is blocked until the artist accepts";
+  if(b.stage>=4)return"pending — awaiting artist acceptance before the advance can be paid";
+  return"pending — awaiting artist acceptance";
+}
+function bumpCase(reason){
+  if(!state.caseFile&&typeof ensureCase==="function")ensureCase("update");
+  if(!state.caseFile)return null;
+  state.caseFile.version=(state.caseFile.version||1)+1;
+  state.caseFile.lastUpdate=reason||"material update";
+  state.caseFile.updatedAt=new Date().toISOString();
+  return state.caseFile.version;
+}
 function lifeChip(b){var l=lifecycleOf(b);return '<span class="life-chip life-'+l+'">'+LIFE_LABEL[l]+'</span>';}
 function auditLog(actor,action,details,bookingId,skipSave){
   state.audit.push({ts:new Date().toISOString(),time:new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",second:"2-digit"}),actor:actor,action:action,details:details||"",bookingId:bookingId||(state.booking?state.booking.id:null)});
@@ -2488,15 +2509,17 @@ function snapshotQuote(b){
   if(!b||!ARTISTS[b.artistId])return null;
   var prev=state.booking;state.booking=b;
   var q=quote(ARTISTS[b.artistId]);state.booking=prev;
-  var L=ledgerSplit(q,ARTISTS[b.artistId]);b.quoteSnapshot={artistId:b.artistId,registryId:registryId(ARTISTS[b.artistId]),fee:q.fee,guideFee:q.guideFee,platformFee:q.plat,total:q.total,advance:q.half,balance:q.half,artistReceives:q.fee,ledger:{advance:L.advance,balance:L.balance,totals:L.totals},earlyTravelRelease:earlyReleaseInfo(ARTISTS[b.artistId]),quotedAt:new Date().toISOString()};
+  var L=ledgerSplit(q,ARTISTS[b.artistId]);b.quoteSnapshot={artistId:b.artistId,registryId:registryId(ARTISTS[b.artistId]),fee:q.fee,guideFee:q.guideFee,platformFee:q.plat,platformFeeTotal:q.plat,platformFeePerTranche:L.advance.platform,total:q.total,advance:q.half,balance:q.half,artistReceives:q.fee,ledger:{advance:L.advance,balance:L.balance,totals:L.totals},earlyTravelRelease:earlyReleaseInfo(ARTISTS[b.artistId]),quotedAt:new Date().toISOString()};
   return b.quoteSnapshot;
 }
 function bookingConfirmation(b){
   if(!b)return{confirmed:false,label:"No booking"};
   var lc=lifecycleOf(b);
-  if(lc==="completed")return{confirmed:true,label:"Completed — paid in full"};
-  if((lc==="approved")&&b.stage>=5)return{confirmed:true,label:"Confirmed — advance held in escrow (simulated)"+(b.artistDecision==="accepted"?", artist accepted":"")};
-  if(lc==="approved")return{confirmed:false,label:"Approved — awaiting advance payment"};
+  if(lc==="completed")return{confirmed:true,label:"Completed — paid in full"+(b.artistDecision==="accepted"?", artist accepted":"")};
+  if((lc==="approved")&&b.stage>=5&&b.artistDecision!=="accepted")return{confirmed:false,label:"Advance held (simulated) — artist acceptance pending, not confirmed"};
+  if((lc==="approved")&&b.stage>=5)return{confirmed:true,label:"Confirmed — artist accepted, advance held in escrow (simulated)"};
+  if(lc==="approved"&&b.artistDecision!=="accepted")return{confirmed:false,label:"Approved by organiser — awaiting artist acceptance before advance"};
+  if(lc==="approved")return{confirmed:false,label:"Approved — artist accepted, awaiting advance payment"};
   if(lc==="pending")return{confirmed:false,label:b.artistDecision==="accepted"?"Artist accepted — awaiting organiser approval/consent":"Pending — awaiting approval"};
   return{confirmed:false,label:LIFE_LABEL[lc]};
 }
@@ -2507,7 +2530,7 @@ function createBooking(artistId,dateOff,extra){
     auditLog("system","Duplicate booking request returned existing booking","Idempotent create: same artist + date + organiser already exists as "+existing.id+"; the same booking ID was returned, no second booking or charge created.",existing.id);
     return existing;
   }
-  var b={artistId:artistId,dateOff:dateOff,stage:2,created:Date.now(),rating:0,id:newBookingId(),lifecycle:"pending",organiser:"demo-organiser",payRefs:{},consent:false,artistDecision:"pending",idempotencyKey:"demo-organiser|"+registryId(ARTISTS[artistId])+"|"+dateOff,briefSnapshot:cloneBrief(state.brief),caseId:state.caseFile?state.caseFile.id:null};
+  var _now=Date.now();var b={artistId:artistId,dateOff:dateOff,stage:2,created:_now,stageTimes:{0:_now,1:_now,2:_now},rating:0,id:newBookingId(),lifecycle:"pending",organiser:"demo-organiser",payRefs:{},consent:false,artistDecision:"pending",idempotencyKey:"demo-organiser|"+registryId(ARTISTS[artistId])+"|"+dateOff,briefSnapshot:cloneBrief(state.brief),caseId:state.caseFile?state.caseFile.id:null};
   if(extra)for(var k in extra)b[k]=extra[k];
   syncBooking(b);state.booking=b;snapshotQuote(b);syncBooking(b);
   auditLog("user","Booking created (Pending)","Unique booking ID "+b.id+" issued for "+ARTISTS[artistId].name+" on "+futureLabel(dateOff)+". Lifecycle: Pending — awaiting organiser approval of the quote.",b.id);
@@ -2591,12 +2614,12 @@ function transitionBooking(b,to,actor,reason){
   return true;
 }
 function contactHTML(a){
-  var approved=state.booking&&state.booking.artistId===a.id&&["approved","completed"].indexOf(lifecycleOf(state.booking))>-1;
-  if(approved)return '📞 <b>Contact shared (booking approved):</b> +91 98••• ••210 · '+esc(a.name)+' (sample contact, demo)';
-  return '🔒 <b>Contact masked until booking approved:</b> <span class="masked">+91 ••••• •••••</span> — shared only after the approval gate, with consent.';
+  var approved=state.booking&&state.booking.artistId===a.id&&["approved","completed"].indexOf(lifecycleOf(state.booking))>-1&&state.booking.artistDecision==="accepted";
+  if(approved)return '📞 <b>Contact shared (organiser approved + artist accepted):</b> +91 98••• ••210 · '+esc(a.name)+' (sample contact, demo)';
+  return '🔒 <b>Contact masked until organiser approval + artist acceptance:</b> <span class="masked">+91 ••••• •••••</span> — shared only after both gates, with consent.';
 }
 var toastTimer;
-function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on");},2600);}
+function toast(msg){var t=document.getElementById("toast");if(t.parentNode!==document.body)document.body.appendChild(t);t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on");},2600);}
 
 
 
@@ -2619,7 +2642,7 @@ function guidePanelHTML(){
       (b.stage<5?' <button class="mini-btn" onclick="removeGuide()">Remove guide</button>':"")+'</div>';
   }
   if(b.stage>=5)return '<div class="escrow-note">🧭 Heritage Guide add-on is available before the advance is paid, so the approved total never changes after payment.</div>';
-  var rec=recommendedGuide();if(!__guidePick)__guidePick=rec.id;
+  var rec=recommendedGuide();/* No guide is pre-selected: cards stay aria-pressed=false until the organiser taps one. */
   var briefSvc=(state.brief&&state.brief.guideServices&&state.brief.guideServices.length)?state.brief.guideServices:["Food arrangements","Sightseeing / showing places"];
   var city=(state.brief?state.brief.city:"")||(state.booking?ARTISTS[state.booking.artistId].loc:"");
   var ordered=GUIDES.slice().sort(function(x,y){return ((y.loc===city)-(x.loc===city))||((y.id===__guidePick)-(x.id===__guidePick));});
@@ -2644,12 +2667,12 @@ function pickGuide(id){__guidePick=id;renderQuote();}
 function addGuide(){
   var b=state.booking;if(!b)return;
   if(b.stage>=5){toast("Guide add-on closes once the advance is paid — approved total stays fixed");return;}
-  var g=guideById(__guidePick)||recommendedGuide();
+  var g=guideById(__guidePick);if(!g){toast("Pick a heritage guide card first — none is pre-selected");return;}
   var services=GUIDE_SERVICES.filter(function(sv,i){var c=document.getElementById("gsvc"+i);return c&&c.checked;});
   if(!services.length){toast("Pick at least one guide service — food, stay, sightseeing or transport");return;}
   var group=Math.max(1,Math.min(100,+(document.getElementById("guideGroup")||{}).value||10));
   var days=Math.max(1,Math.min(14,+(document.getElementById("guideDays")||{}).value||1));
-  b.guide={guideId:g.id,services:services,groupSize:group,days:days,decision:"pending",requestedAt:new Date().toISOString()};snapshotQuote(b);
+  b.guide={guideId:g.id,services:services,groupSize:group,days:days,decision:"pending",requestedAt:new Date().toISOString()};snapshotQuote(b);bumpCase("heritage guide added — quote updated");
   auditLog("user","Heritage Guide requested",g.name+" ("+g.loc+", sample guide) for "+days+" day(s), group of "+group+": "+services.join(", ")+". Guide fee "+fmtINR(g.fee*days)+" + 5% buyer-paid platform fee; advance held in escrow (simulated). Arrangements are requests to the guide — no real hotel/food booking.",b.id);
   if(typeof logAgent==="function")logAgent("matching","done","Heritage Guide matched in parallel: "+g.name+" ("+g.loc+") — "+services.join(", ")+". Guide accept/decline pending in Provider view.");
   syncBooking(b);saveDemo();renderQuote();
@@ -2659,11 +2682,11 @@ function addGuide(){
 function removeGuide(){
   var b=state.booking;if(!b||!b.guide)return;
   auditLog("user","Heritage Guide removed","Guide add-on removed before advance payment; quote returns to artist-only total.",b.id);
-  b.guide=null;snapshotQuote(b);syncBooking(b);saveDemo();renderQuote();toast("Guide removed — artist-only quote restored");
+  b.guide=null;snapshotQuote(b);bumpCase("heritage guide removed — quote updated");syncBooking(b);saveDemo();renderQuote();toast("Guide removed — artist-only quote restored");
 }
 function guideAccept(){
   var b=state.booking;if(!b||!b.guide)return;
-  b.guide.decision="accepted";
+  b.guide.decision="accepted";bumpCase("heritage guide accepted");
   auditLog("artist","Heritage Guide accepted",guideById(b.guide.guideId).name+" accepted: "+b.guide.services.join(", ")+" for group of "+b.guide.groupSize+", "+b.guide.days+" day(s). Guide advance held in escrow (simulated) with the booking advance.",b.id);
   syncBooking(b);saveDemo();renderArtist();
   if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();
@@ -2672,7 +2695,7 @@ function guideAccept(){
 function guideDecline(){
   var b=state.booking;if(!b||!b.guide)return;
   var name=guideById(b.guide.guideId).name;
-  b.guide.decision="declined";snapshotQuote(b);
+  b.guide.decision="declined";snapshotQuote(b);bumpCase("heritage guide declined — quote updated");
   auditLog("artist","Heritage Guide declined",name+" declined the guide request; guide fee removed from the quote and escrow. Organiser can pick another guide at the quote — artist booking untouched.",b.id);
   syncBooking(b);saveDemo();renderArtist();
   if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();
@@ -3068,7 +3091,7 @@ function renderArtist(){
     return;
   }
   var a=ARTISTS[b.artistId],q=quote(a),lc=lifecycleOf(b),dec=b.artistDecision||"pending";
-  var statusLine=dec==="accepted"?"✅ You accepted this booking":dec==="declined"?"✕ You declined — rescue re-match offered to organiser":lc==="cancelled"?"Booking cancelled":lc==="completed"?"✅ Completed — paid in full":"⏳ New booking request — please respond";
+  var statusLine=dec==="accepted"?"✅ You accepted this booking":dec==="declined"?"✕ You declined — rescue re-match offered to organiser":lc==="cancelled"?"Booking cancelled":lc==="completed"?"✅ Completed — paid in full (acceptance not recorded for this restored demo booking)":b.stage>=5?"⏳ Advance held (simulated) — your acceptance is still pending; performance is blocked until you accept":"⏳ New booking request — please respond (advance unlocks only after you accept)";
   var L=ledgerSplit(q,a),er=earlyReleaseInfo(a);
   var payLine=b.stage>=8?"Paid in full — "+fmtINR(q.fee)+" received (full fee, no deduction)":
     b.stage>=7?"Performance confirmed — your "+fmtINR(L.advance.artist)+" advance share released; balance tranche "+fmtINR(L.balance.organiser)+" due from organiser, of which "+fmtINR(L.balance.artist)+" is yours":
@@ -3112,16 +3135,18 @@ function renderArtist(){
 function artistAccept(){
   var b=state.booking;if(!b)return;
   if(b.artistDecision==="accepted"){toast("Already accepted ✓ "+b.id);return;}
-  b.artistDecision="accepted";b.rescue=false;
+  b.artistDecision="accepted";b.artistDecisionAt=new Date().toISOString();b.artistDecisionSource="Artist view (demo)";b.rescue=false;
   var lc=lifecycleOf(b);
   if(lc==="pending"&&b.consent){
     if(!transitionBooking(b,"approved","artist","Artist accepted the booking request in Artist view"))return;
-    b.stage=Math.max(b.stage||2,4);state.payMode="advance";
+    b.stage=Math.max(b.stage||2,4);recordStages(b,[3,4]);state.payMode="advance";bumpCase("artist accepted + organiser approval recorded");
     if(typeof onApproval==="function")onApproval();
   }else if(lc==="pending"){
+    bumpCase("artist accepted — awaiting organiser approval");
     auditLog("artist","Artist accepted — awaiting organiser consent","Artist accepted "+b.id+"; lifecycle stays Pending until the organiser ticks consent and approves the exact quote.",b.id);
     toast("Artist accepted ✓ Organiser consent + approval still needed");
   }else{
+    bumpCase("artist accepted");
     auditLog("artist","Artist accepted booking","Artist confirmed "+b.id+" ("+ARTISTS[b.artistId].name+", "+futureLabel(b.dateOff)+") in Artist view. Booking confirmed; advance "+(b.stage>=5?"held in escrow (simulated).":"to be held in escrow (simulated) on payment."),b.id);
     toast("Accepted ✓ Booking confirmed");
   }
@@ -3133,7 +3158,7 @@ function artistAccept(){
 function artistDecline(){
   var b=state.booking;if(!b)return;
   if(b.artistDecision==="declined"){toast("Already declined — rescue already offered");return;}
-  b.artistDecision="declined";b.rescue=true;
+  b.artistDecision="declined";b.artistDecisionAt=new Date().toISOString();b.artistDecisionSource="Artist view (demo)";b.rescue=true;bumpCase("artist declined — rescue started");
   auditLog("artist","Artist declined — rescue started","Artist declined "+b.id+" in Artist view. Matching re-runs on the same case; escrow/payment untouched while a replacement is offered.",b.id);
   if(typeof logAgent==="function")logAgent("matching","wait","Artist declined in Artist view — Matching re-ran on the same case brief to find a replacement (escrow untouched).");
   syncBooking(b);saveDemo();renderArtist();
@@ -3251,6 +3276,10 @@ function applyCaseState(st,sourceLabel){
     b.artistDecision=["pending","accepted","declined"].indexOf(b.artistDecision)>-1?b.artistDecision:"pending";
     b.revisedFee=b.revisedFee?Math.max(100,Math.min(1000000,+b.revisedFee||0)):null;
     b.rating=Math.max(0,Math.min(5,+b.rating||0));b.consent=!!b.consent;b.rescue=!!b.rescue;
+    b.created=(+b.created>0&&+b.created<=Date.now())?+b.created:Date.now();
+    var _st={};if(b.stageTimes&&typeof b.stageTimes==="object")Object.keys(b.stageTimes).forEach(function(k){var v=+b.stageTimes[k];if(/^[0-9]$/.test(k)&&v>0&&v<=Date.now())_st[k]=v;});
+    if(!_st[0])_st[0]=b.created;b.stageTimes=_st;
+    b.artistDecisionAt=cleanText(b.artistDecisionAt,40)||null;b.artistDecisionSource=cleanText(b.artistDecisionSource,60)||null;
     b.lifecycleReason=cleanText(b.lifecycleReason,200);b.payRefs={};b.briefSnapshot=b.briefSnapshot?sanitizeBrief(b.briefSnapshot):null;
     if(b.guide&&typeof b.guide==="object"){
       if(!guideById(b.guide.guideId))delete b.guide;
@@ -3655,7 +3684,7 @@ function renderQuote(){
     '<div class="split-row"><span>50% Advance tranche (you pay)</span><b>'+fmtINR(q.half)+'</b></div>'+
     '<div class="split-row"><span>50% Balance tranche (you pay after performance)</span><b>'+fmtINR(q.half)+'</b></div>'+ledgerSplitHTML(q,a)+escrowNoteHTML(state.booking,q)+guidePanelHTML()+val+
     '</div>'+
-    '<div class="approval-note">🛡 <b>Human approval gate · lifecycle Pending → Approved:</b> the workflow is paused here. Nothing is charged until you approve this exact total of <b>'+fmtINR(q.total)+'</b> — the same gate the Lyzr SuperFlow workflow holds before any money action. Contact details stay masked until approval.</div>'+
+    '<div class="approval-note">🛡 <b>Human approval gate · lifecycle Pending → Approved:</b> the workflow is paused here. Nothing is charged until you approve this exact total of <b>'+fmtINR(q.total)+'</b> <b>and the artist accepts</b> in the Artist view — only then does the advance unlock. Contact details stay masked until organiser approval + artist acceptance.</div>'+
     '<label class="consent-row"><input type="checkbox" id="bookingConsent" '+(state.booking&&state.booking.consent?"checked":"")+' onchange="setBookingConsent(this.checked)"/><span><b>Consent (required):</b> I agree KalaSetu may use my event details to run matching/quotation, and share my contact with the artist <b>only after I approve</b> this booking. Demo data stays in this browser; I can delete it anytime (Privacy panel).</span></label>'+
     '<div id="consentMsg"></div>'+
     '<button class="btn-navy" style="margin-top:14px" onclick="agreeQuote()">✓ Approve '+fmtINR(q.total)+' &amp; Proceed</button>'+
@@ -3673,7 +3702,7 @@ function setBookingConsent(v){
 function agreeQuote(){
   if(!state.booking)return;
   var lc=lifecycleOf(state.booking);
-  if(lc==="approved"){toast("Already approved ✓ Booking "+state.booking.id+" — no duplicate approval");goApp(state.booking.stage>=5?"tracker":"pay");return;}
+  if(lc==="approved"){toast("Already approved ✓ Booking "+state.booking.id+" — no duplicate approval");goApp(state.booking.stage>=5?"tracker":state.booking.artistDecision==="accepted"?"pay":"artist");return;}
   if(lc!=="pending"){toast("⛔ Booking is "+LIFE_LABEL[lc]+" — it cannot be approved");auditLog("user","Invalid lifecycle transition blocked","Approve attempted on "+LIFE_LABEL[lc]+" booking "+state.booking.id+".");return;}
   var cb=document.getElementById("bookingConsent");
   if(cb&&!cb.checked||!state.booking.consent){
@@ -3683,9 +3712,12 @@ function agreeQuote(){
     toast("Consent required before approval");return;
   }
   if(!transitionBooking(state.booking,"approved","user","Organiser approved exact total at the human approval gate"))return;
-  state.booking.stage=4;state.payMode="advance";syncBooking(state.booking);
+  state.booking.stage=4;recordStages(state.booking,[3,4]);state.payMode="advance";syncBooking(state.booking);
+  bumpCase("organiser approved quote — awaiting artist acceptance");
   if(typeof onApproval==="function")onApproval();
-  saveDemo();goApp("pay");toast("Approved ✓ Now pay the 50% advance");
+  saveDemo();
+  if(state.booking.artistDecision==="accepted"){goApp("pay");toast("Approved ✓ Artist already accepted — now pay the 50% advance");}
+  else{goApp("artist");toast("Approved ✓ Artist acceptance next — advance unlocks after the artist accepts");}
 }
 function rejectBooking(){
   if(!state.booking)return;
@@ -3736,6 +3768,7 @@ function renderPay(){
     '<div class="upi-card"><span>'+(isAdv?"Advance tranche for":"Balance tranche for")+' '+esc(a.name)+'</span><div class="amt">'+fmtINR(due)+'</div><span>'+(due<q.half?"remaining on this tranche after partial payment · ":"")+'of '+fmtINR(q.total)+' total · this tranche splits artist '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].guide):"")+' + platform '+fmtINR(ledgerSplit(q,a)[isAdv?"advance":"balance"].platform)+' · artist receives full '+fmtINR(q.fee)+' across both tranches</span></div>'+ledgerSplitHTML(q,a)+escrowNoteHTML(state.booking,q)+
     '<div class="field"><label>Pay via (simulated)</label><div class="pay-methods">'+
     ['UPI','Card','NetBanking'].map(function(m){return '<button class="pay-m'+(state.payMethod===m?' sel':'')+'" onclick="pickPay(this,\''+m+'\')">'+m+'</button>';}).join("")+'</div></div>'+
+    (isAdv&&state.booking&&state.booking.artistDecision!=="accepted"?'<div class="dup-notice" role="alert" style="margin:12px 0"><b>⏸ Artist acceptance pending.</b> The advance is locked until the artist accepts this booking in the Artist view — no payment can be taken before acceptance. <button class="mini-btn gold" onclick="goApp(\'artist\')">Open Artist view to accept →</button></div>':"")+
     '<div id="payFields"></div><div class="field-error" id="payError" role="alert"></div>'+
     '<button class="btn-gold-full" id="payBtn" style="margin-top:20px" onclick="doPay()">Pay '+fmtINR(due)+' · Simulated</button>'+
     '<p style="font-size:12px;color:var(--mut);text-align:center;line-height:1.6;margin-top:14px">Simulated gateway — no real money moves. Production verifies via a real UPI gateway webhook.<br>Advance held in escrow (simulated) — '+esc(earlyReleaseText(a))+'; the still-held remainder releases after the organiser confirms the performance. Cancellation refunds the still-held portion; early-released travel money follows the recovery rule. (Simulated escrow — production: regulated escrow/payment partner, never KalaSetu itself.)</p>'+
@@ -3767,6 +3800,8 @@ function doPay(){
   if(paying){toast("Payment already processing — double-tap ignored (idempotent)");return;}
   if(state.booking&&["rejected","cancelled","completed"].indexOf(lifecycleOf(state.booking))>-1){toast("⛔ Booking is "+LIFE_LABEL[lifecycleOf(state.booking)]+" — payment closed");goApp("tracker");return;}
   if(!state.booking||state.booking.stage<4){toast("First agree the quote — then pay");goApp("quote");return;}
+  if(state.payMode==="advance"&&state.booking.artistDecision!=="accepted"){toast(state.booking.artistDecision==="declined"?"⛔ Artist declined — see rescue re-match in tracker":"⏸ Artist acceptance pending — advance unlocks after the artist accepts");goApp(state.booking.artistDecision==="declined"?"tracker":"artist");return;}
+  if(state.payMode==="balance"&&state.booking.artistDecision!=="accepted"){toast("⛔ Artist acceptance was not recorded — balance is blocked until acceptance is recorded");goApp("artist");return;}
   if(state.payMode==="advance"&&state.booking.guide&&state.booking.guide.decision==="pending"){toast("🧭 Guide acceptance pending — guide accepts in Artist / Provider tab first");goApp("artist");return;}
   if(state.payMode==="advance"&&state.booking.stage>=5){toast("Advance already paid ✓");goApp("tracker");return;}
   if(state.payMode==="balance"&&state.booking.stage!==7){toast(state.booking.stage>=8?"Balance already paid ✓":"Balance is due after the performance");goApp("tracker");return;}
@@ -3786,8 +3821,8 @@ function doPay(){
     paying=false;
     if(state.failNextPay){state.failNextPay=false;if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Failed — gateway timeout (simulated)");if(typeof logAgent==="function")logAgent("execution","wait","Payment "+ref+" FAILED at simulated gateway — booking NOT confirmed, no money moved. Organiser can retry safely; matching untouched.");saveDemo();renderPay();toast("Payment failed (simulated) — please retry");return;}
     if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Confirmed (simulated gateway)");
-    if(state.payMode==="advance"){state.booking.stage=5;auditLog("system","Escrow: advance held (simulated)","Advance "+fmtINR(amt)+" for "+state.booking.id+" held in escrow (simulated) — "+earlyReleaseText(ARTISTS[state.booking.artistId])+"; still-held remainder after performance confirmation; cancellation refunds the still-held portion, early-released travel money follows the recovery rule (non-refundable only on organiser cancellation after release; artist no-show: recoverable from later payouts, trust drops, new bookings paused until recovered).",state.booking.id);toast(earlyReleaseInfo(ARTISTS[state.booking.artistId]).eligible?"Advance paid ✓ Held in escrow (simulated) — 20% travel advance releases on confirmation (field-checked or above)":"Advance paid ✓ Held in escrow (simulated) — 0% early release while self-declared, full share held until performance");}
-    else{state.booking.stage=8;state.booking.partial=false;transitionBooking(state.booking,"completed","system","Balance confirmed — artist paid in full");toast("Balance paid ✓ Artist paid in full — Completed!");}
+    if(state.payMode==="advance"){state.booking.stage=5;recordStages(state.booking,[5]);auditLog("system","Escrow: advance held (simulated)","Advance "+fmtINR(amt)+" for "+state.booking.id+" held in escrow (simulated) — "+earlyReleaseText(ARTISTS[state.booking.artistId])+"; still-held remainder after performance confirmation; cancellation refunds the still-held portion, early-released travel money follows the recovery rule (non-refundable only on organiser cancellation after release; artist no-show: recoverable from later payouts, trust drops, new bookings paused until recovered).",state.booking.id);toast(earlyReleaseInfo(ARTISTS[state.booking.artistId]).eligible?"Advance paid ✓ Held in escrow (simulated) — 20% travel advance releases on confirmation (field-checked or above)":"Advance paid ✓ Held in escrow (simulated) — 0% early release while self-declared, full share held until performance");}
+    else{state.booking.stage=8;recordStages(state.booking,[8]);state.booking.partial=false;transitionBooking(state.booking,"completed","system","Balance confirmed — artist paid in full");toast("Balance paid ✓ Artist paid in full — Completed!");}
     if(typeof onPayment==="function")onPayment(state.payMode);
     saveDemo();goApp("tracker");
   },1300);
@@ -3795,10 +3830,15 @@ function doPay(){
 
 /* tracker */
 function stageTime(i){
+  /* Real event timestamps only — recorded when each stage actually
+     happened (same clock as the agent log). Never projected into the
+     future; unrecorded legacy stages say so instead of inventing a time. */
   if(!state.booking)return "";
-  var base=state.booking.created;
-  var d=new Date(base+i*14*60000);
-  return d.toLocaleDateString("en-IN",{month:"short",day:"numeric"})+", "+d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}).toUpperCase();
+  var ts=state.booking.stageTimes?state.booking.stageTimes[i]:null;
+  if(i===0&&!ts)ts=state.booking.created;
+  if(!ts||ts>Date.now())return i<=state.booking.stage?"time not recorded":"";
+  var d=new Date(ts);
+  return d.toLocaleDateString("en-IN",{month:"short",day:"numeric"})+", "+d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",second:"2-digit"}).toUpperCase();
 }
 function renderTracker(){
   var box=document.getElementById("trackerBox");
@@ -3813,12 +3853,13 @@ function renderTracker(){
   else if(lc==="cancelled")banner='<div class="confirm-banner" style="background:#eceff5"><div class="ck" style="background:#43506b">✕</div><div><b style="color:#43506b">Booking Cancelled</b><span style="color:#43506b">'+esc(state.booking.lifecycleReason||"Cancelled")+' · See reconciliation for any refund.</span></div></div>';
   else if(lc==="completed")banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Completed — Payment Received! '+fmtINR(q.fee)+'</b><span>(Artist receives full amount)</span></div></div>';
   else if(st>=8)banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Payment Received! '+fmtINR(q.fee)+'</b><span>(Artist receives full amount)</span></div></div>';
-  else if(st>=5)banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Booking Confirmed!</b><span>Your event is all set — '+bookingDate()+', '+esc(a.loc)+'</span></div></div>';
+  else if(st>=5&&state.booking.artistDecision!=="accepted")banner='<div class="confirm-banner" style="background:#fff3da"><div class="ck" style="background:var(--gold)">…</div><div><b style="color:#96650a">Advance held (simulated) — artist acceptance pending</b><span style="color:#96650a">Not confirmed yet: performance is blocked until the artist accepts in the Artist view.</span></div></div>';
+  else if(st>=5)banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Booking Confirmed — artist accepted!</b><span>Your event is all set — '+bookingDate()+', '+esc(a.loc)+'</span></div></div>';
   else banner='<div class="confirm-banner" style="background:#fff3da"><div class="ck" style="background:var(--gold)">…</div><div><b style="color:#96650a">Booking in progress</b><span style="color:#96650a">'+esc(a.name)+' · '+bookingDate()+'</span></div></div>';
   var lifeFlow='<div style="background:#fff;border:1px solid #f0e6d2;border-radius:16px;padding:14px 16px;margin-bottom:16px"><div style="font-size:13px">Booking <span class="bid">'+esc(state.booking.id)+'</span> '+lifeChip(state.booking)+'</div><div class="life-flow">'+
     ["pending","approved","completed"].map(function(x,i){return (i?'<span class="arr">→</span>':"")+'<span class="life-step'+(lc===x?" on":"")+'">'+LIFE_LABEL[x]+'</span>';}).join("")+
     '<span class="arr">·</span><span class="life-step'+(lc==="rejected"?" bad":"")+'">Rejected</span><span class="life-step'+(lc==="cancelled"?" bad":"")+'">Cancelled</span></div>'+
-    '<p style="font-size:12.5px;margin:8px 0 0"><b>Status:</b> '+esc(bookingConfirmation(state.booking).label)+' · Artist decision: <b>'+esc(state.booking.artistDecision||"pending")+'</b>'+(state.booking.quoteSnapshot?' · Quoted total <b>'+fmtINR(state.booking.quoteSnapshot.total)+'</b> (snapshot, '+esc(state.booking.quoteSnapshot.registryId)+')':"")+'</p>'+
+    '<p style="font-size:12.5px;margin:8px 0 0"><b>Status:</b> '+esc(bookingConfirmation(state.booking).label)+' · Artist decision: <b>'+esc(artistDecisionLabel(state.booking))+'</b>'+(state.booking.quoteSnapshot?' · Quoted total <b>'+fmtINR(state.booking.quoteSnapshot.total)+'</b> (snapshot, '+esc(state.booking.quoteSnapshot.registryId)+')':"")+'</p>'+
     '<p style="font-size:11.5px;color:var(--mut);margin:0;line-height:1.55">Guarded lifecycle: Pending → Approved → Completed, or Pending/Approved → Cancelled, Pending → Rejected. Invalid jumps (e.g. Completed → Cancelled) are blocked and audit-logged.</p>'+
     '<p style="font-size:12.5px;margin:10px 0 0;line-height:1.6">'+contactHTML(a)+'</p>'+escrowNoteHTML(state.booking,q)+'</div>';
   var tl='<div class="timeline">'+STAGES.map(function(s,i){
@@ -3831,7 +3872,9 @@ function renderTracker(){
   var actions="";
   if(lc==="rejected"||lc==="cancelled")actions='<button class="btn-navy" onclick="goApp(\'brief\')">Start a new event brief</button>';
   else if(st<4)actions='<button class="btn-navy" onclick="goApp(\'quote\')">View Quote &amp; Agree</button>';
+  else if(st===4&&state.booking.artistDecision!=="accepted")actions='<button class="btn-gold-full" onclick="goApp(\'artist\')">⏸ Artist acceptance pending — open Artist view to accept</button><p style="font-size:12px;color:var(--mut);line-height:1.55;margin:8px 0 0">The '+fmtINR(paymentDue(state.booking,"advance"))+' advance unlocks only after the artist accepts. Nothing has been charged.</p>';
   else if(st===4)actions='<button class="btn-gold-full" onclick="state.payMode=\'advance\';goApp(\'pay\')">Pay Advance '+fmtINR(paymentDue(state.booking,"advance"))+'</button>';
+  else if(st===5&&state.booking.artistDecision!=="accepted")actions='<button class="btn-gold-full" onclick="goApp(\'artist\')">⏸ Artist acceptance pending — open Artist view</button>';
   else if(st===5)actions='<button class="btn-navy" onclick="markPerformed()">🎭 Mark Event Performed (demo)</button>'+(state.booking.rescue?'':'<button class="btn-outline" onclick="simulateDecline()">Simulate: Artist Declines (rescue demo)</button>');
   else if(st===7)actions='<button class="btn-gold-full" onclick="state.payMode=\'balance\';goApp(\'pay\')">Pay Balance '+fmtINR(paymentDue(state.booking,"balance"))+'</button>'+(state.booking.partial?'':'<button class="btn-outline" onclick="simulatePartial()">Simulate: Partial Payment (escalation demo)</button>');
   else if(st===8)actions='<div style="text-align:center"><b style="color:var(--navy2)">How was the performance?</b><div class="stars" id="stars">'+[1,2,3,4,5].map(function(n){return '<button onclick="rate('+n+')" aria-label="'+n+' stars">★</button>';}).join("")+'</div></div>';
@@ -3852,13 +3895,13 @@ function renderTracker(){
     ((lc==="pending"||lc==="approved")?'<div class="field" style="text-align:left"><label for="cancelReason">Cancel this booking — reason</label><select id="cancelReason"><option>Event cancelled by organiser</option><option>Date changed</option><option>Budget changed</option><option>Artist unavailable</option><option>Other reason</option></select></div><button class="btn-outline" style="border-color:#b42318;color:#b42318" onclick="cancelFromTracker()">Cancel booking'+(st>=5?" + simulated refund of amount paid":"")+'</button><button class="btn-outline" onclick="gotoSection(\'operations\')">Raise a dispute / Admin console ↓</button>':"")+
     '<button class="btn-outline" onclick="goApp(\'home\')">Book Another Artist</button></div>';
 }
-function markPerformed(){if(lifecycleOf(state.booking)!=="approved"){toast("⛔ Only an Approved booking can be marked performed");return;}state.booking.stage=7;auditLog("user","Performance confirmed — escrow released (simulated)","Booking "+state.booking.id+" performed and confirmed by organiser; held advance released to artist (simulated escrow), balance now due.");state.booking.rescue=false;if(typeof logAgent==="function")logAgent("execution","done","Performance marked complete — balance of "+fmtINR(quote(ARTISTS[state.booking.artistId]).half)+" now due; reminder sent to organiser.");saveDemo();renderTracker();if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();toast("Performed 🎭 Escrow released — balance due");}
-function simulateDecline(){state.booking.rescue=true;state.booking.artistDecision="declined";auditLog("agent","Artist declined — rescue started","Matching re-runs on the same case "+state.booking.id+"; lifecycle stays Approved while a replacement is offered.");if(typeof logAgent==="function")logAgent("matching","wait","Artist declined — Matching re-ran on the same case brief to find a replacement (no payment escalation).");saveDemo();renderTracker();syncDashboard();toast("Artist declined — rescue plan generated");}
-function acceptRescue(id){auditLog("user","Rescue re-match accepted","Booking "+state.booking.id+" artist changed to "+ARTISTS[id].name+".");state.booking.artistId=id;state.selected=id;state.booking.rescue=false;state.booking.artistDecision="pending";state.booking.revisedFee=null;snapshotQuote(state.booking);if(typeof onRematch==="function")onRematch(id);saveDemo();renderTracker();toast("Re-matched ✓ "+ARTISTS[id].name+" confirmed");}
-function declineRescue(){state.booking.rescue=false;saveDemo();renderTracker();if(typeof renderWorkflow==="function")renderWorkflow();toast("Original artist kept");}
+function markPerformed(){if(lifecycleOf(state.booking)!=="approved"){toast("⛔ Only an Approved booking can be marked performed");return;}if(state.booking.artistDecision!=="accepted"){toast("⏸ Artist acceptance pending — performance is blocked until the artist accepts");goApp("artist");return;}state.booking.stage=7;recordStages(state.booking,[6,7]);bumpCase("performance confirmed — balance due");auditLog("user","Performance confirmed — escrow released (simulated)","Booking "+state.booking.id+" performed and confirmed by organiser; held advance released to artist (simulated escrow), balance now due.");state.booking.rescue=false;if(typeof logAgent==="function")logAgent("execution","done","Performance marked complete — balance of "+fmtINR(quote(ARTISTS[state.booking.artistId]).half)+" now due; reminder sent to organiser.");saveDemo();renderTracker();if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();toast("Performed 🎭 Escrow released — balance due");}
+function simulateDecline(){state.booking.rescue=true;state.booking.artistDecision="declined";state.booking.artistDecisionAt=new Date().toISOString();state.booking.artistDecisionSource="simulated decline (demo)";bumpCase("artist declined (simulated) — rescue started");auditLog("agent","Artist declined — rescue started","Matching re-runs on the same case "+state.booking.id+"; lifecycle stays Approved while a replacement is offered.");if(typeof logAgent==="function")logAgent("matching","wait","Artist declined — Matching re-ran on the same case brief to find a replacement (no payment escalation).");saveDemo();renderTracker();syncDashboard();toast("Artist declined — rescue plan generated");}
+function acceptRescue(id){auditLog("user","Rescue re-match accepted","Booking "+state.booking.id+" artist changed to "+ARTISTS[id].name+".");state.booking.artistId=id;state.selected=id;state.booking.rescue=false;state.booking.artistDecision="pending";state.booking.artistDecisionAt=null;state.booking.artistDecisionSource="replacement artist — acceptance requested";state.booking.revisedFee=null;snapshotQuote(state.booking);bumpCase("rescue re-match chosen — replacement acceptance pending");if(typeof onRematch==="function")onRematch(id);saveDemo();renderTracker();toast("Re-match chosen ✓ "+ARTISTS[id].name+" — replacement acceptance pending in Artist view");}
+function declineRescue(){state.booking.rescue=false;bumpCase("rescue declined — original artist kept");saveDemo();renderTracker();if(typeof renderWorkflow==="function")renderWorkflow();toast("Original artist kept");}
 function simulatePartial(){if(state.booking.partial){toast("Partial payment already flagged — no duplicate ledger entry");return;}state.booking.partial=true;auditLog("system","Partial payment flagged","Booking "+state.booking.id+": ₹1,000 received toward balance; exact outstanding escalated.");if(typeof ledgerAdd==="function")ledgerAdd("PAY-PARTIAL-"+Math.floor(1000+Math.random()*9000),"balance (partial)",1000,state.payMethod,"Partial — "+fmtINR(quote(ARTISTS[state.booking.artistId]).half-1000)+" outstanding");if(typeof logAgent==="function")logAgent("execution","wait","Partial balance flagged — exact outstanding amount escalated to organiser + artist; matching NOT restarted.");saveDemo();renderTracker();toast("Partial payment flagged — escalation summary created");}
 function rate(n){
-  state.booking.rating=n;state.booking.stage=9;auditLog("user","Review submitted","Organiser rated booking "+state.booking.id+" "+n+" stars.");if(typeof onReviewed==="function")onReviewed(n);saveDemo();
+  state.booking.rating=n;state.booking.stage=9;recordStages(state.booking,[9]);auditLog("user","Review submitted","Organiser rated booking "+state.booking.id+" "+n+" stars.");if(typeof onReviewed==="function")onReviewed(n);saveDemo();
   document.querySelectorAll("#stars button").forEach(function(b,i){b.classList.toggle("on",i<n);});
   setTimeout(renderTracker,650);toast("Thanks for rating "+n+" ★");
 }
@@ -4291,10 +4334,10 @@ function runMatching(b,opts){
   var sameBrief=!!state.caseFile&&prevKey===key;
   if(!state.caseFile||(!sameBrief&&!opts.amend)){
     state.caseSeq=(state.caseSeq||0)+1;
-    state.caseFile={id:"KS-CASE-"+new Date().getFullYear()+"-"+state.caseSeq+"-"+Math.floor(1000+Math.random()*9000),version:1,briefKey:key,log:[]};
+    state.caseFile={id:"KS-CASE-"+new Date().getFullYear()+"-"+state.caseSeq+"-"+Math.floor(1000+Math.random()*9000),version:1,lastUpdate:"brief received (v1)",updatedAt:new Date().toISOString(),briefKey:key,log:[]};
     state.matchNotice=null;
   }else if(!sameBrief&&opts.amend){
-    state.caseFile.version=(state.caseFile.version||1)+1;state.caseFile.briefKey=key;
+    state.caseFile.version=(state.caseFile.version||1)+1;state.caseFile.lastUpdate="brief amended";state.caseFile.updatedAt=new Date().toISOString();state.caseFile.briefKey=key;
   }
   state.brief=b;state.exploreBrief=null;
   state.matches=ARTISTS.map(function(a){return normalizeMatch(scoreArtist(a,b));}).sort(function(x,y){
@@ -4318,7 +4361,7 @@ function renderMatches(){
     return;
   }
   var b=state.brief;
-  var head='<div class="approval-note" style="margin:0 0 14px">🧠 <b>Artist Matching ran on your brief:</b> '+esc(b.artForm)+(b.specialisation?" · "+esc(b.specialisation):"")+" · "+esc(b.city)+" · "+esc(b.dateLabel)+" · "+b.groupSize+" artists · "+esc(b.language)+" · budget "+fmtINR(b.budget)+(b.guideNeeded?' · 🧭 <b>Heritage guide needed</b> ('+esc((b.guideServices||[]).join(", "))+') — Matching also shortlists guides; add one at the quote.':"")+'.</div><details class="ledger" style="margin:0 0 14px"><summary style="cursor:pointer;font-weight:700;color:var(--navy2)">⚖ Matching weights table (total 100) — every artist, every criterion</summary><table class="ops-table"><thead><tr><th>Criterion</th><th>Weight</th><th>What earns full marks</th></tr></thead><tbody>'+
+  var head='<div class="approval-note" style="margin:0 0 14px">🧠 <b>Matching (specialist 4 of 6) ran on your brief:</b> '+esc(b.artForm)+(b.specialisation?" · "+esc(b.specialisation):"")+" · "+esc(b.city)+" · "+esc(b.dateLabel)+" · "+b.groupSize+" artists · "+esc(b.language)+" · budget "+fmtINR(b.budget)+(b.guideNeeded?' · 🧭 <b>Heritage guide needed</b> ('+esc((b.guideServices||[]).join(", "))+') — Matching also shortlists guides; add one at the quote.':"")+'.</div><details class="ledger" style="margin:0 0 14px"><summary style="cursor:pointer;font-weight:700;color:var(--navy2)">⚖ Matching weights table (total 100) — every artist, every criterion</summary><table class="ops-table"><thead><tr><th>Criterion</th><th>Weight</th><th>What earns full marks</th></tr></thead><tbody>'+
     [["Art form fit",30,"Category = brief art form → 30; adjacent Dance/Folk Music → 11; other → 4 (any mismatch = hard-constraint fail)"],["Specialisation",15,"Performs the named specialisation → 15; not specified → 9; does not perform it → 0 (hard fail)"],["Group size",10,"Needed size inside troupe range → 10; within 2 → 6; else 2 (hard fail)"],["Availability",10,"Free on date → 9; within 2 days → 7; within 5 → 4; else 2; booked/unavailable → 0 (hard fail)"],["Location",10,"Same city → 9; Karnataka-wide → 7; nearby city → 6; no coverage → 2 (hard fail)"],["Budget fit",10,"Fee ≤90% budget → 10; ≤budget → 9; ≤120% → 7; ≤150% → 4; else 1 (over budget = hard fail)"],["Language",10,"Performs in requested language → 10; else 3"],["Rating / trust",5,"★ rating/5×3 (max 3) + trust/100×2 (max 2), rounded to 1 decimal; trust = ladder + endorsements + rating + experience − penalties, rounded — components shown on every card"]].map(function(r){return '<tr><td data-label="Criterion"><b>'+r[0]+'</b></td><td data-label="Weight">'+r[1]+'</td><td data-label="Full marks">'+r[2]+'</td></tr>';}).join("")+
     '</tbody></table><p style="font-size:11.5px;color:var(--mut);margin:8px 0 0">8 sample artists for demo — matching logic is registry-size independent (same scoring for 8 or 8,000 registry entries; scale-tested under Advanced / Dev with a synthetic registry). Scores below are individual per artist with per-criterion points and a “why not higher” explanation for every rank. Every card reconciles exactly: the 8 breakdown points, plus any explicit strict-match penalty line, sum to the headline score.</p></details>'+dupNoticeHTML()+
     '<button class="btn-outline" style="margin-bottom:14px" onclick="goApp(\'brief\')">↺ Change brief &amp; re-run matching</button>';
@@ -4371,7 +4414,7 @@ function selectMatch(id){
   var m=state.matches.filter(function(x){return x.artistId===id;})[0];
   state.selected=id;
   createBooking(id,off);
-  ensureCase("select");
+  ensureCase("select");bumpCase("quote issued for selected artist");
   if(state.caseFile){state.caseFile.match=m||null;state.caseFile.selectedArtist=artistRecord(ARTISTS[id]);}
   var q=quote(ARTISTS[id]);
   logAgent("matching","done","Organiser selected "+ARTISTS[id].name+(m?" ("+m.total+"/100)":"")+" — complete artist record + brief passed to Quotation.");
@@ -4385,7 +4428,7 @@ function artistRecord(a){
 function ensureCase(src){
   if(!state.caseFile){
     state.caseSeq=(state.caseSeq||0)+1;
-    state.caseFile={id:"KS-CASE-"+new Date().getFullYear()+"-"+state.caseSeq+"-"+Math.floor(1000+Math.random()*9000),version:1,briefKey:briefKey(state.brief),log:[]};
+    state.caseFile={id:"KS-CASE-"+new Date().getFullYear()+"-"+state.caseSeq+"-"+Math.floor(1000+Math.random()*9000),version:1,lastUpdate:"case opened (v1)",updatedAt:new Date().toISOString(),briefKey:briefKey(state.brief),log:[]};
   }
   var c=state.caseFile;
   if(state.brief&&(!state.booking||!state.booking.briefSnapshot||briefKey(state.brief)===briefKey(state.booking.briefSnapshot)))c.brief=state.brief;
@@ -4394,10 +4437,12 @@ function ensureCase(src){
   if(state.booking){
     var a=ARTISTS[state.booking.artistId],q=quote(a);
     c.selectedArtist=artistRecord(a);
-    c.quotation={artistFee:q.fee,guideFee:q.guideFee,platformFee5pctBuyerPaid:q.plat,total:q.total,advanceTranche:ledgerSplit(q,a).advance,balanceTranche:ledgerSplit(q,a).balance,artistReceives:q.fee,earlyTravelRelease:earlyReleaseInfo(a),escrow:'simulated; production regulated escrow partner, never KalaSetu itself; '+earlyReleaseText(a)+'; still-held remainder after performance confirmation; cancellation refunds the still-held portion, early-released travel money follows the recovery rule (non-refundable only on organiser cancellation after release; artist no-show: recoverable from later payouts, trust level drops, new bookings paused until recovered)'};
-    c.execution={bookingId:state.booking.id,lifecycle:LIFE_LABEL[lifecycleOf(state.booking)],stage:STAGES[state.booking.stage],advancePaid:state.booking.stage>=5,balancePaid:state.booking.stage>=8,payment:"simulated",duplicateProtection:"unique ID + artist/date/organiser conflict check"};
-    c.impact={artistIncome:q.fee,platformFee:q.plat,status:STAGES[state.booking.stage]};
-    c.approval={approved:state.booking.stage>=4,consent:!!state.booking.consent,gate:"organiser must approve exact total before payment; contact shared only after approval"};
+    var _ls=ledgerSplit(q,a);
+    var _tranche=function(x,isAdv){var o={organiserPays:x.organiser,artistShare:x.artist,guideShare:x.guide,platformFeePerTranche:x.platform};if(isAdv){o.travelRelease=x.travelRelease;o.artistHeld=x.artistHeld;o.earlyReleasePct=x.earlyReleasePct;}return o;};
+    c.quotation={artistFee:q.fee,guideFee:q.guideFee,platformFeeTotal:q.plat,platformFeePerTranche:_ls.advance.platform,platformFeeNote:"5% buyer-paid; platformFeeTotal is across both tranches, platformFeePerTranche is the share inside each tranche (e.g. total 750 = 375 + 375)",total:q.total,advanceTranche:_tranche(_ls.advance,true),balanceTranche:_tranche(_ls.balance,false),artistReceives:q.fee,earlyTravelRelease:earlyReleaseInfo(a),escrow:'simulated; production regulated escrow partner, never KalaSetu itself; '+earlyReleaseText(a)+'; still-held remainder after performance confirmation; cancellation refunds the still-held portion, early-released travel money follows the recovery rule (non-refundable only on organiser cancellation after release; artist no-show: recoverable from later payouts, trust level drops, new bookings paused until recovered)'};
+    c.execution={bookingId:state.booking.id,lifecycle:LIFE_LABEL[lifecycleOf(state.booking)],stage:STAGES[state.booking.stage],artistDecision:state.booking.artistDecision||"pending",artistDecisionLabel:artistDecisionLabel(state.booking),artistDecisionAt:state.booking.artistDecisionAt||null,stageTimes:state.booking.stageTimes||{},advancePaid:state.booking.stage>=5,balancePaid:state.booking.stage>=8,payment:"simulated",duplicateProtection:"unique ID + artist/date/organiser conflict check"};
+    c.impact={artistIncome:q.fee,platformFeeTotal:q.plat,platformFeePerTranche:_ls.advance.platform,status:STAGES[state.booking.stage]};
+    c.approval={organiserApproved:state.booking.stage>=4,artistDecision:state.booking.artistDecision||"pending",consent:!!state.booking.consent,gate:"organiser approves exact total, then artist accepts; advance unlocks only after both; contact shared only after approval + acceptance"};
   }
   return c;
 }
@@ -4405,7 +4450,7 @@ function caseFileHTML(){
   if(!state.caseFile&&!state.brief&&!state.booking)return"";
   ensureCase("view");
   var c=JSON.parse(JSON.stringify(state.caseFile));delete c.log;if(c.brief)delete c.brief.audience;
-  return '<details class="casefile"><summary>📁 Case file — data passed agent → agent (tap to inspect)</summary><pre>'+esc(JSON.stringify(c,null,1))+'</pre><p style="margin:8px 0 0;font-size:11px;color:#8fa3cc">The Lyzr connector (Advanced / Dev) sends this case-file format to the deployed SuperFlow workflow via its API when the team key is entered at runtime; otherwise these roles run as deterministic services in your browser. Live run 12 Dec reached Matching, then credits exhausted (402) — completed live run not claimed.</p></details>';
+  return '<details class="casefile"><summary>📁 Case file v'+(c.version||1)+(c.lastUpdate?' · '+esc(c.lastUpdate):"")+' — data passed agent → agent (tap to inspect)</summary><pre>'+esc(JSON.stringify(c,null,1))+'</pre><p style="margin:8px 0 0;font-size:11px;color:#8fa3cc">The Lyzr connector (Advanced / Dev) sends this case-file format to the deployed SuperFlow workflow via its API when the team key is entered at runtime; otherwise these roles run as deterministic services in your browser. Live run 12 Dec reached Matching, then credits exhausted (402) — completed live run not claimed.</p></details>';
 }
 function quoteContextHTML(a){
   ensureCase("quote");
@@ -4427,7 +4472,7 @@ function requestRevision(){
   if(!v||v<100){toast("Enter a counter-offer fee, e.g. 14000");return;}
   if(v>=quote(a).fee){toast("Counter-offer should be below "+fmtINR(quote(a).fee));return;}
   if(lifecycleOf(state.booking)!=="pending"){toast("⛔ Quote can only be revised while Pending");return;}
-  state.booking.revisedFee=v;state.booking.stage=2;snapshotQuote(state.booking);syncBooking(state.booking);ensureCase("revision");
+  state.booking.revisedFee=v;state.booking.stage=2;recordStages(state.booking,[2]);snapshotQuote(state.booking);syncBooking(state.booking);ensureCase("revision");bumpCase("quote revised by counter-offer");
   auditLog("user","Counter-offer / quote revised","Booking "+state.booking.id+" artist fee counter-offered to "+fmtINR(v)+"; quote recomputed, still Pending approval.");
   var q=quote(a);
   logAgent("quotation","wait","Counter-offer "+fmtINR(v)+" accepted in demo — quote recomputed through the same pipeline: "+fmtINR(q.fee)+" + "+fmtINR(q.plat)+" = "+fmtINR(q.total)+", split "+fmtINR(q.half)+" / "+fmtINR(q.half)+". ⏸ Awaiting organiser approval again.");
@@ -4438,7 +4483,7 @@ function logAgent(agent,status,text){
   ensureCase("log");
   state.caseFile.log=state.caseFile.log||[];
   state.caseFile.log.push({t:new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",second:"2-digit"}),agent:agent,status:status,text:text});
-  var agentNames={orchestrator:"Orchestrator agent",event:"Event Intelligence agent",matching:"Artist Matching agent",quotation:"Quotation agent",execution:"Booking Execution agent",impact:"Impact Tracking agent",onboarding:"Saathi Onboarding agent"};
+  var agentNames={orchestrator:"Orchestrator (separate coordinator)",onboarding:"Saathi Onboarding (specialist 1 of 6)",profile:"Profile Intelligence (specialist 2 of 6)",event:"Event Intelligence (specialist 3 of 6)",matching:"Matching (specialist 4 of 6)",quotation:"Quotation & Agreement (specialist 5 of 6)",execution:"Execution & Impact Tracking (specialist 6 of 6)",impact:"Execution & Impact Tracking (specialist 6 of 6)"};
   auditLog("agent",(agentNames[agent]||agent)+": "+(status==="done"?"completed":"waiting / attention"),text,state.booking?state.booking.id:state.caseFile.id,true);
   if(state.caseFile.log.length>40)state.caseFile.log=state.caseFile.log.slice(-40);
   renderWorkflow();
@@ -4449,18 +4494,19 @@ function logAgent(agent,status,text){
 }
 function onApproval(){
   ensureCase("approval");var a=ARTISTS[state.booking.artistId],q=quote(a);
-  logAgent("quotation","done","Organiser approved exact total "+fmtINR(q.total)+" for "+a.name+" — approval gate cleared, case passed to Booking Execution.");
-  logAgent("execution","wait","Advance of "+fmtINR(q.half)+" requested (simulated payment). Balance "+fmtINR(q.half)+" due after performance.");
+  logAgent("quotation","done","Organiser approved exact total "+fmtINR(q.total)+" for "+a.name+" — organiser gate cleared; artist acceptance is the next gate before any payment.");
+  logAgent("execution","wait",state.booking.artistDecision==="accepted"?"Artist already accepted — advance of "+fmtINR(q.half)+" requested (simulated payment). Balance "+fmtINR(q.half)+" due after performance.":"Advance of "+fmtINR(q.half)+" is locked until the artist accepts in the Artist view (simulated payment after acceptance). Balance "+fmtINR(q.half)+" due after performance.");
   renderDashboardDynamic();
 }
 function onPayment(mode){
-  ensureCase("pay");var a=ARTISTS[state.booking.artistId],q=quote(a);
+  ensureCase("pay");bumpCase(mode==="advance"?"advance paid (simulated) — booking confirmed":"balance paid (simulated) — completed");
+  var a=ARTISTS[state.booking.artistId],q=quote(a);
   if(mode==="advance"){
     logAgent("execution","done","Advance "+fmtINR(q.half)+" confirmed (simulated) — booking CONFIRMED for "+bookingDate()+". Tracker + dashboard updated from the same case file.");
-    logAgent("impact","wait","Impact record opened: "+a.name+" to receive full "+fmtINR(q.fee)+"; platform fee "+fmtINR(q.plat)+" buyer-paid.");
+    logAgent("execution","wait","Impact record opened (Execution & Impact Tracking): "+a.name+" to receive full "+fmtINR(q.fee)+"; platform fee "+fmtINR(q.plat)+" buyer-paid.");
   }else{
     logAgent("execution","done","Balance "+fmtINR(q.half)+" confirmed (simulated) — artist paid in full: "+fmtINR(q.fee)+".");
-    logAgent("impact","done","Booking completed → Impact Tracking updated: artist income "+fmtINR(q.fee)+", platform fee "+fmtINR(q.plat)+", dashboard revenue +"+fmtINR(q.total)+" (this session).");
+    logAgent("execution","done","Booking completed → Impact Tracking updated: artist income "+fmtINR(q.fee)+", platform fee "+fmtINR(q.plat)+", dashboard revenue +"+fmtINR(q.total)+" (this session).");
   }
   saveDemo();renderWorkflow();renderDashboardDynamic();
 }
@@ -4470,7 +4516,7 @@ function onRematch(id){
   saveDemo();renderWorkflow();renderDashboardDynamic();
 }
 function onReviewed(n){
-  logAgent("impact","done","Organiser rated "+n+"★ — review attached to the case file and artist profile (demo). Journey complete: Voice. Trust. Paid.");
+  bumpCase("review submitted — journey complete");logAgent("execution","done","Organiser rated "+n+"★ — review attached to the case file and artist profile (demo). Journey complete: Voice. Trust. Paid.");
   renderDashboardDynamic();
 }
 function onOnboard(o){
@@ -4478,42 +4524,54 @@ function onOnboard(o){
   saveDemo();renderWorkflow();renderDashboardDynamic();
 }
 var PIPE=[
- ["orchestrator","Orchestrator","Routes the case, holds approval gates"],
- ["event","Event Intelligence","Parses your brief, asks if incomplete"],
- ["matching","Artist Matching","Weighted scoring, explained"],
- ["quotation","Quotation & Agreement","Complete record in, exact quote out"],
- ["execution","Booking Execution","Advance, tracker, reminders, rescue"],
- ["impact","Impact Tracking","Artist income + dashboard update"]
+ ["onboarding","1 · Saathi Onboarding","Voice-first artist registration"],
+ ["profile","2 · Profile Intelligence","Structured, matchable artist records"],
+ ["event","3 · Event Intelligence","Parses your brief, asks if incomplete"],
+ ["matching","4 · Matching","Weighted scoring, explained"],
+ ["quotation","5 · Quotation & Agreement","Complete record in, exact quote out"],
+ ["execution","6 · Execution & Impact Tracking","Advance, tracker, reminders, rescue, impact"]
 ];
 function pipeStatus(key){
   var c=state.caseFile,bk=state.booking;
-  if(key==="orchestrator")return c?["done","Case "+c.id+" routed"]:["now","Ready — submit a brief"];
+  if(key==="orchestrator")return c?["done","Case "+c.id+" v"+(c.version||1)+" routed"+(c.lastUpdate?" · "+c.lastUpdate:"")]:["now","Ready — submit a brief"];
+  if(key==="onboarding"){
+    if(state.customArtists.length)return["done",state.customArtists.length+" artist(s) onboarded this session"];
+    if(state.performRequests.length)return["now","Onboarding request received — Saathi to complete"];
+    return["","Ready — artist voice onboarding (sample registry already onboarded; not re-run for an organiser booking)"];
+  }
+  if(key==="profile")return["done",ARTISTS.length+" structured profiles (sample registry)"];
   if(key==="event"){
     if(state.brief&&missingFields(state.brief).length)return["now","⏸ Clarification asked"];
     return state.brief?["done","Brief parsed ✓"]:["","Waiting for brief"];
   }
   if(key==="matching")return state.matches.length?["done",ARTISTS.length+" scored · top "+state.matches[0].total+"/100"]:["","Waiting for brief"];
   if(key==="quotation"){
-    if(bk&&bk.stage>=4)return["done","Approved "+fmtINR(quote(ARTISTS[bk.artistId]).total)];
+    if(bk&&bk.stage>=4&&bk.artistDecision!=="accepted")return["now","⏸ Organiser approved "+fmtINR(quote(ARTISTS[bk.artistId]).total)+" — awaiting artist acceptance"];
+    if(bk&&bk.stage>=4)return["done","Approved + artist accepted · "+fmtINR(quote(ARTISTS[bk.artistId]).total)];
     if(bk)return["now","⏸ Awaiting organiser approval"];
     return["","Waiting for selection"];
   }
   if(key==="execution"){
-    if(bk&&bk.stage>=8)return["done","Paid in full ✓"];
-    if(bk&&bk.stage>=5)return["now","Confirmed · "+STAGES[bk.stage]];
+    if(bk&&bk.stage>=9)return["done","Reviewed · paid in full · impact recorded ✓"];
+    if(bk&&bk.stage>=8)return["done","Paid in full · impact recorded ✓"];
+    if(bk&&bk.stage>=7)return["now","Performed · balance due"];
+    if(bk&&bk.stage>=5&&bk.artistDecision!=="accepted")return["now","⏸ Advance held — artist acceptance pending"];
+    if(bk&&bk.stage>=5)return["now","Confirmed — artist accepted"];
+    if(bk&&bk.stage>=4&&bk.artistDecision!=="accepted")return["now","⏸ Awaiting artist acceptance — advance locked"];
     if(bk&&bk.stage>=4)return["now","⏸ Advance pending"];
-    return["","Waiting for approval"];
+    return["","Waiting for approval + artist acceptance"];
   }
   if(key==="impact"){
     if(bk&&bk.stage>=8)return["done","Artist income recorded ✓"];
-    if(bk&&bk.stage>=5)return["now","Record open · dashboard updated"];
+    if(bk&&bk.stage>=5)return["now","Impact record open · dashboard updated"];
     return["","Waiting for confirmation"];
   }
   return["",""];
 }
 function renderWorkflow(){
   var pipe=document.getElementById("pipeSteps");if(!pipe)return;
-  pipe.innerHTML=PIPE.map(function(p){
+  var orch=pipeStatus("orchestrator");
+  pipe.innerHTML='<div class="pipe-orch"><b>Orchestrator (separate coordinator — not counted in the six specialist agents)</b> · '+(orch[0]==="done"?"✓ Done":orch[0]==="now"?"● Live":"○ Idle")+' · '+esc(orch[1])+'<br><span style="color:#ffe9bd">Routes the case file between the six specialists below and holds the approval + artist-acceptance gates.</span></div>'+PIPE.map(function(p){
     var st=pipeStatus(p[0]);
     return '<div class="pipe-step '+st[0]+'"><span class="st">'+(st[0]==="done"?"✓ Done":st[0]==="now"?"● Live":"○ Idle")+'</span><b>'+p[1]+'</b>'+p[2]+'<br><span style="color:inherit">'+esc(st[1])+'</span></div>';
   }).join("");
@@ -4521,7 +4579,8 @@ function renderWorkflow(){
   var entries=(state.caseFile&&state.caseFile.log)||[];
   log.innerHTML=entries.length?entries.map(function(e){
     var name=(PIPE.filter(function(p){return p[0]===e.agent;})[0]||["",e.agent])[1];
-    if(e.agent==="onboarding")name="Saathi Onboarding";
+    if(e.agent==="orchestrator")name="Orchestrator (separate)";
+    if(e.agent==="impact")name="6 · Execution & Impact Tracking";
     return '<div><span style="color:#8fa3cc">'+e.t+'</span> <span class="'+(e.status==="done"?"ok":"wait")+'">'+(e.status==="done"?"✓":"⏸")+" "+name+'</span> — '+esc(e.text)+'</div>';
   }).join(""):'<div style="color:#8fa3cc">Idle. Submit an event brief on the phone (Plan My Event) or tap “Run the workflow” — each agent will log its real output here, with timestamps, as your case flows through.</div>';
   log.scrollTop=log.scrollHeight;
@@ -4668,17 +4727,17 @@ var wfSelected="matching",wfRunning=false,wfCancelDraft="";
 var WF_NODES={
  user:{ic:"🧑🏽‍🤝‍🧑🏽",t:"Organiser / Artist",sub:"Voice + web entry points",badge:["live","● Live in this prototype"],purpose:"The two humans the system serves. Organisers state an event need; artists state who they are — by voice first, web second, Saathi facilitator assisted where literacy or connectivity is limited.",inp:["event need (spoken / typed)","artist introduction (spoken)"],out:["utterance","language","channel"],prod:"same entry points on entry-level Android + assisted Saathi path.",action:["Open the phone app ↑","goApp('brief');scrollToPhone()"]},
  voice:{ic:"🎙",t:"Saathi Voice Interface",sub:"ಕನ್ನಡ kn-IN · हिन्दी · తెలుగు · English — real browser recognition",badge:["live","● Live · real browser recognition"],purpose:"Listens and speaks in the user's language, recognises intent (book, onboard, track) and hands a clean structured request to the Orchestrator. Demo phrases in this prototype; full localisation is roadmap, labelled as such.",inp:["{utterance, language, channel}"],out:["{intent, raw_text, language, case_id}"],prod:"full multilingual speech via the Lyzr SuperFlow Saathi agent (server-side).",action:["Try Saathi voice ↑","goVoice()"]},
- orchestrator:{ic:"🧭",t:"Orchestrator",sub:"Routes the case, holds approval gates",badge:["live","● Executed in this prototype (in-browser)"],purpose:"The conductor. Opens one case file per booking, routes it agent to agent, holds human approval gates before money or personal-data actions, and keeps phone, tracker, dashboard and this diagram reading the same state.",inp:["{intent, raw_text, language}"],out:["case_id","routed task → specialist agent","gate decisions"],prod:"Orchestrator agent on Lyzr SuperFlow — connect live from the panel above with the team key; production reaches it via our server."},
- event:{ic:"📅",t:"Event Intelligence",sub:"Parses the brief, asks if incomplete",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Turns 'folk dance for my wedding in Mysuru' into a structured brief. If budget, date, city, group size or language is missing it asks a clarification instead of guessing — matching stays paused until the brief is complete.",inp:["{intent, raw_text} or organiser form"],out:["{event_type, art_form, specialisation, date, city, group_size, duration, language, budget}"],prod:"Event Intelligence agent on Lyzr SuperFlow (server-side API).",action:["Give a brief on the phone ↑","goApp('brief');scrollToPhone()"]},
- matching:{ic:"🎯",t:"Artist Matching",sub:"Weighted scoring, explained — total 100",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Scores every registry artist against the brief on 8 weighted criteria (art form 30 · specialisation 15 · group, availability, location, budget, language 10 each · rating/trust 5), ranks them and explains every point. Change the budget or city and re-run — the ranking moves.",inp:["{event_type, art_form, specialisation, date, city, group_size, duration, language, budget}","{artist_id, art_form, fee, availability, languages, trust_score, verification_status}"],out:["ranked matches [{artist_id, score, breakdown[8], why}]"],prod:"Matching agent on Lyzr SuperFlow; rubric aligned server-side.",action:["Change brief & re-run ↑","goApp('brief');scrollToPhone()"]},
- quotation:{ic:"₹",t:"Quotation & Agreement",sub:"Complete record in, exact quote out",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Receives the complete artist record plus brief — nothing re-typed, nothing missing — validates that line items and the 50/50 split sum exactly, and computes fee + 5% buyer-paid platform fee. Counter-offers recompute through the same pipeline.",inp:["{artist_id, score, breakdown[8 criteria], fee, availability, complete artist record}","{event_type, date, city, group_size, duration, language, budget}"],out:["{total, advance_50, balance_50, artist_receives, platform_fee_5pct}"],prod:"Quotation & Agreement agent on Lyzr SuperFlow (server-side API)."},
- approval:{ic:"🛡",t:"Human Approval Gate",sub:"Nothing charged until organiser approves",badge:["live","● Executed in this prototype · human gate"],purpose:"The workflow deliberately pauses here. No payment request exists until the organiser approves the exact total — the same gate the deployed SuperFlow workflow holds before any money action.",inp:["{total, advance_50, balance_50}"],out:["{approved_quote_id, approved_total, approved_at}"],prod:"identical approval gate inside Lyzr SuperFlow before payment tools run."},
- execution:{ic:"🧾",t:"Booking Execution",sub:"Advance, tracker, reminders, rescue",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Drives the booking lifecycle Draft → Quoted → Agreed → Confirmed → Performed → Paid → Reviewed, keeps case memory across refresh, sends balance reminders and routes failures to the rescue paths below.",inp:["{approved_quote_id, approved_total}"],out:["{booking_id, stage, reminders}","{amount_paid, artist_earnings} → Impact"],prod:"Booking Execution agent on Lyzr SuperFlow + persistent cases table (Supabase).",action:["Open booking tracker ↑","goApp('tracker');scrollToPhone()"]},
+ orchestrator:{ic:"🧭",t:"Orchestrator (separate)",sub:"Coordinator — not counted in the six specialists; routes the case, holds approval gates",badge:["live","● Executed in this prototype (in-browser)"],purpose:"The conductor. Opens one case file per booking, routes it agent to agent, holds human approval gates before money or personal-data actions, and keeps phone, tracker, dashboard and this diagram reading the same state.",inp:["{intent, raw_text, language}"],out:["case_id","routed task → specialist agent","gate decisions"],prod:"Orchestrator agent on Lyzr SuperFlow — connect live from the panel above with the team key; production reaches it via our server."},
+ event:{ic:"📅",t:"Event Intelligence (specialist 3 of 6)",sub:"Parses the brief, asks if incomplete",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Turns 'folk dance for my wedding in Mysuru' into a structured brief. If budget, date, city, group size or language is missing it asks a clarification instead of guessing — matching stays paused until the brief is complete.",inp:["{intent, raw_text} or organiser form"],out:["{event_type, art_form, specialisation, date, city, group_size, duration, language, budget}"],prod:"Event Intelligence agent on Lyzr SuperFlow (server-side API).",action:["Give a brief on the phone ↑","goApp('brief');scrollToPhone()"]},
+ matching:{ic:"🎯",t:"Matching (specialist 4 of 6)",sub:"Weighted scoring, explained — total 100",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Scores every registry artist against the brief on 8 weighted criteria (art form 30 · specialisation 15 · group, availability, location, budget, language 10 each · rating/trust 5), ranks them and explains every point. Change the budget or city and re-run — the ranking moves.",inp:["{event_type, art_form, specialisation, date, city, group_size, duration, language, budget}","{artist_id, art_form, fee, availability, languages, trust_score, verification_status}"],out:["ranked matches [{artist_id, score, breakdown[8], why}]"],prod:"Matching agent on Lyzr SuperFlow; rubric aligned server-side.",action:["Change brief & re-run ↑","goApp('brief');scrollToPhone()"]},
+ quotation:{ic:"₹",t:"Quotation & Agreement (specialist 5 of 6)",sub:"Complete record in, exact quote out",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Receives the complete artist record plus brief — nothing re-typed, nothing missing — validates that line items and the 50/50 split sum exactly, and computes fee + 5% buyer-paid platform fee. Counter-offers recompute through the same pipeline.",inp:["{artist_id, score, breakdown[8 criteria], fee, availability, complete artist record}","{event_type, date, city, group_size, duration, language, budget}"],out:["{total, advance_50, balance_50, artist_receives, platform_fee_5pct}"],prod:"Quotation & Agreement agent on Lyzr SuperFlow (server-side API)."},
+ approval:{ic:"🛡",t:"Human Approval + Artist Acceptance Gate",sub:"Nothing charged until organiser approves and artist accepts",badge:["live","● Executed in this prototype · human gate"],purpose:"The workflow deliberately pauses here. No payment request exists until the organiser approves the exact total — the same gate the deployed SuperFlow workflow holds before any money action.",inp:["{total, advance_50, balance_50}"],out:["{approved_quote_id, approved_total, approved_at}"],prod:"identical approval gate inside Lyzr SuperFlow before payment tools run."},
+ execution:{ic:"🧾",t:"Execution & Impact Tracking (specialist 6 of 6)",sub:"Advance, tracker, reminders, rescue, impact record",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Drives the booking lifecycle Draft → Quoted → Agreed → Confirmed → Performed → Paid → Reviewed, keeps case memory across refresh, sends balance reminders and routes failures to the rescue paths below.",inp:["{approved_quote_id, approved_total}"],out:["{booking_id, stage, reminders}","{amount_paid, artist_earnings} → Impact"],prod:"Booking Execution agent on Lyzr SuperFlow + persistent cases table (Supabase).",action:["Open booking tracker ↑","goApp('tracker');scrollToPhone()"]},
  payment:{ic:"💳",t:"Payment Tracking",sub:"Simulated gateway + ledger",badge:["sim","● Simulated gateway"],purpose:"Tracks each payment through initiated → confirmed/failed with a reference ID in the ledger. Gateway failure is safe to retry (booking never half-confirmed); partial payments escalate with the exact outstanding amount. No real money moves here.",inp:["{booking_id, amount, mode: advance|balance, method}"],out:["{payment_ref, status, ledger entry}"],prod:"real UPI gateway with webhook verification; advance held by a regulated escrow partner, never by KalaSetu itself."},
- impact:{ic:"📈",t:"Impact Tracking",sub:"Artist income + platform fee",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Records what actually happened: artist earnings in full, platform fee, booking status and review — from the completed case file, not from pitch numbers.",inp:["{booking_id, amount_paid, artist_earnings, platform_fee, status}"],out:["{impact record, dashboard_metrics}"],prod:"Execution & Impact Tracking agent on Lyzr SuperFlow feeding Supabase analytics."},
+ impact:{ic:"📈",t:"Impact record (output of specialist 6)",sub:"Artist income + platform fee — part of Execution & Impact Tracking, not a seventh agent",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Records what actually happened: artist earnings in full, platform fee, booking status and review — from the completed case file, not from pitch numbers.",inp:["{booking_id, amount_paid, artist_earnings, platform_fee, status}"],out:["{impact record, dashboard_metrics}"],prod:"Execution & Impact Tracking agent on Lyzr SuperFlow feeding Supabase analytics."},
  dashboard:{ic:"▦",t:"Dashboard / Artist Confirmation",sub:"Organiser view + artist gets paid",badge:["live","● Live in this prototype"],purpose:"The organiser dashboard derives its live count, activity breakdown and collected revenue from the same bookings in this browser (restored demo bookings included; baselines stay labelled demo/target; pending bookings collect ₹0) and the artist side closes the loop: full fee received, receipt downloadable, review attached to the case.",inp:["{dashboard_metrics, artist_confirmation, receipt}"],out:["updated dashboard","artist paid in full"],prod:"role-based dashboards (organiser / artist / Saathi / admin) on Supabase auth.",action:["See dashboard update ↓","gotoSection('dashboard')"]},
- onboarding:{ic:"🎤",t:"Saathi Onboarding",sub:"Guided voice registration",badge:["live","● Live · real browser recognition"],purpose:"Six guided prompts (name → art form → region → group size → fee → languages) with structured extraction and confidence shown live, review-and-confirm, and the new artist is matchable immediately as Self-declared.",inp:["spoken / typed answers, 6 prompts"],out:["{name, art_form, region, group_size, fee, languages}"],prod:"Saathi Onboarding agent on Lyzr SuperFlow, facilitator-assisted in villages.",action:["Start voice onboarding ↑","goApp('onboard');scrollToPhone()"]},
- profile:{ic:"🪪",t:"Profile Intelligence",sub:"Spoken intro → structured profile",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Structures each artist record — art form, specialisation, group, duration, languages, fee, availability, verification status — into exactly the fields Matching and Quotation consume.",inp:["{onboarding answers}"],out:["structured artist record"],prod:"Profile Intelligence agent on Lyzr SuperFlow (server-side API)."},
+ onboarding:{ic:"🎤",t:"Saathi Onboarding (specialist 1 of 6)",sub:"Guided voice registration",badge:["live","● Live · real browser recognition"],purpose:"Six guided prompts (name → art form → region → group size → fee → languages) with structured extraction and confidence shown live, review-and-confirm, and the new artist is matchable immediately as Self-declared.",inp:["spoken / typed answers, 6 prompts"],out:["{name, art_form, region, group_size, fee, languages}"],prod:"Saathi Onboarding agent on Lyzr SuperFlow, facilitator-assisted in villages.",action:["Start voice onboarding ↑","goApp('onboard');scrollToPhone()"]},
+ profile:{ic:"🪪",t:"Profile Intelligence (specialist 2 of 6)",sub:"Spoken intro → structured profile",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Structures each artist record — art form, specialisation, group, duration, languages, fee, availability, verification status — into exactly the fields Matching and Quotation consume.",inp:["{onboarding answers}"],out:["structured artist record"],prod:"Profile Intelligence agent on Lyzr SuperFlow (server-side API)."},
  registry:{ic:"🗂",t:"Artist Registry",sub:"Sample artists, labelled",badge:["road","● Sample registry · Roadmap: Supabase"],purpose:"The pool Matching scores. In this prototype it is 8 labelled sample artists plus anyone you onboard by voice in this session — not a real registry, and it never pretends to be.",inp:["structured artist records"],out:["{artist_id, art_form, fee, availability, languages} → Matching"],prod:"Supabase/Postgres artists table with row-level security per role."},
  verification:{ic:"✅",t:"Verification Workflow",sub:"Trust scores into Matching",badge:["sim","● Prototype workflow · document checks roadmap"],purpose:"Every artist starts Self-declared and moves through Saathi review → community endorsement → document check (demo actions here). The resulting trust score appears on the profile and in matching. No sample artist is ever marked government-verified.",inp:["{artist_id, contact, endorsement, documents}"],out:["{verification_status, trust_score} → Matching"],prod:"Saathi facilitator queue + real document checks; status stored in Supabase.",action:["Open Saathi review queue ↓","gotoSection('trust')"]},
  guide:{ic:"🧭",t:"Heritage Guide Booking",sub:"Parallel branch after quotation — food · stay · transport · sightseeing",badge:["live","● Executed in this prototype (in-browser)"],purpose:"Alongside the artist, the organiser can book a heritage guide/host who arranges the remaining things: food arrangements, accommodation, local transport and showing places with an itinerary. Guide fee is a separate transparent line item (5% buyer-paid platform fee applies to it too; artist fee unchanged), the guide accepts/declines in the Provider view, and the guide advance is held in escrow (simulated) with the booking advance. Sample guides; arrangements are requests to the guide — no real hotel/food booking is claimed.",inp:["{guide_id, services[food|stay|sightseeing|transport], group_size, days}"],out:["{guide_fee, guide_decision, escrow_status} → Quotation + Tracker + Receipt"],prod:"Guide registry + availability in Supabase; Matching also matches guides; regulated escrow partner holds the advance.",action:["Add a guide at the quote ↑","goApp('quote');scrollToPhone()"]},
@@ -4699,7 +4758,7 @@ function wfNodeState(id){
     if(state.customArtists.length)return["done","✓ Artist onboarded by voice"];
     return["","○ Voice + web ready"];
   }
-  if(id==="orchestrator"||id==="event"||id==="matching"||id==="impact"){
+  if(id==="orchestrator"||id==="event"||id==="matching"||id==="impact"||id==="onboarding"||id==="profile"){
     var st=pipeStatus(id);return[st[0],(st[0]==="done"?"✓ ":st[0]==="now"?"● ":"○ ")+st[1]];
   }
   if(id==="guide"){
@@ -4724,7 +4783,9 @@ function wfNodeState(id){
     if(bk&&lifecycleOf(bk)==="rejected")return["wait","⏸ Rejected · no payment requested"];
     if(bk&&lifecycleOf(bk)==="completed")return["done","✓ Completed · paid in full"];
     if(bk&&bk.stage>=8)return["done","✓ Paid in full"];
-    if(bk&&bk.stage>=5)return["now","● Confirmed · "+STAGES[bk.stage]];
+    if(bk&&bk.stage>=7)return["now","● Performed · balance due"];
+    if(bk&&bk.stage>=5&&bk.artistDecision!=="accepted")return["now","● Advance held — artist acceptance pending"];
+    if(bk&&bk.stage>=5)return["now","● Confirmed — artist accepted"];
     if(bk&&bk.stage>=4)return["now","● Advance pending"];
     if(bk)return["wait","⏸ Waiting for approval"];
     return["","○ Waiting for approval"];
@@ -4743,8 +4804,6 @@ function wfNodeState(id){
     if(dm.total)return["now","● "+dm.total+" booking(s) in this browser · "+dm.byLife.pending+" pending · collected "+fmtINR(dm.collected)];
     return["","○ Waiting for booking"];
   }
-  if(id==="onboarding")return state.customArtists.length?["done","✓ "+state.customArtists.length+" onboarded this session"]:["","○ Guided flow ready"];
-  if(id==="profile")return["done","✓ "+ARTISTS.length+" structured profiles (sample)"];
   if(id==="registry")return["done","✓ "+ARTISTS.length+" sample artists matchable"];
   if(id==="verification"){
     var advanced=ARTISTS.filter(function(x){return verifyLevel(x)>0;}).length;
@@ -4887,8 +4946,8 @@ function runWorkflowIntegration(){
   }else if(bk&&bk.stage>=4){
     steps=[
       {wait:600,fn:function(){pulseWfNode("approval");}},
-      {wait:700,fn:function(){pulseWfNode("execution");}},
-      {wait:2000,fn:function(){pulseWfNode("payment");doPay();}},
+      {wait:700,fn:function(){pulseWfNode("execution");if(state.booking&&state.booking.artistDecision!=="accepted")artistAccept();}},
+      {wait:2000,fn:function(){pulseWfNode("payment");state.payMode="advance";goApp("pay");doPay();}},
       {wait:700,fn:function(){pulseWfNode("impact");selectWfNode("impact");}},
       {wait:400,fn:function(){pulseWfNode("dashboard");selectWfNode("dashboard");}}
     ];
@@ -4896,8 +4955,8 @@ function runWorkflowIntegration(){
     steps=[
       {wait:600,fn:function(){pulseWfNode("quotation");selectWfNode("quotation");}},
       {wait:800,fn:function(){pulseWfNode("approval");selectWfNode("approval");}},
-      {wait:800,fn:function(){wfConsentApprove();pulseWfNode("execution");}},
-      {wait:2000,fn:function(){pulseWfNode("payment");doPay();}},
+      {wait:800,fn:function(){wfConsentApprove();pulseWfNode("execution");if(state.booking&&state.booking.artistDecision!=="accepted")artistAccept();}},
+      {wait:2000,fn:function(){pulseWfNode("payment");state.payMode="advance";goApp("pay");doPay();}},
       {wait:700,fn:function(){pulseWfNode("impact");selectWfNode("impact");}},
       {wait:400,fn:function(){pulseWfNode("dashboard");selectWfNode("dashboard");}}
     ];
@@ -4906,8 +4965,8 @@ function runWorkflowIntegration(){
       {wait:600,fn:function(){pulseWfNode("matching");selectWfNode("matching");}},
       {wait:800,fn:function(){selectMatch(state.matches[0].artistId);pulseWfNode("quotation");selectWfNode("quotation");}},
       {wait:800,fn:function(){pulseWfNode("approval");selectWfNode("approval");}},
-      {wait:800,fn:function(){wfConsentApprove();pulseWfNode("execution");}},
-      {wait:2000,fn:function(){pulseWfNode("payment");doPay();}},
+      {wait:800,fn:function(){wfConsentApprove();pulseWfNode("execution");if(state.booking&&state.booking.artistDecision!=="accepted")artistAccept();}},
+      {wait:2000,fn:function(){pulseWfNode("payment");state.payMode="advance";goApp("pay");doPay();}},
       {wait:700,fn:function(){pulseWfNode("impact");selectWfNode("impact");}},
       {wait:400,fn:function(){pulseWfNode("dashboard");selectWfNode("dashboard");}}
     ];
@@ -4919,8 +4978,8 @@ function runWorkflowIntegration(){
       {wait:900,fn:function(){pulseWfNode("matching");selectWfNode("matching");}},
       {wait:900,fn:function(){selectMatch(state.matches[0].artistId);pulseWfNode("quotation");selectWfNode("quotation");}},
       {wait:900,fn:function(){pulseWfNode("approval");selectWfNode("approval");}},
-      {wait:800,fn:function(){wfConsentApprove();pulseWfNode("execution");}},
-      {wait:2000,fn:function(){pulseWfNode("payment");doPay();}},
+      {wait:800,fn:function(){wfConsentApprove();pulseWfNode("execution");if(state.booking&&state.booking.artistDecision!=="accepted")artistAccept();}},
+      {wait:2000,fn:function(){pulseWfNode("payment");state.payMode="advance";goApp("pay");doPay();}},
       {wait:800,fn:function(){pulseWfNode("impact");selectWfNode("impact");}},
       {wait:400,fn:function(){pulseWfNode("dashboard");selectWfNode("dashboard");toast("Workflow complete — sample brief, simulated advance, dashboard updated");}}
     ];
@@ -5404,16 +5463,16 @@ function renderDashBookings(){
 
 /* ---------- agents ---------- */
 var AGENTS={
- orchestrator:{t:"Orchestrator",d:"The conductor of the deployed Lyzr SuperFlow workflow. It routes every request — onboarding, matching, quotation, payment, rescue — to the right specialist agent, holds the human approval gates before money or personal-data actions, and keeps the whole booking case in one consistent state (the tracker you see on this page)."},
- onboarding:{t:"Saathi Artist Onboarding",d:"Listens and speaks in Kannada, Hindi and English in the deployed workflow (real browser recognition on this page — kn-IN default, hi-IN/te-IN/en-IN selectable). Artists onboard by simply talking — no forms, no typing — with a Saathi facilitator's help where literacy or connectivity is limited."},
- profile:{t:"Profile Intelligence",d:"Turns a spoken introduction into a structured artist profile — art form, specialisation, group size, location, languages — and gathers contact and community vouching. Verification is self-declared today; document checks are future scope, stated honestly."},
- event:{t:"Event Intelligence",d:"Understands the organiser's brief — event type, date, venue, group size, budget — asks a clarification only when something essential is missing, and merges the answers back into the case so nothing is asked twice."},
- matching:{t:"Artist Matching",d:"Scores every artist against the event brief — and also matches heritage guides/hosts when the brief needs one (food, accommodation, transport, sightseeing arranged alongside the performance) — with a weighted, explainable rubric (max 100) — art form, specialisation, group size, availability, location, budget fit, language and rating — so a match is never a black box or a simple location/price filter."},
- quotation:{t:"Booking Quotation & Agreement",d:"Builds the transparent quote: artist fee in full, travel and food included within it, 5% platform fee paid by the buyer, 50% advance / 50% balance — and pauses at a human approval gate before any payment. Handles revisions: a ₹15,000 quote renegotiated to ₹14,000 re-computes cleanly to ₹14,700."},
- execution:{t:"Booking Execution & Impact Tracking",d:"Tracks advance and balance, sends reminders, and recovers when things fail: artist decline triggers a rescue re-match, cancellation drafts the organiser message, partial or over-payments escalate with the exact outstanding amount. The advance is held in escrow (simulated in this demo; in production, held by a regulated escrow partner, never by KalaSetu itself) with trust-tiered early release — self-declared 0%, Saathi field-checked or above 20% travel advance on confirmation, recoverable from later payouts on no-show — and the artist receives the full fee."}
+ orchestrator:{t:"Orchestrator (separate coordinator — not counted in the six)",d:"The conductor of the deployed Lyzr SuperFlow workflow. It routes every request — onboarding, matching, quotation, payment, rescue — to the right specialist agent, holds the human approval gates before money or personal-data actions, and keeps the whole booking case in one consistent state (the tracker you see on this page)."},
+ onboarding:{t:"Saathi Onboarding (specialist 1 of 6)",d:"Listens and speaks in Kannada, Hindi and English in the deployed workflow (real browser recognition on this page — kn-IN default, hi-IN/te-IN/en-IN selectable). Artists onboard by simply talking — no forms, no typing — with a Saathi facilitator's help where literacy or connectivity is limited."},
+ profile:{t:"Profile Intelligence (specialist 2 of 6)",d:"Turns a spoken introduction into a structured artist profile — art form, specialisation, group size, location, languages — and gathers contact and community vouching. Verification is self-declared today; document checks are future scope, stated honestly."},
+ event:{t:"Event Intelligence (specialist 3 of 6)",d:"Understands the organiser's brief — event type, date, venue, group size, budget — asks a clarification only when something essential is missing, and merges the answers back into the case so nothing is asked twice."},
+ matching:{t:"Matching (specialist 4 of 6)",d:"Scores every artist against the event brief — and also matches heritage guides/hosts when the brief needs one (food, accommodation, transport, sightseeing arranged alongside the performance) — with a weighted, explainable rubric (max 100) — art form, specialisation, group size, availability, location, budget fit, language and rating — so a match is never a black box or a simple location/price filter."},
+ quotation:{t:"Quotation & Agreement (specialist 5 of 6)",d:"Builds the transparent quote: artist fee in full, travel and food included within it, 5% platform fee paid by the buyer, 50% advance / 50% balance — and pauses at a human approval gate before any payment. Handles revisions: a ₹15,000 quote renegotiated to ₹14,000 re-computes cleanly to ₹14,700."},
+ execution:{t:"Execution & Impact Tracking (specialist 6 of 6)",d:"Tracks advance and balance, sends reminders, and recovers when things fail: artist decline triggers a rescue re-match, cancellation drafts the organiser message, partial or over-payments escalate with the exact outstanding amount. The advance is held in escrow (simulated in this demo; in production, held by a regulated escrow partner, never by KalaSetu itself) with trust-tiered early release — self-declared 0%, Saathi field-checked or above 20% travel advance on confirmation, recoverable from later payouts on no-show — and the artist receives the full fee."}
 };
 var AGENTRUNS={
- orchestrator:"Routes your case through the pipeline above, holds the approval gate, and keeps one case file consistent across phone, tracker and dashboard.",
+ orchestrator:"Separate coordinator, not one of the six specialists. Routes your case through the pipeline above, holds the approval gate, and keeps one case file consistent across phone, tracker and dashboard.",
  onboarding:"Tap a demo phrase on the Voice tab — a structured sample profile is created and becomes matchable in the registry immediately.",
  profile:"Structures each artist record (art form, specialisation, group, languages, verification status) that Matching and Quotation consume.",
  event:"Parses the Plan My Event form (and Saathi voice/text) into a structured brief; asks a clarification instead of guessing missing budget/date/city.",
@@ -5893,6 +5952,7 @@ function paymentTransition(txn,next){
   return true;
 }
 function runTests(){
+  var savedBookedSlots=state.bookedSlots;state.bookedSlots=[];
   var beforeId=state.booking?state.booking.id:null;
   var beforeBookings=state.bookings.length;
   var results=[];
@@ -6308,7 +6368,7 @@ function runTests(){
     var fetchSrc=lyzrFetch.toString(),chatSrc=lyzrAgentChat.toString();
     return{pass:/attempt<3/.test(fetchSrc)&&/method==="GET"/.test(fetchSrc)&&
       /treated as failure, not success/.test(chatSrc)&&LYZR_AGENTS.length===6,
-      detail:"the six Lyzr agents and SuperFlow order are preserved ("+LYZR_AGENTS.map(function(a){return a.label;}).join(" → ")+"). Idempotent GETs (connection test, execution polling) retry up to 3× with backoff on network/502/503/504; credit-spending POSTs are never auto-retried, an empty agent reply stops the pipeline as a failure, and sequential chat halts at the failed agent keeping earlier real outputs."};
+      detail:"the six Lyzr specialist agents and SuperFlow order are preserved ("+LYZR_AGENTS.map(function(a){return a.label;}).join(" → ")+"). Idempotent GETs (connection test, execution polling) retry up to 3× with backoff on network/502/503/504; credit-spending POSTs are never auto-retried, an empty agent reply stops the pipeline as a failure, and sequential chat halts at the failed agent keeping earlier real outputs."};
   });
   check("41 · Evidence kit — consent, stakeholder, feedback, export",function(){
     return{pass:typeof exportEvidence==="function"&&typeof submitInterview==="function"&&
@@ -6494,14 +6554,14 @@ function runTests(){
       var paymentAfter=document.getElementById("sessionPayment").innerHTML;
       var resetOk=!state.booking&&state.bookings.length===0&&!state.brief&&state.matches.length===0&&!state.caseFile&&
         state.payments.length===0&&!state.dupNotice&&!state.exploreBrief&&
-        !document.getElementById("toast").classList.contains("on")&&
+        document.getElementById("toast").classList.contains("on")&&/Judge Reset ✓ Demo cleared/.test(document.getElementById("toast").textContent)&&
         localStorage.getItem("kalasetu-demo")===null&&/0Bookings — in this browser/.test(strip)&&
         document.getElementById("searchInput").value===""&&document.body.classList.contains("adv-off")&&
         /Current booking/.test(impactBefore)&&impactAfter===""&&bookingRowsAfter===""&&paymentAfter===""&&
         state.fieldInterviews.length===0&&
         Array.prototype.some.call(document.querySelectorAll("button"),function(b){return /Judge Reset/.test(b.textContent);});
       ok=sameCase&&exploreOk&&dupOk&&resetOk;
-      detail="new brief opened case "+case1+"; identical re-run stayed on the same case/version with one 'opened' log entry; Saathi exploration (storytelling in Haveri) left the Mysuru booking, brief and panels untouched until 'Start new case'; duplicate shows an inline banner with View existing / Start new case and no phone-covering toast; judge reset cleared booking, case, workflow, payments, audit session, voice, brief form, connector keys and restored storage — dashboard strip reads 0 bookings, the 'Current booking (live in this browser)' line, booking rows and payment line all clear in-page immediately (no reload), evidence fixtures clear, the control is labelled Judge Reset, and judge view is restored. Test snapshot/restore puts any real captured evidence and session data back afterwards.";
+      detail="new brief opened case "+case1+"; identical re-run stayed on the same case/version with one 'opened' log entry; Saathi exploration (storytelling in Haveri) left the Mysuru booking, brief and panels untouched until 'Start new case'; duplicate shows an inline banner with View existing / Start new case and no phone-covering toast; judge reset cleared booking, case, workflow, payments, audit session, voice, brief form, connector keys and restored storage — dashboard strip reads 0 bookings, the 'Current booking (live in this browser)' line, booking rows and payment line all clear in-page immediately (no reload), evidence fixtures clear, the control is labelled Judge Reset with a visible 'Judge Reset ✓ Demo cleared' confirmation toast, and judge view is restored. Test snapshot/restore puts any real captured evidence and session data back afterwards.";
     }finally{restoreState(sv);}
     return{pass:ok,detail:detail};
   });
@@ -6521,7 +6581,7 @@ function runTests(){
       /Growth: not measured yet/.test(text)&&/100\/76/.test(text)&&
       panel&&panel.classList.contains("adv-only")&&wf&&!!wf.closest(".adv-only")&&
       document.getElementById("statRevenue").textContent==="₹18,750";
-    return{pass:ok,detail:"judge view describes in-browser execution as deterministic matching/extraction services running the six agent roles (not LLM inference), carries one honest Lyzr line (deployed on SuperFlow; 12 Dec Onboarding + Profile + Event Intelligence executed, clarification resolved, reached Matching, credits exhausted 402; no top-up planned; completed live run not claimed), and keeps workflow ID/demo contacts/API-key entry inside the Advanced/Dev connector only. Dashboard traction tiles are gone: targets show formulae (25 × ₹750 = ₹18,750 illustrative platform fees, not revenue earned), growth is 'not measured yet', and ≈+32% shows its 100/76 assumption; live-in-browser figures stay in their own strip. Sync copy uses the exact honest label (proven 12 Dec on the team Supabase project, demonstrated live by the team, runtime key not embedded so the demo database cannot be spammed), no judge-setup claim remains, and the publishable-key field ships empty."};
+    return{pass:ok,detail:"judge view describes in-browser execution as deterministic matching/extraction services running the six specialist agents + Orchestrator (not LLM inference), carries one honest Lyzr line (deployed on SuperFlow; 12 Dec Onboarding + Profile + Event Intelligence executed, clarification resolved, reached Matching, credits exhausted 402; no top-up planned; completed live run not claimed), and keeps workflow ID/demo contacts/API-key entry inside the Advanced/Dev connector only. Dashboard traction tiles are gone: targets show formulae (25 × ₹750 = ₹18,750 illustrative platform fees, not revenue earned), growth is 'not measured yet', and ≈+32% shows its 100/76 assumption; live-in-browser figures stay in their own strip. Sync copy uses the exact honest label (proven 12 Dec on the team Supabase project, demonstrated live by the team, runtime key not embedded so the demo database cannot be spammed), no judge-setup claim remains, and the publishable-key field ships empty."};
   });
 
   check("48 · Overpayment protection + receipt accuracy (simulated)",function(){
@@ -6726,7 +6786,7 @@ function runTests(){
     }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
-  check("55 · Console completeness: six agents, Lyzr honesty, code, verification, payment architecture",function(){
+  check("55 · Console completeness: six specialist agents + Orchestrator, Lyzr honesty, code, verification, payment architecture",function(){
     var text=document.body.textContent;
     var agents=["Saathi","Profile Intelligence","Event Intelligence","Matching","Quotation","Execution"].every(function(n){return text.indexOf(n)>-1;});
     var ok=agents&&!!document.getElementById("consoleCode")&&!!document.getElementById("consoleVerify")&&!!document.getElementById("consolePay")&&
@@ -6737,7 +6797,7 @@ function runTests(){
       /reached Matching, then workspace credits were exhausted \(402\)/.test(text)&&
       /completed live run is not claimed/.test(text)&&
       document.querySelectorAll("#consoleCode details.code-panel").length>=6;
-    return{pass:ok,detail:"console names all six real agents + Orchestrator, carries the honest Lyzr record (reached Matching, credits exhausted 402, completed live run not claimed, browser = deterministic mirror), six expandable code panels with no secrets, three-level verification with mock identity (no Aadhaar number/OTP collected), and payment architecture distinguishing regulatory PA escrow from a contractual event-based arrangement."};
+    return{pass:ok,detail:"console names all six real specialist agents + Orchestrator, carries the honest Lyzr record (reached Matching, credits exhausted 402, completed live run not claimed, browser = deterministic mirror), six expandable code panels with no secrets, three-level verification with mock identity (no Aadhaar number/OTP collected), and payment architecture distinguishing regulatory PA escrow from a contractual event-based arrangement."};
   });
   check("56 · Main-app payment transparency + verification honesty (no false badges)",function(){
     var pay=document.getElementById("paymentsInfo").textContent;
@@ -6771,7 +6831,7 @@ function runTests(){
     function vis(id){return getComputedStyle(document.getElementById(id)).display!=="none";}
     try{
       var nav=document.querySelector(".console-nav").textContent;
-      var navOk=["Overview","Six Agents","Lyzr Workflow","Code Explorer","Verification","Payments","Testing & Evidence"].every(function(x){return nav.indexOf(x)>-1;});
+      var navOk=["Overview","Six specialist agents + Orchestrator","Lyzr Workflow","Code Explorer","Verification","Payments","Testing & Evidence"].every(function(x){return nav.indexOf(x)>-1;});
       showModule("agents",false);var a=vis("agents")&&!vis("integration")&&!vis("consoleCode");
       showModule("lyzr",false);var l=vis("integration")&&!vis("agents");
       showModule("code",false);var c=vis("consoleCode")&&!vis("consoleVerify");
@@ -6783,7 +6843,7 @@ function runTests(){
       toggleExpand("business",null);var opened=vis("business");
       toggleExpand("business",null);var reclosed=!vis("business");
       ok=navOk&&a&&l&&c&&v&&p2&&collapsed&&opened&&reclosed;
-      detail="parts nav="+navOk+" agents="+a+" lyzr="+l+" code="+c+" verify="+v+" pay="+p2+" collapsed="+collapsed+" opened="+opened+" reclosed="+reclosed+". Console nav is exactly Overview | Six Agents | Lyzr Workflow | Code Explorer | Verification | Payments | Testing & Evidence; each module shows only its sections; business model, roadmap and production plan start collapsed as labelled expandables and open/close on demand.";
+      detail="parts nav="+navOk+" agents="+a+" lyzr="+l+" code="+c+" verify="+v+" pay="+p2+" collapsed="+collapsed+" opened="+opened+" reclosed="+reclosed+". Console nav is exactly Overview | Six specialist agents + Orchestrator | Lyzr Workflow | Code Explorer | Verification | Payments | Testing & Evidence; each module shows only its sections; business model, roadmap and production plan start collapsed as labelled expandables and open/close on demand.";
     }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
@@ -6803,6 +6863,7 @@ function runTests(){
       /not a production secret vault/.test(text)&&/Lyzr API keys stay server-side/.test(text);
     return{pass:genuine&&metaOk&&runOk&&terms,detail:"Code Explorer renders "+panels.length+" panels from live function objects (scoreArtist/ledgerSplit/discoverArtists source byte-identical to function.toString()), each with file path index.html, function, purpose, input, output, related agent and a working run/test. Verification uses the exact three levels with Saathi/endorsement/document review as separate evidence, never Aadhaar-equivalent; payments carry simulated/proposed/provider-approved/no-real-escrow labels with the 20% rule proposed, not provider-supported; demo SQL is throwaway-only, session storage is not a vault, Lyzr keys stay server-side in production."};
   });
+  state.bookedSlots=savedBookedSlots;
   var passed=results.filter(function(r){return r.pass;}).length;
   var box=document.getElementById("testResults");
   var failing=results.filter(function(r){return !r.pass;});
@@ -6830,12 +6891,12 @@ var TOUR=[
  {t:"Artist accepts — the other side of the phone",x:"Switch to Artist / Provider view: the troupe sees the event, date, venue, full ₹15,000 fee and the advance that will be held in escrow, then taps Accept — and the heritage guide accepts their food + sightseeing request in the same view. Lifecycle is Approved/confirmed and the dashboard syncs — declining here would trigger the rescue re-match instead. Accepting now…",a:function(){setMode("main",false);goApp("artist");scrollToPhone();hl("phone");artistAccept();if(state.booking&&state.booking.guide)guideAccept();}},
  {t:"Pay the 50% advance into escrow (simulated)",x:"50% advance (₹8,925 with the guide; ₹7,875 artist-only) via simulated UPI — clearly labelled, no real money. It is held in escrow (simulated) with trust-tiered early release: self-declared artists 0% early (full share held until performance), Saathi field-checked or above 20% travel advance on confirmation; cancellation refunds the still-held portion and early-released travel money follows the recovery rule. Paying now…",a:function(){setMode("main",false);state.payMode="advance";goApp("pay");tourBusy=true;syncTour();doPay();setTimeout(function(){tourBusy=false;syncTour();},1600);scrollToPhone();hl("phone");}},
  {t:"Booking confirmed — case memory",x:"The tracker remembers the whole case: Draft → Quoted → Agreed → Artist accepted → Confirmed, escrow chip showing Held, with the balance reminder and a downloadable receipt. Refresh keeps it in this browser; Export case JSON carries it to another device. Try the artist-decline rescue too.",a:function(){setMode("main",false);goApp("tracker");scrollToPhone();hl("phone");}},
- {t:"Execution log — every role logged",x:"Orchestrator → Event Intelligence → Matching → Quotation → approval → Execution → Impact, each with a timestamp and its output from your case. These roles run as deterministic services in your browser by default, mirroring the deployed Lyzr SuperFlow workflow — and the Connect 6 Agents panel (under Advanced / Dev, hidden from the judge-first view) can run that deployed workflow live via its API with the team key.",a:function(){setMode("console",false);gotoSection("workflow");hl("workflow");}},
- {t:"Workflow Integration — how it all connects",x:"The whole system on one screen, wired to your live case: brief → matching → quote → approval gate → execution → simulated payment → impact → dashboard, with onboarding, verification and rescue branches. Watch the packet travel your case; tap any node for its exact payloads and integration status — live, simulated, deployed on Lyzr, or roadmap, honestly labelled.",a:function(){setMode("console",false);gotoSection("integration");hl("wfShell");selectWfNode("matching");setTimeout(function(){if(!wfRunning)runWorkflowIntegration();},700);}},
- {t:"Lyzr connector (Advanced / Dev)",x:"The connector to our deployed six-agent workflow, kept behind Advanced / Dev with a runtime team key. Live run 12 Dec: Onboarding + Profile + Event Intelligence executed on Lyzr, clarification resolved, reached Matching — then workspace credits exhausted (402) — no top-up is planned or needed for submission; in-browser execution plus SuperFlow screenshots carry the story. The payload now carries preferred_language, contact_information.email and required_specialisations up front (preview it free). Enter the team API key (tab session only, never in code), Test Connection free, then Run 6 Agents Live. No key or no credits, the in-browser engine is the full fallback.",a:function(){setMode("console",false);revealAdvanced();gotoSection("lyzrConnect");hl("lyzrConnect");}},
+ {t:"Execution log — every role logged",x:"Orchestrator (separate coordinator) → Saathi Onboarding → Profile Intelligence → Event Intelligence → Matching → Quotation & Agreement → approval + artist acceptance → Execution & Impact Tracking, each with a timestamp and its output from your case. These roles run as deterministic services in your browser by default, mirroring the deployed Lyzr SuperFlow workflow — and the Connect Six Specialist Agents + Orchestrator panel (under Advanced / Dev, hidden from the judge-first view) can run that deployed workflow live via its API with the team key.",a:function(){setMode("console",false);gotoSection("workflow");hl("workflow");}},
+ {t:"Workflow Integration — how it all connects",x:"The whole system on one screen, wired to your live case: brief → matching → quote → approval gate → artist acceptance → execution & impact tracking → simulated payment → dashboard, with onboarding, verification and rescue branches. Watch the packet travel your case; tap any node for its exact payloads and integration status — live, simulated, deployed on Lyzr, or roadmap, honestly labelled.",a:function(){setMode("console",false);gotoSection("integration");hl("wfShell");selectWfNode("matching");setTimeout(function(){if(!wfRunning)runWorkflowIntegration();},700);}},
+ {t:"Lyzr connector (Advanced / Dev)",x:"The connector to our deployed six-specialist-agent + Orchestrator workflow, kept behind Advanced / Dev with a runtime team key. Live run 12 Dec: Onboarding + Profile + Event Intelligence executed on Lyzr, clarification resolved, reached Matching — then workspace credits exhausted (402) — no top-up is planned or needed for submission; in-browser execution plus SuperFlow screenshots carry the story. The payload now carries preferred_language, contact_information.email and required_specialisations up front (preview it free). Enter the team API key (tab session only, never in code), Test Connection free, then Run Six Specialist Agents + Orchestrator Live. No key or no credits, the in-browser engine is the full fallback.",a:function(){setMode("console",false);revealAdvanced();gotoSection("lyzrConnect");hl("lyzrConnect");}},
  {t:"Dashboard reflects YOUR booking",x:"Every booking in this browser — including one restored from demo storage — is in Recent Bookings with its real status, and the headline count, activity breakdown and collected revenue all derive from that same collection (a pending booking counts as 1 and collects ₹0 until paid). Baseline figures stay labelled demo/target.",a:function(){setMode("console",false);gotoSection("dashboard");hl("dashboard");}},
  {t:"Saathi — speak, don't type",x:"ನಮಸ್ಕಾರ! Tap the mic and say “ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು” — real browser speech recognition (kn-IN, Chrome/Edge) transcribes you live, Event Intelligence extracts the brief and matching runs. Hindi/Telugu/English selectable; typed fallback if mic is denied. Artists onboard by voice the same way.",a:function(){setMode("main",false);goApp("voice");scrollToPhone();hl("phone");voiceReply("Try a suggestion below — I will extract your brief and run weighted matching live.");}},
- {t:"Six agent roles + Orchestrator",x:"Saathi Onboarding, Profile & Event Intelligence, Artist Matching (weighted rubric, total 100; also matches heritage guides), Quotation & Agreement, Execution & Impact Tracking — running here as deterministic in-browser services; deployed on Lyzr SuperFlow (live run 12 Dec reached Matching, then credits exhausted 402; completed live run not claimed).",a:function(){setMode("console",false);gotoSection("agents");showAgent("matching",document.querySelector('[data-agent="matching"]'));hl("hexGrid");}},
+ {t:"Six specialist agents + Orchestrator",x:"The six specialists are Saathi Onboarding, Profile Intelligence, Event Intelligence, Matching (weighted rubric, total 100; also matches heritage guides), Quotation & Agreement, and Execution & Impact Tracking — plus the separate Orchestrator, not counted in the six — running here as deterministic in-browser services; deployed on Lyzr SuperFlow (live run 12 Dec reached Matching, then credits exhausted 402; completed live run not claimed).",a:function(){setMode("console",false);gotoSection("agents");showAgent("matching",document.querySelector('[data-agent="matching"]'));hl("hexGrid");}},
  {t:"Failure handling — decline, rescue, retry",x:"Artist declines? Matching re-runs on the same case and offers a replacement — watch the rescue card appear in the tracker. Payment gateway fails? Retry safely, nothing confirmed. Brief incomplete? Event Intelligence asks instead of guessing.",a:function(){setMode("main",false);goApp("tracker");scrollToPhone();hl("phone");if(state.booking&&state.booking.stage===5&&!state.booking.rescue)simulateDecline();}},
  {t:"Unit economics — honest about ₹75",x:"A ₹1,500 solo programme earns ₹75 at 5%; a ₹2,000 booking earns ₹100; the ₹15,000 troupe earns ₹750. Sustainability comes from volume, festival/heritage bundles raising average ticket, guide attach, partner-paid listings, organiser premium and sponsored Saathi onboarding. Try the calculator — every figure is a labelled projection, not results.",a:function(){setMode("console",false);gotoSection("business");hl("unitEconomics");renderEconomics();}},
  {t:"Operations — lifecycle, admin, audit, privacy",x:"Guarded lifecycle (Pending → Approved → Completed, Rejected/Cancelled branches), unique booking IDs with duplicate protection, availability calendar, payment reconciliation with refunds, Saathi/admin console with disputes, Supabase cross-device connector (runtime URL + anon key, push/pull the same booking), a full audit trail, consent + contact masking + delete-my-data. All live on the same session state.",a:function(){setMode("console",false);revealAdvanced();gotoSection("operations");hl("adminCard");renderOperations();}},
@@ -6924,7 +6985,7 @@ function setEngineMode(m){
     c.classList.toggle("live",m==="lyzr"&&lyzr.connected);
   });
   if(note)note.textContent=m==="lyzr"
-    ?(lyzr.connected?"Live mode: runs execute the deployed 6-agent workflow on Lyzr and consume workspace credits.":"Live mode selected — enter the team API key and Test Connection to connect. Until then the in-browser engine remains the fallback.")
+    ?(lyzr.connected?"Live mode: runs execute the deployed six-specialist-agent + Orchestrator workflow on Lyzr and consume workspace credits.":"Live mode selected — enter the team API key and Test Connection to connect. Until then the in-browser engine remains the fallback.")
     :"Judges without a key get the complete demo on the in-browser engine. Nothing runs on Lyzr automatically.";
 }
 function lyzrSetConnected(on,detail){
@@ -7025,7 +7086,7 @@ function lyzrTestConnection(){
     lyzrSetConnected(true,list.length+" workflow(s) in workspace");
     setEngineMode("lyzr");
     lyzrMsg('<span class="ok">✓ Connected to Lyzr SuperFlow.</span> Workspace returned <b>'+list.length+' workflow(s)</b>'+(names?": "+names+(list.length>6?"…":""):"")+'. '+
-      (found?'<span class="ok">Workflow ID <code>'+esc(wf)+'</code> found in this workspace ✓</span> — ready to run the 6 agents live.'
+      (found?'<span class="ok">Workflow ID <code>'+esc(wf)+'</code> found in this workspace ✓</span> — ready to run the six specialist agents + Orchestrator live.'
             :'<span class="warn">⚠ Workflow ID <code>'+esc(wf)+'</code> was NOT in the returned list.</span> The Studio URL id may differ from the API workflow_id — copy the exact id from the list above / Lyzr Studio before running, or the run will 404.')+
       '<br><span style="color:#8fa3cc">No credits consumed. Key held in this tab\'s sessionStorage only.</span>');
     auditLog("system","Lyzr SuperFlow connected (test)","GET /workflows OK — "+list.length+" workflow(s); workflow_id "+(found?"found":"NOT found in list")+". No credits consumed; key session-only.");
@@ -7118,7 +7179,7 @@ function lyzrBuildTrigger(){
     match_score:top?top.total:null,
     travel_food_accommodation:"Included within the artist fee; organiser provides stage, sound and green-room space at the venue.",
     approval_required:true,
-    source:"KalaSetu AI prototype \u2014 Connect 6 Agents panel"
+    source:"KalaSetu AI prototype \u2014 Connect Six Specialist Agents + Orchestrator panel"
   };
 }
 function lyzrClarificationText(){
@@ -7141,16 +7202,17 @@ function lyzrClarificationText(){
     "; artist-fee budget: "+t.budget_inr+" INR.";
 }
 function lyzrPreviewPayload(){
+  var usingSample=!state.brief&&!state.booking;
   var t=lyzrBuildTrigger();
   var box=lyzrEl("lyzrExec");
   if(box){
     box.classList.add("on");
-    box.innerHTML='<h4>Exact trigger payload — preview (no API call, no credits)</h4>'+
+    box.innerHTML='<h4>Exact trigger payload — preview (no API call, no credits)'+(usingSample?' · <span style="color:#ffe9bd">sample/default brief — no current case yet (e.g. after Judge Reset)</span>':' · built from your current case file')+'</h4>'+
       '<div class="meta">Required workflow fields: artist_details ✓ (preferred_language: '+esc(t.preferred_language)+' · contact_information.email: '+esc(t.artist_email)+') · event_request ✓ (required_specialisations: '+esc(t.required_specialisations)+', future booking request only) · organiser_email ✓ ('+esc(t.organiser_email)+') · event_date '+esc(t.event_date)+' (future) · venue '+esc(t.venue)+'</div>'+
       '<details class="lyzr-payload" open><summary>Payload JSON sent as input[0] to POST /workflows/execute</summary><pre>'+esc(JSON.stringify(t,null,1))+'</pre></details>';
     box.scrollIntoView({behavior:"smooth",block:"center"});
   }
-  lyzrMsg('<span class="ok">Payload preview ready below</span> — built from your current case file with the required <code>artist_details</code>, <code>event_request</code> and <code>organiser_email</code> fields. No API call was made and no credits were used.');
+  lyzrMsg('<span class="ok">Payload preview ready below</span> — '+(usingSample?'built from the <b>sample/default brief</b> (no current case yet — submit a brief to preview your own case)':'built from your current case file')+' with the required <code>artist_details</code>, <code>event_request</code> and <code>organiser_email</code> fields. No API call was made and no credits were used.');
   return t;
 }
 function lyzrAskRun(){
@@ -7165,9 +7227,10 @@ function lyzrAskRun(){
     var ae=lyzrEl("lyzrArtistEmail");if(ae)ae.focus();return;
   }
   lyzrSaveSession();
+  var usingSample=!state.brief&&!state.booking;
   var t=lyzrBuildTrigger();
   var ct=lyzrEl("lyzrConfirmText");
-  if(ct)ct.innerHTML="<b>Check credits first:</b> the 12 Dec live run reached Matching, then failed with 402 \u201cCredits exhausted\u201d \u2014 no top-up is planned or needed for submission; a live run would stop there again unless credits become available. The payload below (required <code>artist_details</code> with preferred_language + contact_information.email, future-only <code>event_request</code> with required_specialisations, <code>organiser_email</code>) is built from your current case file \u2014 edit organiser/artist email, preferred language, mobile or venue above first if needed, then re-open this confirmation.";
+  if(ct)ct.innerHTML="<b>Check credits first:</b> the 12 Dec live run reached Matching, then failed with 402 \u201cCredits exhausted\u201d \u2014 no top-up is planned or needed for submission; a live run would stop there again unless credits become available. The payload below (required <code>artist_details</code> with preferred_language + contact_information.email, future-only <code>event_request</code> with required_specialisations, <code>organiser_email</code>) is built from '+(usingSample?'the <b>sample/default brief</b> (no current case yet)':'your current case file')+' \u2014 edit organiser/artist email, preferred language, mobile or venue above first if needed, then re-open this confirmation.";
   var pp=lyzrEl("lyzrPayloadPreview");
   if(pp)pp.textContent=JSON.stringify(t,null,1);
   var c=lyzrEl("lyzrConfirm");if(c){c.classList.add("on");c.scrollIntoView({behavior:"smooth",block:"center"});}
@@ -7491,10 +7554,10 @@ function lyzrFinish(parsed){
     saveDemo();
   }
   if(/complete|done|success|succeed/.test(parsed.status)){
-    lyzrMsg('<span class="ok">✓ 6-agent workflow completed live on Lyzr SuperFlow</span> in '+secs+'s (execution <code>'+esc(lyzr.execId)+'</code>). Final output is in the execution card below and attached to your case file, labelled “from Lyzr run”. Dashboard figures still come from your in-browser booking — Lyzr output is shown raw above, never silently merged into money numbers.');
-    logAgent("impact","done","[Lyzr SuperFlow · live] Workflow execution "+lyzr.execId+" COMPLETED in "+secs+"s — final output attached to case file (from Lyzr run).");
+    lyzrMsg('<span class="ok">✓ six-specialist-agent + Orchestrator workflow completed live on Lyzr SuperFlow</span> in '+secs+'s (execution <code>'+esc(lyzr.execId)+'</code>). Final output is in the execution card below and attached to your case file, labelled “from Lyzr run”. Dashboard figures still come from your in-browser booking — Lyzr output is shown raw above, never silently merged into money numbers.');
+    logAgent("execution","done","[Lyzr SuperFlow · live] Workflow execution "+lyzr.execId+" COMPLETED in "+secs+"s — final output attached to case file (from Lyzr run).");
     auditLog("agent","Lyzr SuperFlow run completed","Execution "+lyzr.execId+" completed in "+secs+"s with "+parsed.nodes.length+" node output(s). Output attached to case file, labelled from Lyzr run.");
-    toast("✓ Lyzr 6-agent run completed");
+    toast("✓ Lyzr six-specialist-agent + Orchestrator run completed");
   }else{
     var failText=(parsed.error?lyzrPretty(parsed.error):"")+" "+parsed.nodes.map(function(n){return n.name+" "+n.status+" "+(n.output!=null?lyzrPretty(n.output):"");}).join(" ");
     if(lyzrIsCreditsError(failText)){
@@ -7578,7 +7641,7 @@ function lyzrRunLive(){
     var stop=lyzrEl("lyzrStopBtn");if(stop)stop.style.display="";
     lyzrMsg('<span class="ok">⚡ Live run started on Lyzr SuperFlow.</span> execution_id <code>'+esc(execId)+'</code> — polling every ~4s; node outputs light the diagram as each agent completes. If the workflow reaches its approval gate, the decision card appears here.');
     lyzrRenderExec({status:(r.data&&r.data.status)||"running",nodes:[]},"just started");
-    logAgent("orchestrator","wait","[Lyzr SuperFlow · live] Execution "+execId+" started on the deployed 6-agent workflow with case "+trigger.case_id+" as trigger input.");
+    logAgent("orchestrator","wait","[Lyzr SuperFlow · live] Execution "+execId+" started on the deployed six-specialist-agent + Orchestrator workflow with case "+trigger.case_id+" as trigger input.");
     auditLog("agent","Lyzr SuperFlow run started","Execution "+execId+" started (workflow "+lyzrWfId()+", environment "+lyzrEnv()+", case "+trigger.case_id+") with the complete required contract payload (artist_details, event_request, organiser_email "+trigger.organiser_email+", event_date "+trigger.event_date+", venue "+trigger.venue+"). Credits consumed by Lyzr run.");
     if(typeof pulseWfNode==="function")pulseWfNode("orchestrator");
     lyzrSchedulePoll(2000);
@@ -7650,7 +7713,7 @@ var LYZR_AGENTS=[
   {key:"onboarding",label:"Saathi Onboarding",node:"onboarding",agent:"onboarding",task:"Confirm how you would onboard/verify the artist for this case and what profile fields you need."},
   {key:"profile",label:"Profile Intelligence",node:"profile",agent:"onboarding",task:"Structure the artist profile fields Matching and Quotation will consume."},
   {key:"event",label:"Event Intelligence",node:"event",agent:"event",task:"Parse the organiser request into a structured event brief; ask for anything essential that is missing instead of guessing."},
-  {key:"matching",label:"Artist Matching",node:"matching",agent:"matching",task:"Rank suitable artists for this brief and explain the match (art form, group size, availability, location, budget, language)."},
+  {key:"matching",label:"Matching",node:"matching",agent:"matching",task:"Rank suitable artists for this brief and explain the match (art form, group size, availability, location, budget, language)."},
   {key:"quotation",label:"Quotation & Agreement",node:"quotation",agent:"quotation",task:"Produce the transparent quotation: artist fee in full + 5% buyer-paid platform fee, 50/50 advance/balance. State that organiser approval is required before any payment."},
   {key:"execution",label:"Execution & Impact Tracking",node:"execution",agent:"execution",task:"Summarise booking execution next steps and the impact record (artist income, platform fee, booking status) once approved and paid."}
 ];
@@ -7735,7 +7798,7 @@ function lyzrAskAgentRun(){
   if(!lyzrValidate(true))return;
   var configured=lyzrConfiguredAgents();
   if(!configured.length){
-    lyzrMsg('<span class="err">Paste at least one agent_id first.</span> Our 6 agents currently live inside SuperFlow — Agent Chat needs each agent published individually in Lyzr Studio. With no agent IDs, use SuperFlow mode (workflow_id + key only).');
+    lyzrMsg('<span class="err">Paste at least one agent_id first.</span> Our six specialist agents (+ Orchestrator) currently live inside SuperFlow — Agent Chat needs each agent published individually in Lyzr Studio. With no agent IDs, use SuperFlow mode (workflow_id + key only).');
     return;
   }
   lyzrSaveAgents();
@@ -7983,7 +8046,7 @@ var CODE_EXPLORER=[
  {fn:"ledgerSplit",title:"Three-party ledger — every rupee reconciles",agent:"Quotation & Agreement (Agent 5) / Execution (Agent 6)",purpose:"Each ₹7,875 tranche splits ₹7,500 artist + ₹375 platform; the advance artist share splits by the proposed rule (₹1,500 early + ₹6,000 held field-checked; ₹0 + ₹7,500 self-declared). Simulated payment; no real escrow or payout in the prototype.",input:"quote object + artist/evidence level",output:"{advance, balance, totals, earlyRelease, reconciles}",run:function(){var a=ledgerSplit(quoteFor(15000),1),b=ledgerSplit(quoteFor(15000),0);return "field-checked advance: organiser ₹"+a.advance.organiser+" = artist ₹"+a.advance.artist+" (₹"+a.advance.travelRelease+" early + ₹"+a.advance.artistHeld+" held) + platform ₹"+a.advance.platform+"; reconciles="+a.reconciles+"\nself-declared advance: ₹"+b.advance.travelRelease+" early + ₹"+b.advance.artistHeld+" held; reconciles="+b.reconciles;}},
  {fn:"lifecycleCan",title:"Booking lifecycle guard",agent:"Execution & Impact Tracking (Agent 6)",purpose:"Only legal lifecycle transitions are allowed (pending → approved/rejected/cancelled; approved → cancelled/completed). Confirmation additionally requires approval + artist acceptance + advance in createBooking/agreeQuote.",input:"from-state, to-state",output:"boolean",run:function(){return "pending→approved: "+lifecycleCan("pending","approved")+" · completed→pending: "+lifecycleCan("completed","pending")+" · approved→completed: "+lifecycleCan("approved","completed");}},
  {fn:"canAdvanceVerify",title:"Evidence gates — never identity verification",agent:"Saathi Onboarding (Agent 1) / Profile Intelligence (Agent 2)",purpose:"Blocks evidence-state advance until Saathi field-check checklist / two distinct endorsements / masked document review exist. These are evidence mechanisms, never Aadhaar-equivalent; Level 2 identity is mock-only here.",input:"artist record",output:"{ok, next} or {ok:false, reason}",run:function(){return ARTISTS[0].name+" → "+JSON.stringify(canAdvanceVerify(ARTISTS[0]));}},
- {fn:"lyzrBuildTrigger",title:"Lyzr SuperFlow trigger contract",agent:"Orchestrator → all six agents",purpose:"Builds the deployed workflow payload: artist_details (preferred_language, contact_information.email), event_request (future-booking wording, required_specialisations), organiser_email — so approval gates render prefilled, never resolved empty. Live run 12 Dec reached Matching, then credits exhausted (402); completed live run not claimed.",input:"current case file (brief, booking, matches) + runtime contact fields",output:"SuperFlow trigger payload object (key entered at runtime; production keys server-side)",run:function(){var src=lyzrBuildTrigger.toString();return "contract fields present in source: "+["preferred_language","contact_information.email","required_specialisations","organiser_email"].map(function(k){return k+"="+(src.indexOf(k)>-1);}).join(", ")+" (payload preview in Lyzr Workflow module; no credits spent)";}},
+ {fn:"lyzrBuildTrigger",title:"Lyzr SuperFlow trigger contract",agent:"Orchestrator → all six specialist agents",purpose:"Builds the deployed workflow payload: artist_details (preferred_language, contact_information.email), event_request (future-booking wording, required_specialisations), organiser_email — so approval gates render prefilled, never resolved empty. Live run 12 Dec reached Matching, then credits exhausted (402); completed live run not claimed.",input:"current case file (brief, booking, matches) + runtime contact fields",output:"SuperFlow trigger payload object (key entered at runtime; production keys server-side)",run:function(){var src=lyzrBuildTrigger.toString();return "contract fields present in source: "+["preferred_language","contact_information.email","required_specialisations","organiser_email"].map(function(k){return k+"="+(src.indexOf(k)>-1);}).join(", ")+" (payload preview in Lyzr Workflow module; no credits spent)";}},
  {fn:"validateSupaConfig",title:"Supabase connector boundary + demo-SQL warning",agent:"Execution & Impact Tracking (Agent 6) / data layer",purpose:"Validates runtime URL/key shape before any REST call. Demo SQL with open anonymous policies is throwaway-demo-only — never for real user data; production uses Auth + per-user RLS and no service-role key in the browser.",input:"project URL + runtime anon/publishable key",output:"{ok, base, key} or {ok:false, error}",run:function(){return "valid shape → ok="+validateSupaConfig("https://demo-ref.supabase.co","anon-key-demo-1234567890").ok+" · invalid → ok="+validateSupaConfig("not-a-url","x").ok+" (mocked; live sync proven 12 Dec on team project)";}}
 ];
 function renderCodeExplorer(){
