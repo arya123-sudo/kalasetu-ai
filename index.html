@@ -1204,11 +1204,18 @@ pre.code-src{background:#0b1017}
 .pay-detail[open] summary{border-radius:14px 14px 0 0}
 .pay-detail .arch-card{border-radius:0 0 14px 14px}
 .pay-summary .earn-row{flex-wrap:wrap;gap:4px 12px}
-/* nav: exactly one visible five-destination main navigation.
-   The role nav serves Home / Discover / Bookings / Payments / Profile at
-   every width (top on desktop, fixed bottom on mobile), so the duplicate
-   in-phone bottom nav is never shown alongside it. */
-.phone .bottom-nav{display:none!important}
+/* nav: in-phone bottom navigation, restored inside the phone frame.
+   Home / Discover / Bookings / Payments / Profile with icons + labels,
+   wired to the same roleGo screen switching as the role nav; the active
+   destination is highlighted (forest on sand, terracotta icon). */
+.phone .bottom-nav{display:flex;flex:0 0 auto;background:#fffdf7;border-top:3px double var(--gold);padding:7px 8px calc(9px + max(env(safe-area-inset-bottom,0px),0px))}
+.phone .bottom-nav button{color:#8a7f68;font-size:11px;letter-spacing:.01em;min-height:48px;justify-content:center;cursor:pointer}
+.phone .bottom-nav button.on{color:var(--forest);background:#f3ecdc}
+.phone .bottom-nav button.on svg{color:var(--terra)}
+.screen.dark .bottom-nav{background:#111820;border-top-color:rgba(185,154,89,.55)}
+.screen.dark .bottom-nav button{color:#9aa7b4}
+.screen.dark .bottom-nav button.on{color:#F7F3EA;background:rgba(247,243,234,.08)}
+.screen.dark .bottom-nav button.on svg{color:var(--gold2)}
 @media(max-width:760px){
   .agent-wf-nodes{grid-template-columns:1fr 1fr;gap:10px}
   .agent-wf-arrow{display:none}
@@ -1835,7 +1842,7 @@ footer{background:var(--forest)}
       <div class="toast" id="toast"></div>
       <nav class="bottom-nav" id="bottomNav" aria-label="Main app navigation">
         <button data-nav="home" class="on" onclick="roleGo('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
-        <button data-nav="discover" onclick="roleGo('discover')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Discover Artists</button>
+        <button data-nav="discover" onclick="roleGo('discover')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Discover</button>
         <button data-nav="bookings" onclick="roleGo('bookings')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bookings</button>
         <button data-nav="payments" onclick="roleGo('payments')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Payments</button>
         <button data-nav="profile" onclick="roleGo('profile')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
@@ -4128,7 +4135,7 @@ function goApp(page){
   document.getElementById("screens").scrollTop=0;
   document.getElementById("screen").classList.toggle("dark",page==="voice");
   var nav=NAVMAP[page]||"home";
-  document.querySelectorAll("#bottomNav button").forEach(function(b){b.classList.toggle("on",b.dataset.nav===nav);});
+  syncBottomNav(nav);
   document.querySelectorAll("#journeySteps .jstep").forEach(function(b){b.classList.toggle("active",b.dataset.step===page);});
   if(page==="quote")renderQuote();
   if(page==="pay")renderPay();
@@ -7507,14 +7514,16 @@ function runTests(){
       showScreen("discover",false);
       var discOk=vis("app")&&vis("heritage")&&!vis("top");
       var navClean=!document.querySelector(".hero-nav")&&document.querySelectorAll(".console-nav").length===1&&
-        document.getElementById("bottomNav").textContent.replace(/\s+/g," ").trim()==="Home Discover Artists Bookings Payments Profile"&&
+        document.getElementById("bottomNav").textContent.replace(/\s+/g," ").trim()==="Home Discover Bookings Payments Profile"&&
+        getComputedStyle(document.getElementById("bottomNav")).display!=="none"&&
+        document.getElementById("phone").contains(document.getElementById("bottomNav"))&&
         document.querySelector(".land-head").textContent.indexOf("Discover India's Living Heritage. Connect with the Artists Behind It.")>-1;
       showModule("overview",false);
       var ovOk=document.body.classList.contains("mode-console")&&vis("consoleOverview")&&!vis("app")&&!vis("agents")&&!vis("operations");
       showModule("testing",false);
       var testOk=vis("operations")&&vis("fieldKit")&&!vis("consoleOverview");
       ok=homeOk&&discOk&&navClean&&ovOk&&testOk;
-      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+" overview="+ovOk+" testing="+testOk+". Main App Home shows landing only; Discover shows phone + heritage. One visible nav per experience: hero duplicate nav and console duplicate nav removed, duplicate in-phone bottom nav hidden so only Home|Discover Artists|Bookings|Payments|Profile shows once. Console Overview/Testing show only their module. State restored after test.";
+      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+" overview="+ovOk+" testing="+testOk+". Main App Home shows landing only; Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. State restored after test.";
     }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
@@ -7656,12 +7665,12 @@ function runTests(){
     var trustOk=trustEl.classList.contains("console-only")&&trustEl.getAttribute("data-cmodule")==="verification"&&resetVerify.toString().indexOf("endorsements=[]")>-1;
     var guideOk=typeof hgSubmitGuideBooking==="function"&&hgSubmitGuideBooking.toString().indexOf("artistAttached:false")>-1&&addGuide.toString().indexOf("nothing was capped")>-1;
     var earnOk=renderArtist.toString().indexOf("Organiser total check")>-1&&renderArtist.toString().indexOf("Heritage guide fee")>-1;
-    var navOk=!document.querySelector(".hero-nav")&&document.querySelectorAll(".console-nav").length===1&&getComputedStyle(document.getElementById("bottomNav")).display==="none";
+    var navOk=!document.querySelector(".hero-nav")&&document.querySelectorAll(".console-nav").length===1&&getComputedStyle(document.getElementById("bottomNav")).display!=="none"&&document.querySelectorAll("#bottomNav button").length===5&&document.getElementById("phone").contains(document.getElementById("bottomNav"));
     var claimOk=ratingText(ARTISTS[0]).indexOf("sample data")>-1&&lyzrBuildTrigger.toString().indexOf("verifyLabel(a)")>-1&&lyzrBuildTrigger.toString().indexOf("sample_artist:true")>-1;
     var codeOk=runCodeExample(0).indexOf("95.4")>-1;
     var dupOk=dupNoticeHTML.toString().indexOf("viewExistingBooking")>-1;
     return{pass:cardOk&&gateOk&&trustOk&&guideOk&&earnOk&&navOk&&claimOk&&codeOk&&dupOk,
-      detail:"parts card="+cardOk+" gates="+gateOk+" trustConsole="+trustOk+" guideOnly="+guideOk+" earnings="+earnOk+" nav="+navOk+" claims="+claimOk+" codeFixture95.4="+codeOk+" dupLink="+dupOk+". Card spaces stripped, draft kept after simulated failure, errors clear on input/success; advance/performed/balance/review/contact/admin-complete all require artist acceptance; admin evidence queue in Console Verification with reset clearing ticks+endorsements and a testable duplicate sample; guide-only booking with date/group/days/budget validation (no silent cap/bundling), combined ₹17,850 optional; earnings itemise artist+guide+platform=total; exactly one visible five-destination main nav per width, duplicate in-phone nav hidden; sample ratings labelled, Lyzr payload carries the same verification truth; Code Explorer score run fixture-isolated to 95.4; duplicate notice links to the existing booking + Judge Reset."};
+      detail:"parts card="+cardOk+" gates="+gateOk+" trustConsole="+trustOk+" guideOnly="+guideOk+" earnings="+earnOk+" nav="+navOk+" claims="+claimOk+" codeFixture95.4="+codeOk+" dupLink="+dupOk+". Card spaces stripped, draft kept after simulated failure, errors clear on input/success; advance/performed/balance/review/contact/admin-complete all require artist acceptance; admin evidence queue in Console Verification with reset clearing ticks+endorsements and a testable duplicate sample; guide-only booking with date/group/days/budget validation (no silent cap/bundling), combined ₹17,850 optional; earnings itemise artist+guide+platform=total; five-destination role nav plus the restored in-phone bottom nav visible inside the phone frame; sample ratings labelled, Lyzr payload carries the same verification truth; Code Explorer score run fixture-isolated to 95.4; duplicate notice links to the existing booking + Judge Reset."};
   });
   check("62 · Structural correction: payment tracking, one Lyzr record, statuses not percentages, heritage optional",function(){
     var clone=document.body.cloneNode(true);clone.querySelectorAll("script,style").forEach(function(n){n.remove();});
@@ -7752,7 +7761,7 @@ function runTests(){
       /Actual partial live execution/.test(stat.textContent)&&/Production integration still required/.test(stat.textContent)&&
       /no completed live six-agent execution is claimed/.test(stat.textContent);
     /* 5:56 PM release check: backend scaffold vs planned deployed proxy,
-       unsupported-stat inventory, exactly one visible main nav, evidence 0 */
+       unsupported-stat inventory, role nav + in-phone bottom nav visible, evidence 0 */
     var backendText=stat.textContent+" "+document.getElementById("consoleCode").textContent+" "+document.querySelector(".lyzr-warn").textContent+" "+lyzrNetworkError.toString();
     var backendOk=/backend\/lyzr_client\.py/.test(backendText)&&/existing client scaffold/.test(backendText)&&
       /deployed production backend\/proxy[^.]*planned, not implemented/.test(backendText)&&
@@ -7764,9 +7773,10 @@ function runTests(){
     try{
       setRole("organiser");showScreen("discover",false);
       var visibleMainNavs=["roleNavOrganiser","roleNavArtist","bottomNav"].filter(function(id){var el=document.getElementById(id);return el&&!el.hidden&&getComputedStyle(el).display!=="none";});
-      var destinationsOk=MAIN_SCREENS.every(function(key){showScreen(key,false);var active=document.querySelector('#roleNavOrganiser [data-rnav="'+key+'"]');return iaScreen===key&&active&&active.classList.contains("on");});
-      navReleaseOk=visibleMainNavs.length===1&&visibleMainNavs[0]==="roleNavOrganiser"&&destinationsOk&&
-        document.querySelectorAll("#roleNavOrganiser [data-rnav]").length===5&&getComputedStyle(document.getElementById("bottomNav")).display==="none";
+      var destinationsOk=MAIN_SCREENS.every(function(key){showScreen(key,false);var active=document.querySelector('#roleNavOrganiser [data-rnav="'+key+'"]');var phoneActive=document.querySelector('#bottomNav [data-nav="'+key+'"]');return iaScreen===key&&active&&active.classList.contains("on")&&phoneActive&&phoneActive.classList.contains("on");});
+      navReleaseOk=visibleMainNavs.length===2&&visibleMainNavs.indexOf("roleNavOrganiser")>-1&&visibleMainNavs.indexOf("bottomNav")>-1&&destinationsOk&&
+        document.querySelectorAll("#roleNavOrganiser [data-rnav]").length===5&&document.querySelectorAll("#bottomNav button").length===5&&
+        getComputedStyle(document.getElementById("bottomNav")).display!=="none"&&document.getElementById("phone").contains(document.getElementById("bottomNav"));
     }finally{iaScreen=navPrevScreen;iaModule=navPrevModule;setMode(navPrevMode,false);setRole(navPrevRole);setAdvanced(navPrevAdv,false);applyScreens();}
     var evidenceOk=/counter starts at 0/.test(document.getElementById("fieldKit").textContent)&&/Field validation: not done yet/.test(document.getElementById("fieldKit").textContent);
     var releaseOk=backendOk&&unsupportedOk&&navReleaseOk&&evidenceOk;
@@ -7783,7 +7793,7 @@ function runTests(){
       /Trust & verification/.test(caps.textContent)&&/Booking \+ payment tracking/.test(caps.textContent)&&
       !!document.getElementById("dashSecondary")&&/Artist opportunities/.test(document.getElementById("dashboard").textContent)&&
       !document.getElementById("bfAudience")&&!/Audience size/.test(document.getElementById("briefForm").textContent);
-    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk&&simpleOk,detail:"parts simplification="+simpleOk+" release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" oneNavFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the exact honest positioning sentence with tagline preserved and no paid-in-full claim; public quote/pay render only the five-item payment summary (artist fee, buyer service fee, advance, balance, payment status, tranche splits, simulated label — no early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. Micro-fix: the three unsupported statistics are removed from prominent homepage/dashboard displays (homepage sentence, dashboard stat cards + footnote), with no substitute statistic; remaining labelled preliminary-estimate discussion stays only in technical/business expandables and the voice reply (no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures no longer appear as prominent homepage/dashboard statistics, with no invented citation; exactly one five-destination main navigation is visible and Home/Discover/Bookings/Payments/Profile each activate their screen, with the duplicate in-phone nav hidden; Evidence Kit still starts at 0 with field validation not done. Final simplification: main nav is exactly Home | Discover Artists | Bookings | Payments | Profile; homepage first screen carries headline, short description, cultural visual, Artist entry, Organiser entry, Discover Artists, Kannada voice and a 1-minute demo match (long research text collapsed); four core capabilities are prioritised with working actions; dashboard leads with upcoming/requests/payment status/artist opportunities and secondary separation/income collapsed; Judge Console is six areas with Lyzr, Code Explorer and roadmap consolidated into expandables, implemented/simulated/tested/planned distinguished; Heritage stays optional; no audience-size field. Correction 3: System Overview leads with a 30-second judge summary (what / how the six agents + Orchestrator work together / works / simulated / planned) and carries no 402 or backend-scaffold repetition; the Lyzr four states, deterministic browser execution, deployment, 12 Dec partial/402 history and planned production backend/proxy are explained once in Six Agents + Orchestrator (Integration status + Execution history), with one-line pointers in Overview, Orchestrator, workflow log, Code Explorer, Testing report, roadmap and production plan; workflow diagram + separate Orchestrator unchanged; Advanced/Dev API configuration and contract remain collapsed details, evidence preserved."};
+    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk&&simpleOk,detail:"parts simplification="+simpleOk+" release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" navFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the exact honest positioning sentence with tagline preserved and no paid-in-full claim; public quote/pay render only the five-item payment summary (artist fee, buyer service fee, advance, balance, payment status, tranche splits, simulated label — no early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. Micro-fix: the three unsupported statistics are removed from prominent homepage/dashboard displays (homepage sentence, dashboard stat cards + footnote), with no substitute statistic; remaining labelled preliminary-estimate discussion stays only in technical/business expandables and the voice reply (no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures no longer appear as prominent homepage/dashboard statistics, with no invented citation; the five-destination role navigation and the restored in-phone bottom nav (inside the phone frame) are both visible, and Home/Discover/Bookings/Payments/Profile each activate their screen with the active destination highlighted in both navs; Evidence Kit still starts at 0 with field validation not done. Final simplification: main nav is exactly Home | Discover Artists | Bookings | Payments | Profile; homepage first screen carries headline, short description, cultural visual, Artist entry, Organiser entry, Discover Artists, Kannada voice and a 1-minute demo match (long research text collapsed); four core capabilities are prioritised with working actions; dashboard leads with upcoming/requests/payment status/artist opportunities and secondary separation/income collapsed; Judge Console is six areas with Lyzr, Code Explorer and roadmap consolidated into expandables, implemented/simulated/tested/planned distinguished; Heritage stays optional; no audience-size field. Correction 3: System Overview leads with a 30-second judge summary (what / how the six agents + Orchestrator work together / works / simulated / planned) and carries no 402 or backend-scaffold repetition; the Lyzr four states, deterministic browser execution, deployment, 12 Dec partial/402 history and planned production backend/proxy are explained once in Six Agents + Orchestrator (Integration status + Execution history), with one-line pointers in Overview, Orchestrator, workflow log, Code Explorer, Testing report, roadmap and production plan; workflow diagram + separate Orchestrator unchanged; Advanced/Dev API configuration and contract remain collapsed details, evidence preserved."};
   });
   state.bookedSlots=savedBookedSlots;state.verifications=savedVerifications;state.trustMeta=savedTrustMeta;
   state.bookings=savedSessionBookings;state.booking=savedSessionBooking;state.payments=savedSessionPayments;
@@ -8873,6 +8883,14 @@ function applyScreens(){
   });
   document.querySelectorAll(".role-nav [data-rnav]").forEach(function(b){b.classList.toggle("on",b.dataset.rnav===iaScreen);});
   document.querySelectorAll(".console-nav [data-cnav]").forEach(function(b){b.classList.toggle("on",b.dataset.cnav===iaModule);});
+  syncBottomNav(iaScreen);
+}
+function syncBottomNav(key){
+  document.querySelectorAll("#bottomNav button").forEach(function(b){
+    var on=b.dataset.nav===key;
+    b.classList.toggle("on",on);
+    if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
 }
 function syncIA(){
   document.body.classList.toggle("mode-main",iaMode==="main");
@@ -8946,6 +8964,7 @@ function roleGo(key){
   else if(key==="bookings"){goApp(iaRole==="artist"?"artist":"bookings");scrollToPhone();}
   else if(key==="payments"){goApp(iaRole==="artist"?"artist":"tracker");gotoSection("paymentsInfo");}
   else if(key==="profile"){goApp(iaRole==="artist"?"onboard":"me");if(iaRole==="artist")gotoSection("artistHome");else scrollToPhone();}
+  syncBottomNav(key); /* tapped destination stays highlighted in the phone */
   return iaScreen;
 }
 function toggleExpand(id,btn){
