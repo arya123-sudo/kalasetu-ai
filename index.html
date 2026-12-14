@@ -2582,6 +2582,8 @@ body.mode-main[data-screen="home"]:not(.phone-open) #app{display:none!important}
 .home-entry h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;line-height:1.1;margin:0}
 .home-entry p{font-size:14.5px;line-height:1.55;margin:7px 0 0}
 .home-entry .home-entry-tag{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-top:10px;opacity:.92}
+.home-entry-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.home-entry-badges span{font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55)}
 .home-entry button{margin-top:16px;min-height:54px;border-radius:999px;border:0;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;padding:14px 20px;width:100%}
 .home-entry-primary{background:linear-gradient(145deg,#d17a52,var(--terra,#C66A45));color:#fff;border:2px solid rgba(255,255,255,.4);box-shadow:0 18px 38px rgba(0,0,0,.28)}
 .home-entry-primary button{background:#fff;color:#173D32}
@@ -2614,7 +2616,8 @@ body.mode-main[data-screen="home"]:not(.phone-open) #app{display:none!important}
 .home-why-item p{font-size:14px;line-height:1.6;color:#5f6f68;margin:7px 0 0}
 .home-final{margin-top:34px;background:#173D32;color:#F7F3EA;border-radius:24px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:22px}
 .home-final p{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(27px,3.6vw,38px);line-height:1.12;margin:0;max-width:680px}
-.home-final button{flex:0 0 auto;min-height:56px;border:0;border-radius:999px;background:#C66A45;color:#fff;font-family:inherit;font-size:16px;font-weight:800;padding:15px 26px;cursor:pointer}
+.home-final button{flex:0 0 auto;min-height:48px;border:1.5px solid rgba(247,243,234,.65);border-radius:999px;background:transparent;color:#F7F3EA;font-family:inherit;font-size:14.5px;font-weight:800;padding:12px 22px;cursor:pointer}
+.home-final button:hover{background:rgba(247,243,234,.14)}
 @media(max-width:980px){
   .home-voice-line{color:#43544c;text-shadow:none}
   .home-voice-link{color:#9c4a28}
@@ -2668,6 +2671,7 @@ body.jw-open{overflow:hidden}
 .jw-top{background:#173D32;color:#F7F3EA;padding:14px clamp(16px,4vw,44px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .jw-brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700;line-height:1}
 .jw-brand span{color:#d8c08a}
+.jw-sub{flex-basis:100%;font-size:13.5px;line-height:1.5;color:rgba(247,243,234,.88);margin:0}
 .jw-demo-badge{background:#C66A45;color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;padding:6px 11px;border-radius:999px}
 .jw-top .sp{flex:1}
 .jw-role{display:flex;background:rgba(247,243,234,.14);border:1px solid rgba(247,243,234,.35);border-radius:999px;padding:3px}
@@ -2766,15 +2770,16 @@ body.jw-open{overflow:hidden}
   .jw-step{padding:6px;min-height:54px}.jw-step b{font-size:11px}.jw-step small{font-size:10px}.jw-step .n{width:24px;height:24px;margin-bottom:3px}
   .jw-grid2,.jw-match-grid,.jw-agents{grid-template-columns:1fr}
   .jw-profile-img{min-height:260px;height:280px}
-  .jw-top{gap:9px;padding:12px 14px}.jw-brand{font-size:25px}
+  .jw-top{gap:8px;padding:12px 14px}.jw-brand{font-size:23px}.jw-sub{font-size:12.5px}
   .jw-role{order:5;width:100%}.jw-role button{flex:1}
   .jw-top-btn{padding:9px 13px;font-size:13.5px}
   .jw-main{padding:20px 16px 28px}
   .jw-form{grid-template-columns:1fr}
   .jw-summary{grid-template-columns:1fr 1fr}
-  .jw-foot{padding-left:14px;padding-right:14px}
-  .jw-foot .where{display:none}
-  .jw-foot .jw-primary,.jw-foot .jw-secondary{flex:1;padding-left:14px;padding-right:14px}
+  .jw-foot{padding-left:14px;padding-right:14px;gap:10px}
+  .jw-foot .where,.jw-foot .sp{display:none}
+  .jw-foot .jw-secondary{flex:0 0 104px;padding:14px 10px}
+  .jw-foot .jw-primary{flex:1;font-size:15px;padding:14px 12px}
   .jw-artist img{height:210px}
 }
 @media(prefers-reduced-motion:reduce){.jw *{transition:none!important}}
@@ -2823,10 +2828,10 @@ body.jw-open{overflow:hidden}
     <p class="land-sub">Discover authentic folk talent, match intelligently and book confidently — while preserving India's cultural heritage.</p>
     <div class="home-entries" aria-label="Choose judge demo or real application">
       <div class="home-entry home-entry-primary">
-        <h2>Explore KalaSetu AI</h2>
-        <p>Experience the complete artist discovery and booking journey in 3–5 minutes.</p>
-        <span class="home-entry-tag">Explore Judge Demo · Sample artists · simulated payments</span>
-        <button type="button" onclick="openJudgeWorkspace()">Start Interactive Demo →</button>
+        <h2>Judge Demo</h2>
+        <p>Experience how KalaSetu connects an organiser with the right folk artist — from AI matching to booking confirmation.</p>
+        <div class="home-entry-badges" aria-label="Judge demo details"><span>5-minute guided experience</span><span>Sample data</span><span>Simulated payment</span></div>
+        <button type="button" onclick="openJudgeWorkspace()">Start Judge Demo →</button>
       </div>
       <div class="home-entry home-entry-secondary">
         <h2>Use Real Application</h2>
@@ -2877,7 +2882,7 @@ body.jw-open{overflow:hidden}
   </div>
   <div class="home-final">
     <p>Experience how technology connects culture with opportunity.</p>
-    <button type="button" onclick="openJudgeWorkspace()">Explore KalaSetu Demo →</button>
+    <button type="button" onclick="openJudgeWorkspace()">Start Judge Demo →</button>
   </div>
 </div></section>
 
@@ -2978,7 +2983,7 @@ body.jw-open{overflow:hidden}
             <p><b>20 Jan 2027</b> · audience <b>500</b> (demo scenario only) · <b>Dollu Kunitha</b> · <b>2 hours</b> · budget <b>₹40,000</b> for the artist fee. One shared demo state: the organiser creates the request, the artist accepts or rejects it, and the organiser sees the updated status on the same booking.</p>
             <p><b>Payment example (demo explanation):</b> agreed artist fee <b>₹25,000</b> + 5% organiser-paid service fee <b>₹1,250</b> = <b>₹26,250</b> total · advance (50%) <b>₹13,125</b> · balance (50%) <b>₹13,125</b>. The artist receives the full agreed fee. In this demo the payment is simulated — no real money moves. The festival demo booking quotes this agreed ₹25,000 fee end to end (quote, ledger, tracker and receipt); other briefs quote each sample artist's own listed fee + 5%.</p>
             <div class="sc-actions">
-              <button type="button" class="sc-main" onclick="startJudgePath()">⏱ Start 5-minute Judge Demo</button>
+              <button type="button" class="sc-main" onclick="openJudgeWorkspace()">Start Judge Demo →</button>
               <button type="button" class="sc-alt" onclick="runJudgeFestival()">▶ Festival demo match only</button>
               <button type="button" class="sc-alt" onclick="judgeDemoSwitch('artist')">View as Artist — accept / reject</button>
               <button type="button" class="sc-alt" onclick="judgeDemoSwitch('organiser')">Back to Organiser — see status</button>
@@ -3728,9 +3733,8 @@ end $$;</pre>
     <div class="cap"><div class="cap-n">3</div><h3>Trust &amp; verification</h3><p>Three levels, earned separately. No badge unless its check has passed; sample artists start self-declared.</p><span class="status-pill st-sim">Simulated / mock identity</span><p style="margin-top:10px"><button class="btn-gold" style="padding:11px 20px;font-size:14px" onclick="showModule('verification')">See verification →</button></p></div>
     <div class="cap"><div class="cap-n">4</div><h3>Booking + payment tracking</h3><p>Transparent quote, organiser approval, artist acceptance, then simulated advance and balance — tracked to completion.</p><span class="status-pill st-sim">Simulated payments</span><p style="margin-top:10px"><button class="btn-gold" style="padding:11px 20px;font-size:14px" onclick="roleGo('bookings')">Open bookings →</button></p></div>
   </div>
-  <details class="home-more"><summary>Why this matters — guided tour</summary>
-    <p>Prototype: 8 sample artists, simulated payments, no real money held or paid out.</p>
-    <p><button class="btn-ghost" style="padding:10px 20px;font-size:14px" onclick="startDemo()">▶ Guided tour</button></p>
+  <details class="home-more"><summary>Why this matters</summary>
+    <p>Prototype: 8 sample artists, simulated payments, no real money held or paid out. The step-by-step product journey is the 7-step Judge Demo from Home; the long technical tour lives in the Judge / Technical Console as the Technical Deep Dive.</p>
   </details>
 </div></section>
 
@@ -3824,18 +3828,21 @@ end $$;</pre>
   <p><span class="status-pill st-sim">Simulated / sample</span> 8 labelled sample artists and ratings, payments (simulated tracking — no real money held or paid out), identity check (mock), heritage guides.</p>
   <p><span class="status-pill st-plan">Planned for production</span> Auth + per-user RLS, payment-provider settlement, authorised identity provider, field validation beyond the first recorded conversation (counter 1 — early field validation, not complete) and the production Lyzr integration — explained once in Six Agents + Orchestrator → Integration status.</p>
   <p><button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents + Orchestrator →</button> <button type="button" class="mini-btn" onclick="showModule('matching')">Matching Engine →</button> <button type="button" class="mini-btn" onclick="showModule('testing')">Testing &amp; Evidence →</button></p></div>
-  <div class="arch-card" id="judgePathCard" style="margin-top:16px;text-align:left"><h3>5-minute judge path — one thread, depth only if asked</h3>
-  <p>One tap runs a simple guided sequence. Everything else in this console is backup detail for questions — you do not need it to follow the demo.</p>
-  <ol class="path-list">
-    <li><b>Problem</b> — folk artists are hard to find and often underpaid.</li>
-    <li><b>Demo match</b> — Karnataka Cultural Festival brief, explained matching.</li>
-    <li><b>Quote / payment / tracker</b> — transparent total, simulated advance, tracked status.</li>
-    <li><b>Artist / voice</b> — artist accepts or rejects on the same booking; Kannada voice discovery.</li>
-    <li><b>AI honesty</b> — what is proven, what is not (Six Agents module).</li>
-    <li><b>Pilot close</b> — real application, evidence counter, next steps.</li>
-  </ol>
-  <p style="margin-top:12px"><button type="button" class="mini-btn gold" onclick="startJudgePath()">▶ Start 5-minute judge path</button> <button type="button" class="mini-btn" onclick="runJudgeFestival()">Festival demo match only</button> <button type="button" class="mini-btn" onclick="resetDemo();endTour()">↺ Reset demo</button></p>
-  <details class="pay-detail" style="margin:12px 0 0"><summary>Backup depth — only if asked</summary><div class="arch-card"><p>Matching weights and tiers (Matching Engine), verification levels and trust roadmap (Artist Verification), payment architecture and proposed settlement rule (Payment Architecture), unit-economics resolution paths (Business Model expandable below), runnable tests and the Evidence Kit (Testing &amp; Evidence), and the full 24-step guided tour from the Main App. None of this is needed for the 5-minute thread.</p></div></details>
+  <div class="arch-card" id="judgePathCard" style="margin-top:16px;text-align:left"><h3>Judge Demo — one 7-step walkthrough</h3>
+  <p>The judge-facing journey is exactly seven steps in the full-screen workspace: Event Setup → AI Matching → Profile &amp; Trust → Booking &amp; Quotation → Artist Response → Organiser Confirmation → Payment &amp; AI Insights. Everything else in this console is backup detail for questions.</p>
+  <p style="margin-top:12px"><button type="button" class="mini-btn gold" onclick="openJudgeWorkspace()">Start Judge Demo →</button> <button type="button" class="mini-btn" onclick="resetDemo();endTour()">↺ Reset demo</button></p>
+  <details class="pay-detail" style="margin:12px 0 0"><summary>Technical Deep Dive — developer tour &amp; grouped technical sections</summary><div class="arch-card">
+  <p>Advanced material stays here, grouped and expandable — never in the 7-step judge journey:</p>
+  <ul>
+    <li><b>System Architecture</b> — this Overview module (dashboard, roadmap, business model expandables below).</li>
+    <li><b>Agent Workflow</b> — Six Agents + Orchestrator module, including “How the AI Works”, Lyzr integration status, API configuration, payloads and execution logs (collapsed until opened; no secret keys are shown).</li>
+    <li><b>Matching Engine</b> — weights, tiers and the Code Explorer with genuine source.</li>
+    <li><b>Verification Logic</b> — Artist Verification module and trust roadmap.</li>
+    <li><b>Payment Architecture</b> — Payment Architecture module with expandable settlement detail.</li>
+    <li><b>Testing and Evidence</b> — runnable test panel, Evidence Kit and diagnostics.</li>
+  </ul>
+  <p><button type="button" class="mini-btn" onclick="startDemo()">▶ Technical Deep Dive tour (developer detail, not the Judge Demo)</button></p>
+  </div></details>
   </div>
   <div class="arch-card" id="aiTechnicalOverview" style="margin-top:16px;text-align:left"><h3>AI &amp; Technical Overview — separate from the Main App</h3>
   <p>The Main App stays simple for organisers and artists. This console is the separate technical layer for judges: six specialist agents + Orchestrator, matching engine, verification, payment architecture, and testing &amp; evidence — each in its own module above.</p>
@@ -3905,6 +3912,19 @@ end $$;</pre>
     </ol>
     <p class="agent-wf-caption">“Where is the AI?” — answered once below in Integration status + Execution history. Kannada speech recognition is real ML (browser kn-IN). Nothing moves to payment until the organiser approves the exact total <b>and</b> the artist accepts.</p>
   </div>
+  <details class="pay-detail" id="howAiWorks" style="margin:0 auto 18px;max-width:1120px"><summary>How the AI Works — six agents + Orchestrator, purpose / input / processing / output / next stage</summary><div class="arch-card">
+  <p>One case file flows <b>event input → matching → quotation → booking coordination</b>, coordinated by the separate Orchestrator. In this demo the pipeline executes as <b>deterministic in-browser logic</b>; on Lyzr SuperFlow the same roles are deployed LLM agents — the 12 Dec live run executed Saathi Onboarding, Profile Intelligence and Event Intelligence and reached Matching before credits ran out, so no completed live six-agent run is claimed. Mock/sample output is labelled wherever it appears.</p>
+  <ol>
+    <li><b>Orchestrator</b> (separate coordinator, not counted in the six) — <b>Purpose:</b> route the one case file and hold human gates. <b>Input:</b> artist profile, structured brief, quote decision, payment events. <b>Processing:</b> sequence agents, pause at clarification/approval/acceptance gates. <b>Output:</b> versioned case file + execution log + one booking status. <b>Next:</b> whichever specialist the case needs.</li>
+    <li><b>1 · Saathi Onboarding</b> — <b>Purpose:</b> voice-first artist registration, Kannada first. <b>Input:</b> spoken/typed answers (6 prompts). <b>Processing:</b> guided conversation, real browser kn-IN recognition with typed fallback, consent gate. <b>Output:</b> structured artist profile draft. <b>Next:</b> Profile Intelligence.</li>
+    <li><b>2 · Profile Intelligence</b> — <b>Purpose:</b> one complete, matchable artist record. <b>Input:</b> onboarding answers. <b>Processing:</b> extraction/normalisation of art form, group, fee, languages, availability, verification status. <b>Output:</b> structured artist record. <b>Next:</b> Matching (with Event Intelligence output).</li>
+    <li><b>3 · Event Intelligence</b> — <b>Purpose:</b> structured event brief, never guessed. <b>Input:</b> event type, art form, date, city, budget, duration. <b>Processing:</b> extraction + clarification gate for missing essentials. <b>Output:</b> structured brief. <b>Next:</b> Matching.</li>
+    <li><b>4 · Matching</b> — <b>Purpose:</b> explained recommendation. <b>Input:</b> structured brief + artist records. <b>Processing:</b> hard gates, then 100-point weighted rubric (art form 30, specialisation 15, group/availability/location/budget/language 10 each, rating/trust 5). <b>Output:</b> ranked matches with per-criterion breakdown. <b>Next:</b> Quotation &amp; Agreement.</li>
+    <li><b>5 · Quotation &amp; Agreement</b> — <b>Purpose:</b> transparent quote before any commitment. <b>Input:</b> selected artist + brief. <b>Processing:</b> fee + 5% organiser-paid platform fee, 50/50 split, consent + organiser approval + artist acceptance gates. <b>Output:</b> agreed quote (festival example ₹25,000 + ₹1,250 = ₹26,250). <b>Next:</b> Execution &amp; Impact Tracking.</li>
+    <li><b>6 · Execution &amp; Impact Tracking</b> — <b>Purpose:</b> one trusted status to completion. <b>Input:</b> approved, artist-accepted booking. <b>Processing:</b> lifecycle tracking, simulated payment tracking, rescue re-match on decline. <b>Output:</b> timeline, payment record, artist income/impact record. <b>Next:</b> organiser + artist dashboards reading the same state.</li>
+  </ol>
+  <p>If a live Lyzr run fails or credits are unavailable, the connector says so honestly and the deterministic in-browser engine remains the working demo fallback — a simulated run is never labelled live.</p>
+  </div></details>
   <div class="agent-detail">
     <h3 id="agentTitle">Orchestrator</h3>
     <p id="agentText"></p>
@@ -4882,14 +4902,15 @@ create policy "parties update own" on public.bookings
 <div class="jw" id="judgeWorkspace" role="dialog" aria-modal="true" aria-labelledby="jwTitle" hidden>
   <div class="jw-shell">
     <header class="jw-top">
-      <div class="jw-brand" id="jwTitle">KalaSetu <span>AI</span></div>
+      <div class="jw-brand" id="jwTitle">KalaSetu AI — Live Product Walkthrough</div>
       <span class="jw-demo-badge">DEMO MODE</span>
+      <p class="jw-sub">Sample scenario: Karnataka Cultural Festival, Bengaluru — one organiser, one folk artist, seven steps from event setup to simulated payment. Sample artists; no real money moves.</p>
       <span class="sp"></span>
       <div class="jw-role" role="group" aria-label="Switch organiser or artist view">
         <button type="button" id="jwRoleOrganiser" onclick="jwSetRole('organiser')">Organiser View</button>
         <button type="button" id="jwRoleArtist" onclick="jwSetRole('artist')">Artist View</button>
       </div>
-      <button type="button" class="jw-top-btn" onclick="jwClose(true)">← Back to Home</button>
+      <button type="button" class="jw-top-btn" onclick="jwClose(true)">Exit to Main App</button>
       <button type="button" class="jw-top-btn" onclick="jwRestart()">↺ Restart Demo</button>
     </header>
     <nav class="jw-progress" id="jwProgress" aria-label="Judge demo progress, seven steps"></nav>
@@ -4897,8 +4918,8 @@ create policy "parties update own" on public.bookings
     <div class="jw-foot" id="jwFoot"></div>
   </div>
 </div>
-<div class="tour-bar" id="tourBar" role="dialog" aria-label="Guided demo">
-  <div class="tstep" id="tourStep">Guided demo · Step 1 of 19</div>
+<div class="tour-bar" id="tourBar" role="dialog" aria-label="Technical Deep Dive">
+  <div class="tstep" id="tourStep">Technical Deep Dive · Step 1</div>
   <h3 id="tourTitle">Discover — voice-first, no middleman</h3>
   <p id="tourText">Sample folk artists across Karnataka, searchable by event, place or gold category. Every artist is labelled a sample; verification is self-declared in this prototype.</p>
   <div class="tour-prog"><i id="tourProg" style="width:9%"></i></div>
@@ -8962,8 +8983,7 @@ function renderLogin(){
     box.innerHTML=loginBrandHTML('Every folk artist deserves a stage, a fair fee, and a voice.<br><b>Voice. Trust. Paid.</b>')+
       '<div class="login-onetap dash-choice">'+
       '<button type="button" class="as-artist" onclick="pilotOpen()"><span class="ic">●</span><span>Use KalaSetu — Real Application<small>Real-World Pilot · real artists &amp; organisers · register / log in with email · Supabase account</small></span><span class="arr">›</span></button>'+
-      '<button type="button" class="as-org" onclick="exploreJudgeDemo()"><span class="ic">🎭</span><span>Explore Judge Demo — Try Complete Experience<small>Sample artists · simulated OTP &amp; payments · organiser + artist on one shared demo booking</small></span><span class="arr">›</span></button>'+
-      '<button type="button" class="as-org" onclick="startJudgePath()"><span class="ic">⏱</span><span>Start 5-minute Judge Demo<small>One guided thread — festival match, quote &amp; payment, artist view, AI honesty, pilot</small></span><span class="arr">›</span></button></div>'+
+      '<button type="button" class="as-org" onclick="openJudgeWorkspace()"><span class="ic">🎭</span><span>Start Judge Demo<small>7-step guided walkthrough · sample artists · simulated payment · organiser + artist on one shared demo booking</small></span><span class="arr">›</span></button></div>'+
       '<div class="vj-sub" style="text-align:center;margin-top:14px">Real and demo are kept completely separate — sample artists never appear in the real pilot, and real records never enter the demo.</div>'+
       '<div id="loginMsg" aria-live="polite"></div>';
     return;
@@ -8975,7 +8995,7 @@ function renderLogin(){
       '<div class="login-onetap dash-choice">'+
       '<button type="button" class="as-org" onclick="chooseDashboard(\'organiser\')"><span class="ic">🎪</span><span>Organiser Dashboard<small>Login with phone + OTP (simulated) · discover artists · AI match · book &amp; pay</small></span><span class="arr">›</span></button>'+
       '<button type="button" class="as-artist" onclick="chooseDashboard(\'artist\')"><span class="ic">🎭</span><span>Artist Dashboard<small>Create profile by voice (ಕನ್ನಡ) or typing · then verification · then your badge</small></span><span class="arr">›</span></button></div>'+
-      '<div class="scenario-card" style="margin:16px 0 0"><span class="pilot-badge demo">Judge Demo scenario · sample / simulated</span><h4>Karnataka Cultural Festival — Bengaluru</h4><p><b>20 Jan 2027</b> · audience <b>500</b> (demo scenario only) · <b>Dollu Kunitha</b> · <b>2 hours</b> · budget <b>₹40,000</b>.</p><p><b>Payment example (demo explanation):</b> ₹25,000 + ₹1,250 = ₹26,250 · advance ₹13,125 · balance ₹13,125 · simulated, no real money moves.</p><div class="sc-actions"><button type="button" class="sc-main" onclick="startJudgePath()">⏱ Start 5-minute Judge Demo</button><button type="button" class="sc-alt" onclick="runJudgeFestival()">▶ Festival demo match only</button><button type="button" class="sc-alt" onclick="resetDemo();endTour()">↺ Reset demo</button></div></div>'+
+      '<div class="scenario-card" style="margin:16px 0 0"><span class="pilot-badge demo">Judge Demo scenario · sample / simulated</span><h4>Karnataka Cultural Festival — Bengaluru</h4><p><b>20 Jan 2027</b> · audience <b>500</b> (demo scenario only) · <b>Dollu Kunitha</b> · <b>2 hours</b> · budget <b>₹40,000</b>.</p><p><b>Payment example (demo explanation):</b> ₹25,000 + ₹1,250 = ₹26,250 · advance ₹13,125 · balance ₹13,125 · simulated, no real money moves.</p><div class="sc-actions"><button type="button" class="sc-main" onclick="openJudgeWorkspace()">Start Judge Demo →</button><button type="button" class="sc-alt" onclick="runJudgeFestival()">▶ Festival demo match only</button><button type="button" class="sc-alt" onclick="resetDemo();endTour()">↺ Reset demo</button></div></div>'+
       '<div class="vj-sub" style="text-align:center;margin-top:14px">Verification badges in the demo show demo evidence states only — self-declared is not verified, and identity is mock (no Aadhaar number/OTP collected).</div>'+
       '<div id="loginMsg" aria-live="polite"></div>';
     return;
@@ -11254,7 +11274,7 @@ function runTests(){
       var heroDiscBtn=document.querySelector("#top .home-discover-btn");
       if(heroDiscBtn)heroDiscBtn.click();
       var heroDiscoverOk=!!heroDiscBtn&&/Discover Artists/.test(heroDiscBtn.textContent)&&discoverLanded();
-      /* Hero primary: Start Interactive Demo opens the full-screen
+      /* Hero primary: Start Judge Demo opens the full-screen
          Judge Workspace at Step 01 with the festival scenario and the
          seven labelled steps, even if a previous run left it dirty. */
       document.body.classList.remove("phone-open");
@@ -11264,9 +11284,9 @@ function runTests(){
       if(heroBtn)heroBtn.click();
       var jwText=document.getElementById("judgeWorkspace").textContent.replace(/\s+/g," ");
       var jwMainText=document.getElementById("jwMain").textContent.replace(/\s+/g," ");
-      var jwStepsOk=["01 Event Setup","02 AI Matching","03 Profile & Verification","04 Booking & Quotation","05 Artist Response","06 Confirmation","07 Payment & AI Insights"].every(function(t){
+      var jwStepsOk=["01 Event Setup","02 AI Matching","03 Profile & Trust","04 Booking & Quotation","05 Artist Response","06 Organiser Confirmation","07 Payment & AI Insights"].every(function(t){
         var parts=t.split(" ");return jwText.indexOf(parts[0])>-1&&jwText.indexOf(t.slice(3))>-1;});
-      var heroDemoOk=!!heroBtn&&/Start Interactive Demo/.test(heroBtn.textContent)&&
+      var heroDemoOk=!!heroBtn&&/Start Judge Demo/.test(heroBtn.textContent)&&document.querySelectorAll(".home-entry-primary button").length===1&&/Live Product Walkthrough/.test(jwText)&&
         !document.getElementById("judgeWorkspace").hidden&&/DEMO MODE/.test(jwText)&&jwStepsOk&&
         /Step 01/.test(jwMainText)&&/Event Setup/.test(jwMainText)&&
         /Karnataka Cultural Festival/.test(jwMainText)&&/Bengaluru/.test(jwMainText)&&
@@ -11329,7 +11349,7 @@ function runTests(){
         profFromMatchOk&&backToMatchOk&&backToBriefOk&&backChainHomeOk&&
         tabBookBackOk&&tabPayBackOk&&tabProfBackOk;
       ok=homeOk&&discOk&&navClean&&ovOk&&testOk&&heroDiscoverOk&&heroDemoOk&&navDiscoverOk&&backAuditOk;
-      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" heroDemoWorkspace="+heroDemoOk+" topNavDiscoverFresh="+navDiscoverOk+" backAudit="+backAuditOk+"(discProfile="+profFromDiscOk+" backDiscover="+backToDiscOk+" featProfile="+profFromHomeOk+" backHome="+backToHomeOk+" brief="+briefOk+" matchProfile="+profFromMatchOk+" backMatches="+backToMatchOk+" backBrief="+backToBriefOk+" chainHome="+backChainHomeOk+" tabBookings="+tabBookBackOk+" tabPayments="+tabPayBackOk+" tabProfile="+tabProfBackOk+"). Main App Home is the short landing (hero with one folk visual, Explore Judge Demo primary + Use Real Application secondary, four steps, Why KalaSetu AI three reasons, final demo CTA; phone app, art forms, demo video and artist dashboard moved to Discover/Profile, nothing deleted) and the phone opens on entry (its own home screen: header with ← back, greeting, quick actions, categories, featured artists, this-week shows, and one Discover Artists section with the single search + Kannada voice inside it; ← back on every in-phone screen and a clear Help & account Log out in Profile) inside it; on a real phone the landing is the first screen with the demo action visible, then the app fills the screen; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. Hero Discover Artists (secondary action under the Judge Demo / Real Application entries, Judge Demo stays primary) clicked from a fresh state auto-enters the organiser demo and opens the 8-artist Discover list directly; hero Start Interactive Demo opens the dedicated full-screen Judge Workspace (DEMO MODE, steps 01 Event Setup, 02 AI Matching, 03 Profile & Verification, 04 Booking & Quotation, 05 Artist Response, 06 Confirmation, 07 Payment & AI Insights; Step 01 Karnataka Cultural Festival, Bengaluru, 20 Jan 2027, audience 500, Dollu Kunitha, 2 hours, budget ₹40,000) at Step 01 even after a dirty previous run, over the existing demo state, and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enters the organiser demo and opens the Discover list directly — 8 sample artists with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. Back audit drives the real cards and back buttons: Discover list to artist profile (Discover highlighted in bottom + desktop nav) and back returns to the Discover list at its scroll position, not Home; Featured-on-Home to profile and back returns to Home with Home highlighted; brief to matches to profile unwinds back through matches and brief to home, one actual previous screen at a time; Bookings/Payments/Profile tab roots back to Home, never to whichever tab was open before. State restored after test.";
+      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" heroDemoWorkspace="+heroDemoOk+" topNavDiscoverFresh="+navDiscoverOk+" backAudit="+backAuditOk+"(discProfile="+profFromDiscOk+" backDiscover="+backToDiscOk+" featProfile="+profFromHomeOk+" backHome="+backToHomeOk+" brief="+briefOk+" matchProfile="+profFromMatchOk+" backMatches="+backToMatchOk+" backBrief="+backToBriefOk+" chainHome="+backChainHomeOk+" tabBookings="+tabBookBackOk+" tabPayments="+tabPayBackOk+" tabProfile="+tabProfBackOk+"). Main App Home is the short landing (hero with one folk visual, one primary Judge Demo entry (Start Judge Demo) + Use Real Application secondary, four steps, Why KalaSetu AI three reasons, final demo CTA; phone app, art forms, demo video and artist dashboard moved to Discover/Profile, nothing deleted) and the phone opens on entry (its own home screen: header with ← back, greeting, quick actions, categories, featured artists, this-week shows, and one Discover Artists section with the single search + Kannada voice inside it; ← back on every in-phone screen and a clear Help & account Log out in Profile) inside it; on a real phone the landing is the first screen with the demo action visible, then the app fills the screen; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. Hero Discover Artists (secondary action under the Judge Demo / Real Application entries, Judge Demo stays primary) clicked from a fresh state auto-enters the organiser demo and opens the 8-artist Discover list directly; hero Start Judge Demo opens the dedicated full-screen Judge Workspace (DEMO MODE, steps 01 Event Setup, 02 AI Matching, 03 Profile & Trust, 04 Booking & Quotation, 05 Artist Response, 06 Organiser Confirmation, 07 Payment & AI Insights; Step 01 Karnataka Cultural Festival, Bengaluru, 20 Jan 2027, audience 500, Dollu Kunitha, 2 hours, budget ₹40,000) at Step 01 even after a dirty previous run, over the existing demo state, and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enters the organiser demo and opens the Discover list directly — 8 sample artists with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. Back audit drives the real cards and back buttons: Discover list to artist profile (Discover highlighted in bottom + desktop nav) and back returns to the Discover list at its scroll position, not Home; Featured-on-Home to profile and back returns to Home with Home highlighted; brief to matches to profile unwinds back through matches and brief to home, one actual previous screen at a time; Bookings/Payments/Profile tab roots back to Home, never to whichever tab was open before. State restored after test.";
     }finally{state.session=prevSession;try{if(prevStored)localStorage.setItem("kalasetu-demo",prevStored);else localStorage.removeItem("kalasetu-demo");}catch(e){}
       iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();
       document.querySelectorAll(".pg").forEach(function(pg){pg.classList.toggle("on",pg.id==="pg-"+prevPage);});
@@ -11606,7 +11626,7 @@ function runTests(){
     var homeText=document.getElementById("top").textContent+" "+document.getElementById("homeGuide").textContent;
     var homeOk=/Connecting India's Folk Artists to the Events That Matter\./.test(homeText)&&
       /Discover authentic folk talent, match intelligently and book confidently/.test(homeText)&&
-      /Explore Judge Demo/.test(homeText)&&/Start Interactive Demo/.test(homeText)&&
+      /Experience how KalaSetu connects an organiser with the right folk artist/.test(homeText)&&/Start Judge Demo/.test(homeText)&&/5-minute guided experience/.test(homeText)&&/Sample data/.test(homeText)&&/Simulated payment/.test(homeText)&&
       /Use Real Application/.test(homeText)&&/Enter Application/.test(homeText)&&
       /Why KalaSetu AI\?/.test(homeText)&&/Experience how technology connects culture with opportunity\./.test(homeText)&&
       !/paid in full/i.test(homeText)&&!/paid their full fee/i.test(homeText);
@@ -11678,13 +11698,13 @@ function runTests(){
       document.getElementById("landing").getAttribute("data-mscreen")==="discover"&&document.getElementById("demoVideo").getAttribute("data-mscreen")==="discover"&&document.getElementById("artistHome").getAttribute("data-mscreen")==="profile"&&
       document.querySelectorAll("#homeGuide .home-step").length===4&&document.querySelectorAll("#homeGuide .home-why-item").length===3&&
       /Discover Artists/.test(document.getElementById("homeGuide").textContent)&&/Speak in ಕನ್ನಡ/.test(document.getElementById("top").textContent)&&
-      /Explore KalaSetu Demo/.test(document.getElementById("homeGuide").textContent)&&
+      /Start Judge Demo/.test(document.getElementById("homeGuide").textContent)&&
       !!caps&&caps.querySelectorAll(".cap").length===4&&
       /Kannada voice discovery/.test(caps.textContent)&&/Explainable matching/.test(caps.textContent)&&
       /Trust & verification/.test(caps.textContent)&&/Booking \+ payment tracking/.test(caps.textContent)&&
       !!document.getElementById("dashSecondary")&&/Artist opportunities/.test(document.getElementById("dashboard").textContent)&&
       !document.getElementById("bfAudience")&&!/\b(?:guests?|audience)\b/i.test(document.getElementById("briefForm").textContent+" "+document.getElementById("demoPresets").textContent);
-    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk&&simpleOk,detail:"parts simplification="+simpleOk+" release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" navFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the Connecting India's Folk Artists headline with the exact supporting line and no paid-in-full claim; public quote renders the five-item payment summary and the pay screen is simple end-to-end (quote total, advance, balance, artist-receives-full-fee, one Pay button, simulated label, then tracker — no tranche-split text wall or early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. Micro-fix: the three unsupported statistics are removed from prominent homepage/dashboard displays (homepage sentence, dashboard stat cards + footnote), with no substitute statistic; remaining labelled preliminary-estimate discussion stays only in technical/business expandables and the voice reply (no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures no longer appear as prominent homepage/dashboard statistics, with no invented citation; the five-destination role navigation and the restored in-phone bottom nav (inside the phone frame) are both visible, and Home/Discover/Bookings/Payments/Profile each activate their screen with the active destination highlighted in both navs; Evidence Kit counter reads 1 recorded real conversation (Vijay, Mallakamba artist, 13 Dec 2026) as early field validation, not complete, transcript/quote pending. Final simplification: main nav is exactly Home | Discover Artists | Bookings | Payments | Profile; homepage first screen carries KalaSetu AI, headline, short description, one cultural visual, Explore Judge Demo primary and Use Real Application secondary with the demo button visible, then four steps, Why KalaSetu AI three reasons and one final demo CTA (art forms + four core capabilities + demo video moved to Discover, artist dashboard to Profile, footer to Discover/Console, nothing deleted); dashboard leads with upcoming/requests/payment status/artist opportunities and secondary separation/income collapsed; Judge Console is six areas with Lyzr, Code Explorer and roadmap consolidated into expandables, implemented/simulated/tested/planned distinguished; Heritage stays optional; no removed brief field. Correction 3: System Overview leads with a 30-second judge summary (what / how the six agents + Orchestrator work together / works / simulated / planned) and carries no 402 or backend-scaffold repetition; the Lyzr four states, deterministic browser execution, deployment, 12 Dec partial/402 history and planned production backend/proxy are explained once in Six Agents + Orchestrator (Integration status + Execution history), with one-line pointers in Overview, Orchestrator, workflow log, Code Explorer, Testing report, roadmap and production plan; workflow diagram + separate Orchestrator unchanged; Advanced/Dev API configuration and contract remain collapsed details, evidence preserved."};
+    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk&&simpleOk,detail:"parts simplification="+simpleOk+" release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" navFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the Connecting India's Folk Artists headline with the exact supporting line and no paid-in-full claim; public quote renders the five-item payment summary and the pay screen is simple end-to-end (quote total, advance, balance, artist-receives-full-fee, one Pay button, simulated label, then tracker — no tranche-split text wall or early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. Micro-fix: the three unsupported statistics are removed from prominent homepage/dashboard displays (homepage sentence, dashboard stat cards + footnote), with no substitute statistic; remaining labelled preliminary-estimate discussion stays only in technical/business expandables and the voice reply (no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures no longer appear as prominent homepage/dashboard statistics, with no invented citation; the five-destination role navigation and the restored in-phone bottom nav (inside the phone frame) are both visible, and Home/Discover/Bookings/Payments/Profile each activate their screen with the active destination highlighted in both navs; Evidence Kit counter reads 1 recorded real conversation (Vijay, Mallakamba artist, 13 Dec 2026) as early field validation, not complete, transcript/quote pending. Final simplification: main nav is exactly Home | Discover Artists | Bookings | Payments | Profile; homepage first screen carries KalaSetu AI, headline, short description, one cultural visual, one primary Judge Demo entry and Use Real Application secondary with the demo button visible, then four steps, Why KalaSetu AI three reasons and one final demo CTA (art forms + four core capabilities + demo video moved to Discover, artist dashboard to Profile, footer to Discover/Console, nothing deleted); dashboard leads with upcoming/requests/payment status/artist opportunities and secondary separation/income collapsed; Judge Console is six areas with Lyzr, Code Explorer and roadmap consolidated into expandables, implemented/simulated/tested/planned distinguished; Heritage stays optional; no removed brief field. Correction 3: System Overview leads with a 30-second judge summary (what / how the six agents + Orchestrator work together / works / simulated / planned) and carries no 402 or backend-scaffold repetition; the Lyzr four states, deterministic browser execution, deployment, 12 Dec partial/402 history and planned production backend/proxy are explained once in Six Agents + Orchestrator (Integration status + Execution history), with one-line pointers in Overview, Orchestrator, workflow log, Code Explorer, Testing report, roadmap and production plan; workflow diagram + separate Orchestrator unchanged; Advanced/Dev API configuration and contract remain collapsed details, evidence preserved."};
   });
   state.bookedSlots=savedBookedSlots;state.verifications=savedVerifications;state.trustMeta=savedTrustMeta;state.verifyJourney=savedJourney;state.myArtistId=savedMyArtist;state.customArtists=savedCustomArtists;state.session=savedSession;savedRegistryArtists.forEach(function(x){if(!ARTISTS.some(function(y){return y.id===x.id;}))ARTISTS.push(x);});
   state.bookings=savedSessionBookings;state.booking=savedSessionBooking;state.payments=savedSessionPayments;
@@ -11723,10 +11743,10 @@ function runTests(){
 var JW_STEPS=[
  {n:"01",t:"Event Setup"},
  {n:"02",t:"AI Matching"},
- {n:"03",t:"Profile & Verification"},
+ {n:"03",t:"Profile & Trust"},
  {n:"04",t:"Booking & Quotation"},
  {n:"05",t:"Artist Response"},
- {n:"06",t:"Confirmation"},
+ {n:"06",t:"Organiser Confirmation"},
  {n:"07",t:"Payment & AI Insights"}
 ];
 function jwDefaultEvent(){
@@ -11963,7 +11983,7 @@ function jwStep1HTML(){
     [[60,"1 hour"],[90,"90 mins"],[120,"2 hours"],[180,"3 hours"]].map(function(o){return '<option value="'+o[0]+'"'+(e.durationMins===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select></div>'+
   '<div class="jw-field"><label for="jwEvBudget">Budget for artist fee (₹)</label><input id="jwEvBudget" aria-label="Budget for artist fee (₹)" type="number" min="0" step="500" value="'+esc(e.budget)+'" oninput="jwEventInput(\'budget\',this.value)"/></div>'+
   '<div class="jw-field"><label for="jwEvGroup">Artists needed</label><input id="jwEvGroup" aria-label="Artists needed" type="number" min="1" value="'+esc(e.groupSize)+'" oninput="jwEventInput(\'groupSize\',this.value)"/></div>'+
-  '</div><div class="jw-actions"><button type="button" class="jw-primary" onclick="jwFindArtists()">Find Suitable Artists →</button></div></div>'+
+  '</div><div class="jw-actions"><button type="button" class="jw-primary" onclick="jwFindArtists()">Find Matching Artists →</button></div></div>'+
   '<div class="jw-card"><h3>Scenario summary</h3>'+jwEventSummaryHTML()+
   '<p class="jw-note" style="margin-top:16px">Matching then scores every sample artist on 8 weighted criteria (art form 30 · specialisation 15 · group, availability, location, budget, language 10 each · rating/trust 5) and explains every point. Audience size is scenario context only — it never gates matching; artists needed does.</p></div></div>';
 }
@@ -12017,12 +12037,12 @@ function jwVerifyHTML(a){
 function jwStep3HTML(){
   var a=jwSelectedArtist();
   if(!a){
-    return '<div class="jw-kicker">Step 03 · Organiser View</div><h2>Profile &amp; Verification</h2>'+
+    return '<div class="jw-kicker">Step 03 · Organiser View</div><h2>Profile &amp; Trust</h2>'+
     '<p class="jw-lede">No artist selected yet.</p><div class="jw-card"><p class="jw-note">Run matching and open a profile from Step 02.</p>'+
     '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwGoStep('+(jw.matched?2:1)+')">← '+(jw.matched?"Back to Matching":"Go to Event Setup")+'</button></div></div>';
   }
   var m=jwMatchFor(a.id),alt=m&&m.fails&&m.fails.length;
-  return '<div class="jw-kicker">Step 03 · Organiser View</div><h2>Profile &amp; Verification</h2>'+
+  return '<div class="jw-kicker">Step 03 · Organiser View</div><h2>Profile &amp; Trust</h2>'+
   '<p class="jw-lede">The complete record Matching and Quotation consume — sample artist, labelled as such.</p>'+
   '<div class="jw-grid2"><div><img class="jw-profile-img" src="'+esc(a.img)+'" alt="'+esc(a.name)+' performing"/></div>'+
   '<div class="jw-card"><h3>'+esc(a.name)+' <span class="jw-chip gold">Sample artist</span></h3>'+
@@ -12039,7 +12059,7 @@ function jwStep3HTML(){
   (m?'<div class="jw-row"><span>Match score for this event</span><b>'+esc(m.total)+' / 100'+(alt?" · alternative":"")+'</b></div>':"")+
   '</div>'+jwVerifyHTML(a)+
   (alt?'<div class="jw-status bad" style="margin-top:18px"><b>Booking gated for this brief:</b> '+esc(m.fails.join(" · "))+'. Edit the event in Step 01 or choose a matching artist in Step 02 — KalaSetu will not quote a non-match under this brief.</div>':"")+
-  '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwSendRequest()"'+(alt?" disabled":"")+'>Send Booking Request →</button>'+
+  '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwSendRequest()"'+(alt?" disabled":"")+'>Request Booking →</button>'+
   '<button type="button" class="jw-secondary" onclick="jwGoStep(2)">← Back to Matching</button></div>'+
   '</div></div>';
 }
@@ -12060,7 +12080,7 @@ function jwStep4HTML(){
   '<div class="jw-sim">SIMULATED PAYMENT — NO REAL MONEY TRANSFERRED<small>Demo-mode disclaimer: this quote is a sample explanation. No payment is taken, no funds are held, and no payout is made in this prototype. Production settlement requires an authorised payment provider.</small></div>'+
   (already?'<div class="jw-status ok"><b>Already submitted:</b> booking '+esc(b.id)+' is live in the Artist Dashboard. Submitting again will not create a duplicate.</div>':
   '<label class="jw-consent"><input type="checkbox" id="jwConsent" aria-label="Consent (required)"/><span><b>Consent (required):</b> I agree KalaSetu may use my event details to run matching/quotation, and share my contact with the artist <b>only after I approve</b> this booking. Demo data stays in this browser.</span></label>')+
-  '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwSubmit()">'+(already?"Go to Artist Dashboard →":"Submit Demo Booking Request")+'</button></div>'+
+  '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwSubmit()">'+(already?"Go to Artist Dashboard →":"Send Booking Request")+'</button></div>'+
   '</div></div>';
 }
 function jwStep5HTML(){
@@ -12101,7 +12121,7 @@ function jwStep5HTML(){
 }
 function jwStep6HTML(){
   var b=jwBooking();
-  var head='<div class="jw-kicker">Step 06 · Organiser View</div><h2>Confirmation</h2>';
+  var head='<div class="jw-kicker">Step 06 · Organiser View</div><h2>Organiser Confirmation</h2>';
   if(!b){
     return head+'<p class="jw-lede">No demo booking yet.</p><div class="jw-card"><p class="jw-note">Submit the booking request in Step 04 and the artist response will appear here on the same record.</p>'+
     '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwGoStep(1)">← Start at Event Setup</button></div></div>';
@@ -12123,16 +12143,15 @@ function jwStep6HTML(){
   '<div class="jw-row"><span>Artist response</span><b>'+(dec==="accepted"?"Accepted":dec==="declined"?"Rejected":"Pending")+'</b></div>'+
   '<div class="jw-row"><span>Booking status</span><b>'+esc(bookingStatusLabel(b))+'</b></div></div>'+
   '<h3 style="margin-top:22px">Quotation</h3>'+jwQuoteHTML()+'</div>'+
-  '<div class="jw-card"><h3>Booking timeline</h3><ul class="jw-timeline">'+
-  li(true,"Event brief received — "+esc(brief.eventName||jw.event.name)+", "+esc(brief.city||jw.event.location))+
-  li(true,"AI matching explained — "+esc(a.name)+" selected")+
-  li(true,"Booking request submitted &amp; organiser-approved at ₹26,250 (simulated)")+
-  li(dec==="accepted",dec==="accepted"?"Artist accepted the booking":dec==="declined"?"Artist rejected the booking":"Artist response pending",dec==="declined")+
-  li(b.stage>=5,b.stage>=5?"Advance paid (simulated) — confirmed":"Advance (simulated) — explained in Step 07")+
-  li(false,"Performance, balance (simulated) and completion tracking")+
-  '</ul>'+
+  '<div class="jw-card"><h3>Booking journey</h3><ul class="jw-timeline">'+
+  li(true,"Request sent — booking "+esc(b.id)+" to "+esc(a.name)+" at ₹26,250 (simulated)")+
+  li(dec==="accepted",dec==="accepted"?"Artist accepted":dec==="declined"?"Artist rejected — not confirmed, no payment requested":"Artist accepted — awaiting artist response",dec==="declined")+
+  li(b.stage>=5,dec==="accepted"?(b.stage>=5?"Awaiting advance — simulated advance tracked as paid":"Awaiting advance — simulated advance explained in Step 07"):"Awaiting advance")+
+  li(b.stage>=5&&dec==="accepted",b.stage>=5&&dec==="accepted"?"Confirmed — artist accepted and simulated advance tracked":"Confirmed")+
+  li(b.stage>=8||lifecycleOf(b)==="completed",(b.stage>=8||lifecycleOf(b)==="completed")?"Completed":"Completed — after performance and simulated balance")+
+  '</ul><p class="jw-note" style="margin-top:12px">Only stages the shared demo state has actually reached are ticked — nothing is shown confirmed before artist acceptance and the simulated advance.</p>'+
   '<div class="jw-actions">'+
-  (dec==="accepted"?'<button type="button" class="jw-primary" onclick="jwGoStep(7)">Continue — Payment &amp; AI Insights →</button>':
+  (dec==="accepted"?'<button type="button" class="jw-primary" onclick="jwGoStep(7)">Continue to Payment →</button>':
    dec==="declined"?'<button type="button" class="jw-primary" onclick="jwChooseAnother()">Choose Another Artist →</button><button type="button" class="jw-secondary" onclick="jwRestart()">↺ Restart Demo</button>':
    '<button type="button" class="jw-primary" onclick="jwSetRole(\'artist\')">Switch to Artist View →</button>')+
   '</div></div></div>';
@@ -12140,12 +12159,12 @@ function jwStep6HTML(){
 function jwStep7HTML(){
   var b=jwBooking();
   var agents=[
-   ["1 · Saathi Onboarding","Voice-first artist registration, Kannada first.","Spoken / typed answers (6 prompts)","Structured artist profile","Artists join by talking instead of forms.","Browser: real kn-IN speech recognition in the app · Lyzr: executed live 12 Dec"],
-   ["2 · Profile Intelligence","Structures each artist record for matching and quotation.","Onboarding answers","Art form, group, fee, languages, availability, verification status","One complete record — nothing re-typed downstream.","Browser demo logic here · Lyzr: executed live 12 Dec"],
-   ["3 · Event Intelligence","Parses the organiser brief and asks for missing essentials.","Event type, art form, date, city, budget, duration","Structured brief (this workspace Step 01)","No guessed requirements enter matching.","Browser demo logic here · Lyzr: executed live 12 Dec, clarification gate resolved"],
-   ["4 · Matching","Scores every artist on 8 weighted criteria and explains every point.","Structured brief + artist records","Ranked matches with per-criterion breakdown (Step 02)","Organisers see why, not just a score.","Browser deterministic engine in this demo · Lyzr: live run reached Matching, then credits ran out — completion not claimed"],
-   ["5 · Quotation & Agreement","Computes fee + 5% organiser-paid platform fee and the 50/50 split.","Selected artist record + brief","₹25,000 + ₹1,250 = ₹26,250 · ₹13,125 / ₹13,125","Transparent total before approval; artist fee intact.","Browser demo logic here · Lyzr: not reached in the partial live run"],
-   ["6 · Execution & Impact Tracking","Drives lifecycle, tracker, reminders and the impact record.","Approved, artist-accepted booking","Status timeline, simulated payment tracking, artist income record","One status both sides trust.","Browser demo logic + simulated payment · Lyzr: not reached in the partial live run"]
+   ["1 · Saathi Onboarding","Voice-first artist registration, Kannada first.","Spoken / typed answers (6 prompts)","Guided conversation; real browser speech recognition (kn-IN) with typed fallback; consent gate","Structured artist profile draft","Profile Intelligence","Browser: real kn-IN speech recognition in the app · Lyzr: executed live 12 Dec"],
+   ["2 · Profile Intelligence","Structures each artist record for matching and quotation.","Onboarding answers","Extraction and normalisation into art form, group, fee, languages, availability, verification status","One complete artist record","Event Intelligence / Matching","Browser demo logic here · Lyzr: executed live 12 Dec"],
+   ["3 · Event Intelligence","Parses the organiser brief and asks for missing essentials.","Event type, art form, date, city, budget, duration","Structured extraction; clarification gate instead of guessing","Structured brief (this workspace Step 01)","Matching","Browser demo logic here · Lyzr: executed live 12 Dec, clarification gate resolved"],
+   ["4 · Matching","Scores every artist on 8 weighted criteria and explains every point.","Structured brief + artist records","Hard gates first, then the 100-point weighted rubric within tier","Ranked matches with per-criterion breakdown (Step 02)","Quotation & Agreement","Browser deterministic engine in this demo · Lyzr: live run reached Matching, then credits ran out — completion not claimed"],
+   ["5 · Quotation & Agreement","Computes fee + 5% organiser-paid platform fee and the 50/50 split.","Selected artist record + brief","Quote maths, consent and organiser approval gate; artist acceptance gate","₹25,000 + ₹1,250 = ₹26,250 · ₹13,125 / ₹13,125","Execution & Impact Tracking","Browser demo logic here · Lyzr: not reached in the partial live run"],
+   ["6 · Execution & Impact Tracking","Drives lifecycle, tracker, reminders and the impact record.","Approved, artist-accepted booking","Status tracking, simulated payment tracking, rescue re-match on decline","Status timeline, payment record, artist income record","Organiser + artist dashboards (same state)","Browser demo logic + simulated payment · Lyzr: not reached in the partial live run"]
   ];
   return '<div class="jw-kicker">Step 07 · Organiser View</div><h2>Payment &amp; AI Insights</h2>'+
   '<p class="jw-lede">What the money would look like, and exactly which parts are live, browser-based or simulated — no inflated claims.</p>'+
@@ -12163,12 +12182,15 @@ function jwStep7HTML(){
   '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwExploreTech()">Explore Technical Architecture →</button>'+
   '<button type="button" class="jw-secondary" onclick="jwRestart()">↺ Restart Demo</button></div></div></div>'+
   '<h3 style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:32px;color:#173D32;margin:30px 0 6px">B · The six AI agents</h3>'+
-  '<p class="jw-lede">Purpose, input, output and contribution for each specialist.</p>'+
+  '<p class="jw-lede">Purpose, input, task, output and the next stage each output supports — with live versus deterministic execution labelled per agent.</p>'+
   '<div class="jw-agents">'+agents.map(function(g){
     return '<article class="jw-agent"><h4>'+esc(g[0])+'</h4><p>'+esc(g[1])+'</p>'+
-    '<div class="io"><b>Input:</b> '+esc(g[2])+'<br><b>Output:</b> '+esc(g[3])+'</div>'+
-    '<p><b>Contribution:</b> '+esc(g[4])+'</p><span class="jw-chip gold">'+esc(g[5])+'</span></article>';
-  }).join("")+'</div>';
+    '<div class="io"><b>Input:</b> '+esc(g[2])+'<br><b>Task:</b> '+esc(g[3])+'<br><b>Output:</b> '+esc(g[4])+'<br><b>Supports next:</b> '+esc(g[5])+'</div>'+
+    '<span class="jw-chip gold">'+esc(g[6])+'</span></article>';
+  }).join("")+'</div>'+
+  '<div class="jw-card" style="margin-top:24px"><h3>Walkthrough complete</h3><p class="jw-note" style="font-size:16px">KalaSetu AI helps organisers discover suitable folk artists, understand recommendations, coordinate bookings and manage transparent payment information.</p>'+
+  '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwRestart()">↺ Restart Demo</button>'+
+  '<button type="button" class="jw-secondary" onclick="jwClose(true)">Exit to Main App</button></div></div>';
 }
 function jwRender(){
   if(jw.step===6&&jwEarned(5))jw.confirmationViewed=true;
@@ -12188,7 +12210,7 @@ function jwRender(){
   main.innerHTML='<div class="jw-wrap">'+(jw.msg?'<div class="jw-msg'+(jw.msgWarn?" warn":"")+'" role="status">'+esc(jw.msg)+'</div>':"")+html+'</div>';
   main.scrollTop=0;
   var b=jwBooking();
-  var cont={1:"Find Suitable Artists →",2:"View Artist Profile →",3:"Send Booking Request →",4:"Submit Demo Booking Request",5:"Continue →",6:"Continue →",7:"Finish — Back to Home"}[jw.step];
+  var cont={1:"Find Matching Artists →",2:"View Artist Profile →",3:"Request Booking →",4:"Send Booking Request",5:"Continue →",6:"Continue to Payment →",7:"Finish — Exit to Main App"}[jw.step];
   var selMatch=jwSelectedArtist()?jwMatchFor(jwSelectedArtist().id):null;
   var contDisabled=(jw.step===2&&!jwSelectedArtist())||(jw.step===3&&(!jwSelectedArtist()||(selMatch&&selMatch.fails&&selMatch.fails.length)))||(jw.step===5&&!jwEarned(5))||(jw.step===6&&!(b&&b.artistDecision==="accepted"));
   if(jw.step===4&&b&&jwSelectedArtist()&&b.artistId===jwSelectedArtist().id&&(b.artistDecision==="pending"||b.artistDecision==="accepted"))cont="Go to Artist Dashboard →";
@@ -12201,7 +12223,7 @@ document.addEventListener("keydown",function(e){
 });
 
 
-/* ---------- Judge Demo scenario + 5-minute judge path ----------
+/* ---------- Judge Demo scenario (7-step workspace) ----------
    Festival scenario is demo-only: sample artists, simulated payment.
    The brief itself carries no audience field (removed-field guard);
    audience 500 appears only in the scenario explanation cards. */
@@ -12249,38 +12271,11 @@ function judgeDemoSwitch(role){
   }
   scrollToPhone();
 }
-var judgePathIdx=-1;
-var JUDGE_PATH=[
- {t:"1 · Problem",x:"Folk artists are hard to find and often underpaid. KalaSetu: discoverable by voice, bookable with trust, designed to help artists receive their full agreed fee. Sample artists and simulated payments are labelled throughout.",a:function(){setMode("main",false);showScreen("home",false);window.scrollTo({top:0,behavior:"smooth"});hl("top");}},
- {t:"2 · Demo match — Karnataka Cultural Festival",x:"Bengaluru, 20 Jan 2027, Dollu Kunitha for 2 hours, budget ₹40,000 (demo scenario). Matching just scored every sample artist on 8 weighted criteria — open the top card's breakdown: strengths, weakest point, honest tiers.",a:function(){runJudgeFestival();hl("phone");}},
- {t:"3 · Quote / payment / tracker",x:"Select the top match, tick consent and approve the exact total. Payment example: ₹25,000 + ₹1,250 = ₹26,250, advance ₹13,125, balance ₹13,125 — simulated, no real money moves. The tracker then shows one status for both sides.",a:function(){setMode("main",false);if(state.booking&&(state.booking.briefSnapshot&&state.booking.briefSnapshot.source==="judge demo scenario")){goApp(state.booking.stage>=5?"tracker":"quote",{nav:"bookings"});}else if(state.matches.length){selectMatch(state.matches[0].artistId);}else{runJudgeFestival();}scrollToPhone();hl("phone");}},
- {t:"4 · Artist / voice",x:"Same booking, other side: the artist accepts or rejects here, and the organiser status updates on the shared demo state. Artists also join by speaking Kannada — real kn-IN recognition, typed fallback (Speak in ಕನ್ನಡ in Discover).",a:function(){judgeDemoSwitch("artist");hl("phone");}},
- {t:"5 · AI honesty",x:"Six agents deployed on Lyzr SuperFlow; live run reached Matching on 12 Dec, then credits ran out. No completed live run is claimed and no credits will be bought to stage one. Proven / not-proven and the screenshot checklist (pending Sanjana) are on this screen.",a:function(){setMode("console",false);gotoSection("agentEvidence");hl("agentEvidence");}},
- {t:"6 · Pilot close",x:"Real application is separate: real registration, database, matching and booking sync ready to connect (Supabase key + SQL + Email OTP still needed), payments need provider onboarding, and field evidence is honestly at 0. Depth is backup only if asked — Console Overview lists it.",a:function(){setMode("main",false);pilotOpen();hl("phone");}}
-];
-function syncJudgePath(){
-  document.getElementById("tourStep").textContent="5-minute judge path · Step "+(judgePathIdx+1)+" of "+JUDGE_PATH.length;
-  document.getElementById("tourTitle").textContent=JUDGE_PATH[judgePathIdx].t;
-  document.getElementById("tourText").textContent=JUDGE_PATH[judgePathIdx].x;
-  document.getElementById("tourProg").style.width=Math.round((judgePathIdx+1)/JUDGE_PATH.length*100)+"%";
-  document.getElementById("tourBack").disabled=judgePathIdx===0;
-  var nx=document.getElementById("tourNext");nx.disabled=false;
-  nx.textContent=judgePathIdx===JUDGE_PATH.length-1?"Finish ✓":"Next →";
-}
-function startJudgePath(){
-  document.body.classList.remove("phone-open");
-  tourIdx=-1;judgePathIdx=0;
-  document.getElementById("tourBar").classList.add("on");
-  syncJudgePath();JUDGE_PATH[0].a();syncJudgePath();
-}
-function judgePathGo(dir){
-  var n=judgePathIdx+dir;
-  if(n>=JUDGE_PATH.length){endTour();toast("5-minute judge path complete — Voice. Trust. Paid. 🎭");return;}
-  if(n<0)return;
-  judgePathIdx=n;syncJudgePath();JUDGE_PATH[judgePathIdx].a();syncJudgePath();
-}
+/* The judge-facing walkthrough is the 7-step Judge Workspace only.
+   startJudgePath is kept as a harmless alias for any legacy caller. */
+function startJudgePath(){openJudgeWorkspace();}
 
-/* ---------- guided 2-minute demo ---------- */
+/* ---------- Technical Deep Dive (Console only, not the Judge Demo) ---------- */
 var tourIdx=-1,tourBusy=false;
 var TOUR=[
  {t:"Core loop — discovered by voice → booked → payment tracked → paid",x:"Start with the product, not the extras: speak Kannada to discover, approve a transparent quote, advance tracked (simulated), artist paid in full. Guides, heritage, admin and dashboards support this loop. Sample artists; verification starts self-declared.",a:function(){setMode("main",false);gotoSection("landing");hl("landing");}},
@@ -12311,7 +12306,7 @@ var TOUR=[
 function roadmapGo(id,appPage){revealAdvanced();if(appPage==="matches"&&typeof runMatching==="function"&&typeof sampleBrief==="function"&&typeof state!=="undefined"&&!state.matches.length)runMatching(sampleBrief());if(appPage&&typeof goApp==="function")goApp(appPage);if(typeof gotoSection==="function")gotoSection(id);hl(id);}
 function hl(id){document.querySelectorAll(".tour-hl").forEach(function(e){e.classList.remove("tour-hl");});var el=document.getElementById(id);if(el)el.classList.add("tour-hl");}
 function syncTour(){
-  document.getElementById("tourStep").textContent="Guided demo · Step "+(tourIdx+1)+" of "+TOUR.length;
+  document.getElementById("tourStep").textContent="Technical Deep Dive · Step "+(tourIdx+1)+" of "+TOUR.length;
   document.getElementById("tourTitle").textContent=TOUR[tourIdx].t;
   document.getElementById("tourText").textContent=TOUR[tourIdx].x;
   document.getElementById("tourProg").style.width=Math.round((tourIdx+1)/TOUR.length*100)+"%";
@@ -12320,16 +12315,15 @@ function syncTour(){
   nx.disabled=tourBusy;
   nx.textContent=tourBusy?"Working…":(tourIdx===TOUR.length-1?"Finish ✓":"Next →");
 }
-function startDemo(){if(typeof setMode==="function")setMode("main",false);setAdvanced(false,false);resetDemo();judgePathIdx=-1;tourIdx=0;document.getElementById("tourBar").classList.add("on");syncTour();TOUR[0].a();}
+function startDemo(){if(typeof setMode==="function")setMode("main",false);setAdvanced(false,false);resetDemo();tourIdx=0;document.getElementById("tourBar").classList.add("on");syncTour();TOUR[0].a();}
 function tourGo(dir){
-  if(judgePathIdx>-1){judgePathGo(dir);return;}
   if(tourBusy)return;
   var n=tourIdx+dir;
-  if(n>=TOUR.length){endTour();toast("Demo complete — Voice. Trust. Paid. 🎭");return;}
+  if(n>=TOUR.length){endTour();toast("Technical Deep Dive complete — Voice. Trust. Paid. 🎭");return;}
   if(n<0)return;
   tourIdx=n;syncTour();TOUR[tourIdx].a();syncTour();
 }
-function endTour(){document.getElementById("tourBar").classList.remove("on");document.querySelectorAll(".tour-hl").forEach(function(e){e.classList.remove("tour-hl");});tourIdx=-1;judgePathIdx=-1;}
+function endTour(){document.getElementById("tourBar").classList.remove("on");document.querySelectorAll(".tour-hl").forEach(function(e){e.classList.remove("tour-hl");});tourIdx=-1;}
 
 /* ---------- LYZR SUPERFLOW LIVE CONNECTOR (official SuperFlow API) ----------
    Base: https://inference.studio.lyzr.ai/api
