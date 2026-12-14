@@ -2578,6 +2578,13 @@ body.mode-main .gap-mini b{color:var(--ink)}
    + final demo CTA. The phone app, art forms, demo video, artist
    dashboard and footer live on Discover/Profile/Console screens. */
 body.mode-main[data-screen="home"]:not(.phone-open) #app{display:none!important}
+/* RESTORED ENTRY: a fresh open shows the original phone-style mobile
+   application first (body starts .phone-open on the login/home
+   journey); the editorial landing stays separate and reachable via
+   the desktop Home nav, which removes .phone-open. Judge Demo and
+   the Technical Console remain separate features. */
+body.mode-main[data-screen="home"].phone-open #top,
+body.mode-main[data-screen="home"].phone-open #homeGuide{display:none!important}
 .hero{min-height:0}
 .hero-in{padding-top:30px;padding-bottom:42px}
 .hero .wordmark{font-size:clamp(34px,4vw,46px);margin-top:12px}
@@ -2629,8 +2636,9 @@ body.mode-main[data-screen="home"]:not(.phone-open) #app{display:none!important}
   .home-voice-link{color:#9c4a28}
 }
 @media(max-width:760px){
-  /* Landing Home is the first mobile screen; once the phone opens,
-     the app fills the screen exactly as before. */
+  /* The mobile application is the first mobile screen (phone open
+     on fresh load); the landing shows only when phone-open is
+     removed via the desktop Home nav. */
   body.mode-main[data-screen="home"]:not(.phone-open) .modebar{display:block}
   body.mode-main[data-screen="home"]:not(.phone-open) #top,
   body.mode-main[data-screen="home"]:not(.phone-open) #homeGuide{display:block!important}
@@ -2791,7 +2799,7 @@ body.jw-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.jw *{transition:none!important}}
 </style>
 </head>
-<body class="adv-off mode-main role-organiser" data-screen="home">
+<body class="adv-off mode-main role-organiser phone-open" data-screen="home">
 <div class="modebar" id="modebar">
   <div class="modebar-in">
     <div class="mb-brand">KalaSetu <span>AI</span></div>
@@ -11388,10 +11396,21 @@ function runTests(){
   check("53 · Two experiences: screen-based Main App, module-based console, hero/top-nav Discover opens artist list from fresh state",function(){
     var prevMode=iaMode,prevRole=iaRole,prevScreen=iaScreen,prevModule=iaModule,prevAdv=!document.body.classList.contains("adv-off"),ok=false,detail="";
     var prevSession=state.session,prevPage=currentAppPage(),prevHist=appHist.slice(),prevStored=null;
-    var prevSelected53=state.selected,prevDateOff53=state.dateOff,prevCat53=state.cat;
+    var prevSelected53=state.selected,prevDateOff53=state.dateOff,prevCat53=state.cat,prevPhoneOpen53=document.body.classList.contains("phone-open");
     try{prevStored=localStorage.getItem("kalasetu-demo");}catch(e){}
     function vis(id){return getComputedStyle(document.getElementById(id)).display!=="none";}
     try{
+      /* Restored entry: fresh open = original mobile application
+         first (phone open on its login choice, landing hidden);
+         Judge Demo + Real Application entries live on that screen. */
+      document.body.classList.add("phone-open");
+      setMode("main",false);setRole("organiser");showScreen("home",false);
+      loginStage="choice";goApp("login");
+      var freshOk=vis("app")&&!vis("top")&&!vis("homeGuide")&&
+        document.getElementById("pg-login").classList.contains("on")&&
+        /Use KalaSetu — Real Application/.test(document.getElementById("loginBox").textContent)&&
+        /Start Judge Demo/.test(document.getElementById("loginBox").textContent)&&
+        document.getElementById("phone").contains(document.getElementById("bottomNav"));
       document.body.classList.remove("phone-open");
       setMode("main",false);showScreen("home",false);
       var mob=window.matchMedia("(max-width:760px)").matches;
@@ -11517,12 +11536,12 @@ function runTests(){
       var backAuditOk=profFromDiscOk&&backToDiscOk&&profFromHomeOk&&backToHomeOk&&briefOk&&
         profFromMatchOk&&backToMatchOk&&backToBriefOk&&backChainHomeOk&&
         tabBookBackOk&&tabPayBackOk&&tabProfBackOk;
-      ok=homeOk&&discOk&&navClean&&ovOk&&testOk&&heroDiscoverOk&&heroDemoOk&&navDiscoverOk&&backAuditOk;
-      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" heroDemoWorkspace="+heroDemoOk+" topNavDiscoverFresh="+navDiscoverOk+" backAudit="+backAuditOk+"(discProfile="+profFromDiscOk+" backDiscover="+backToDiscOk+" featProfile="+profFromHomeOk+" backHome="+backToHomeOk+" brief="+briefOk+" matchProfile="+profFromMatchOk+" backMatches="+backToMatchOk+" backBrief="+backToBriefOk+" chainHome="+backChainHomeOk+" tabBookings="+tabBookBackOk+" tabPayments="+tabPayBackOk+" tabProfile="+tabProfBackOk+"). Main App Home is the short landing (hero with one folk visual, one primary Judge Demo entry (Start Judge Demo) + Use Real Application secondary, four steps, Why KalaSetu AI three reasons, final demo CTA; phone app, art forms, demo video and artist dashboard moved to Discover/Profile, nothing deleted) and the phone opens on entry (its own home screen: header with ← back, greeting, quick actions, categories, featured artists, this-week shows, and one Discover Artists section with the single search + Kannada voice inside it; ← back on every in-phone screen and a clear Help & account Log out in Profile) inside it; on a real phone the landing is the first screen with the demo action visible, then the app fills the screen; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. Hero Discover Artists (secondary action under the Judge Demo / Real Application entries, Judge Demo stays primary) clicked from a fresh state auto-enters the organiser demo and opens the 14-record Discover list (8 demo sample artists + 6 ICCR directory leads) directly; hero Start Judge Demo opens the dedicated full-screen Judge Workspace (DEMO MODE, steps 01 Event Setup, 02 AI Matching, 03 Profile & Trust, 04 Booking & Quotation, 05 Artist Response, 06 Organiser Confirmation, 07 Payment & AI Insights; Step 01 Karnataka Cultural Festival, Bengaluru, 20 Jan 2027, audience 500, Dollu Kunitha, 2 hours, budget ₹40,000) at Step 01 even after a dirty previous run, over the existing demo state, and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enters the organiser demo and opens the Discover list directly — 8 demo sample artists + 6 ICCR directory leads with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. Back audit drives the real cards and back buttons: Discover list to artist profile (Discover highlighted in bottom + desktop nav) and back returns to the Discover list at its scroll position, not Home; Featured-on-Home to profile and back returns to Home with Home highlighted; brief to matches to profile unwinds back through matches and brief to home, one actual previous screen at a time; Bookings/Payments/Profile tab roots back to Home, never to whichever tab was open before. State restored after test.";
+      ok=freshOk&&homeOk&&discOk&&navClean&&ovOk&&testOk&&heroDiscoverOk&&heroDemoOk&&navDiscoverOk&&backAuditOk;
+      detail="parts freshMobileAppFirst="+freshOk+" home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" heroDemoWorkspace="+heroDemoOk+" topNavDiscoverFresh="+navDiscoverOk+" backAudit="+backAuditOk+"(discProfile="+profFromDiscOk+" backDiscover="+backToDiscOk+" featProfile="+profFromHomeOk+" backHome="+backToHomeOk+" brief="+briefOk+" matchProfile="+profFromMatchOk+" backMatches="+backToMatchOk+" backBrief="+backToBriefOk+" chainHome="+backChainHomeOk+" tabBookings="+tabBookBackOk+" tabPayments="+tabPayBackOk+" tabProfile="+tabProfBackOk+"). A fresh open shows the original phone-style mobile application first (phone open on its login choice: Use KalaSetu — Real Application / Start Judge Demo, landing hidden, in-phone bottom nav Home|Discover|Bookings|Payments|Profile); the short landing (hero with one folk visual, one primary Judge Demo entry (Start Judge Demo) + Use Real Application secondary, four steps, Why KalaSetu AI three reasons, final demo CTA; art forms, demo video and artist dashboard on Discover/Profile, nothing deleted) stays separate via the desktop Home nav, and the phone home opens on entry (its own home screen: header with ← back, greeting, quick actions, categories, featured artists, this-week shows, and one Discover Artists section with the single search + Kannada voice inside it; ← back on every in-phone screen and a clear Help & account Log out in Profile) inside it; on a real phone the mobile application fills the first screen exactly as before; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. Hero Discover Artists (secondary action under the Judge Demo / Real Application entries, Judge Demo stays primary) clicked from a fresh state auto-enters the organiser demo and opens the 14-record Discover list (8 demo sample artists + 6 ICCR directory leads) directly; hero Start Judge Demo opens the dedicated full-screen Judge Workspace (DEMO MODE, steps 01 Event Setup, 02 AI Matching, 03 Profile & Trust, 04 Booking & Quotation, 05 Artist Response, 06 Organiser Confirmation, 07 Payment & AI Insights; Step 01 Karnataka Cultural Festival, Bengaluru, 20 Jan 2027, audience 500, Dollu Kunitha, 2 hours, budget ₹40,000) at Step 01 even after a dirty previous run, over the existing demo state, and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enters the organiser demo and opens the Discover list directly — 8 demo sample artists + 6 ICCR directory leads with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. Back audit drives the real cards and back buttons: Discover list to artist profile (Discover highlighted in bottom + desktop nav) and back returns to the Discover list at its scroll position, not Home; Featured-on-Home to profile and back returns to Home with Home highlighted; brief to matches to profile unwinds back through matches and brief to home, one actual previous screen at a time; Bookings/Payments/Profile tab roots back to Home, never to whichever tab was open before. State restored after test.";
     }finally{state.session=prevSession;try{if(prevStored)localStorage.setItem("kalasetu-demo",prevStored);else localStorage.removeItem("kalasetu-demo");}catch(e){}
       iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();
       document.querySelectorAll(".pg").forEach(function(pg){pg.classList.toggle("on",pg.id==="pg-"+prevPage);});
-      syncBottomNav(prevScreen||"home");appHist=prevHist;state.selected=prevSelected53;state.dateOff=prevDateOff53;clearFilters();state.cat=prevCat53;renderCats();renderArtists();}
+      syncBottomNav(prevScreen||"home");appHist=prevHist;state.selected=prevSelected53;state.dateOff=prevDateOff53;clearFilters();state.cat=prevCat53;renderCats();renderArtists();document.body.classList.toggle("phone-open",prevPhoneOpen53);}
     return{pass:ok,detail:detail};
   });
   check("54 · Role journeys: same categories, role-specific content",function(){
@@ -11588,7 +11607,7 @@ function runTests(){
       showScreen("profile",false);
       var prof=!vis("trust")&&vis("app")&&!vis("paymentsInfo")&&!vis("top");
       ok=home&&book&&pay&&prof;
-      detail="Home = short landing only (hero + two entries + four steps + three reasons + final demo CTA) on desktop and phone, phone app opens on demo/real/tab entry and then fills a real phone screen, art forms/demo video on Discover and artist dashboard on Profile, duplicate core-loop/journey retired; Bookings = phone bookings list (tracker reachable per booking); Payments = transparent payments + in-phone payments list; Profile = phone profile only — the admin evidence queue now lives in Console Verification, not Main App. Navigation shows only the relevant screen.";
+      detail="Fresh open = original mobile application first (phone open, landing hidden); the short landing (hero + two entries + four steps + three reasons + final demo CTA) remains separate via desktop Home, and the phone app fills a real phone screen, art forms/demo video on Discover and artist dashboard on Profile, duplicate core-loop/journey retired; Bookings = phone bookings list (tracker reachable per booking); Payments = transparent payments + in-phone payments list; Profile = phone profile only — the admin evidence queue now lives in Console Verification, not Main App. Navigation shows only the relevant screen.";
     }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
