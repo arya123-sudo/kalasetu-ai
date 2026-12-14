@@ -2740,7 +2740,7 @@ html:has(body.jw-open){overflow:hidden}
 .jw-step.current{color:var(--jw-gold)}
 .jw-step.current .n{background:linear-gradient(180deg,var(--jw-gold2),#efa51f);border-color:#ffe9a8;color:#241a02;box-shadow:0 0 0 5px rgba(242,182,60,.22),0 8px 22px rgba(242,182,60,.4);transform:scale(1.08)}
 .jw-step.current b{font-weight:800}
-.jw-main{flex:1;min-height:0;overflow-y:auto;padding:14px 26px 8px 34px;scrollbar-width:thin;scrollbar-color:rgba(242,182,60,.5) transparent}
+.jw-main{flex:1;min-height:0;overflow-y:auto;padding:14px 26px 28px 34px;scroll-padding-bottom:28px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(242,182,60,.75) rgba(255,255,255,.08)}
 .jw-stepcard{background:rgba(16,22,64,.55);border:1.5px solid rgba(201,162,77,.5);border-radius:20px;padding:18px 24px 16px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .jw-kicker{display:inline-block;background:linear-gradient(180deg,var(--jw-gold2),#efa51f);color:#241a02;font-weight:800;font-size:13.5px;padding:7px 18px;border-radius:999px}
 .jw-main h2{font-size:clamp(27px,2.8vw,36px);line-height:1.12;color:#fff;margin:12px 0 8px;font-weight:800}
@@ -2769,6 +2769,10 @@ html:has(body.jw-open){overflow:hidden}
 .jw-secondary:hover{border-color:var(--jw-gold2);color:var(--jw-gold2)}
 .jw-secondary:disabled{opacity:.38;cursor:not-allowed}
 .jw-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.jw-main>*:last-child{margin-bottom:4px}
+.jw-counter{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.jw-counter input{flex:1 1 150px;min-width:0;min-height:48px;border-radius:999px;border:1.5px solid rgba(255,216,115,.65);background:rgba(5,9,30,.65);color:#fff;font:inherit;font-weight:700;padding:11px 17px}
+.jw-counter input::placeholder{color:#aeb9e8;font-weight:600}
 .jw-match{display:flex;gap:11px;align-items:flex-start}
 .jw-match img{width:50px;height:50px;border-radius:13px;object-fit:cover;flex:0 0 auto}
 .jw-match .grow{flex:1;min-width:0}
@@ -2803,7 +2807,7 @@ html:has(body.jw-open){overflow:hidden}
 .jw-agent summary{cursor:pointer;font-weight:800;font-size:14px;color:#fff;line-height:1.45}
 .jw-agent p{font-size:13px;line-height:1.58;color:#c9d2f5;margin:8px 0}
 .jw-agent .io{font-size:12px;line-height:1.6;background:rgba(5,9,30,.55);border-radius:11px;padding:10px 12px;color:#c9d2f5}
-.jw-foot{flex:0 0 auto;position:relative;z-index:2;background:linear-gradient(180deg,rgba(10,16,48,0),rgba(10,16,48,.92) 26%);padding:12px 26px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) 34px}
+.jw-foot{flex:0 0 auto;position:relative;z-index:2;background:rgba(10,16,48,.97);border-top:1px solid rgba(201,162,77,.4);padding:12px 26px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) 34px}
 .jw-foot .where{display:block;font-size:11.5px;color:rgba(201,210,245,.9);font-weight:700;line-height:1.4;margin-bottom:10px}
 .jw-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .jw-controls .jw-secondary{font-size:15.5px;padding:13px 26px;min-height:54px}
@@ -2833,7 +2837,7 @@ body.jw-open #phone{position:fixed;z-index:100002;top:50%;right:calc((100vw - mi
   .jw-path{margin:14px 0 0}.jw-path button{font-size:14.5px;padding:10px 8px;min-height:46px}
   .jw-progress{margin:16px 0 0}.jw-progress:before,.jw-progress:after{top:17px}
   .jw-step .n{width:36px;height:36px;font-size:14px}.jw-step b{font-size:10px}
-  .jw-main{padding:14px 2px 6px}.jw-stepcard{padding:16px}
+  .jw-main{padding:14px 2px 26px}.jw-stepcard{padding:16px}
   .jw-lede{font-size:14.5px}.jw-benefit span{font-size:13.5px}
   .jw-foot{padding:8px 2px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .jw-controls{gap:6px;flex-wrap:nowrap}.jw-controls .jw-secondary{font-size:12.5px;padding:9px 12px;min-height:44px}
@@ -2863,7 +2867,30 @@ body.jw-open #phone{position:fixed;z-index:100002;top:50%;right:calc((100vw - mi
    leaving ~21px horizontal clearance; edge labels stay inside
    the panel. Desktop/tablet styling untouched. */
 @media(max-width:640px){
-  .jw-progress{margin-top:12px;height:120px}
+  /* Give the step panel real height on small phones: the scroll
+     area was squeezed to a sliver by header+toggle+timeline+footer,
+     so the first view cut rows mid-card. Compact the fixed rows and
+     grow the box slightly (phone scales down to match); the panel
+     then scrolls cleanly above a solid footer. */
+  .jw-box{height:59dvh}
+  body.jw-open #phone{transform:translateX(-50%) scale(.40)}
+  .jw-path button{white-space:nowrap;font-size:12.5px}
+  .jw-path button svg{width:16px;height:16px}
+  .jw-msg{font-size:12px;padding:8px 11px}
+  .jw-stepcard{padding:13px 14px 11px}
+  .jw-main h2{font-size:23px;margin:9px 0 6px}
+  .jw-lede{font-size:13.5px;line-height:1.5}
+  .jw-benefit{padding:10px 12px;margin-top:10px}
+  .jw-left{padding:12px 14px 8px}
+  .jw-brand,.jw-demo-title{font-size:15.5px}
+  .jw-motif svg{width:32px;height:25px}
+  .jw-path{margin-top:9px;padding:4px}
+  .jw-path button{min-height:40px;padding:7px 6px;font-size:13.5px}
+  .jw-main{padding-top:10px}
+  .jw-foot{padding-top:7px}
+  .jw-controls .jw-primary{min-height:44px}
+  .jw-controls .jw-secondary{min-height:42px}
+  .jw-progress{margin-top:8px;height:120px}
   .jw-step{gap:0;min-height:120px}
   .jw-step b{position:absolute;left:50%;transform:translateX(-50%);top:44px;display:block;width:68px;max-width:68px;height:36px;min-height:36px;margin:0;font-size:9.5px;line-height:1.25;font-weight:700;overflow:visible;overflow-wrap:normal;word-break:normal}
   .jw-step.current b{font-weight:800}
@@ -3028,7 +3055,7 @@ body.jw-open .toast{z-index:100004}
       <div class="home-entry home-entry-secondary">
         <h2>Use Real Application</h2>
         <p>Discover folk artists and manage real artist-organiser bookings.</p>
-        <span class="home-entry-tag">Supabase pilot · separate from demo</span>
+        <span class="home-entry-tag">Supabase pilot · configured &amp; previously tested 12 Dec · not currently connected without a runtime key · separate from demo</span>
         <button type="button" onclick="pilotOpen()">Enter Application →</button>
       </div>
     </div>
@@ -3036,7 +3063,7 @@ body.jw-open .toast{z-index:100004}
       <button type="button" class="home-discover-btn" onclick="openMobileApp()" aria-label="Open the KalaSetu mobile application — Organiser or Artist Dashboard">📱 Open Mobile App →</button>
       <button type="button" class="home-discover-btn" onclick="openDiscoverArtists()" aria-label="Discover Artists — open the artist list">Discover Artists →</button>
       <button type="button" class="oc-voice-btn" onclick="goVoice()" aria-label="Speak in Kannada to find folk artists by voice">🎙 Speak in ಕನ್ನಡ — find artists by voice</button>
-      <p class="oc-voice-note">Real browser speech recognition (kn-IN) with typed fallback if the mic is unavailable.</p>
+      <p class="oc-voice-note">Kannada voice uses browser speech recognition (kn-IN) where supported. It has <b>not yet been verified on a real Android device or in background noise</b> — typed fallback is always available if the mic is unavailable.</p>
     </div>
   </div>
   <svg class="skyline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
@@ -3080,21 +3107,20 @@ body.jw-open .toast{z-index:100004}
       <div class="oc-scene"><span class="n">1</span><b>The problem</b><small>Skilled folk artists stay invisible; bookings run on middlemen, unclear fees and delayed payment.</small></div>
       <div class="oc-scene"><span class="n">2</span><b>Voice onboarding</b><small>Saathi helps an artist join by speaking ಕನ್ನಡ — no English form stands between them and work.</small></div>
       <div class="oc-scene"><span class="n">3</span><b>Discover &amp; match</b><small>The organiser's event brief is scored against artists out of 100, with every criterion explained.</small></div>
-      <div class="oc-scene"><span class="n">4</span><b>Trust &amp; verification</b><small>Evidence levels and consent are shown honestly — no verified badge without checks behind it.</small></div>
+      <div class="oc-scene"><span class="n">4</span><b>Trust &amp; verification</b><small>Three verification levels plus separate evidence, shown honestly — no verified badge without checks behind it.</small></div>
       <div class="oc-scene"><span class="n">5</span><b>Quote &amp; booking</b><small>Artist fee in full + 5% organiser-paid fee, counter-offer supported, agreement generated, artist accepts.</small></div>
       <div class="oc-scene"><span class="n">6</span><b>Paid &amp; tracked</b><small>50% advance, 50% balance, tracked to completion — simulated in this prototype, labelled as such.</small></div>
     </div>
   </div>
   <details class="oc-verify">
-    <summary>How artist verification works — five honest levels</summary>
+    <summary>How artist verification works — three levels + separate evidence</summary>
+    <p><b>One explanation, used everywhere in KalaSetu:</b> verification has <b>three levels</b>. A submitted profile starts <b>self-declared</b> — that is the starting state, not a verification level, and a profile alone is never called verified.</p>
     <ol>
-      <li><b>Profile submitted</b> — the artist (or Saathi, with consent) has shared their details. A profile alone is never called verified.</li>
-      <li><b>Contact evidence checked</b> — phone/contact reachability confirmed, so an organiser can actually reach the artist.</li>
-      <li><b>Performance evidence reviewed</b> — photos, audio or video of real performances are reviewed as supporting evidence.</li>
-      <li><b>Community reference obtained</b> — a Saathi field-check or community endorsement adds human evidence, kept separate from identity checks.</li>
-      <li><b>Verified status approved</b> — only after the checks above pass does an artist carry a verified badge.</li>
+      <li><b>Level 1 · Basic profile/contact verification</b> — profile details plus contact ownership actually checked, so an organiser can reach the artist.</li>
+      <li><b>Level 2 · Identity verification through an authorised provider</b> — identity only through an appropriately authorised provider where legally and technically supported. In this prototype it is a labelled mock: no government identity claim is made, and no Aadhaar number or OTP is collected.</li>
+      <li><b>Level 3 · Artist/talent verification</b> — portfolio, performance videos, references and relevant validation of the claimed art form.</li>
     </ol>
-    <p>Consent and evidence are captured before anything is published. The 8 artists in this demo are labelled sample artists, separate from real pilot artists. Identity verification here is a labelled mock — no government identity claim is made, and no Aadhaar number or OTP is collected.</p>
+    <p><b>Separate evidence (not extra levels):</b> Saathi field-check, community endorsement, document review and performance evidence support Level 1 / Level 3 decisions. They never prove government identity, are never Aadhaar-equivalent, and never substitute for Level 2. Consent and evidence are captured before anything is published, and no badge appears unless its check has passed. The 8 artists in this demo are labelled sample artists, separate from real pilot artists.</p>
   </details>
   <div class="home-final">
     <p>Experience how technology connects culture with opportunity.</p>
@@ -3159,7 +3185,7 @@ body.jw-open .toast{z-index:100004}
             <button type="button" class="quick-action" onclick="goApp('voice')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Speak in ಕನ್ನಡ</span></button>
             <button type="button" class="quick-action" onclick="runJudgeFestival()"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Demo Match</span></button>
           </div>
-          <button type="button" class="pilot-entry" onclick="pilotOpen()"><span><span class="pilot-badge">● Pilot</span><b>Real-World Pilot — real artists &amp; organisers</b><small>Register with your real email, save a real profile / event, match and book. Completely separate from the sample demo above.</small></span><span class="arr">›</span></button>
+          <button type="button" class="pilot-entry" onclick="pilotOpen()"><span><span class="pilot-badge">● Pilot</span><b>Real-World Pilot — real artists &amp; organisers</b><small>Register with your real email, save a real profile / event, match and book. Supabase pilot configured &amp; previously tested 12 Dec 2026 — <b>not currently connected</b> until the runtime publishable key is entered. Completely separate from the sample demo above.</small></span><span class="arr">›</span></button>
           <div class="scenario-card" id="judgeScenarioCard">
             <span class="pilot-badge demo">Judge Demo scenario · sample / simulated</span>
             <h4>Karnataka Cultural Festival — Bengaluru</h4>
@@ -3192,7 +3218,7 @@ body.jw-open .toast{z-index:100004}
               <button type="button" class="mic-mini" id="searchMic" onclick="voiceSearchMic()" aria-label="Voice search in Kannada"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
             </div>
             <button type="button" class="oc-voice-discover" onclick="voiceSearchMic()" aria-label="Speak in Kannada to search artists">🎙 Speak in ಕನ್ನಡ to search artists</button>
-            <p class="oc-voice-discover-note">Try “ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು”. If the mic or browser speech recognition is unavailable, type in the search box instead — the same artists are searched either way.</p>
+            <p class="oc-voice-discover-note">Try “ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು”. Kannada voice uses browser speech recognition (kn-IN) where supported and has <b>not yet been verified on a real Android device or in background noise</b>. If the mic is unavailable, type in the search box instead — the same artists are searched either way (typed fallback).</p>
             <div class="voice-live" id="voiceSearchLive" aria-live="polite"></div>
             <div class="discover-chips" id="discoverCats" aria-label="Filter artists by art form"></div>
           </div>
@@ -3332,7 +3358,7 @@ body.jw-open .toast{z-index:100004}
               <input id="voiceInput" type="text" placeholder="…or type: “storytelling in Haveri”" onkeydown="if(event.key==='Enter')voiceCommand(this.value)"/>
               <button onclick="voiceCommand(document.getElementById('voiceInput').value)">Ask</button>
             </div>
-            <p style="font-size:11.5px;color:#8fa3cc;margin:14px 0 0;line-height:1.55">Real browser speech recognition (Chrome/Edge) — accuracy depends on device; production uses vernacular speech models. If your browser has no speech recognition (e.g. Firefox) or mic access is denied, typing below still works — we never fake a transcript.<br>Low-literacy friendly: big mic, spoken replies where a voice is available, Saathi facilitator assistance.</p>
+            <p style="font-size:11.5px;color:#8fa3cc;margin:14px 0 0;line-height:1.55">Kannada voice uses browser speech recognition (kn-IN, Chrome/Edge) where supported — accuracy depends on device, and it has <b>not yet been verified on a real Android device or in background noise</b>; production uses vernacular speech models. If your browser has no speech recognition (e.g. Firefox) or mic access is denied, typing below still works — we never fake a transcript.<br>Low-literacy friendly: big mic, spoken replies where a voice is available, Saathi facilitator assistance.</p>
             <button class="join-artist" onclick="goApp('onboard')">🎙 I'm an artist — join KalaSetu by voice →</button>
           </div>
         </div>
@@ -3393,7 +3419,7 @@ body.jw-open .toast{z-index:100004}
               <p style="margin-top:10px"><b style="color:var(--ink)">This is the real pilot, kept completely separate from the demo.</b> Demo/sample artists, demo bookings and simulated payments never appear here, and pilot records never enter the demo. Only people who register with a real email and save a profile to Supabase appear below.</p>
               <p><span class="pilot-badge demo">Demo / sample</span> <span class="pilot-badge real">Real registered</span> <span class="pilot-badge req">Booking request</span> <span class="pilot-badge conf">Confirmed booking</span></p>
               <div id="pilotStatus" class="pilot-msg" aria-live="polite"></div>
-              <div id="pilotSyncStatus" class="pilot-sync" aria-live="polite">Sync: not connected. Real pilot records load only from Supabase after the team pastes the publishable key; demo/sample data is never substituted.</div>
+              <div id="pilotSyncStatus" class="pilot-sync" aria-live="polite">Sync: not currently connected. The Supabase pilot is configured and was previously tested on 12 Dec 2026; real pilot records load only after the team pastes the runtime publishable key. Demo/sample data is never substituted.</div>
               <div id="pilotLoading" class="pilot-loading" role="status" aria-live="polite"><span class="pilot-spin" aria-hidden="true"></span><span>Working with Supabase…</span></div>
             </div>
 
@@ -4021,9 +4047,9 @@ end $$;</pre>
   <p><button type="button" class="mini-btn gold" onclick="showModule('agents')">Six Agents + Orchestrator →</button> <button type="button" class="mini-btn" onclick="showModule('matching')">Matching Engine →</button> <button type="button" class="mini-btn" onclick="showModule('verification')">Verification →</button> <button type="button" class="mini-btn" onclick="showModule('payments')">Payments →</button> <button type="button" class="mini-btn" onclick="showModule('testing')">Testing &amp; Evidence →</button></p>
   <details class="pay-detail" style="margin:12px 0 0"><summary>What is real, what is demo, what still needs setup — expand</summary><div class="arch-card">
   <div class="gap-grid">
-    <div class="gap-mini"><h4>Real in this prototype</h4><ul><li>Kannada speech recognition in the browser (kn-IN, typed fallback).</li><li>Weighted matching, quote maths, booking lifecycle and test panel running live in the page.</li><li>Real-World Pilot code: Supabase Auth, database, matching and booking sync — ready to connect.</li></ul></div>
+    <div class="gap-mini"><h4>Real in this prototype</h4><ul><li>Kannada speech recognition in the browser (kn-IN, typed fallback).</li><li>Weighted matching, quote maths, booking lifecycle and test panel running live in the page.</li><li>Real-World Pilot code: Supabase Auth, database, matching and booking sync — pilot configured and previously tested 12 Dec 2026, but <b>not currently connected</b> without the runtime publishable key.</li></ul></div>
     <div class="gap-mini"><h4>Demo / sample / simulated</h4><ul><li>8 labelled sample artists, sample ratings and the festival scenario.</li><li>Simulated payments — no real money held or paid out.</li><li>Mock identity check — no Aadhaar number or OTP is collected.</li><li>Deterministic in-browser agent services as the resilient demo engine.</li></ul></div>
-    <div class="gap-mini"><h4>Needs setup / approval</h4><ul><li><b>Supabase:</b> team runs the pilot SQL once, enables Email OTP, pastes the publishable key at runtime — then the two-phone test.</li><li><b>Lyzr:</b> live completion and production server-side key handling are incomplete — see Six Agents + Orchestrator.</li><li><b>Payments:</b> authorised payment-provider merchant onboarding before any real payment.</li><li><b>Evidence:</b> 1 real conversation recorded — Vijay, Mallakamba artist, 13 Dec 2026; early field validation, transcript/quote pending, more conversations needed (Testing &amp; Evidence).</li></ul></div>
+    <div class="gap-mini"><h4>Needs setup / approval</h4><ul><li><b>Supabase:</b> pilot configured and previously tested 12 Dec 2026; it is not currently connected in this session. To reconnect, the team pastes the publishable key at runtime (pilot SQL + Email OTP already set up for the tested project) — then the two-phone test can run again.</li><li><b>Lyzr:</b> live completion and production server-side key handling are incomplete — see Six Agents + Orchestrator.</li><li><b>Payments:</b> authorised payment-provider merchant onboarding before any real payment.</li><li><b>Evidence:</b> 1 real conversation recorded — Vijay, Mallakamba artist, 13 Dec 2026; early field validation, transcript/quote pending, more conversations needed (Testing &amp; Evidence).</li></ul></div>
   </div></div></details>
   </div>
   <p><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false" onclick="toggleAdvanced()">Advanced / Dev ▾</button>
@@ -4163,7 +4189,7 @@ end $$;</pre>
       <li><b>No completed live six-agent execution is claimed.</b> Matching, Quotation &amp; Agreement and Execution &amp; Impact Tracking have not completed live on Lyzr.</li>
       <li>Repeatability, LLM answer quality, latency and cost per run are unmeasured.</li>
       <li>Production integration (server-side key, auth, webhooks) is planned, not implemented.</li>
-      <li>Kannada dialect / background-noise accuracy is unproven until field entries exist.</li></ul></div>
+      <li>Kannada voice (browser kn-IN) has <b>not yet been verified on a real Android device or in background noise</b>; dialect/noise accuracy is unproven until field entries exist. Typed fallback is always available.</li></ul></div>
   </div>
   <div class="gap-answer"><p><b>30-second judge answer:</b> “Our six agents are deployed on Lyzr SuperFlow. On 12 December the live workflow ran Saathi Onboarding, Profile Intelligence and Event Intelligence, resolved its clarification gate and reached Matching, where workspace credits ran out. We will not buy credits to stage a finish, and we do not claim a completed live run. In this page the same pipeline runs as deterministic in-browser services — labelled as such — so you can test matching, quotation and tracking end to end, and Kannada speech recognition is real.”</p></div>
   <h4 style="margin:18px 0 4px;color:#F7F3EA">SuperFlow screenshot checklist — from existing runs only</h4>
@@ -6061,11 +6087,12 @@ function renderArtist(){
     actions='<button class="btn-navy" style="margin-top:14px" onclick="goApp(\'tracker\')">See rescue re-match (organiser) →</button>';
   }
   var ja=(state.myArtistId!=null?currentArtist():a);
-  box.innerHTML=artistDashSummaryHTML(ja)+artistJourneyHTML(ja)+(ja.id!==a.id?'<div class="clarify" style="margin:0 0 14px"><b>Booking request below is for sample artist '+esc(a.name)+'</b> (organiser demo) — your own profile is '+esc(ja.name)+'. Accept/decline and earnings below belong to that sample booking.</div>':"")+
+  var sharedStrip=(ja.id!==a.id?'<div class="clarify" style="margin:0 0 14px"><b>Shared demo booking — sample artist '+esc(a.name)+':</b> 1 booking request · artist fee '+fmtINR(q.fee)+' · '+esc(bookingStatusLabel(b))+' (simulated).<br><b>Own profile — '+esc(ja.name)+':</b> the dashboard cards below count only your own profile, so they can read 0 requests / ₹0 booked while the shared demo booking below shows '+fmtINR(q.fee)+'. Two different artists — the shared booking is not counted in your own totals, and accept/decline below acts on the shared sample booking.</div>':"");
+  box.innerHTML=sharedStrip+artistDashSummaryHTML(ja)+artistJourneyHTML(ja)+
     '<div class="artist-req"><div style="display:flex;gap:12px;align-items:center"><img src="'+esc(a.img)+'" alt="" style="width:52px;height:52px;border-radius:14px;object-fit:cover"/><div><h4>'+esc(a.name)+'</h4><div class="meta">You are viewing as the artist · Sample artist</div></div></div>'+
     '<p style="font-size:14px;font-weight:700;color:var(--navy2);margin:14px 0 4px">'+statusLine+'</p>'+
     '<div class="meta">🎭 '+esc(artistEventLabel(b))+'<br>Booking <span class="bid">'+esc(b.id)+'</span> '+statusChip(b)+'</div>'+actions+'</div>'+
-    '<div class="artist-req"><h4>Your earnings — full fee, no deduction</h4>'+
+    '<div class="artist-req"><h4>'+(ja.id!==a.id?'Shared demo booking earnings — '+esc(a.name)+' (sample), full fee, no deduction':'Your earnings — full fee, no deduction')+'</h4>'+
     '<div class="earn-row"><span>Your artist fee</span><b>'+fmtINR(q.fee)+'</b></div>'+
     (q.guideFee?'<div class="earn-row"><span>Heritage guide fee ('+esc(activeGuide(b).guide.name)+')</span><b>'+fmtINR(q.guideFee)+'</b></div>':"")+
     '<div class="earn-row"><span>Platform fee (5%, paid by buyer'+(q.guideFee?" · "+fmtINR(q.artistPlat)+" on artist + "+fmtINR(q.guidePlat)+" on guide":"")+')</span><span>'+fmtINR(q.plat)+' — not deducted from you</span></div>'+
@@ -6953,10 +6980,11 @@ function artistDashSummaryHTML(a){
     if(b.stage>=8)paidFees+=fee;
   });
   var trust=(typeof trustScore==="function")?trustScore(a):0;
-  return '<div class="adash-grid" aria-label="Artist dashboard summary">'+
-    '<div class="adash-card"><div class="k">Upcoming</div><div class="v">'+(upcoming?futureLabel(upcoming.dateOff):"No upcoming booking")+'</div><div class="s">'+(upcoming?esc(bookingStatusLabel(upcoming))+" \u00b7 "+esc(upcoming.id):"Requests you accept will appear here.")+'</div></div>'+
-    '<div class="adash-card"><div class="k">Booking requests</div><div class="v">'+requests+' awaiting you</div><div class="s">'+(requests?"Accept or decline below \u2014 the advance unlocks only after you accept.":"New organiser requests land here first.")+'</div></div>'+
-    '<div class="adash-card"><div class="k">Earnings (simulated)</div><div class="v">'+fmtINR(bookedFees)+' booked</div><div class="s">'+fmtINR(paidFees)+' paid in full \u00b7 your full fee, 5% paid by organiser. No real payout in this prototype.</div></div>'+
+  return '<p style="font-size:12.5px;line-height:1.55;color:var(--mut);margin:0 0 10px"><b style="color:var(--navy2)">'+esc(a.name)+' — own-profile dashboard.</b> The four cards below count only bookings for this profile.</p>'+
+    '<div class="adash-grid" aria-label="Artist dashboard summary for '+esc(a.name)+' (own profile)">'+
+    '<div class="adash-card"><div class="k">Upcoming (own profile)</div><div class="v">'+(upcoming?futureLabel(upcoming.dateOff):"No upcoming booking")+'</div><div class="s">'+(upcoming?esc(bookingStatusLabel(upcoming))+" \u00b7 "+esc(upcoming.id):"Requests you accept will appear here.")+'</div></div>'+
+    '<div class="adash-card"><div class="k">Booking requests (own profile)</div><div class="v">'+requests+' awaiting you</div><div class="s">'+(requests?"Accept or decline below \u2014 the advance unlocks only after you accept.":"New organiser requests land here first.")+'</div></div>'+
+    '<div class="adash-card"><div class="k">Earnings — own profile (simulated)</div><div class="v">'+fmtINR(bookedFees)+' booked</div><div class="s">'+fmtINR(paidFees)+' paid in full \u00b7 your full fee, 5% paid by organiser. No real payout in this prototype.</div></div>'+
     '<div class="adash-card"><div class="k">Verification</div><div class="v">'+esc(verifyBadgeLabel(a))+'</div><div class="vj-progress" aria-hidden="true"><i style="width:'+Math.max(0,Math.min(100,trust))+'%"></i></div><div class="s">Trust '+trust+'/100 \u00b7 badge only when its check has passed (mock/demo labelled).</div></div>'+
     '</div>'+
     '<div class="adash-actions"><button type="button" onclick="goApp(\'me\')">Edit profile &amp; portfolio</button>'+
@@ -6994,7 +7022,9 @@ function renderQuote(){
     '<div id="consentMsg"></div>'+
     '<button class="btn-navy" id="approveBtn" style="margin-top:14px" onclick="agreeQuote()">✓ Approve '+fmtINR(q.total)+' &amp; Proceed</button>'+
     (lifecycleOf(state.booking)==="pending"?'<button class="btn-outline" style="margin-top:10px;border-color:#b42318;color:#b42318" onclick="rejectBooking()">Decline this quote</button>':"")+
-    '<div class="field"><label for="counterFee">Or counter-offer the artist fee (₹) — Quotation recomputes live</label><div style="display:flex;gap:9px"><input id="counterFee" type="number" min="100" step="100" value="" placeholder="e.g. 14000 — your counter-offer" style="flex:1"/><button class="btn-outline" style="width:auto;padding:12px 18px" onclick="requestRevision()">Request Revised Quote</button></div></div>'+
+    (lifecycleOf(state.booking)==="pending"
+      ?'<div class="field"><label for="counterFee">Or counter-offer the artist fee (₹) — quote stays Pending until the artist responds</label><div style="display:flex;gap:9px"><input id="counterFee" type="number" min="100" step="100" value="" placeholder="e.g. 23000 — your counter-offer" style="flex:1"/><button class="btn-outline" style="width:auto;padding:12px 18px" onclick="requestRevision()">Send Counter-Offer</button></div><p style="font-size:11.5px;color:var(--mut);line-height:1.55;margin:6px 0 0">Counter-offer is available now because this quote is still <b>Pending</b> (not yet submitted). The 5% fee, total and 50/50 split recompute on the countered fee if the artist accepts; if the artist rejects, the original quote stands.</p></div>'
+      :'<p style="font-size:12px;color:var(--mut);line-height:1.6;margin:12px 0 0"><b>Counter-offer closed:</b> this quote has already been submitted ('+esc(bookingStatusLabel(state.booking))+'), so its fee can no longer be revised. Counter-offers happen while a quote is Pending, before submission.</p>')+
     "";
   syncDashboard();
 }
@@ -7941,9 +7971,12 @@ function quoteContextHTML(a){
 function requestRevision(){
   var inp=document.getElementById("counterFee"),v=+inp.value;
   var a=artist();
-  if(!v||v<100){toast("Enter a counter-offer fee, e.g. 14000");return;}
+  if(!v||v<100){toast("Enter a counter-offer fee, e.g. 23000");return;}
   if(v>=quote(a).fee){toast("Counter-offer should be below "+fmtINR(quote(a).fee));return;}
-  if(lifecycleOf(state.booking)!=="pending"){toast("⛔ Quote can only be revised while Pending");return;}
+  if(lifecycleOf(state.booking)!=="pending"){toast("⛔ Quote can only be revised while Pending — this quote is already submitted");return;}
+  if(typeof jw!=="undefined"&&jw.open&&jw.path==="organiser"&&jw.step===6&&typeof jwSendCounterOffer==="function"){
+    jwSendCounterOffer(v);return;
+  }
   state.booking.revisedFee=v;state.booking.stage=2;recordStages(state.booking,[2]);snapshotQuote(state.booking);syncBooking(state.booking);ensureCase("revision");bumpCase("quote revised by counter-offer");
   auditLog("user","Counter-offer / quote revised","Booking "+state.booking.id+" artist fee counter-offered to "+fmtINR(v)+"; quote recomputed, still Pending approval.");
   var q=quote(a);
@@ -9181,7 +9214,7 @@ function renderLogin(){
       '<button type="button" class="as-org" onclick="chooseDashboard(\'organiser\')"><span class="ic">🎪</span><span>Organiser Dashboard<small>Login with phone + OTP (simulated) · discover artists · AI match · book &amp; pay</small></span><span class="arr">›</span></button>'+
       '<button type="button" class="as-artist" onclick="chooseDashboard(\'artist\')"><span class="ic">🎭</span><span>Artist Dashboard<small>Create profile by voice (ಕನ್ನಡ) or typing · then verification · then your badge</small></span><span class="arr">›</span></button></div>'+
       '<div class="scenario-card" style="margin:16px 0 0"><span class="pilot-badge demo">Judge Demo scenario · sample / simulated</span><h4>Karnataka Cultural Festival — Bengaluru</h4><p><b>20 Jan 2027</b> · audience <b>500</b> (demo scenario only) · <b>Dollu Kunitha</b> · <b>2 hours</b> · budget <b>₹40,000</b>.</p><p><b>Payment example (demo explanation):</b> ₹25,000 + ₹1,250 = ₹26,250 · advance ₹13,125 · balance ₹13,125 · simulated, no real money moves.</p><div class="sc-actions"><button type="button" class="sc-main" onclick="openJudgeWorkspace()">Start Judge Demo →</button><button type="button" class="sc-alt" onclick="runJudgeFestival()">▶ Festival demo match only</button><button type="button" class="sc-alt" onclick="resetDemo();endTour()">↺ Reset demo</button></div></div>'+
-      '<button type="button" class="pilot-entry" style="margin-top:14px" onclick="pilotOpen()"><span><span class="pilot-badge">● Pilot</span><b>Use KalaSetu — Real Application</b><small>Real-World Pilot · real artists &amp; organisers · register / log in with email · Supabase account. Separate from the demo; not connected until the team enters the runtime key.</small></span><span class="arr">›</span></button>'+
+      '<button type="button" class="pilot-entry" style="margin-top:14px" onclick="pilotOpen()"><span><span class="pilot-badge">● Pilot</span><b>Use KalaSetu — Real Application</b><small>Real-World Pilot · real artists &amp; organisers · register / log in with email · Supabase pilot configured &amp; previously tested 12 Dec 2026. Separate from the demo; <b>not currently connected</b> until the team enters the runtime publishable key.</small></span><span class="arr">›</span></button>'+
       '<div class="vj-sub" style="text-align:center;margin-top:14px">Real and demo are kept completely separate — sample artists never appear in the real pilot, and real records never enter the demo. Verification badges in the demo show demo evidence states only — self-declared is not verified, and identity is mock (no Aadhaar number/OTP collected).</div>'+
       '<div id="loginMsg" aria-live="polite"></div>';
     return;
@@ -12113,7 +12146,7 @@ function jwJourney(){return jw.path==="artist"?"Artist Journey":"Organiser Journ
 function jwDefaultEvent(){
   return{name:"Karnataka Cultural Festival",location:"Bengaluru",date:"2027-01-20",audience:500,art:"Dollu Kunitha",durationMins:120,budget:40000,groupSize:10};
 }
-var jw={open:false,path:"organiser",step:1,role:"organiser",organiserStep:1,artHistoryViewed:false,event:jwDefaultEvent(),eventCreated:false,discoverViewed:false,regFilled:false,matched:false,selectedId:null,profileViewed:false,quoteViewed:false,confirmationViewed:false,bookingId:null,msg:"",msgWarn:false,_syncKey:"",_renderedStep:0};
+var jw={open:false,path:"organiser",step:1,role:"organiser",organiserStep:1,artHistoryViewed:false,event:jwDefaultEvent(),eventCreated:false,discoverViewed:false,regFilled:false,matched:false,selectedId:null,profileViewed:false,quoteViewed:false,confirmationViewed:false,bookingId:null,msg:"",msgWarn:false,_syncKey:"",_renderedStep:0,counterDraft:""};
 /* phone is never relocated: the compact box overlays the app in place */
 function jwBooking(){
   var b=state.booking;
@@ -12151,7 +12184,7 @@ function jwEarned(step){
   if(step===3)return !!jw.discoverViewed;
   if(step===4)return jw.matched&&state.matches.length>0;
   if(step===5)return jw.profileViewed;
-  if(step===6)return !!b&&b.stage>=4;
+  if(step===6)return !!b&&(b.stage>=4||jw.quoteViewed);
   if(step===7)return !!b&&b.artistDecision==="accepted"&&b.stage>=5;
   return false;
 }
@@ -12268,6 +12301,98 @@ function jwEnsureBookingSubmitted(){
   jw.quoteViewed=true;
   return (b&&b.stage>=4)?b:null;
 }
+/* Step 6 (Organiser) deliberately stops at a PENDING quote: the
+   booking is created and consent ticked as a labelled demo
+   auto-action, but nothing is submitted yet, so the counter-offer
+   in the phone / panel is genuinely completable. Pressing Next
+   (Step 7) submits through jwEnsureBookingSubmitted above.
+   Normal-app consent/approval gates outside the demo are unchanged. */
+function jwEnsureQuotePending(){
+  if(!jwEnsureMatching())return null;
+  var b=jwAdoptBooking();
+  if(b&&b.artistDecision!=="declined"&&["rejected","cancelled"].indexOf(lifecycleOf(b))<0){
+    jw.selectedId=b.artistId;state.selected=b.artistId;jw.quoteViewed=true;
+    goApp("quote",{nav:"bookings",noPhoneScroll:true});
+    if(lifecycleOf(b)==="pending"){
+      var cb0=document.getElementById("bookingConsent");
+      if(cb0)cb0.checked=true;
+      setBookingConsent(true); /* demo auto-action, disclosed in the box */
+      if(typeof renderQuote==="function")renderQuote();
+    }
+    return b;
+  }
+  var declinedId=(b&&b.artistDecision==="declined")?b.artistId:null;
+  var cand=(state.matches||[]).filter(function(m){return m.tier!=="alternative"&&m.artistId!==declinedId;})[0];
+  if(!cand)return null;
+  state.dupNotice=null;state.matchNotice=null;
+  selectMatch(cand.artistId);
+  b=jwAdoptBooking();
+  if(!b||b.artistId!==cand.artistId)return null;
+  jw.selectedId=cand.artistId;state.selected=cand.artistId;
+  goApp("quote",{nav:"bookings",noPhoneScroll:true});
+  var cb=document.getElementById("bookingConsent");
+  if(cb)cb.checked=true;
+  setBookingConsent(true); /* demo auto-action, disclosed in the box */
+  if(typeof renderQuote==="function")renderQuote();
+  jw.quoteViewed=true;
+  return b;
+}
+function jwCounterOf(b){return (b&&b.counterOffer)?b.counterOffer:null;}
+function jwCounterPending(b){var c=jwCounterOf(b);return !!(c&&c.status==="pending");}
+function jwBookingQuote(b){
+  if(!b||!ARTISTS[b.artistId])return quoteFor(25000);
+  return quoteFor(b.revisedFee||ARTISTS[b.artistId].fee);
+}
+function jwSendCounterOffer(v){
+  var b=jwBooking()||jwAdoptBooking();
+  if(!b){toast("No pending quote to counter yet");return false;}
+  if(lifecycleOf(b)!=="pending"){toast("⛔ Counter-offer closed — this quote is already submitted");return false;}
+  var cur=jwBookingQuote(b);
+  v=Math.round(+v);
+  if(!v||v<100){toast("Enter a counter-offer fee, e.g. 23000");return false;}
+  if(v>=cur.fee){toast("Counter-offer should be below "+fmtINR(cur.fee));return false;}
+  var prev=jwCounterOf(b);
+  b.counterOffer={fee:v,originalFee:(prev&&prev.originalFee)?prev.originalFee:cur.fee,status:"pending",at:new Date().toISOString(),source:"Judge Demo (simulated artist response next)"};
+  syncBooking(b);saveDemo();
+  auditLog("user","Counter-offer sent (Judge Demo)","Booking "+b.id+" artist fee counter-offered at "+fmtINR(v)+" against "+fmtINR(b.counterOffer.originalFee)+"; quote stays Pending until the simulated artist response. Nothing submitted yet.",b.id);
+  var cq=quoteFor(v);
+  jw.msg="Counter-offer sent (demo): "+fmtINR(v)+" artist fee → "+fmtINR(cq.plat)+" service fee (5%) = "+fmtINR(cq.total)+" total, split "+fmtINR(cq.half)+" / "+fmtINR(cq.half)+" if accepted. Now choose the simulated artist response below — accept uses the revised totals, reject keeps the original "+fmtINR(b.counterOffer.originalFee)+" quote. Nothing is submitted yet.";
+  jw.msgWarn=false;
+  if(typeof renderQuote==="function")renderQuote();
+  jwRender();
+  var main=document.getElementById("jwMain");if(main)main.scrollTop=main.scrollHeight;
+  return true;
+}
+function jwCounterFromPanel(){
+  var inp=document.getElementById("jwCounterFee");
+  var v=inp?+inp.value:+jw.counterDraft;
+  jwSendCounterOffer(v);
+}
+function jwCounterRespond(accept){
+  var b=jwBooking()||jwAdoptBooking(),c=jwCounterOf(b);
+  if(!b||!c||c.status!=="pending"){toast("No counter-offer awaiting a response");return;}
+  if(accept){
+    c.status="accepted";c.respondedAt=new Date().toISOString();
+    b.revisedFee=c.fee;b.stage=2;recordStages(b,[2]);
+    snapshotQuote(b);syncBooking(b);ensureCase("revision");bumpCase("counter-offer accepted (simulated artist response)");
+    var q=quoteFor(c.fee);
+    auditLog("artist","Counter-offer accepted (simulated)","Booking "+b.id+" revised artist fee "+fmtINR(c.fee)+"; quote recomputed "+fmtINR(q.fee)+" + "+fmtINR(q.plat)+" (5%) = "+fmtINR(q.total)+", split "+fmtINR(q.half)+" / "+fmtINR(q.half)+". Still Pending organiser submission (Next).",b.id);
+    logAgent("quotation","wait","Counter-offer "+fmtINR(c.fee)+" accepted by the artist (simulated response in Judge Demo) — quote recomputed: "+fmtINR(q.fee)+" + "+fmtINR(q.plat)+" = "+fmtINR(q.total)+", split "+fmtINR(q.half)+" / "+fmtINR(q.half)+". Awaiting organiser submission.");
+    jw.msg="✓ Artist accepted the counter-offer (simulated). Revised quote: "+fmtINR(q.fee)+" + "+fmtINR(q.plat)+" (5%) = "+fmtINR(q.total)+", advance/balance "+fmtINR(q.half)+" each (simulated). Press Next → to submit the revised booking and track payment.";
+  }else{
+    c.status="rejected";c.respondedAt=new Date().toISOString();
+    b.revisedFee=c.originalFee;b.stage=2;recordStages(b,[2]);
+    snapshotQuote(b);syncBooking(b);ensureCase("revision");bumpCase("counter-offer rejected (simulated) — original quote stands");
+    var oq=quoteFor(c.originalFee);
+    auditLog("artist","Counter-offer rejected (simulated)","Booking "+b.id+" counter-offer "+fmtINR(c.fee)+" rejected; original quote stands at "+fmtINR(oq.fee)+" + "+fmtINR(oq.plat)+" = "+fmtINR(oq.total)+". Still Pending organiser submission (Next).",b.id);
+    jw.msg="Artist rejected the counter-offer (simulated) — the original quote stands: "+fmtINR(oq.fee)+" + "+fmtINR(oq.plat)+" (5%) = "+fmtINR(oq.total)+", advance/balance "+fmtINR(oq.half)+" each (simulated). Press Next → to submit the original booking, or send a different counter-offer.";
+  }
+  jw.msgWarn=false;saveDemo();
+  if(typeof renderQuote==="function")renderQuote();
+  if(typeof renderArtist==="function")renderArtist();
+  jwRender();
+  var main=document.getElementById("jwMain");if(main)main.scrollTop=main.scrollHeight;
+}
 function jwScrollDiscover(){
   var box=document.getElementById("screens"),el=document.getElementById("discoverArtists");
   if(!box||!el)return;
@@ -12339,13 +12464,14 @@ function jwOrgAuto(step){
   }
   if(step===6){
     jwEnsureSession();
-    var b=jwEnsureBookingSubmitted();
+    var b=jwEnsureQuotePending();
     if(!b){goApp("matches",{nav:"discover",noPhoneScroll:true});return false;}
     goApp("quote",{nav:"bookings",noPhoneScroll:true});
     return true;
   }
   if(step===7){
     jwEnsureSession();
+    if(jwCounterPending(jwBooking()))return false; /* choose simulated artist response first */
     var bk=jwEnsureBookingSubmitted();
     if(!bk){goApp("matches",{nav:"discover",noPhoneScroll:true});return false;}
     if(bk.artistDecision==="declined"){
@@ -12371,7 +12497,7 @@ function jwOrgAuto(step){
       var bb=jwBooking();
       if(bb&&bb.stage>=5){
         jw.confirmationViewed=true;
-        jw.msg="✓ Artist accepted and the simulated advance of ₹13,125 is tracked as paid — booking "+bb.id+" confirmed on the same record. No real money moved.";
+        jw.msg="✓ Artist accepted and the simulated advance of "+fmtINR(jwBookingQuote(bb).half)+" is tracked as paid — booking "+bb.id+" confirmed on the same record at "+fmtINR(jwBookingQuote(bb).total)+" total. No real money moved.";
         jw.msgWarn=false;
       }else{
         jw.msg="The simulated advance did not complete (gateway failure is simulated in this prototype) — press Replay to retry the same payment safely; no duplicate charge is created.";
@@ -12583,7 +12709,7 @@ function jwResetGuideState(path){
   jw.step=1;jw.role=jw.path;jw.organiserStep=1;jw.event=jwDefaultEvent();jw.artHistoryViewed=false;
   jw.eventCreated=false;jw.discoverViewed=false;jw.regFilled=false;
   jw.matched=false;jw.selectedId=null;jw.profileViewed=false;jw.quoteViewed=false;
-  jw.confirmationViewed=false;jw.bookingId=state.booking?state.booking.id:null;
+  jw.confirmationViewed=false;jw.counterDraft="";jw.bookingId=state.booking?state.booking.id:null;
   jw.msg="";jw.msgWarn=false;jw._syncKey="";
 }
 function jwShowBox(){
@@ -12734,6 +12860,8 @@ function jwStepMsg(step,ok){
       7:"✓ Booking accepted (demo auto-action) — dashboard, history and earnings are in the phone. Payment status is simulated; the artist receives the full agreed fee."}[step]||"";
   }
   if(!ok){
+    if(step===7&&jwCounterPending(b))
+      return "A counter-offer of "+fmtINR(b.counterOffer.fee)+" is still awaiting the simulated artist response — choose Accept or Reject in Step 6 first, then press Next →. Nothing has been submitted yet, so no totals are locked in.";
     if(step===7&&b&&b.artistDecision==="declined")
       return "Artist rejected booking "+b.id+" — not confirmed and no payment is requested. That manual decision is respected; Reset Demo restarts the journey, or Previous revisits the quotation.";
     return "That step could not complete automatically — press Replay to retry it in the phone, or Reset Demo for a clean journey.";
@@ -12744,8 +12872,8 @@ function jwStepMsg(step,ok){
     3:"✓ Discover opened with the example search “Dollu Kunitha”. Press Next → and AI matching scores the sample artists for this event.",
     4:"✓ AI matching ran on the event brief — ranked sample artists with explained scores are in the phone"+(a&&m?" (top: "+a.name+", "+m.total+"/100)":"")+". Press Next → to open the top artist profile.",
     5:"✓ Artist profile open in the phone"+(a?" — "+a.name+" (sample artist)":"")+". Press Next → for quotation and booking.",
-    6:"✓ Demo auto-action: consent ticked and booking request submitted at ₹26,250 (simulated)"+(b?" — booking "+b.id:"")+". Press Next → and the artist accepts + simulated advance is tracked automatically.",
-    7:"✓ Artist accepted (demo auto-action) and the simulated advance is being tracked — watch the phone land on Booking and Payment Tracking. No real money moves."}[step]||"";
+    6:"✓ Quotation open and still Pending — consent ticked (demo auto-action), nothing submitted yet, so a counter-offer is completable here. Original ₹25,000 + ₹1,250 = ₹26,250 (simulated). Optional: counter-offer below or in the phone. Next → submits.",
+    7:"✓ Booking submitted"+(b&&b.counterOffer&&b.counterOffer.status==="accepted"?" at the revised counter-offer total "+fmtINR(jwBookingQuote(b).total):b&&b.counterOffer&&b.counterOffer.status==="rejected"?" at the original total "+fmtINR(jwBookingQuote(b).total)+" (counter-offer was rejected)":" at "+fmtINR(b?jwBookingQuote(b).total:26250))+" (simulated), artist accepted (demo auto-action) and the simulated advance is being tracked — watch the phone land on Booking and Payment Tracking. No real money moves."}[step]||"";
 }
 function jwGoStep(step){
   if(step<1||step>7)return false;
@@ -12764,6 +12892,13 @@ function jwGoStep(step){
     jwSyncPhone(step,{displayOnly:true});
     jwRender();
     return true;
+  }
+  if(jw.path==="organiser"&&jw.step===6&&step>6&&jwCounterPending(jwBooking())){
+    /* Counter-offer awaiting the simulated artist response: stay on
+       Step 6 (nothing submitted) until Accept/Reject is chosen. */
+    jw.msg=jwStepMsg(7,false);jw.msgWarn=true;jwRender();
+    var m=document.getElementById("jwMain");if(m)m.scrollTop=m.scrollHeight;
+    return false;
   }
   /* Forward (Next arrow or step chip): perform each step in the
      real app, in order, so state is never skipped or faked. */
@@ -12848,7 +12983,7 @@ function jwStateKey(page,b){
   return [page,jw.path,jw.step,b?b.id:"",b?b.artistDecision:"",b?b.stage:"",b&&b.consent?"bconsent":"",
     cb&&cb.checked?"consent":"",ob&&ob.checked?"obconsent":"",state.consent&&state.consent.onboard?"obstate":"",
     state.session?state.session.role:"",typeof loginStage!=="undefined"?loginStage:"",
-    (state.matches||[]).length,jw.selectedId,state.selected,
+    (state.matches||[]).length,jw.selectedId,state.selected,b&&b.counterOffer?b.counterOffer.status+":"+b.counterOffer.fee:"",b?b.revisedFee:"",
     typeof reviewStatusOf==="function"?reviewStatusOf():"",
     pendingOwnArtist()?"pend":"",jwOwnPublished()?"pub":"",state.myArtistId,
     g.path||"",g.contact?"contact":"",g.identityMock?"identity":"",(g.endorsements||[]).length,
@@ -12860,12 +12995,12 @@ function jwRefreshMsg(){
   if(!jw.msg)return;
   var b=jwBooking(),cb=document.getElementById("bookingConsent");
   var consent=!!((cb&&cb.checked)||(b&&b.consent));
-  if(consent&&/consent ticked|tick the consent box/i.test(jw.msg)&&jw.step===6&&jw.path!=="artist"){
+  if(consent&&/consent ticked|tick the consent box/i.test(jw.msg)&&jw.step===6&&jw.path!=="artist"&&b&&lifecycleOf(b)!=="pending"){
     jw.msg="✓ Consent ticked and booking request submitted — press Next → for artist acceptance + simulated advance tracking.";
     jw.msgWarn=false;return;
   }
   if(b&&b.artistDecision==="accepted"&&b.stage>=5&&/being tracked|watch the phone/.test(jw.msg)){
-    jw.msg="✓ Artist accepted and the simulated advance of ₹13,125 is tracked as paid — booking "+b.id+" confirmed on the same record. No real money moved.";
+    jw.msg="✓ Artist accepted and the simulated advance of "+fmtINR(jwBookingQuote(b).half)+" is tracked as paid — booking "+b.id+" confirmed on the same record at "+fmtINR(jwBookingQuote(b).total)+" total. No real money moved.";
     jw.msgWarn=false;return;
   }
   if(b&&(b.artistDecision==="accepted"||b.artistDecision==="declined")&&/has not responded|awaiting artist/i.test(jw.msg)){
@@ -12962,13 +13097,15 @@ function jwSyncFromPhone(){
 })();
 /* --- compact guide content (the detail lives in the phone) --- */
 function jwQuoteHTML(){
+  var b=jwBooking(),q=jwBookingQuote(b),c=jwCounterOf(b);
+  var feeLabel=c&&c.status==="accepted"?"Artist performance fee (counter-offer accepted, demo)":c&&c.status==="rejected"?"Artist performance fee (original — counter-offer rejected, demo)":"Artist performance fee (agreed, demo)";
   return '<div class="jw-rows">'+
-    '<div class="jw-row"><span>Artist performance fee (agreed, demo)</span><b>₹25,000</b></div>'+
-    '<div class="jw-row"><span>KalaSetu service fee — 5%, organiser-paid</span><b>₹1,250</b></div>'+
-    '<div class="jw-row total"><span>Total quotation</span><b>₹26,250</b></div>'+
-    '<div class="jw-row"><span>Advance (50%)</span><b>₹13,125</b></div>'+
-    '<div class="jw-row"><span>Remaining balance (50%)</span><b>₹13,125</b></div>'+
-    '<div class="jw-row"><span>Artist receives</span><b>₹25,000 in full</b></div></div>';
+    '<div class="jw-row"><span>'+feeLabel+'</span><b>'+fmtINR(q.fee)+'</b></div>'+
+    '<div class="jw-row"><span>KalaSetu service fee — 5%, organiser-paid</span><b>'+fmtINR(q.plat)+'</b></div>'+
+    '<div class="jw-row total"><span>Total quotation</span><b>'+fmtINR(q.total)+'</b></div>'+
+    '<div class="jw-row"><span>Advance (50%)</span><b>'+fmtINR(q.half)+'</b></div>'+
+    '<div class="jw-row"><span>Remaining balance (50%)</span><b>'+fmtINR(q.half)+'</b></div>'+
+    '<div class="jw-row"><span>Artist receives</span><b>'+fmtINR(q.fee)+' in full</b></div></div>';
 }
 function jwEventSummaryHTML(){
   var e=jw.event;
@@ -13035,7 +13172,7 @@ function jwStep3HTML(){
   '<div class="jw-row"><span>Sample demo artists</span><b>8 · labelled sample</b></div>'+
   (ARTISTS.some(function(a){return a.id>=8&&isPublishedArtist(a);})?'<div class="jw-row"><span>Your published profile</span><b>+1 · created in this browser</b></div>':"")+
   '<div class="jw-row"><span>Bookable in this demo</span><b>Yes · sample data, simulated payment</b></div></div>'+
-  '<p class="jw-note" style="margin-top:11px">Every artist shown is a labelled demo sample artist. Press <b>Next →</b> and AI matching ranks artists for this exact event.</p></div>';
+  '<p class="jw-note" style="margin-top:11px">Every artist shown is a labelled demo sample artist. <b>Kannada voice</b> uses browser speech recognition (kn-IN) where supported and has <b>not yet been verified on a real Android device or in background noise</b> — typed search is the fallback. Press <b>Next →</b> and AI matching ranks artists for this exact event.</p></div>';
 }
 function jwStep4HTML(){
   var head=jwHeadHTML("Ranked artist recommendations from the existing matching engine — matching score and per-criterion reasons, explained criterion by criterion in the phone <b>AI Artist Matching</b> screen. Deterministic browser logic in this demo; no live agent execution is claimed for this run.");
@@ -13059,7 +13196,8 @@ function jwStep4HTML(){
 }
 function jwVerifyHTML(a){
   return '<div class="jw-verify"><b>Verification — honest status: '+esc(verifyBadgeLabel(a))+'</b><br>'+
-  'Levels, in order: <b>Self-declared</b> profile → <b>Community endorsed</b> → <b>Saathi field-checked</b> → <b>Document checked</b>, with identity only through an authorised provider in production (mock-only in this prototype, labelled where shown). '+
+  'Three levels, the same explanation everywhere: <b>Level 1</b> basic profile/contact · <b>Level 2</b> identity through an authorised provider (mock-only in this prototype, labelled where shown) · <b>Level 3</b> artist/talent. '+
+  '<b>Separate evidence (not extra levels):</b> Saathi field-check, community endorsement and document review support Level 1 / Level 3 decisions — never Aadhaar-equivalent and never a substitute for Level 2. '+
   'This sample artist is <b>'+esc(verifyLabel(a))+'</b> in the demo workflow — no government verification is claimed, and no badge appears unless its check has passed.</div>';
 }
 function jwStep5HTML(){
@@ -13079,31 +13217,51 @@ function jwStep5HTML(){
   (m?'<div class="jw-row"><span>Match score</span><b>'+esc(m.total)+' / 100'+(alt?" · alternative":"")+'</b></div>':"")+
   '</div>'+jwVerifyHTML(a)+
   (alt?'<div class="jw-status bad" style="margin-top:13px"><b>Booking gated for this brief:</b> '+esc(m.fails.join(" · "))+'.</div>':"")+
-  '<p class="jw-note" style="margin-top:12px">Press <b>Next →</b> for quotation and booking — consent and submission happen automatically as a labelled demo action.</p></div>';
+  '<p class="jw-note" style="margin-top:12px">Press <b>Next →</b> for quotation and booking — the quote opens <b>Pending</b> (consent ticked as a labelled demo action, nothing submitted yet) so a counter-offer can be completed before submission.</p></div>';
 }
 function jwStep6HTML(){
-  var head=jwHeadHTML("The agreed artist fee, the separate 5% organiser-paid platform fee, the total and the advance/balance calculation — festival example ₹25,000 + ₹1,250 = ₹26,250. The real <b>Quotation and Booking</b> screen is in the phone — consent was ticked and the booking request submitted automatically for this demo.");
+  var head=jwHeadHTML("The agreed artist fee, the separate 5% organiser-paid platform fee, the total and the advance/balance calculation — festival example ₹25,000 + ₹1,250 = ₹26,250. The real <b>Quotation and Booking</b> screen is in the phone and the quote is still <b>Pending</b>: consent was ticked as a labelled demo action, but nothing is submitted until you press Next — so a counter-offer can be completed here first.");
   var a=jwSelectedArtist(),b=jwBooking();
   if(!a&&b)a=ARTISTS[b.artistId];
   if(!a||!b){
     return head+'<div class="jw-card"><p class="jw-note">No quotation yet — Previous returns to the artist profile.</p></div>';
   }
+  var q=jwBookingQuote(b),c=jwCounterOf(b),pending=lifecycleOf(b)==="pending";
+  var counter="";
+  if(pending&&c&&c.status==="pending"){
+    var cq=quoteFor(c.fee);
+    counter='<div class="jw-status wait" style="margin-top:12px"><b>Counter-offer awaiting simulated artist response:</b> '+fmtINR(c.fee)+' artist fee → '+fmtINR(cq.plat)+' service fee (5%) = <b>'+fmtINR(cq.total)+'</b> total, split '+fmtINR(cq.half)+' / '+fmtINR(cq.half)+' if accepted. If rejected, the original '+fmtINR(quoteFor(c.originalFee).total)+' quote stands. Choose the simulated response:</div>'+
+    '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwCounterRespond(true)">Artist accepts counter-offer (simulated)</button>'+
+    '<button type="button" class="jw-secondary" onclick="jwCounterRespond(false)">Artist rejects — keep original (simulated)</button></div>';
+  }else if(pending){
+    counter='<h3 style="margin-top:16px">Optional: counter-offer the artist fee</h3>'+
+    (c&&c.status==="accepted"?'<p class="jw-note">Counter-offer accepted (simulated) — revised totals above. You can counter again below, or press <b>Next →</b> to submit the revised booking.</p>':
+     c&&c.status==="rejected"?'<p class="jw-note">Counter-offer rejected (simulated) — original totals above stand. You can try a different counter-offer, or press <b>Next →</b> to submit the original booking.</p>':
+     '<p class="jw-note">Send a lower artist fee while the quote is Pending. The artist response is simulated in this demo; totals recompute at 5% only if accepted.</p>')+
+    '<div class="jw-counter"><input id="jwCounterFee" type="number" min="100" step="100" inputmode="numeric" value="'+esc(jw.counterDraft||"")+'" placeholder="e.g. 23000" aria-label="Counter-offer artist fee in rupees" oninput="jw.counterDraft=this.value"/>'+
+    '<button type="button" class="jw-secondary" onclick="jwCounterFromPanel()">Send counter-offer</button></div>'+
+    '<p class="jw-note" style="margin-top:9px">The same counter-offer field is in the phone quotation screen. Outside this demo, the organiser ticks consent and approves personally — that gate is unchanged in the normal app.</p>';
+  }else{
+    counter='<p class="jw-note" style="margin-top:11px"><b>Counter-offer closed:</b> this quote has been submitted, so its fee can no longer be revised. Press <b>Next →</b> for booking and payment tracking.</p>';
+  }
   return head+'<div class="jw-card"><h3>Quotation — '+esc(a.name)+' (sample)</h3>'+jwQuoteHTML()+
   '<div class="jw-sim">SIMULATED PAYMENT — NO REAL MONEY TRANSFERRED<small>Demo-mode disclaimer: no payment is taken, no funds are held, and no payout is made in this prototype. Production settlement requires an authorised payment provider.</small></div>'+
-  '<div class="jw-rows"><div class="jw-row"><span>Booking</span><b>'+esc(b.id)+' · '+esc(bookingStatusLabel(b))+'</b></div>'+
+  '<div class="jw-rows"><div class="jw-row"><span>Booking</span><b>'+esc(b.id)+' · '+esc(bookingStatusLabel(b))+(pending?" · Pending — not yet submitted":"")+'</b></div>'+
   '<div class="jw-row"><span>Consent</span><b>Ticked ✓ (demo auto-action)</b></div>'+
-  '<div class="jw-row"><span>Artist response</span><b>'+(b.artistDecision==="accepted"?"Accepted ✓":b.artistDecision==="declined"?"Rejected ✕":"Awaiting — Next accepts automatically (demo)")+'</b></div></div>'+
-  '<p class="jw-note" style="margin-top:11px">Outside this demo, the organiser ticks consent and approves personally — that gate is unchanged in the normal app. Press <b>Next →</b> for booking and payment tracking.</p></div>';
+  '<div class="jw-row"><span>Counter-offer</span><b>'+(c?fmtINR(c.fee)+" · "+esc(c.status)+(c.status==="pending"?" — simulated artist response needed":" (simulated)"):"None — original quote")+'</b></div>'+
+  '<div class="jw-row"><span>Artist response</span><b>'+(b.artistDecision==="accepted"?"Accepted ✓":b.artistDecision==="declined"?"Rejected ✕":pending?"Awaiting submission — Next submits, then artist accepts (demo)":"Awaiting — Next accepts automatically (demo)")+'</b></div></div>'+
+  counter+
+  (pending&&!(c&&c.status==="pending")?'<p class="jw-note" style="margin-top:11px">Press <b>Next →</b> to submit this '+(c&&c.status==="accepted"?"revised":"original")+' quote at <b>'+fmtINR(q.total)+'</b> and continue to booking and payment tracking.</p>':"")+'</div>';
 }
 function jwStep7HTML(){
   var head=jwHeadHTML("Artist acceptance, booking confirmation and payment tracking on one shared record — organiser and artist see the same booking. <b>Payment is simulated: no real money is transferred</b> in this prototype.");
-  var b=jwBooking();
+  var b=jwBooking(),q=jwBookingQuote(b),counterNote=b&&b.counterOffer?(b.counterOffer.status==="accepted"?" (revised counter-offer)":b.counterOffer.status==="rejected"?" (original — counter-offer rejected)":""):"";
   var agents=[
    ["1 · Saathi Onboarding","Voice-first artist registration, Kannada first.","Spoken / typed answers (6 prompts)","Guided conversation; real browser speech recognition (kn-IN) with typed fallback; consent gate","Structured artist profile draft","Profile Intelligence","Browser: real kn-IN speech recognition · Lyzr: executed live 12 Dec"],
    ["2 · Profile Intelligence","Structures each artist record for matching and quotation.","Onboarding answers","Extraction and normalisation into art form, group, fee, languages, availability, verification status","One complete artist record","Event Intelligence / Matching","Browser demo logic here · Lyzr: executed live 12 Dec"],
    ["3 · Event Intelligence","Parses the organiser brief and asks for missing essentials.","Event type, art form, date, city, budget, duration","Structured extraction; clarification gate instead of guessing","Structured brief (Create Event step)","Matching","Browser demo logic here · Lyzr: executed live 12 Dec, clarification gate resolved"],
    ["4 · Matching","Scores every artist on 8 weighted criteria and explains every point.","Structured brief + artist records","Hard gates first, then the 100-point weighted rubric within tier","Ranked matches with per-criterion breakdown","Quotation & Agreement","Browser deterministic engine in this demo · Lyzr: live run reached Matching, then credits ran out — completion not claimed"],
-   ["5 · Quotation & Agreement","Computes fee + 5% organiser-paid platform fee and the 50/50 split.","Selected artist record + brief","Quote maths, consent and organiser approval gate; artist acceptance gate","₹25,000 + ₹1,250 = ₹26,250 · ₹13,125 / ₹13,125","Execution & Impact Tracking","Browser demo logic here · Lyzr: not reached in the partial live run"],
+   ["5 · Quotation & Agreement","Computes fee + 5% organiser-paid platform fee and the 50/50 split.","Selected artist record + brief","Quote maths, consent and organiser approval gate; artist acceptance gate",fmtINR(q.fee)+" + "+fmtINR(q.plat)+" = "+fmtINR(q.total)+" · "+fmtINR(q.half)+" / "+fmtINR(q.half)+counterNote,"Execution & Impact Tracking","Browser demo logic here · Lyzr: not reached in the partial live run"],
    ["6 · Execution & Impact Tracking","Drives lifecycle, tracker, reminders and the impact record.","Approved, artist-accepted booking","Status tracking, simulated payment tracking, rescue re-match on decline","Status timeline, payment record, artist income record","Organiser + artist dashboards (same state)","Browser demo logic + simulated payment · Lyzr: not reached in the partial live run"]
   ];
   function li(done,label,bad){
@@ -13112,20 +13270,20 @@ function jwStep7HTML(){
   var dec=b?(b.artistDecision||"pending"):"none";
   var banner=!b?'<div class="jw-status wait"><b>No demo booking yet.</b> Previous revisits Quotation and Booking.</div>':
     dec==="declined"?'<div class="jw-status bad"><b>✕ Not confirmed — the artist rejected booking '+esc(b.id)+'.</b> No payment is requested.</div>':
-    (dec==="accepted"&&b.stage>=5)?'<div class="jw-status ok"><b>✅ Confirmed — artist accepted and simulated advance tracked as paid.</b> Booking '+esc(b.id)+' · balance ₹13,125 after the performance (simulated).</div>':
+    (dec==="accepted"&&b.stage>=5)?'<div class="jw-status ok"><b>✅ Confirmed — artist accepted and simulated advance tracked as paid.</b> Booking '+esc(b.id)+' · total '+fmtINR(q.total)+counterNote+' · balance '+fmtINR(q.half)+' after the performance (simulated).</div>':
     dec==="accepted"?'<div class="jw-status wait"><b>⏳ Artist accepted — simulated advance processing in the phone…</b> The tracker opens automatically; no real money moves.</div>':
     '<div class="jw-status wait"><b>⏳ Awaiting artist response</b> on booking '+esc(b.id)+'.</div>';
   return head+banner+'<div class="jw-card"><h3>Booking &amp; payment tracking</h3>'+
   (b?'<ul class="jw-timeline">'+
-  li(true,"Request submitted — booking "+esc(b.id)+" at ₹26,250 (simulated)")+
+  li(true,"Request submitted — booking "+esc(b.id)+" at "+fmtINR(q.total)+counterNote+" (simulated)")+
   li(dec==="accepted",dec==="accepted"?"Artist accepted":dec==="declined"?"Artist rejected — not confirmed, no payment requested":"Artist acceptance pending",dec==="declined")+
-  li(b.stage>=5,b.stage>=5?"Advance ₹13,125 tracked as paid (simulated)":"Advance ₹13,125 — simulated payment")+
+  li(b.stage>=5,b.stage>=5?"Advance "+fmtINR(q.half)+" tracked as paid (simulated)":"Advance "+fmtINR(q.half)+" — simulated payment")+
   li(dec==="accepted"&&b.stage>=5,dec==="accepted"&&b.stage>=5?"Confirmed":"Confirmed — after acceptance + simulated advance")+
   li(b.stage>=8||lifecycleOf(b)==="completed",(b.stage>=8||lifecycleOf(b)==="completed")?"Completed":"Completed — after performance and simulated balance")+
   '</ul>':"")+jwQuoteHTML()+
   '<div class="jw-sim">SIMULATED PAYMENT — NO REAL MONEY TRANSFERRED<small>KalaSetu does not hold funds or make payouts in this prototype. Production requires an authorised payment provider with provider-approved settlement.</small></div>'+
   '<div class="jw-rows"><div class="jw-row"><span>Advance status</span><b>'+(b&&b.stage>=5?"Paid (simulated) ✓":dec==="declined"?"Not requested — booking rejected":"Processing / due — simulated")+'</b></div>'+
-  '<div class="jw-row"><span>Balance status</span><b>₹13,125 after performance — simulated</b></div>'+
+  '<div class="jw-row"><span>Balance status</span><b>'+fmtINR(q.half)+' after performance — simulated</b></div>'+
   '<div class="jw-row"><span>Booking</span><b>'+(b?esc(b.id)+" · "+esc(bookingStatusLabel(b)):"No demo booking yet")+'</b></div></div></div>'+
   '<div class="jw-card"><h3>Live vs browser vs simulated</h3><div class="jw-rows">'+
   '<div class="jw-row"><span>Live agent execution</span><b>Lyzr SuperFlow: 3 agents executed 12 Dec, reached Matching</b></div>'+
@@ -13169,7 +13327,7 @@ function jwArtStepHTML(){
     '<div class="jw-row"><span>Troupe size</span><b>'+esc(OB_DEMO.groupSize)+' artists</b></div>'+
     '<div class="jw-row"><span>Fee per event</span><b>'+fmtINR(+OB_DEMO.fee)+'</b></div>'+
     '<div class="jw-row"><span>Languages</span><b>'+esc(OB_DEMO.languages)+'</b></div></div>'+
-    '<p class="jw-note" style="margin-top:11px">Press <b>Next →</b> to capture the full artist profile and create it.</p></div>';
+    '<p class="jw-note" style="margin-top:11px">Kannada voice uses browser speech recognition (kn-IN) where supported and has <b>not yet been verified on a real Android device or in background noise</b> — typing is the fallback. Press <b>Next →</b> to capture the full artist profile and create it.</p></div>';
   }
   if(jw.step===3){
     var x=g.profileExtra||{};
@@ -13216,25 +13374,29 @@ function jwArtStepHTML(){
     }else{
       body='<div class="jw-status '+(dec==="accepted"?"ok":"bad")+'"><b>'+(dec==="accepted"?"✅ Accepted":"✕ Rejected")+' — booking '+esc(b.id)+'.</b> '+(dec==="accepted"?"The simulated advance unlocks for the organiser.":"Not confirmed; no payment requested.")+' Press <b>Next →</b> for dashboard &amp; earnings.</div>';
     }
-    return jwHeadHTML("An eligible artist receives relevant booking requests and can accept or reject them. The request in the phone <b>Artist Dashboard</b> is the one shared demo booking"+(b?" for sample troupe <b>"+esc(ARTISTS[b.artistId].name)+"</b> (₹25,000 + ₹1,250 = ₹26,250, simulated)":"")+" — the same record the organiser sees, not a copy.")+
+    var sq=jwBookingQuote(b);
+    return jwHeadHTML("An eligible artist receives relevant booking requests and can accept or reject them. The request in the phone <b>Artist Dashboard</b> is the one shared demo booking"+(b?" for sample troupe <b>"+esc(ARTISTS[b.artistId].name)+"</b> ("+fmtINR(sq.fee)+" + "+fmtINR(sq.plat)+" = "+fmtINR(sq.total)+", simulated)":"")+" — the same record the organiser sees, not a copy. In the phone, the dashboard cards labelled <b>own profile</b> count only your newly created profile"+(own?" ("+esc(own.name)+")":"")+", so they can read 0 requests / ₹0 while this shared booking shows its amounts below — two different artists, labelled as such.")+
     '<div class="jw-card"><h3>Booking request</h3>'+body+
     (b?'<div class="jw-rows" style="margin-top:10px"><div class="jw-row"><span>Booking</span><b>'+esc(b.id)+' · '+esc(bookingStatusLabel(b))+'</b></div>'+
-    '<div class="jw-row"><span>Artist fee</span><b>₹25,000 in full</b></div>'+
-    '<div class="jw-row"><span>Advance / balance share</span><b>₹12,500 / ₹12,500 (simulated)</b></div></div>':"")+'</div>';
+    '<div class="jw-row"><span>Shared booking artist fee</span><b>'+fmtINR(sq.fee)+' in full</b></div>'+
+    '<div class="jw-row"><span>Shared booking advance / balance share</span><b>'+fmtINR(sq.fee/2)+' / '+fmtINR(sq.fee/2)+' (simulated)</b></div>'+
+    '<div class="jw-row"><span>Your own-profile requests</span><b>'+(state.bookings||[]).filter(function(x){return own&&x.artistId===own.id&&(x.artistDecision||"pending")==="pending";}).length+' awaiting you</b></div></div>':"")+'</div>';
   }
   /* step 7 */
   var mine=(state.bookings||[]).filter(function(x){return own&&x.artistId===own.id;});
   return jwHeadHTML("Artists can monitor availability, bookings, payment status and portfolio from the <b>Artist Dashboard</b> in the phone — requests, earnings breakdown, verification ladder and notifications, on the same shared state.")+
   '<div class="jw-card"><h3>Dashboard &amp; earnings</h3>'+jwArtStatusHTML()+
   '<div class="jw-rows"><div class="jw-row"><span>Shared demo booking</span><b>'+(b?esc(b.id)+" · "+esc(bookingStatusLabel(b)):"None yet")+'</b></div>'+
-  '<div class="jw-row"><span>Artist fee (shared booking)</span><b>₹25,000 in full — 5% organiser-paid, never deducted</b></div>'+
+  '<div class="jw-row"><span>Shared demo booking requests</span><b>'+(b?"1 · sample artist "+esc(ARTISTS[b.artistId].name):"0")+'</b></div>'+
+  '<div class="jw-row"><span>Artist fee (shared booking)</span><b>'+fmtINR(jwBookingQuote(b).fee)+' in full — 5% organiser-paid, never deducted</b></div>'+
+  '<div class="jw-row"><span>Your own-profile requests / earnings</span><b>'+mine.filter(function(x){return (x.artistDecision||"pending")==="pending";}).length+' awaiting you · '+fmtINR(mine.filter(function(x){return x.stage>=5;}).reduce(function(s,x){return s+(x.revisedFee||(own?own.fee:0));},0))+' booked (simulated) — own profile only, shared booking not counted here</b></div>'+
   '<div class="jw-row"><span>Advance status</span><b>'+(b&&b.stage>=5?"Tracked as paid (simulated) ✓":b&&b.artistDecision==="accepted"?"Due from organiser — simulated":"—")+'</b></div>'+
   '<div class="jw-row"><span>Your own bookings</span><b>'+mine.length+'</b></div>'+
   '<div class="jw-row"><span>Availability &amp; portfolio</span><b>In the phone dashboard / profile</b></div>'+
   '<div class="jw-row"><span>Notifications</span><b>🔔 bell in the phone app</b></div></div>'+
   '<div class="jw-actions"><button type="button" class="jw-secondary" onclick="goApp(\'bookings\',{nav:\'bookings\',noPhoneScroll:true});jwRender()">Optional: booking history →</button>'+
   '<button type="button" class="jw-secondary" onclick="goApp(\'me\',{nav:\'profile\',noPhoneScroll:true});jwRender()">Optional: profile &amp; videos →</button></div>'+
-  '<p class="jw-note" style="margin-top:11px">Payment is simulated — no real money moves in this prototype. Artist Journey complete: switch to the Organiser Journey above, Replay, or Exit. Exit deletes nothing — your published demo profile stays in Discover (15 results) until the next fresh demo start or Reset restores the 14 baseline.</p>'+
+  '<p class="jw-note" style="margin-top:11px">Payment is simulated — no real money moves in this prototype. Artist Journey complete: switch to the Organiser Journey above, Replay, or Exit. Exit deletes nothing — your published demo profile stays in Discover (9 results: 8 sample artists + your profile) until the next fresh demo start or Reset restores the 8-artist baseline.</p>'+
   '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwSetPath(\'organiser\')">Organiser Journey →</button>'+
   '<button type="button" class="jw-secondary" onclick="jwClose(true)">Exit Demo</button></div></div>';
 }
@@ -13259,7 +13421,7 @@ function jwRender(){
   main.scrollTop=keepScroll;
   jw._renderedStep=jw.step;jw._renderedPath=jw.path;
   var cont=jw.step>=7?"Finish ✓":"Next →";
-  foot.innerHTML='<span class="where">Step '+jw.step+' of 7 · '+esc(jwTitles()[jw.step-1])+' · '+jwJourney()+' · DEMO MODE · just press Next → · sample data · simulated OTP / review / payment</span>'+
+  foot.innerHTML='<span class="where">Step '+jw.step+' of 7 · '+esc(jwTitles()[jw.step-1])+' · '+jwJourney()+' · DEMO MODE · just press Next → · sample data · simulated OTP / review / payment · panel above scrolls for the full step detail ↓</span>'+
     '<div class="jw-controls">'+
     '<button type="button" class="jw-secondary jw-arrow" onclick="jwBack()" aria-label="Previous step"'+(jw.step===1?" disabled":"")+'>← Previous</button>'+
     '<button type="button" class="jw-primary jw-arrow" onclick="jwContinue()" aria-label="'+(jw.step>=7?"Finish and exit demo":"Next step: "+esc(jwTitles()[jw.step]))+'">'+cont+'</button>'+
