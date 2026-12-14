@@ -1118,6 +1118,11 @@ body.mode-console .inline-form input{color:var(--ink);background:#fff}
    Title #173D32 on #fffdf7 ≈ 11.8:1 · detail #43544c ≈ 7.9:1 ·
    PASS #0f5132 on #d9eedd ≈ 7.7:1 · FAIL #8f1d12 on #fde3df ≈ 7.3:1 */
 body.mode-console #testsCard{background:#fffdf7;color:#20302a}
+/* Simulate buttons sit on the pale test card: dark forest ink on white
+   (≈11.8:1), never the charcoal console's ivory ghost-button text */
+#testsCard .btn-ghost,body.mode-console #testsCard .btn-ghost{background:#fff;color:#173D32;border:1.5px solid #173D32}
+#testsCard .btn-ghost:hover,body.mode-console #testsCard .btn-ghost:hover{background:#efe7d8;color:#173D32}
+#testsCard .btn-ghost:focus-visible{outline:3px solid rgba(185,154,89,.75);outline-offset:2px}
 body.mode-console #testResults,body.mode-console #testResults>p{color:#43544c}
 body.mode-console #testResults .test-row{color:#20302a;background:#fffdf7;border-bottom-color:#e2d7c2}
 body.mode-console #testResults .test-row b{color:#173D32}
@@ -3825,8 +3830,8 @@ end $$;</pre>
   <p><span class="status-pill st-sim">Simulated / sample</span> 8 labelled sample artists and ratings, payments (simulated tracking — no real money held or paid out), identity check (mock), heritage guides.</p>
   <p><span class="status-pill st-plan">Planned for production</span> Auth + per-user RLS, payment-provider settlement, authorised identity provider, field validation beyond the first recorded conversation (counter 1 — early field validation, not complete) and the production Lyzr integration — explained once in Six Agents + Orchestrator → Integration status.</p>
   <p><button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents + Orchestrator →</button> <button type="button" class="mini-btn" onclick="showModule('matching')">Matching Engine →</button> <button type="button" class="mini-btn" onclick="showModule('testing')">Testing &amp; Evidence →</button></p></div>
-  <div class="arch-card" id="judgePathCard" style="margin-top:16px;text-align:left"><h3>Judge Demo — one 7-step walkthrough</h3>
-  <p>The judge-facing journey is exactly seven steps in the full-screen workspace: Event Setup → AI Matching → Profile &amp; Trust → Booking &amp; Quotation → Artist Response → Organiser Confirmation → Payment &amp; AI Insights. Everything else in this console is backup detail for questions.</p>
+  <div class="arch-card" id="judgePathCard" style="margin-top:16px;text-align:left"><h3>Judge Demo — compact box, two 7-step paths</h3>
+  <p>The judge-facing journey runs in the compact Judge Demo box over the real mobile app — two paths, seven steps each. <b>Organiser Demo:</b> Event Setup → AI Matching → Profile &amp; Trust → Booking &amp; Quotation → Artist Response → Organiser Confirmation → Payment &amp; AI Insights. <b>Artist Demo:</b> Artist Dashboard → Profile Creation → Evidence Submission → Verification Review → Approved Profile → Booking Response → History &amp; Earnings. Everything else in this console is backup detail for questions.</p>
   <p style="margin-top:12px"><button type="button" class="mini-btn gold" onclick="openJudgeWorkspace()">Start Judge Demo →</button> <button type="button" class="mini-btn" onclick="resetDemo();endTour()">↺ Reset demo</button></p>
   <details class="pay-detail" style="margin:12px 0 0"><summary>Technical Deep Dive — developer tour &amp; grouped technical sections</summary><div class="arch-card">
   <p>Advanced material stays here, grouped and expandable — never in the 7-step judge journey:</p>
@@ -4552,9 +4557,9 @@ create policy "parties update own" on public.bookings
         <h3>🧪 End-to-end test scenarios</h3>
         <p class="sub">Runnable checks that execute against the <b>same in-browser engine</b> (quote maths, weighted matching, duplicate + calendar guards, payment state machine, reconciliation, lifecycle guard) on sandboxed fixtures — your demo booking is not touched. Results are computed live; nothing is pre-marked pass. Checks 29–39 run the 12 named validation scenarios (check 36 covers booking request + duplicate prevention together) (Dollu/Mysuru, Yakshagana/Udupi, Bharatanatyam/Bengaluru, unavailable art form, unavailable location, Kannada voice, profile, booking, acceptance, confirmation, duplicate, two-device sync shape). Check 42 asserts every ranked artist's 8-point breakdown, plus any explicit strict-match penalty line, sums exactly to the headline score in the Dollu Kunitha / Mysuru scenario. Check 43 asserts the dashboard headline booking count equals the activity-status total for the same booking collection (restored pending booking included, collected revenue ₹0 until paid).</p>
         <button class="btn-gold" style="padding:13px 26px;font-size:15px" onclick="runTests()">▶ Run all test scenarios</button>
-        <button class="btn-ghost" style="padding:12px 20px;font-size:14px;margin-left:8px" onclick="state.failNextPay=true;toast('Next payment attempt will fail at the simulated gateway — then retry in the phone')">Simulate gateway failure on next payment</button>
-        <button class="btn-ghost" style="padding:12px 20px;font-size:14px;margin-left:8px" onclick="simulateDecline()" style="color:#173D32;border-color:#173D32">Simulate artist decline (rescue)</button>
-        <button class="btn-ghost" style="padding:12px 20px;font-size:14px;margin-left:8px" onclick="simulatePartial()" style="color:#173D32;border-color:#173D32">Simulate partial balance payment</button>
+        <button class="btn-ghost" style="padding:12px 20px;font-size:14px;margin-left:8px;color:#173D32;border-color:#173D32;background:#fff" onclick="state.failNextPay=true;toast('Next payment attempt will fail at the simulated gateway — then retry in the phone')">Simulate gateway failure on next payment</button>
+        <button class="btn-ghost" style="padding:12px 20px;font-size:14px;margin-left:8px;color:#173D32;border-color:#173D32;background:#fff" onclick="simulateDecline()">Simulate artist decline (rescue)</button>
+        <button class="btn-ghost" style="padding:12px 20px;font-size:14px;margin-left:8px;color:#173D32;border-color:#173D32;background:#fff" onclick="simulatePartial()">Simulate partial balance payment</button>
         <div id="testResults" style="margin-top:14px"></div>
       </div>
     </div>
@@ -9598,7 +9603,7 @@ function renderJoinGate(){
   var progress=g.path?'<div class="gate-progress"><div class="vj-sub"><b>'+esc(JOIN_PATHS[g.path].label)+' path (demo)</b> · step '+Math.min(doneN+1,total)+' of '+total+' · '+doneN+' done</div>'+
     '<div class="vj-progress" aria-hidden="true"><i style="width:'+Math.round(doneN/total*100)+'%"></i></div></div>':"";
   box.innerHTML=summary+'<div class="vj-card" style="margin-bottom:14px"><h4>'+(g.path?"Step 2 · Finish your verification":"Step 2 · How do you want to verify?")+'</h4>'+
-    '<div class="vj-sub">'+(g.path?"One step at a time — your badge and Discover listing unlock when all are done.":"Pick one card and finish its simple steps here. All demo/mock, clearly labelled — no Aadhaar number/OTP is ever collected.")+'</div>'+
+    '<div class="vj-sub">'+(g.path?"One step at a time — your badge and Discover listing unlock when all are done.":"Pick one card and finish its simple steps here. All demo/mock, clearly labelled — no Aadhaar number/OTP is ever collected."+(["contact","identity","endorse","saathi","doc","talent"].some(function(k){return joinStepDone(g,k);})?" <b>Steps you already completed are kept</b> and count toward whichever path you pick.":""))+'</div>'+
     progress+
     (g.path?'<button type="button" class="mini-btn" style="margin-top:10px" onclick="joinResetGate()">← Choose a different path</button>'
       :'<div class="path-grid">'+Object.keys(JOIN_PATHS).map(function(k){
@@ -9669,16 +9674,27 @@ function joinStepHTML(g,key){
 }
 function joinChoosePath(path){
   var g=joinGate();
-  if(g.path!==path){state.joinGate={path:path,contact:false,endorsements:[],evidenceItems:g.evidenceItems||[],reviewStatus:g.reviewStatus||"",reviewNote:g.reviewNote||"",profileExtra:g.profileExtra};window.__joinCode=null;}
-  auditLog("user","Verification path chosen (demo)",JOIN_PATHS[path].label+" path selected after profile creation. The profile stays hidden from Discover until its steps complete and it is published.");
+  /* Switching/selecting a path card keeps every completed step —
+     contact, identity mock, endorsements, Saathi, document and
+     talent evidence all carry over and count toward the new path.
+     Only an explicit demo reset/restart clears them. */
+  if(g.path!==path)g.path=path;
+  var doneN=JOIN_PATHS[path].needs.filter(function(k){return joinStepDone(g,k);}).length;
+  auditLog("user","Verification path chosen (demo)",JOIN_PATHS[path].label+" path selected after profile creation; "+doneN+" already-completed step(s) kept and counted toward this path. The profile stays hidden from Discover until its steps complete, a reviewer approves and it is published.");
   saveDemo();renderJoinGate();
-  toast(JOIN_PATHS[path].label+" path — finish the steps to earn your badge");
+  toast(JOIN_PATHS[path].label+" path"+(doneN?" — "+doneN+" completed step"+(doneN===1?"":"s")+" kept":"")+" — finish the steps to earn your badge");
 }
 function joinResetGate(){
   var g=joinGate();
-  state.joinGate={path:null,contact:false,endorsements:[],evidenceItems:g.evidenceItems||[],reviewStatus:(g.reviewStatus==="approved"?"":g.reviewStatus||""),reviewNote:g.reviewNote||"",profileExtra:g.profileExtra};
-  window.__joinCode=null;saveDemo();renderJoinGate();
-  toast("Choose a verification path — Discover unlocks after verification");
+  /* "Choose a different path" only unselects the path card; completed
+     steps, evidence and review state are preserved. An approval tied
+     to the previous path must be re-reviewed for the new path, so it
+     returns to unsubmitted — the steps themselves are not cleared.
+     Only an explicit demo reset/restart clears completed steps. */
+  g.path=null;
+  if(g.reviewStatus==="approved")g.reviewStatus="";
+  saveDemo();renderJoinGate();
+  toast("Choose a verification path — completed steps are kept; Discover unlocks after verification + review");
 }
 function joinDemoShortcut(){
   var g=joinGate();if(!g.path)return;
@@ -12650,6 +12666,59 @@ function jwContinue(){
   if(jw.step===7)return jwClose(true);
 }
 /* --- guide recognises direct interaction with the phone --- */
+/* Fingerprint of everything the guide copy displays, so any phone
+   action that changes it (consent tick, artist Accept/Decline,
+   reviewer Approve/Publish, evidence, verification steps, login)
+   re-renders the guide immediately instead of lagging until Next. */
+function jwStateKey(page,b){
+  var g=state.joinGate||{},cb=document.getElementById("bookingConsent"),ob=document.getElementById("obConsent");
+  return [page,jw.path,jw.step,b?b.id:"",b?b.artistDecision:"",b?b.stage:"",b&&b.consent?"bconsent":"",
+    cb&&cb.checked?"consent":"",ob&&ob.checked?"obconsent":"",state.consent&&state.consent.onboard?"obstate":"",
+    state.session?state.session.role:"",typeof loginStage!=="undefined"?loginStage:"",
+    (state.matches||[]).length,jw.selectedId,state.selected,
+    typeof reviewStatusOf==="function"?reviewStatusOf():"",
+    pendingOwnArtist()?"pend":"",jwOwnPublished()?"pub":"",state.myArtistId,
+    g.path||"",g.contact?"contact":"",g.identityMock?"identity":"",(g.endorsements||[]).length,
+    g.saathi?"saathi":"",g.docDone?"doc":"",g.talentDone?"talent":"",g.talentSubmitted?"talentsub":"",
+    (g.evidenceItems||[]).length].join("|");
+}
+/* A guide message must never contradict the phone: once the action it
+   was waiting for has happened, replace it on the very next render. */
+function jwRefreshMsg(){
+  if(!jw.msg)return;
+  var b=jwBooking(),cb=document.getElementById("bookingConsent");
+  var consent=!!((cb&&cb.checked)||(b&&b.consent));
+  if(consent&&/Consent required|tick the consent box|Tick consent and tap Approve/.test(jw.msg)){
+    jw.msg="✓ Consent ticked in the phone — press Next here or Approve in the phone to submit the booking request.";
+    jw.msgWarn=false;return;
+  }
+  if(b&&(b.artistDecision==="accepted"||b.artistDecision==="declined")&&
+     /has not responded|Awaiting artist|still awaiting|Accept or reject the booking request first/.test(jw.msg)){
+    jw.msg=b.artistDecision==="accepted"
+      ?"✓ Artist accepted booking "+b.id+" — press Next for the organiser confirmation on the same record."
+      :"Artist rejected booking "+b.id+" — not confirmed and no payment is requested. Press Next to see the organiser view.";
+    jw.msgWarn=b.artistDecision!=="accepted";return;
+  }
+  var st=(typeof reviewStatusOf==="function")?reviewStatusOf():"";
+  if(jwOwnPublished()&&/Pending Review|reviewer|Approved by/.test(jw.msg)&&!/published/i.test(jw.msg)){
+    jw.msg="✓ Approved profile published with badge — now eligible for organiser discovery and AI matching.";
+    jw.msgWarn=false;return;
+  }
+  if(st==="approved"&&/Pending Review|Record the simulated reviewer|Reviewer approval required/.test(jw.msg)){
+    jw.msg="✓ Approved by the reviewer (simulated). Publish in the phone — or press Next — to show the badge and join Discover/matching.";
+    jw.msgWarn=false;return;
+  }
+  if((st==="more-evidence"||st==="rejected")&&/Pending Review/.test(jw.msg)){
+    jw.msg=st==="more-evidence"
+      ?"More Evidence Required (simulated reviewer) — add evidence in the phone and resubmit; the profile stays hidden meanwhile."
+      :"✕ Rejected (simulated reviewer) — the profile stays private, hidden from Discover and matching.";
+    jw.msgWarn=true;return;
+  }
+  if((pendingOwnArtist()||jwOwnPublished())&&/Create the artist profile first|Create the profile by voice/.test(jw.msg)){
+    jw.msg="✓ Profile created — held private, hidden from Discover. Press Next for evidence + verification review.";
+    jw.msgWarn=false;return;
+  }
+}
 function jwSyncFromPhone(){
   if(!jw.open)return;
   var page=(typeof currentAppPage==="function")?currentAppPage():"home";
@@ -12670,7 +12739,7 @@ function jwSyncFromPhone(){
       if(jw.step===2&&pendingOwnArtist())ainf=2; /* stay until Next after profile creation */
       if(jw.step===3&&ainf===4&&reviewStatusOf()!=="pending-review")ainf=3;
     }
-    var akey=[page,jw.step,ab?ab.id:"",ab?ab.artistDecision:"",ab?ab.stage:"",reviewStatusOf(),pendingOwnArtist()?"pend":"",jwOwnPublished()?"pub":""].join("|");
+    var akey=jwStateKey(page,ab);
     if(ainf&&ainf!==jw.step&&ainf>jw.step){
       var supported=ainf===2||(ainf===3&&jwEarnedArtist(2))||(ainf===4&&jwEarnedArtist(3))||
         (ainf===5&&jwOwnPublished())||(ainf===6&&jwEarnedArtist(5))||(ainf===7&&jwEarnedArtist(6));
@@ -12714,23 +12783,27 @@ function jwSyncFromPhone(){
       jw.msgWarn=false;changed=true;
     }
   }
-  var cb=document.getElementById("bookingConsent");
-  var key=[page,jw.step,b?b.id:"",b?b.artistDecision:"",b?b.stage:"",cb&&cb.checked?"consent":"",jw.selectedId].join("|");
+  var key=jwStateKey(page,b);
   if(changed||key!==jw._syncKey){jw._syncKey=key;jwRender();}
 }
 (function(){
   if(document.__jwSyncBound)return;
   document.__jwSyncBound=true;
-  document.addEventListener("click",function(e){
-    if(jw.open&&e.target.closest&&e.target.closest("#phone")){
+  /* Capture phase: many phone handlers re-render their container,
+     detaching the tapped element before the event bubbles to
+     document — a bubble-phase listener then never sees #phone and
+     the guide lagged until Next. Capturing first records the tap
+     while the element is still attached; the timers run after the
+     phone handler has updated the shared state. */
+  function jwPhoneTap(e){
+    if(jw.open&&e.target&&e.target.closest&&e.target.closest("#phone")){
       setTimeout(jwSyncFromPhone,0);
       setTimeout(jwSyncFromPhone,420);
       setTimeout(jwSyncFromPhone,1500); /* simulated payment settles ~1.3s */
     }
-  });
-  document.addEventListener("change",function(e){
-    if(jw.open&&e.target&&e.target.id==="bookingConsent")setTimeout(jwSyncFromPhone,0);
-  });
+  }
+  document.addEventListener("click",jwPhoneTap,true);
+  document.addEventListener("change",jwPhoneTap,true);
 })();
 /* --- compact guide content (the detail lives in the phone) --- */
 function jwQuoteHTML(){
@@ -12986,6 +13059,7 @@ function jwArtStepHTML(){
   '<p class="jw-note" style="margin-top:10px">KalaSetu AI helps folk artists join by voice, prove their art with evidence, earn a badge only after review, and receive their full agreed fee.</p></div>';
 }
 function jwRender(){
+  jwRefreshMsg(); /* guide copy never contradicts the phone state */
   if(jw.step===6&&jwEarned(5))jw.confirmationViewed=true;
   var prog=document.getElementById("jwProgress"),main=document.getElementById("jwMain"),foot=document.getElementById("jwFoot");
   if(!prog||!main||!foot)return;
