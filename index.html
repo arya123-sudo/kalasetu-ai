@@ -2413,6 +2413,12 @@ body>.toast{max-width:min(88vw,392px)}
 .screen .home-purpose b{color:#ffd873}
 .screen .artist-card{cursor:pointer}
 .screen .artist-card:focus-visible{outline:3px solid var(--gold,#B99A59);outline-offset:2px}
+.screen .leads-jump{display:block;width:calc(100% - 32px);margin:0 16px 14px;min-height:52px;padding:11px 16px;border-radius:14px;border:1.5px solid var(--gold,#B99A59);background:#173D32;color:#F7F3EA;font-family:inherit;font-size:14px;font-weight:800;line-height:1.4;text-align:left;cursor:pointer}
+.screen .leads-jump span{display:block;font-size:12px;font-weight:600;color:#ffe9bd}
+.screen .list-section-head{margin:4px 16px 12px;padding:10px 14px;border-radius:12px;background:#efe7d3;color:var(--forest,#173D32);font-size:14px;font-weight:800;line-height:1.45}
+.screen .list-section-head span{display:block;font-size:12px;font-weight:600;color:#6b5a33}
+.screen .list-section-head.leads-head{background:#173D32;color:#F7F3EA}
+.screen .list-section-head.leads-head span{color:#ffe9bd}
 .screen .avail-line{color:#12703c;font-weight:700}
 .screen .verify-line{color:var(--forest,#173D32);font-weight:700}
 .screen .card-actions{display:flex;gap:9px;margin-top:12px}
@@ -3006,7 +3012,7 @@ body.jw-open{overflow:hidden}
           <div class="discover-tools">
             <div class="searchbar">
               <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
-              <input id="searchInput" type="text" placeholder="Search artists, art forms, cities" aria-label="Search artists in Discover" onfocus="markDiscoverContext()" oninput="renderArtists()"/>
+              <input id="searchInput" type="text" placeholder="Search artists, art forms, cities" aria-label="Search artists in Discover" onfocus="markDiscoverContext()" oninput="discoverSearchInput()"/>
               <button type="button" class="mic-mini" id="searchMic" onclick="voiceSearchMic()" aria-label="Voice search in Kannada"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
             </div>
             <div class="voice-live" id="voiceSearchLive" aria-live="polite"></div>
@@ -6529,7 +6535,12 @@ function renderCats(){
   }).join("");
 }
 function pickCat(name){state.cat=(state.cat===name?null:name);renderCats();renderArtists();if(state.cat&&currentAppPage()==="home"){markDiscoverContext();scrollPhoneTo("discoverArtists");}}
-function discoverSearch(v){var s=document.getElementById("searchInput");if(s)s.value=v;renderArtists();} /* the one Discover search */
+/* Search is global (demo sample artists + ICCR directory leads):
+   typing clears any browse category chip left selected, so a name
+   search (Sneha, Yakshaloka, ICCR…) can never be silently hidden
+   by a stale chip — voice search already behaves this way. */
+function discoverSearchInput(){if(state.cat){state.cat=null;renderCats();}renderArtists();}
+function discoverSearch(v){var s=document.getElementById("searchInput");if(s)s.value=v;discoverSearchInput();} /* the one Discover search */
 function clearFilters(){state.cat=null;window.__voiceQuery=null;var vl=document.getElementById("voiceSearchLive");if(vl){vl.classList.remove("on");vl.innerHTML="";}document.getElementById("searchInput").value="";renderCats();renderArtists();}
 
 /* ---------- STRICT DISCOVERY ENGINE ----------
@@ -6615,11 +6626,20 @@ function renderArtists(){
     box.innerHTML='<div class="empty"><b>No exact match — honestly.</b><br>'+esc(res.reason)+'<br><button class="btn-outline" style="margin-top:12px;width:auto;padding:10px 22px;min-height:48px" onclick="clearFilters()">Show all demo artists &amp; directory leads</button> <button class="btn-outline" style="margin-top:12px;width:auto;padding:10px 22px;min-height:48px" onclick="goApp(\'voice\')">🎙 Try speaking in ಕನ್ನಡ</button></div>';
     return 0;
   }
-  box.innerHTML=res.list.map(function(x){
-    var a=x.a;
+  /* Leads sit after the demo cards in the full list, so surface
+     them up front: a jump button at the top of the list plus a
+     labelled section header above the lead cards. Order, counts
+     and demo cards are unchanged. */
+  var leadCount=res.list.filter(function(x){return isDirectoryLead(x.a);}).length,demoCount=res.list.length-leadCount;
+  var jump=(leadCount&&demoCount)?'<button type="button" class="leads-jump" onclick="scrollPhoneTo(\'directoryLeadsHead\')" aria-label="Jump to the '+leadCount+' public directory leads in this list">🗂 '+leadCount+' Public Directory Lead'+(leadCount===1?"":"s")+' (ICCR) in this list — view ↓<span>'+esc(DIRECTORY_LEAD_LABEL)+' · fee unknown · not bookable yet</span></button>':"";
+  var seenDemoHead=false,seenLeadHead=false;
+  var cards=res.list.map(function(x){
+    var a=x.a,head="";
+    if(isDirectoryLead(a)&&!seenLeadHead){seenLeadHead=true;head='<div class="list-section-head leads-head" id="directoryLeadsHead">Public Directory Leads — ICCR ('+leadCount+')<span>'+esc(DIRECTORY_LEAD_LABEL)+' · fee unknown — unconfirmed · not bookable yet</span></div>';}
+    else if(!isDirectoryLead(a)&&!seenDemoHead){seenDemoHead=true;if(leadCount)head='<div class="list-section-head">Demo sample artists ('+demoCount+')<span>Bookable in the demo · sample data</span></div>';}
     if(isDirectoryLead(a)){
-      return '<article class="artist-card directory-lead" role="button" tabindex="0" aria-label="View directory lead profile of '+esc(a.name)+' — '+esc(DIRECTORY_LEAD_LABEL)+'" onclick="openProfile(\''+a.id+'\',\'discover\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openProfile(\''+a.id+'\',\'discover\');}">'+
-        '<div class="ph" style="background:linear-gradient(135deg,#173d32,#2c5f4d);display:grid;place-items:center;color:#ffe9bd;text-align:center;padding:18px"><div><b style="font-size:15px">ICCR directory lead</b><br><small style="opacity:.85">No photo in source — none shown</small></div><span class="sample-tag">'+esc(DIRECTORY_LEAD_LABEL)+'</span><span class="vbadge" style="background:#fff3da;color:#7a5205">Not verified by KalaSetu</span></div>'+
+      return head+'<article class="artist-card directory-lead" role="button" tabindex="0" aria-label="View directory lead profile of '+esc(a.name)+' — '+esc(DIRECTORY_LEAD_LABEL)+'" onclick="openProfile(\''+a.id+'\',\'discover\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openProfile(\''+a.id+'\',\'discover\');}">'+
+        '<div class="ph" style="height:auto;min-height:0;background:linear-gradient(135deg,#173d32,#2c5f4d);display:grid;place-items:center;color:#ffe9bd;text-align:center;padding:44px 18px 16px"><div><b style="font-size:15px">ICCR directory lead</b><br><small style="opacity:.85">No photo in source — none shown</small></div><span class="sample-tag" style="max-width:56%;white-space:normal;line-height:1.35;text-align:left">'+esc(DIRECTORY_LEAD_LABEL)+'</span><span class="vbadge" style="background:#fff3da;color:#7a5205;max-width:40%;white-space:normal;line-height:1.35;text-align:right">Not verified by KalaSetu</span></div>'+
         '<div class="bd"><div><h4>'+esc(a.name)+'</h4><div class="meta">'+esc(a.artForm)+' · 📍 '+esc(a.locDisplay)+', '+esc(a.state)+
         '<br>Named in directory: '+esc(a.contactName)+
         '<br>Fee <b>unknown — unconfirmed</b> · Group size <b>unknown — unconfirmed</b>'+
@@ -6634,7 +6654,7 @@ function renderArtists(){
     }
     var nextFree=(a.availOff||[]).filter(function(off){return slotState(a.id,off,state.booking&&state.booking.artistId===a.id?state.booking.id:null)==="available";})[0];
     var avail=nextFree!=null?("Next available: "+futureLabel(nextFree)):"See profile calendar for dates";
-    return '<article class="artist-card" role="button" tabindex="0" aria-label="View profile of '+esc(a.name)+'" onclick="openProfile('+a.id+',\'discover\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openProfile('+a.id+',\'discover\');}">'+
+    return head+'<article class="artist-card" role="button" tabindex="0" aria-label="View profile of '+esc(a.name)+'" onclick="openProfile('+a.id+',\'discover\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openProfile('+a.id+',\'discover\');}">'+
       '<div class="ph"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'"/><span class="sample-tag">'+(isOwnArtist(a)?"Your profile · "+registryId(a):"Demo sample artist · "+registryId(a))+'</span><span class="vbadge">'+(typeof verifyBadgeShort==="function"?verifyBadgeShort(a):"Self-declared*")+'</span></div>'+
       '<div class="bd"><div><h4>'+esc(a.name)+'</h4><div class="meta">'+esc(a.cat)+' · 📍 '+esc(a.loc)+' · '+esc(a.langs.join(" · "))+'<br>'+ratingText(a)+
       '<br><span class="avail-line">📅 '+esc(avail)+'</span> · '+esc(a.group)+
@@ -6646,6 +6666,7 @@ function renderArtists(){
       '<div class="card-actions"><button type="button" class="view-profile" onclick="event.stopPropagation();openProfile('+a.id+',\'discover\')">View Profile</button>'+
       '<button type="button" class="book-artist" onclick="event.stopPropagation();bookArtistFromCard('+a.id+')">Book Artist</button></div></article>';
   }).join("");
+  box.innerHTML=jump+cards;
   return res.list.length;
 }
 /* profile */
@@ -10869,8 +10890,28 @@ function runTests(){
       leadIds(udu).indexOf("iccr-612")>-1&&leadIds(dol).indexOf("iccr-614")>-1&&
       directoryLeadsForBrief(briefFor("Dance","Yakshagana","Udupi",7,12,16000)).length===3&&
       r.length===ARTISTS.length&&r.every(function(m){return typeof m.artistId==="number";});
-    return{pass:d.list.length===2&&d.list[0].a.id===4&&d.list[1].a.id==="iccr-612"&&r[0].artistId===4&&r[0].tier==="exact"&&leadsOk,
-      detail:"Coastal Yakshagana Troupe ("+registryId(ARTISTS[4])+", demo sample, Udupi) is returned first and matching ranks it #1 exact ("+r[0].total+"/100) for a 12-artist, ₹16,000 brief on its listed free date — demo scoring unchanged. The 6 ICCR Folk Karnataka leads (S. No. 609–614, pp. 101–102) sit separate from the 8 demo sample artists, each labelled Public Directory Lead – Not Yet Contacted with source/state, fee/group/availability unknown-unconfirmed, no phone/email/address fields and no duplicates; Discover search Yakshagana finds leads 609/610/612, Udupi finds 612 and Dollu finds 614, while matching lists relevant leads as unconfirmed and never scores or ranks them."};
+    /* Leads must be visible in the rendered Discover list and in
+       name/source search — not only present in the dataset. */
+    var sneha=discoverArtists("Sneha",null),yakshaloka=discoverArtists("Yakshaloka",null),iccr=discoverArtists("ICCR",null);
+    var searchOk=sneha.list.length===1&&sneha.list[0].a.id==="iccr-614"&&
+      yakshaloka.list.length===1&&yakshaloka.list[0].a.id==="iccr-611"&&
+      iccr.list.length===6&&leadIds(iccr).length===6;
+    var si=document.getElementById("searchInput"),savedSearch=si.value;
+    clearFilters();
+    var fullOk=document.querySelectorAll("#artistList .artist-card").length===14&&
+      document.querySelectorAll("#artistList .artist-card.directory-lead").length===6&&
+      !!document.querySelector("#artistList .leads-jump")&&
+      !!document.getElementById("directoryLeadsHead")&&
+      document.getElementById("directoryLeadsHead").textContent.indexOf(DIRECTORY_LEAD_LABEL)>-1;
+    /* A stale browse chip must not hide a name search. */
+    state.cat="Storytelling";renderCats();si.value="Sneha";discoverSearchInput();
+    var staleChipOk=state.cat===null&&document.querySelectorAll("#artistList .artist-card.directory-lead").length===1&&
+      /Sneha Sagara/.test(document.getElementById("artistList").textContent)&&
+      /Fee unknown/.test(document.getElementById("artistList").textContent)&&
+      /Not bookable yet/.test(document.getElementById("artistList").textContent);
+    clearFilters();si.value=savedSearch;renderArtists();
+    return{pass:d.list.length===2&&d.list[0].a.id===4&&d.list[1].a.id==="iccr-612"&&r[0].artistId===4&&r[0].tier==="exact"&&leadsOk&&searchOk&&fullOk&&staleChipOk,
+      detail:"Coastal Yakshagana Troupe ("+registryId(ARTISTS[4])+", demo sample, Udupi) is returned first and matching ranks it #1 exact ("+r[0].total+"/100) for a 12-artist, ₹16,000 brief on its listed free date — demo scoring unchanged. The 6 ICCR Folk Karnataka leads (S. No. 609–614, pp. 101–102) sit separate from the 8 demo sample artists, each labelled Public Directory Lead – Not Yet Contacted with source/state, fee/group/availability unknown-unconfirmed, no phone/email/address fields and no duplicates; Discover search Yakshagana finds leads 609/610/612, Udupi finds 612 and Dollu finds 614, while matching lists relevant leads as unconfirmed and never scores or ranks them. Rendered Discover full list shows all 14 cards (8 demo + 6 leads) with a Public Directory Leads jump button and labelled leads section; search Sneha → iccr-614, Yakshaloka → iccr-611, ICCR → all 6 leads, and typing a search clears a stale category chip so leads cannot be hidden by it (fee unknown, not bookable on the card)." };
   });
   check("31 · Validation 3 — Bharatanatyam in Bengaluru (accurate no-result)",function(){
     var d=discoverArtists("Bharatanatyam in Bengaluru",null);
