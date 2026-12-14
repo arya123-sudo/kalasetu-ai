@@ -2220,7 +2220,7 @@ body>.toast{max-width:min(88vw,392px)}
 .vj-own img{width:56px;height:56px;border-radius:16px;object-fit:cover;flex:0 0 56px}
 .vj-own .mini-btn{white-space:nowrap;flex:0 0 auto}
 
-/* ===== login-first app + verification gate + desktop demo video ===== */
+/* ===== login-first app + verification gate + desktop field-evidence audio ===== */
 .screen.login-on .bottom-nav{display:none}
 .login-wrap{padding:26px 20px 30px}
 .login-brand{text-align:center;margin:8px 0 4px;color:var(--forest,#173D32)}
@@ -2324,53 +2324,6 @@ body>.toast{max-width:min(88vw,392px)}
   .hero .lang-note{color:#d6c8b0;max-width:640px;text-shadow:none}
   .hero .lang-note b{color:#e3c07f}
 }
-/* demo walkthrough player (modal, desktop + mobile) */
-.demo-modal{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:18px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:rgba(10,7,6,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.demo-modal.open{display:grid}
-.demo-box{width:100%;max-width:880px;max-height:calc(100dvh - 36px);overflow:auto;background:#14100d;color:#F7F3EA;border:1px solid rgba(217,164,65,.45);border-radius:24px;box-shadow:0 34px 90px rgba(0,0,0,.6)}
-.demo-box-head{display:flex;align-items:flex-start;gap:14px;padding:18px 20px 12px}
-.demo-box-head h3{margin:2px 0 4px;font-size:24px;line-height:1.2;color:#F7F3EA}
-.demo-box-head h3 em{color:#e3b45e}
-.demo-box-head p{margin:0;font-size:12.5px;line-height:1.55;color:#d6c8b0}
-.demo-close{margin-left:auto;flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(247,243,234,.5);background:rgba(247,243,234,.08);color:#F7F3EA;font-size:20px;line-height:1;cursor:pointer;font-family:inherit}
-.demo-close:hover{border-color:#e3c07f;color:#e3c07f}
-.demo-stage{position:relative;margin:0 20px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;max-height:52vh}
-.demo-scene{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .35s ease}
-.demo-scene.on{opacity:1;visibility:visible}
-.demo-scene img{width:100%;height:100%;object-fit:cover;display:block}
-.demo-scene figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 16px;background:linear-gradient(0deg,rgba(10,7,6,.92),rgba(10,7,6,0));color:#F7F3EA}
-.demo-scene figcaption b{display:block;font-size:19px;line-height:1.3}
-.demo-scene figcaption span{display:block;margin-top:4px;font-size:13.5px;line-height:1.55;color:#eadfce;max-width:640px}
-.demo-progress{height:5px;margin:16px 20px 0;background:rgba(247,243,234,.16);border-radius:99px;overflow:hidden}
-.demo-progress i{display:block;height:100%;width:16.6%;background:linear-gradient(90deg,var(--terra,#C66A45),#d9a441);border-radius:99px;transition:width .35s ease}
-.demo-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 20px 20px}
-.demo-controls button{min-height:48px;border-radius:999px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:12px 20px}
-.demo-ctl{background:rgba(247,243,234,.08);color:#F7F3EA;border:1.5px solid rgba(247,243,234,.45)}
-.demo-ctl:hover{border-color:#e3c07f;color:#e3c07f}
-.demo-ctl:disabled{opacity:.38;cursor:default}
-.demo-playpause{background:var(--terra,#C66A45);color:#fff;border:0;min-width:132px}
-.demo-count{margin-left:auto;font-size:13px;font-weight:700;color:#d6c8b0;white-space:nowrap}
-.demo-dots{display:flex;gap:7px;align-items:center}
-.demo-dots button{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid rgba(247,243,234,.4);background:transparent;color:#d6c8b0;font-size:12px}
-.demo-dots button.on{background:#d9a441;border-color:#d9a441;color:#241a05}
-@media(max-width:640px){
-  .demo-modal{padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  .demo-box{border-radius:18px;max-height:calc(100dvh - 20px)}
-  .demo-box-head{padding:14px 14px 10px}
-  .demo-box-head h3{font-size:20px}
-  .demo-stage{margin:0 14px;aspect-ratio:4/3;max-height:none}
-  .demo-scene figcaption{padding:28px 14px 12px}
-  .demo-scene figcaption b{font-size:16.5px}
-  .demo-scene figcaption span{font-size:12.5px}
-  .demo-progress{margin:12px 14px 0}
-  .demo-controls{padding:12px 14px 16px;gap:8px}
-  .demo-controls>button{flex:1 1 28%;padding:12px 8px}
-  .demo-playpause{min-width:0}
-  .demo-count{margin-left:0;order:5}
-  .demo-dots{order:6;margin-left:auto}
-}
-.home-demo-video{display:block;width:calc(100% - 32px);margin:12px 16px 2px;min-height:50px;border-radius:999px;border:1.5px dashed var(--terra,#C66A45);background:#fff8ee;color:#8a3d1e;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;padding:12px 16px}
-@media(prefers-reduced-motion:reduce){.demo-scene,.demo-progress i{transition:none}}
 /* Discover browse tools: search + art-form filters sit directly above
    the artist list so Discover Artists lands on a usable list. */
 .discover-tools{margin:0 16px 10px}
@@ -2457,7 +2410,7 @@ body>.toast{max-width:min(88vw,392px)}
 .screen .bottom-nav button{min-height:52px}
 .screen img{max-width:100%}
 .screen .pg-body{overflow-wrap:break-word}
-.demo-audio{margin:14px 20px 0;background:rgba(247,243,234,.07);border:1px solid rgba(217,164,65,.4);border-radius:16px;padding:12px 14px}
+.demo-audio{margin:14px 20px 0;background:#111820;border:1px solid rgba(217,164,65,.4);border-radius:16px;padding:12px 14px}
 .demo-audio-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .demo-audio label{font-size:14px;font-weight:800;color:#F7F3EA}
 .demo-audio-time{font-size:12.5px;font-weight:700;color:#d6c8b0;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -2580,7 +2533,7 @@ body.mode-main .gap-mini b{color:var(--ink)}
 <style id="home-refinement-css">
 /* ===== HOME REFINEMENT: short landing, phone opens on entry =====
    Home = hero (one folk visual) + two entries + 4 steps + 3 reasons
-   + final demo CTA. The phone app, art forms, demo video, artist
+   + final demo CTA. The phone app, art forms, field-evidence audio, artist
    dashboard and footer live on Discover/Profile/Console screens. */
 body.mode-main[data-screen="home"]:not(.phone-open) #app{display:none!important}
 /* ENTRY: a fresh open shows the existing KalaSetu webpage first
@@ -9332,10 +9285,10 @@ function demoAudioInit(){
 document.addEventListener("DOMContentLoaded",demoAudioInit);
 /* ----- verification stage (after profile creation, before Discover) ----- */
 var JOIN_PATHS={
-  self:{label:"Self-declared profile",desc:"Fastest way to join. Not verified — your own declaration plus demo checks.",steps:["Confirm contact (demo code)","Identity check — authorised provider (mock)","Talent evidence — original demo video"],note:"Mock only — no Aadhaar number/OTP collected.",needs:["contact","identity","talent"]},
-  community:{label:"Community endorsed",desc:"People who know your work vouch for you. Endorsement evidence — not identity verification.",steps:["Confirm contact (demo code)","2 people endorse you","Talent evidence — original demo video"],note:"Separate evidence — not identity proof.",needs:["contact","endorse","talent"]},
-  local:{label:"Saathi field-checked",desc:"A Saathi facilitator checks locally. Field evidence — not identity or government verification.",steps:["Confirm contact (demo code)","Saathi field-check (demo visit)","Talent evidence — original demo video"],note:"Separate evidence — never Aadhaar-equivalent.",needs:["contact","saathi","talent"]},
-  government:{label:"Document-checked + identity mock",desc:"Strongest demo evidence bundle. Mock/demo only — this is not government verification.",steps:["Confirm contact (demo code)","Identity check — authorised provider (mock)","Document review (name only)","Talent evidence — original demo video"],note:"Mock/demo only — no Aadhaar number/OTP collected; badge stays labelled mock. Never government verification without an authorised provider process.",needs:["contact","identity","doc","talent"]}
+  self:{label:"Self-declared profile",desc:"Fastest way to join. Not verified — your own declaration plus demo checks.",steps:["Confirm contact (demo code)","Identity check — authorised provider (mock)","Talent evidence — original performance video"],note:"Mock only — no Aadhaar number/OTP collected.",needs:["contact","identity","talent"]},
+  community:{label:"Community endorsed",desc:"People who know your work vouch for you. Endorsement evidence — not identity verification.",steps:["Confirm contact (demo code)","2 people endorse you","Talent evidence — original performance video"],note:"Separate evidence — not identity proof.",needs:["contact","endorse","talent"]},
+  local:{label:"Saathi field-checked",desc:"A Saathi facilitator checks locally. Field evidence — not identity or government verification.",steps:["Confirm contact (demo code)","Saathi field-check (demo visit)","Talent evidence — original performance video"],note:"Separate evidence — never Aadhaar-equivalent.",needs:["contact","saathi","talent"]},
+  government:{label:"Document-checked + identity mock",desc:"Strongest demo evidence bundle. Mock/demo only — this is not government verification.",steps:["Confirm contact (demo code)","Identity check — authorised provider (mock)","Document review (name only)","Talent evidence — original performance video"],note:"Mock/demo only — no Aadhaar number/OTP collected; badge stays labelled mock. Never government verification without an authorised provider process.",needs:["contact","identity","doc","talent"]}
 };
 function sanitizeJoinGate(raw){
   if(!raw||typeof raw!=="object"||!JOIN_PATHS[raw.path])return null;
@@ -9346,7 +9299,7 @@ function sanitizeJoinGate(raw){
     docName:cleanText(raw.docName,120),docSubmitted:!!raw.docSubmitted,docDone:!!raw.docDone,
     talentTitle:cleanText(raw.talentTitle,120),talentLink:cleanText(raw.talentLink,200),talentSubmitted:!!raw.talentSubmitted,talentDone:!!raw.talentDone,
     evidenceItems:(Array.isArray(raw.evidenceItems)?raw.evidenceItems:[]).map(function(x){
-      var cats=["Competition participation / win","Certificate","Award","Original performance / demo video","Previous performance evidence","Community / troupe reference"];
+      var cats=["Competition participation / win","Certificate","Award","Original performance video","Previous performance evidence","Community / troupe reference"];
       return x&&typeof x==="object"?{cat:cats.indexOf(x.cat)>-1?x.cat:cats[4],title:cleanText(x.title,140),link:cleanText(x.link,200)}:null;
     }).filter(function(x){return x&&(x.title||x.link);}).slice(0,12),
     reviewStatus:["profile-incomplete","evidence-submitted","pending-review","more-evidence","approved","rejected"].indexOf(raw.reviewStatus)>-1?raw.reviewStatus:"",
@@ -9425,7 +9378,7 @@ function publishArtist(){
    (the Supabase pilot upload is separate and needs the runtime key).
    No government identity claim; identity stays mock-only. */
 var REVIEW_LABELS={"profile-incomplete":"Profile Incomplete","evidence-submitted":"Evidence Submitted","pending-review":"Pending Review","more-evidence":"More Evidence Required","approved":"Approved","rejected":"Rejected"};
-var EVIDENCE_CATS=["Competition participation / win","Certificate","Award","Original performance / demo video","Previous performance evidence","Community / troupe reference"];
+var EVIDENCE_CATS=["Competition participation / win","Certificate","Award","Original performance video","Previous performance evidence","Community / troupe reference"];
 function reviewStatusOf(){
   var pend=pendingOwnArtist();
   if(!pend){
@@ -9552,7 +9505,7 @@ function renderJoinGate(){
     var a=ARTISTS[state.myArtistId];
     box.innerHTML='<div class="vj-ok" style="margin:0 0 14px"><b>🎉 You are live in Discover — '+esc(a.name)+'</b><br>'+
       '<span class="vj-badge">'+esc(verifyBadgeLabel(a))+'</span><span class="vj-badge">Trust '+trustScore(a)+'/100</span><br>'+
-      'Organisers can now find you in Discover and AI matching. Add your history — competition wins, certificates, original demo videos, achievements — and track reviews from your profile.</div>'+
+      'Organisers can now find you in Discover and AI matching. Add your history — competition wins, certificates, original performance videos, achievements — and track reviews from your profile.</div>'+
       '<button class="btn-gold-full" style="min-height:56px;font-size:16px" onclick="goApp(\'me\')">My profile, history &amp; reviews →</button>'+
       '<button class="btn-outline" style="margin-top:10px" onclick="openDiscoverArtists()">See me in Discover →</button>'+
       '<button class="btn-outline" style="margin-top:10px" onclick="createAnotherArtist()">Create another artist profile</button><div id="joinMsg"></div>';
@@ -9576,7 +9529,7 @@ function renderJoinGate(){
   var steps="";
   if(g.path){
     steps=JOIN_PATHS[g.path].needs.map(function(key){
-      var done=joinStepDone(g,key),title={contact:"Level 1 · Contact confirmation (demo code)",identity:"Identity — authorised provider (MOCK)",endorse:"Community endorsement — two distinct endorsers",saathi:"Saathi field-check — visit/call checklist",doc:"Document review — name only",talent:"Talent evidence — original demo video"}[key];
+      var done=joinStepDone(g,key),title={contact:"Level 1 · Contact confirmation (demo code)",identity:"Identity — authorised provider (MOCK)",endorse:"Community endorsement — two distinct endorsers",saathi:"Saathi field-check — visit/call checklist",doc:"Document review — name only",talent:"Talent evidence — original performance video"}[key];
       return '<div class="vj-detail" style="margin-top:12px"><b>'+(done?"✓ ":"")+esc(title)+'</b>'+joinStepHTML(g,key)+'</div>';
     }).join("");
   }
@@ -9643,11 +9596,11 @@ function joinStepHTML(g,key){
       '<button class="btn-navy" style="margin-top:12px" onclick="joinDocSubmit()">Submit document name for review (demo)</button>';
   }
   if(key==="talent"){
-    if(g.talentDone)return '<div class="vj-ok"><b>✓ Talent evidence approved (demo review)</b>'+(g.talentTitle?' — '+esc(g.talentTitle):"")+'. Original demo video evidence recorded as a demo link/name only; no real upload stored.</div>';
+    if(g.talentDone)return '<div class="vj-ok"><b>✓ Talent evidence approved (demo review)</b>'+(g.talentTitle?' — '+esc(g.talentTitle):"")+'. Original performance video evidence recorded as a demo link/name only; no real upload stored.</div>';
     if(g.talentSubmitted)return '<div class="vj-ok"><b>⏳ Talent evidence in review (demo)</b>'+(g.talentTitle?' — '+esc(g.talentTitle):"")+'.</div>'+
       '<button class="btn-navy" style="margin-top:12px" onclick="joinTalentReview()">Simulate review approval (demo)</button>';
-    return '<div class="vj-sub" style="margin-top:6px">Show your art: add your <b>original demo video</b> title + link, or pick the video file to fill its name (file itself is not read or stored in this prototype).</div>'+
-      '<div class="field"><label for="joinTalentTitle">Original demo video — title</label><input id="joinTalentTitle" type="text" placeholder="e.g. Dollu Kunitha at Mysuru Dasara (original)"/></div>'+
+    return '<div class="vj-sub" style="margin-top:6px">Show your art: add your <b>original performance video</b> title + link, or pick the video file to fill its name (file itself is not read or stored in this prototype).</div>'+
+      '<div class="field"><label for="joinTalentTitle">Original performance video — title</label><input id="joinTalentTitle" type="text" placeholder="e.g. Dollu Kunitha at Mysuru Dasara (original)"/></div>'+
       '<div class="field"><label for="joinTalentLink">Video link (demo)</label><input id="joinTalentLink" type="url" placeholder="e.g. youtube.com/watch?v=…"/></div>'+
       '<div class="field"><label for="joinTalentFile">Or pick your original video file (name only — not uploaded)</label><input id="joinTalentFile" type="file" accept="video/*" onchange="joinTalentPick(this)"/></div>'+
       '<button class="btn-navy" style="margin-top:12px" onclick="joinTalentSubmit()">Submit talent evidence (demo)</button>';
@@ -9685,7 +9638,7 @@ function joinDemoShortcut(){
   if((g.endorsements||[]).length<2)g.endorsements=["Meena, fellow artist (demo)","Ravi, Saathi facilitator (demo)"];
   g.saathiRequested=true;g.saathi=true;
   if(!g.docName)g.docName="demo-document.pdf";g.docSubmitted=true;g.docDone=true;
-  if(!g.talentTitle)g.talentTitle="Original demo performance video (demo)";g.talentSubmitted=true;g.talentDone=true;
+  if(!g.talentTitle)g.talentTitle="Original performance video (demo sample)";g.talentSubmitted=true;g.talentDone=true;
   window.__joinCode=null;
   auditLog("user","Judge demo shortcut used (verification gate)","All "+JOIN_PATHS[g.path].label+" path steps marked demo/mock complete via the labelled shortcut so judges finish in under a minute. No real contact, identity, endorsement, visit or document check happened; badge keeps demo/mock labels.");
   if(["pending-review","approved"].indexOf(g.reviewStatus||"")<0)g.reviewStatus="evidence-submitted";
@@ -9756,14 +9709,14 @@ function joinTalentSubmit(){
   var g=joinGate();
   var title=String((document.getElementById("joinTalentTitle")||{}).value||"").trim().replace(/[<>"']/g,"").slice(0,120);
   var link=String((document.getElementById("joinTalentLink")||{}).value||"").trim().replace(/[<>"']/g,"").slice(0,200);
-  if(!title&&!link){joinErr("Add your original demo video title and/or link first.");return;}
+  if(!title&&!link){joinErr("Add your original performance video title and/or link first.");return;}
   g.talentTitle=title;g.talentLink=link;g.talentSubmitted=true;
-  auditLog("user","Talent evidence submitted (verification stage, demo)","Original demo video evidence “"+(title||link)+"” submitted for simulated review after profile creation. Demo link/name only; no real upload stored.");
+  auditLog("user","Talent evidence submitted (verification stage, demo)","Original performance video evidence “"+(title||link)+"” submitted for simulated review after profile creation. Demo link/name only; no real upload stored.");
   saveDemo();renderJoinGate();toast("Talent evidence in review (demo) ⏳");
 }
 function joinTalentReview(){
   var g=joinGate();g.talentDone=true;
-  auditLog("admin","Talent evidence approved (verification stage, demo)","Simulated Level 3 talent review approved the original demo video evidence. Production review checks portfolio/videos/references.");
+  auditLog("admin","Talent evidence approved (verification stage, demo)","Simulated Level 3 talent review approved the original performance video evidence. Production review checks portfolio/videos/references.");
   saveDemo();renderJoinGate();toast("✓ Talent evidence approved (demo)");
 }
 function applyJoinGate(id){
@@ -9777,7 +9730,7 @@ function applyJoinGate(id){
   if(g.docDone){m.docChecklist={idProof:true,bankProof:true};j.doc={status:"approved",docName:g.docName||"",at:new Date().toISOString()};}
   if(g.talentDone){j.talent={status:"approved",link:g.talentLink||"",video:g.talentTitle||"",details:a.cat+" · "+a.group+" · "+a.loc,at:new Date().toISOString()};
     var ex=artistExtras(a);
-    if((g.talentTitle||g.talentLink)&&!ex.videos.some(function(v){return v.title===g.talentTitle&&v.link===g.talentLink;}))ex.videos.push({title:g.talentTitle||"Original demo video",link:g.talentLink||""});}
+    if((g.talentTitle||g.talentLink)&&!ex.videos.some(function(v){return v.title===g.talentTitle&&v.link===g.talentLink;}))ex.videos.push({title:g.talentTitle||"Original performance video",link:g.talentLink||""});}
   var ex2=artistExtras(a);
   (g.evidenceItems||[]).forEach(function(e){
     var label=e.title||e.link;if(!label)return;
@@ -11803,7 +11756,7 @@ function runTests(){
       showScreen("profile",false);
       var prof=!vis("trust")&&vis("app")&&!vis("paymentsInfo")&&!vis("top");
       ok=home&&book&&pay&&prof;
-      detail="Fresh open = existing KalaSetu webpage first (hero + introductory entries + four steps + three reasons + final demo CTA, phone hidden); the mobile-app entry opens the actual phone inside the webpage on Organiser/Artist Dashboard choice, art forms/demo video on Discover and artist dashboard on Profile, duplicate core-loop/journey retired; Bookings = phone bookings list (tracker reachable per booking); Payments = transparent payments + in-phone payments list; Profile = phone profile only — the admin evidence queue now lives in Console Verification, not Main App. Navigation shows only the relevant screen.";
+      detail="Fresh open = existing KalaSetu webpage first (hero + introductory entries + four steps + three reasons + final demo CTA, phone hidden); the mobile-app entry opens the actual phone inside the webpage on Organiser/Artist Dashboard choice, art forms/field-evidence audio on Discover and artist dashboard on Profile, duplicate core-loop/journey retired; Bookings = phone bookings list (tracker reachable per booking); Payments = transparent payments + in-phone payments list; Profile = phone profile only — the admin evidence queue now lives in Console Verification, not Main App. Navigation shows only the relevant screen.";
     }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
@@ -12078,7 +12031,7 @@ function runTests(){
     var caps=document.getElementById("coreCaps");
     var simpleOk=navLabels==="Home|Discover Artists|Bookings|Payments|Profile"&&
       document.querySelectorAll(".console-nav [data-cnav]").length===6&&
-      /Connecting India's Folk Artists/.test(document.getElementById("top").textContent)&&!document.querySelector("#top .role-card")&&/Field Evidence/.test(document.getElementById("demoVideo").textContent)&&/Field-conversation audio/.test(document.getElementById("demoVideo").textContent)&&!document.getElementById("demoModal")&&!!document.getElementById("demoAudio")&&!document.querySelector(".home-demo-video")&&
+      /Connecting India's Folk Artists/.test(document.getElementById("top").textContent)&&!document.querySelector("#top .role-card")&&/Field Evidence/.test(document.getElementById("demoVideo").textContent)&&/Field-conversation audio/.test(document.getElementById("demoVideo").textContent)&&!document.getElementById("demoModal")&&!!document.getElementById("demoAudio")&&document.querySelectorAll("audio").length===1&&!document.getElementById("fieldAudioModal")&&
       document.getElementById("landing").getAttribute("data-mscreen")==="discover"&&document.getElementById("demoVideo").getAttribute("data-mscreen")==="discover"&&document.getElementById("artistHome").getAttribute("data-mscreen")==="profile"&&
       document.querySelectorAll("#homeGuide .home-step").length===4&&document.querySelectorAll("#homeGuide .home-why-item").length===3&&
       /Discover Artists/.test(document.getElementById("homeGuide").textContent)&&/Speak in ಕನ್ನಡ/.test(document.getElementById("top").textContent)&&
@@ -12088,7 +12041,7 @@ function runTests(){
       /Trust & verification/.test(caps.textContent)&&/Booking \+ payment tracking/.test(caps.textContent)&&
       !!document.getElementById("dashSecondary")&&/Artist opportunities/.test(document.getElementById("dashboard").textContent)&&
       !document.getElementById("bfAudience")&&!/\b(?:guests?|audience)\b/i.test(document.getElementById("briefForm").textContent+" "+document.getElementById("demoPresets").textContent);
-    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk&&simpleOk,detail:"parts simplification="+simpleOk+" release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" navFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the Connecting India's Folk Artists headline with the exact supporting line and no paid-in-full claim; public quote renders the five-item payment summary and the pay screen is simple end-to-end (quote total, advance, balance, artist-receives-full-fee, one Pay button, simulated label, then tracker — no tranche-split text wall or early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. Micro-fix: the three unsupported statistics are removed from prominent homepage/dashboard displays (homepage sentence, dashboard stat cards + footnote), with no substitute statistic; remaining labelled preliminary-estimate discussion stays only in technical/business expandables and the voice reply (no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures no longer appear as prominent homepage/dashboard statistics, with no invented citation; the five-destination role navigation and the restored in-phone bottom nav (inside the phone frame) are both visible, and Home/Discover/Bookings/Payments/Profile each activate their screen with the active destination highlighted in both navs; Evidence Kit counter reads 1 recorded real conversation (Vijay, Mallakamba artist, 13 Dec 2026) as early field validation, not complete, transcript/quote pending. Final simplification: main nav is exactly Home | Discover Artists | Bookings | Payments | Profile; homepage first screen carries KalaSetu AI, headline, short description, one cultural visual, one primary Judge Demo entry and Use Real Application secondary with the demo button visible, then four steps, Why KalaSetu AI three reasons and one final demo CTA (art forms + four core capabilities + demo video moved to Discover, artist dashboard to Profile, footer to Discover/Console, nothing deleted); dashboard leads with upcoming/requests/payment status/artist opportunities and secondary separation/income collapsed; Judge Console is six areas with Lyzr, Code Explorer and roadmap consolidated into expandables, implemented/simulated/tested/planned distinguished; Heritage stays optional; no removed brief field. Correction 3: System Overview leads with a 30-second judge summary (what / how the six agents + Orchestrator work together / works / simulated / planned) and carries no 402 or backend-scaffold repetition; the Lyzr four states, deterministic browser execution, deployment, 12 Dec partial/402 history and planned production backend/proxy are explained once in Six Agents + Orchestrator (Integration status + Execution history), with one-line pointers in Overview, Orchestrator, workflow log, Code Explorer, Testing report, roadmap and production plan; workflow diagram + separate Orchestrator unchanged; Advanced/Dev API configuration and contract remain collapsed details, evidence preserved."};
+    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk&&simpleOk,detail:"parts simplification="+simpleOk+" release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" navFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the Connecting India's Folk Artists headline with the exact supporting line and no paid-in-full claim; public quote renders the five-item payment summary and the pay screen is simple end-to-end (quote total, advance, balance, artist-receives-full-fee, one Pay button, simulated label, then tracker — no tranche-split text wall or early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. Micro-fix: the three unsupported statistics are removed from prominent homepage/dashboard displays (homepage sentence, dashboard stat cards + footnote), with no substitute statistic; remaining labelled preliminary-estimate discussion stays only in technical/business expandables and the voice reply (no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures no longer appear as prominent homepage/dashboard statistics, with no invented citation; the five-destination role navigation and the restored in-phone bottom nav (inside the phone frame) are both visible, and Home/Discover/Bookings/Payments/Profile each activate their screen with the active destination highlighted in both navs; Evidence Kit counter reads 1 recorded real conversation (Vijay, Mallakamba artist, 13 Dec 2026) as early field validation, not complete, transcript/quote pending. Final simplification: main nav is exactly Home | Discover Artists | Bookings | Payments | Profile; homepage first screen carries KalaSetu AI, headline, short description, one cultural visual, one primary Judge Demo entry and Use Real Application secondary with the demo button visible, then four steps, Why KalaSetu AI three reasons and one final demo CTA (art forms + four core capabilities + field-evidence audio kept in Field Evidence, artist dashboard to Profile, footer to Discover/Console, nothing deleted); dashboard leads with upcoming/requests/payment status/artist opportunities and secondary separation/income collapsed; Judge Console is six areas with Lyzr, Code Explorer and roadmap consolidated into expandables, implemented/simulated/tested/planned distinguished; Heritage stays optional; no removed brief field. Correction 3: System Overview leads with a 30-second judge summary (what / how the six agents + Orchestrator work together / works / simulated / planned) and carries no 402 or backend-scaffold repetition; the Lyzr four states, deterministic browser execution, deployment, 12 Dec partial/402 history and planned production backend/proxy are explained once in Six Agents + Orchestrator (Integration status + Execution history), with one-line pointers in Overview, Orchestrator, workflow log, Code Explorer, Testing report, roadmap and production plan; workflow diagram + separate Orchestrator unchanged; Advanced/Dev API configuration and contract remain collapsed details, evidence preserved."};
   });
   state.bookedSlots=savedBookedSlots;state.verifications=savedVerifications;state.trustMeta=savedTrustMeta;state.verifyJourney=savedJourney;state.myArtistId=savedMyArtist;state.customArtists=savedCustomArtists;state.session=savedSession;savedRegistryArtists.forEach(function(x){if(!ARTISTS.some(function(y){return y.id===x.id;}))ARTISTS.push(x);});
   state.bookings=savedSessionBookings;state.booking=savedSessionBooking;state.payments=savedSessionPayments;
@@ -12568,7 +12521,7 @@ function jwArtAuto(step){
     if(!joinGateComplete())joinDemoShortcut();
     var samples=[
       {cat:"Award",title:"State Folk Dance Competition — sample evidence (demo)",link:"award-certificate-demo.pdf (name only)"},
-      {cat:"Original performance / demo video",title:"Dollu Kunitha live performance — sample video (demo)",link:"youtube.com/@kavya-dollu-demo (demo link)"},
+      {cat:"Original performance video",title:"Dollu Kunitha live performance — sample video (demo)",link:"youtube.com/@kavya-dollu-demo (demo link)"},
       {cat:"Community / troupe reference",title:"Village festival committee reference (demo)",link:"reference-letter-demo.pdf (name only)"}
     ];
     samples.forEach(function(s){
