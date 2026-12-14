@@ -2589,7 +2589,10 @@ body.mode-main[data-screen="home"]:not(.phone-open) #app{display:none!important}
 .home-entry-secondary p{color:#43544c}
 .home-entry-secondary button{background:#173D32;color:#F7F3EA}
 .home-entry button:focus-visible,.home-step:focus-visible,.home-final button:focus-visible,.home-voice-link:focus-visible{outline:3px solid var(--gold,#B99A59);outline-offset:3px}
-.home-voice-line{margin-top:14px;font-size:13.5px;color:#eadfce;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.home-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:16px;max-width:700px}
+.home-discover-btn{min-height:48px;border-radius:999px;border:2px solid var(--gold,#B99A59);background:rgba(247,243,234,.96);color:#173D32;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:11px 22px}
+.home-discover-btn:focus-visible{outline:3px solid var(--gold,#B99A59);outline-offset:3px}
+.home-voice-line{margin:0;font-size:13.5px;color:#eadfce;text-shadow:0 1px 10px rgba(0,0,0,.45)}
 .home-voice-link{background:none;border:0;padding:6px 2px;font-family:inherit;font-size:13.5px;font-weight:800;color:#ffd873;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #homeGuide{background:var(--cream,#F7F3EA);padding:36px 0 40px}
 .home-guide-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid #173D32;padding-bottom:12px}
@@ -2638,7 +2641,8 @@ body.mode-main[data-screen="home"]:not(.phone-open) #app{display:none!important}
   .home-entry h2{font-size:25px}
   .home-entry p{font-size:14px}
   .home-entry button{min-height:52px;margin-top:13px}
-  .home-voice-line{margin-top:10px}
+  .home-hero-actions{margin-top:12px}
+  .home-discover-btn{flex:1 1 100%;min-height:50px}
   #homeGuide{padding:28px 0 calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .home-guide-head span{display:none}
   .home-steps{grid-template-columns:1fr 1fr}
@@ -2831,7 +2835,10 @@ body.jw-open{overflow:hidden}
         <button type="button" onclick="pilotOpen()">Enter Application →</button>
       </div>
     </div>
-    <p class="home-voice-line">Kannada voice search lives in Discover — <button type="button" class="home-voice-link" onclick="goVoice()">Speak in ಕನ್ನಡ →</button></p>
+    <div class="home-hero-actions">
+      <button type="button" class="home-discover-btn" onclick="openDiscoverArtists()" aria-label="Discover Artists — open the artist list">Discover Artists →</button>
+      <p class="home-voice-line">Kannada voice search lives in Discover — <button type="button" class="home-voice-link" onclick="goVoice()">Speak in ಕನ್ನಡ →</button></p>
+    </div>
   </div>
   <svg class="skyline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#050f28" d="M0 90 L0 72 L60 72 L60 58 L84 58 L84 44 L104 44 L104 30 L118 16 L132 30 L132 44 L152 44 L152 58 L176 58 L176 72 L300 72 L300 60 L330 60 L330 46 L352 46 L352 32 L366 18 L380 32 L380 46 L402 46 L402 60 L432 60 L432 72 L560 72 L560 56 L592 56 L592 40 L618 40 L618 24 L636 6 L654 24 L654 40 L680 40 L680 56 L712 56 L712 72 L850 72 L850 60 L880 60 L880 46 L902 46 L902 32 L916 18 L930 32 L930 46 L952 46 L952 60 L982 60 L982 72 L1110 72 L1110 58 L1134 58 L1134 44 L1154 44 L1154 30 L1168 16 L1182 30 L1182 44 L1202 44 L1202 58 L1226 58 L1226 72 L1330 72 L1330 62 L1356 62 L1356 48 L1372 34 L1388 48 L1388 62 L1440 62 L1440 90 Z"/>
@@ -10355,6 +10362,7 @@ function runTests(){
      artist (selected/matches/brief/case) — the registry splice above
      removes created artists, so a persisted match list containing one
      would otherwise crash fixtures with undefined artist reads. */
+  var savedJw=(typeof jw!=="undefined")?JSON.parse(JSON.stringify(jw)):null;
   var savedSelected=state.selected,savedBrief=state.brief,savedMatches=state.matches,savedCaseFile=state.caseFile,
       savedConsent=state.consent,savedJoinGate=state.joinGate,savedExtras=state.artistExtras,savedOnboarded=state.onboarded,
       savedGuideBookings=state.guideBookings,savedRsvps=state.rsvps,savedFavs=state.favs,savedExplore=state.exploreBrief,
@@ -11223,14 +11231,33 @@ function runTests(){
           document.querySelectorAll("#discoverCats .discover-chip").length>=4&&
           !!state.session&&state.session.role==="organiser";
       }
+      /* Hero secondary action: clear Discover Artists button on the
+         Home hero itself (Judge Demo stays the primary card), clicked
+         from a fresh state, opens the artist list directly. */
+      document.body.classList.remove("phone-open");
+      setMode("main",false);setRole("organiser");showScreen("home",false);
+      state.session=null;goApp("login");
+      var heroDiscBtn=document.querySelector("#top .home-discover-btn");
+      if(heroDiscBtn)heroDiscBtn.click();
+      var heroDiscoverOk=!!heroDiscBtn&&/Discover Artists/.test(heroDiscBtn.textContent)&&discoverLanded();
+      /* Hero primary: Start Interactive Demo opens the full-screen
+         Judge Workspace at Step 01 with the festival scenario and the
+         seven labelled steps, even if a previous run left it dirty. */
       document.body.classList.remove("phone-open");
       setMode("main",false);setRole("organiser");showScreen("home",false);
       state.session=null;goApp("login");
       var heroBtn=document.querySelector(".home-entry-primary button");
       if(heroBtn)heroBtn.click();
-      var heroDiscoverOk=!!heroBtn&&/Start Interactive Demo/.test(heroBtn.textContent)&&
-        !document.getElementById("judgeWorkspace").hidden&&/DEMO MODE/.test(document.getElementById("judgeWorkspace").textContent)&&
-        /Event Setup/.test(document.getElementById("jwMain").textContent)&&/Karnataka Cultural Festival/.test(document.getElementById("jwMain").textContent);
+      var jwText=document.getElementById("judgeWorkspace").textContent.replace(/\s+/g," ");
+      var jwMainText=document.getElementById("jwMain").textContent.replace(/\s+/g," ");
+      var jwStepsOk=["01 Event Setup","02 AI Matching","03 Profile & Verification","04 Booking & Quotation","05 Artist Response","06 Confirmation","07 Payment & AI Insights"].every(function(t){
+        var parts=t.split(" ");return jwText.indexOf(parts[0])>-1&&jwText.indexOf(t.slice(3))>-1;});
+      var heroDemoOk=!!heroBtn&&/Start Interactive Demo/.test(heroBtn.textContent)&&
+        !document.getElementById("judgeWorkspace").hidden&&/DEMO MODE/.test(jwText)&&jwStepsOk&&
+        /Step 01/.test(jwMainText)&&/Event Setup/.test(jwMainText)&&
+        /Karnataka Cultural Festival/.test(jwMainText)&&/Bengaluru/.test(jwMainText)&&
+        /20 Jan 2027/.test(jwMainText)&&/500 people/.test(jwMainText)&&
+        /Dollu Kunitha/.test(jwMainText)&&/2 hours/.test(jwMainText)&&/₹40,000/.test(jwMainText);
       jwClose(true);endTour();
       state.session=null;showScreen("home",false);goApp("login");
       var navBtn=document.querySelector('#roleNavOrganiser [data-rnav="discover"]');
@@ -11287,8 +11314,8 @@ function runTests(){
       var backAuditOk=profFromDiscOk&&backToDiscOk&&profFromHomeOk&&backToHomeOk&&briefOk&&
         profFromMatchOk&&backToMatchOk&&backToBriefOk&&backChainHomeOk&&
         tabBookBackOk&&tabPayBackOk&&tabProfBackOk;
-      ok=homeOk&&discOk&&navClean&&ovOk&&testOk&&heroDiscoverOk&&navDiscoverOk&&backAuditOk;
-      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" topNavDiscoverFresh="+navDiscoverOk+" backAudit="+backAuditOk+"(discProfile="+profFromDiscOk+" backDiscover="+backToDiscOk+" featProfile="+profFromHomeOk+" backHome="+backToHomeOk+" brief="+briefOk+" matchProfile="+profFromMatchOk+" backMatches="+backToMatchOk+" backBrief="+backToBriefOk+" chainHome="+backChainHomeOk+" tabBookings="+tabBookBackOk+" tabPayments="+tabPayBackOk+" tabProfile="+tabProfBackOk+"). Main App Home is the short landing (hero with one folk visual, Explore Judge Demo primary + Use Real Application secondary, four steps, Why KalaSetu AI three reasons, final demo CTA; phone app, art forms, demo video and artist dashboard moved to Discover/Profile, nothing deleted) and the phone opens on entry (its own home screen: header with ← back, greeting, quick actions, categories, featured artists, this-week shows, and one Discover Artists section with the single search + Kannada voice inside it; ← back on every in-phone screen and a clear Help & account Log out in Profile) inside it; on a real phone the landing is the first screen with the demo action visible, then the app fills the screen; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. Hero Start Interactive Demo opens the dedicated full-screen Judge Workspace (DEMO MODE, Step 01 Event Setup, Karnataka Cultural Festival scenario) over the existing demo state, and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enters the organiser demo and opens the Discover list directly — 8 sample artists with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. Back audit drives the real cards and back buttons: Discover list to artist profile (Discover highlighted in bottom + desktop nav) and back returns to the Discover list at its scroll position, not Home; Featured-on-Home to profile and back returns to Home with Home highlighted; brief to matches to profile unwinds back through matches and brief to home, one actual previous screen at a time; Bookings/Payments/Profile tab roots back to Home, never to whichever tab was open before. State restored after test.";
+      ok=homeOk&&discOk&&navClean&&ovOk&&testOk&&heroDiscoverOk&&heroDemoOk&&navDiscoverOk&&backAuditOk;
+      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" heroDemoWorkspace="+heroDemoOk+" topNavDiscoverFresh="+navDiscoverOk+" backAudit="+backAuditOk+"(discProfile="+profFromDiscOk+" backDiscover="+backToDiscOk+" featProfile="+profFromHomeOk+" backHome="+backToHomeOk+" brief="+briefOk+" matchProfile="+profFromMatchOk+" backMatches="+backToMatchOk+" backBrief="+backToBriefOk+" chainHome="+backChainHomeOk+" tabBookings="+tabBookBackOk+" tabPayments="+tabPayBackOk+" tabProfile="+tabProfBackOk+"). Main App Home is the short landing (hero with one folk visual, Explore Judge Demo primary + Use Real Application secondary, four steps, Why KalaSetu AI three reasons, final demo CTA; phone app, art forms, demo video and artist dashboard moved to Discover/Profile, nothing deleted) and the phone opens on entry (its own home screen: header with ← back, greeting, quick actions, categories, featured artists, this-week shows, and one Discover Artists section with the single search + Kannada voice inside it; ← back on every in-phone screen and a clear Help & account Log out in Profile) inside it; on a real phone the landing is the first screen with the demo action visible, then the app fills the screen; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. Hero Discover Artists (secondary action under the Judge Demo / Real Application entries, Judge Demo stays primary) clicked from a fresh state auto-enters the organiser demo and opens the 8-artist Discover list directly; hero Start Interactive Demo opens the dedicated full-screen Judge Workspace (DEMO MODE, steps 01 Event Setup, 02 AI Matching, 03 Profile & Verification, 04 Booking & Quotation, 05 Artist Response, 06 Confirmation, 07 Payment & AI Insights; Step 01 Karnataka Cultural Festival, Bengaluru, 20 Jan 2027, audience 500, Dollu Kunitha, 2 hours, budget ₹40,000) at Step 01 even after a dirty previous run, over the existing demo state, and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enters the organiser demo and opens the Discover list directly — 8 sample artists with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. Back audit drives the real cards and back buttons: Discover list to artist profile (Discover highlighted in bottom + desktop nav) and back returns to the Discover list at its scroll position, not Home; Featured-on-Home to profile and back returns to Home with Home highlighted; brief to matches to profile unwinds back through matches and brief to home, one actual previous screen at a time; Bookings/Payments/Profile tab roots back to Home, never to whichever tab was open before. State restored after test.";
     }finally{state.session=prevSession;try{if(prevStored)localStorage.setItem("kalasetu-demo",prevStored);else localStorage.removeItem("kalasetu-demo");}catch(e){}
       iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();
       document.querySelectorAll(".pg").forEach(function(pg){pg.classList.toggle("on",pg.id==="pg-"+prevPage);});
@@ -11652,6 +11679,8 @@ function runTests(){
   state.guideBookings=savedGuideBookings;state.rsvps=savedRsvps;state.favs=savedFavs;state.exploreBrief=savedExplore;
   state.dupNotice=savedDup;state.matchNotice=savedMatchNotice;state.cat=savedCat;state.dateOff=savedDateOff;
   state.payMode=savedPayMode;state.payMethod=savedPayMethod;state.rating=savedRating;state.failNextPay=savedFailNext;
+  if(savedJw&&typeof jw!=="undefined"){Object.keys(savedJw).forEach(function(k){jw[k]=savedJw[k];});
+    document.getElementById("judgeWorkspace").hidden=!jw.open;document.body.classList.toggle("jw-open",!!jw.open);}
   if(typeof renderVerify==="function")renderVerify();
   if(typeof renderTracker==="function")renderTracker();
   if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();
@@ -11679,11 +11708,11 @@ function runTests(){
    Supabase pilot records. Sample artists; payment simulated. */
 var JW_STEPS=[
  {n:"01",t:"Event Setup"},
- {n:"02",t:"AI Artist Matching"},
- {n:"03",t:"Artist Profile & Verification"},
- {n:"04",t:"Booking Request & Quotation"},
+ {n:"02",t:"AI Matching"},
+ {n:"03",t:"Profile & Verification"},
+ {n:"04",t:"Booking & Quotation"},
  {n:"05",t:"Artist Response"},
- {n:"06",t:"Booking Confirmation"},
+ {n:"06",t:"Confirmation"},
  {n:"07",t:"Payment & AI Insights"}
 ];
 function jwDefaultEvent(){
@@ -11729,6 +11758,12 @@ function jwBrief(){
 function openJudgeWorkspace(){
   if(typeof endTour==="function")endTour();
   document.body.classList.remove("phone-open");
+  /* Start means start: Step 01 with the festival scenario, even if a
+     previous run left the workspace mid-journey with edited fields.
+     The shared demo booking itself is untouched (Restart Demo clears it). */
+  jw.step=1;jw.role="organiser";jw.organiserStep=1;jw.event=jwDefaultEvent();
+  jw.matched=false;jw.selectedId=null;jw.profileViewed=false;jw.quoteViewed=false;jw.confirmationViewed=false;
+  jw.msg="";jw.msgWarn=false;
   jw.open=true;
   document.getElementById("judgeWorkspace").hidden=false;
   document.body.classList.add("jw-open");
@@ -11934,7 +11969,7 @@ function jwFactorRows(m,a){
 }
 function jwStep2HTML(){
   if(!jw.matched||!state.matches.length){
-    return '<div class="jw-kicker">Step 02 · Organiser View</div><h2>AI Artist Matching</h2>'+
+    return '<div class="jw-kicker">Step 02 · Organiser View</div><h2>AI Matching</h2>'+
     '<p class="jw-lede">No matching run yet in this workspace session.</p>'+
     '<div class="jw-card"><p class="jw-note">Complete Event Setup first — matching scores the sample registry against that exact brief and explains every point.</p>'+
     '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwGoStep(1)">← Go to Event Setup</button></div></div>';
@@ -11955,7 +11990,7 @@ function jwStep2HTML(){
     '<div class="jw-actions"><button type="button" class="'+(alt?"jw-secondary":"jw-primary")+'" onclick="jwViewProfile('+a.id+')">View Artist Profile →</button></div>'+
     '</div></article>';
   }).join("");
-  return '<div class="jw-kicker">Step 02 · Organiser View</div><h2>AI Artist Matching</h2>'+
+  return '<div class="jw-kicker">Step 02 · Organiser View</div><h2>AI Matching</h2>'+
   '<p class="jw-lede">'+exact+' sample artist'+(exact===1?"":"s")+' pass'+(exact===1?"es":"")+' every hard constraint for '+esc(jw.event.name)+' ('+esc(jw.event.location)+' · '+esc(jwDateLabel())+' · '+esc(jw.event.art)+' · budget '+fmtINR(jw.event.budget)+'). Scores come from the existing weighted engine running deterministically in your browser — no live agent execution is claimed for this run. Alternatives that fail a hard constraint are labelled, never dressed up as matches.</p>'+
   '<div class="jw-match-grid">'+cards+'</div>'+
   '<p class="jw-note" style="margin-top:18px">Showing the top 4 of '+state.matches.length+' scored sample artists, ordered by tier first and score within tier — the same ranking as the Main App matches screen.</p>';
@@ -11968,12 +12003,12 @@ function jwVerifyHTML(a){
 function jwStep3HTML(){
   var a=jwSelectedArtist();
   if(!a){
-    return '<div class="jw-kicker">Step 03 · Organiser View</div><h2>Artist Profile &amp; Verification</h2>'+
+    return '<div class="jw-kicker">Step 03 · Organiser View</div><h2>Profile &amp; Verification</h2>'+
     '<p class="jw-lede">No artist selected yet.</p><div class="jw-card"><p class="jw-note">Run matching and open a profile from Step 02.</p>'+
     '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwGoStep('+(jw.matched?2:1)+')">← '+(jw.matched?"Back to Matching":"Go to Event Setup")+'</button></div></div>';
   }
   var m=jwMatchFor(a.id),alt=m&&m.fails&&m.fails.length;
-  return '<div class="jw-kicker">Step 03 · Organiser View</div><h2>Artist Profile &amp; Verification</h2>'+
+  return '<div class="jw-kicker">Step 03 · Organiser View</div><h2>Profile &amp; Verification</h2>'+
   '<p class="jw-lede">The complete record Matching and Quotation consume — sample artist, labelled as such.</p>'+
   '<div class="jw-grid2"><div><img class="jw-profile-img" src="'+esc(a.img)+'" alt="'+esc(a.name)+' performing"/></div>'+
   '<div class="jw-card"><h3>'+esc(a.name)+' <span class="jw-chip gold">Sample artist</span></h3>'+
@@ -11997,11 +12032,11 @@ function jwStep3HTML(){
 function jwStep4HTML(){
   var a=jwSelectedArtist(),b=jwBooking();
   if(!a){
-    return '<div class="jw-kicker">Step 04 · Organiser View</div><h2>Booking Request &amp; Quotation</h2>'+
+    return '<div class="jw-kicker">Step 04 · Organiser View</div><h2>Booking &amp; Quotation</h2>'+
     '<p class="jw-lede">Select an artist first.</p><div class="jw-card"><div class="jw-actions"><button type="button" class="jw-primary" onclick="jwGoStep('+(jw.matched?2:1)+')">← '+(jw.matched?"Back to Matching":"Go to Event Setup")+'</button></div></div>';
   }
   var already=b&&b.artistId===a.id&&(b.artistDecision==="pending"||b.artistDecision==="accepted");
-  return '<div class="jw-kicker">Step 04 · Organiser View</div><h2>Booking Request &amp; Quotation</h2>'+
+  return '<div class="jw-kicker">Step 04 · Organiser View</div><h2>Booking &amp; Quotation</h2>'+
   '<p class="jw-lede">Review the exact total before anything is submitted. Submitting creates the shared demo booking and approves this quote — the artist then accepts or rejects the same record in Step 05.</p>'+
   '<div class="jw-grid2"><div class="jw-card"><h3>Event &amp; artist</h3>'+jwEventSummaryHTML()+
   '<div class="jw-rows" style="margin-top:14px"><div class="jw-row"><span>Artist</span><b>'+esc(a.name)+' (sample)</b></div>'+
@@ -12016,7 +12051,7 @@ function jwStep4HTML(){
 }
 function jwStep5HTML(){
   var b=jwBooking();
-  var head='<div class="jw-kicker">Step 05 · Artist View</div><h2>Artist Dashboard &amp; Response</h2>';
+  var head='<div class="jw-kicker">Step 05 · Artist View</div><h2>Artist Response</h2>';
   if(!b){
     return head+'<p class="jw-lede">The artist side of the same shared demo state.</p>'+
     '<div class="jw-card"><h3>Booking inbox</h3><p class="jw-note">No incoming request yet. As organiser, complete Steps 01–04 and submit the demo booking request — it lands here instantly, on the same record.</p>'+
@@ -12052,7 +12087,7 @@ function jwStep5HTML(){
 }
 function jwStep6HTML(){
   var b=jwBooking();
-  var head='<div class="jw-kicker">Step 06 · Organiser View</div><h2>Booking Confirmation</h2>';
+  var head='<div class="jw-kicker">Step 06 · Organiser View</div><h2>Confirmation</h2>';
   if(!b){
     return head+'<p class="jw-lede">No demo booking yet.</p><div class="jw-card"><p class="jw-note">Submit the booking request in Step 04 and the artist response will appear here on the same record.</p>'+
     '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwGoStep(1)">← Start at Event Setup</button></div></div>';
