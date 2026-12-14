@@ -2690,18 +2690,18 @@ body.mode-main[data-screen="home"].phone-open #homeGuide{display:none!important}
    screenshot) pinned over the panel while the demo is open and
    restored to its original place on Exit. Arrow-only sync, clean
    start, exact matching and simulated labels are unchanged. */
-.jw{position:fixed;inset:0;pointer-events:none;color:#fff;font-family:Manrope,system-ui,sans-serif;--jw-panel-w:min(1440px,calc(100vw - 36px));--jw-gold:#f2b63c;--jw-gold2:#ffd873;--jw-border:rgba(201,162,77,.85)}
+.jw{position:fixed;inset:0;z-index:100000;pointer-events:auto;color:#fff;font-family:Manrope,system-ui,sans-serif;--jw-panel-w:min(1440px,calc(100vw - 36px));--jw-gold:#f2b63c;--jw-gold2:#ffd873;--jw-border:rgba(201,162,77,.85);background:radial-gradient(900px 560px at 8% -10%,rgba(88,72,190,.45),transparent 60%),radial-gradient(760px 560px at 98% 112%,rgba(122,77,10,.4),transparent 58%),linear-gradient(150deg,#0d1440 0%,#070d28 55%,#04071a 100%)}
 .jw[hidden]{display:none}
 body.jw-open{overflow:hidden}
 html:has(body.jw-open){overflow:hidden}
-.jw-box{pointer-events:auto;position:absolute;z-index:1200;top:18px;bottom:18px;left:0;right:0;margin:0 auto;width:var(--jw-panel-w);
+.jw-box{pointer-events:auto;position:absolute;z-index:1;top:14px;bottom:26px;left:0;right:0;margin:0 auto;width:var(--jw-panel-w);height:calc(100dvh - 40px);max-height:calc(100dvh - 40px);
   display:flex;border:1.5px solid var(--jw-border);border-radius:28px;
   background:radial-gradient(720px 460px at 12% -8%,rgba(88,72,190,.5),transparent 60%),radial-gradient(640px 520px at 96% 108%,rgba(122,77,10,.42),transparent 58%),radial-gradient(520px 380px at 78% -12%,rgba(38,64,160,.55),transparent 62%),linear-gradient(150deg,#141c4e 0%,#0b1233 46%,#070d28 100%);
   box-shadow:0 40px 100px rgba(2,6,24,.72),0 0 0 1px rgba(255,216,115,.14),0 0 64px rgba(242,182,60,.14)}
 .jw-deco{position:absolute;pointer-events:none;color:rgba(242,182,60,.34);z-index:0}
 .jw-deco-l{left:-6px;top:64px;width:118px}
 .jw-deco-r{right:-4px;bottom:44px;width:128px;transform:scaleX(-1)}
-.jw-left{position:relative;z-index:1;flex:0 0 auto;width:calc(100% - 452px);min-width:0;display:flex;flex-direction:column;padding:22px 8px 16px 42px}
+.jw-left{position:relative;z-index:1;flex:0 0 auto;width:calc(100% - 452px);min-width:0;min-height:0;max-height:100%;overflow:hidden;display:flex;flex-direction:column;padding:22px 8px 16px 42px}
 .jw-head{flex:0 0 auto}
 .jw-head-row{display:flex;align-items:center;gap:18px}
 .jw-brandwrap{display:flex;align-items:center;gap:14px;min-width:0}
@@ -2712,7 +2712,7 @@ html:has(body.jw-open){overflow:hidden}
 .jw-demo-title{font-size:31px;font-weight:800;line-height:1.05;color:var(--jw-gold);white-space:nowrap}
 .jw-demo-sub{font-size:14px;color:#fff;margin-top:5px}
 .jw-demo-badge{background:rgba(242,182,60,.16);color:var(--jw-gold2);border:1px solid rgba(242,182,60,.65);font-size:10px;font-weight:800;letter-spacing:.13em;padding:5px 10px;border-radius:999px;flex:0 0 auto}
-.jw-head-btns{position:fixed;top:30px;right:calc((100vw - min(1440px,calc(100vw - 36px)))/2 + 14px);z-index:1205;display:flex;gap:9px}
+.jw-head-btns{position:fixed;top:26px;right:calc((100vw - min(1440px,calc(100vw - 36px)))/2 + 14px);z-index:3;display:flex;gap:9px}
 .jw-head-btn{border:1.5px solid rgba(255,255,255,.55);background:rgba(7,13,40,.55);color:#fff;font:inherit;font-weight:800;font-size:15px;
   width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;display:grid;place-items:center}
 .jw-head-btn:hover{border-color:var(--jw-gold2);color:var(--jw-gold2)}
@@ -2797,7 +2797,7 @@ html:has(body.jw-open){overflow:hidden}
 .jw-agent summary{cursor:pointer;font-weight:800;font-size:14px;color:#fff;line-height:1.45}
 .jw-agent p{font-size:13px;line-height:1.58;color:#c9d2f5;margin:8px 0}
 .jw-agent .io{font-size:12px;line-height:1.6;background:rgba(5,9,30,.55);border-radius:11px;padding:10px 12px;color:#c9d2f5}
-.jw-foot{flex:0 0 auto;padding:12px 26px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) 34px}
+.jw-foot{flex:0 0 auto;position:relative;z-index:2;background:linear-gradient(180deg,rgba(10,16,48,0),rgba(10,16,48,.92) 26%);padding:12px 26px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) 34px}
 .jw-foot .where{display:block;font-size:11.5px;color:rgba(201,210,245,.9);font-weight:700;line-height:1.4;margin-bottom:10px}
 .jw-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .jw-controls .jw-secondary{font-size:15.5px;padding:13px 26px;min-height:54px}
@@ -2806,9 +2806,10 @@ html:has(body.jw-open){overflow:hidden}
 .jw-controls .jw-plain:hover{color:var(--jw-gold2)}
 .jw-controls .jw-div{width:1.5px;height:38px;background:rgba(255,255,255,.4);flex:0 0 auto}
 .jw-bar{display:none}
-.jw-footpill{position:absolute;z-index:1201;left:50%;bottom:-15px;transform:translateX(-50%);z-index:4;background:#0b1233;border:1.5px solid var(--jw-border);color:var(--jw-gold2);font-size:13px;font-weight:700;padding:8px 26px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 26px rgba(2,6,24,.6)}
+.jw-footpill{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);z-index:4;background:#0b1233;border:1.5px solid var(--jw-border);color:var(--jw-gold2);font-size:13px;font-weight:700;padding:8px 26px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 26px rgba(2,6,24,.6)}
 /* the real phone, pinned inside the panel's right side for the demo */
-body.jw-open #phone{position:fixed;z-index:1202;top:50%;right:calc((100vw - min(1440px,calc(100vw - 36px)))/2 + 38px);transform:translateY(-50%);width:min(392px,32vw);margin:0;box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 2px #3a3f63,0 0 54px rgba(242,182,60,.2)}
+body.jw-open #phone{position:fixed;z-index:100002;top:50%;right:calc((100vw - min(1440px,calc(100vw - 36px)))/2 + 38px);transform:translateY(-50%);width:min(392px,32vw);margin:0;box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 2px #3a3f63,0 0 54px rgba(242,182,60,.2)}
+@media(min-width:901px){body.jw-open #phone .screen{height:min(760px,calc(100dvh - 190px));min-height:0}}
 @media(max-height:700px) and (min-width:901px){body.jw-open #phone{transform:translateY(-50%) scale(.86);transform-origin:center right}}
 @media(max-height:600px) and (min-width:901px){body.jw-open #phone{transform:translateY(-50%) scale(.74)}}
 @media(max-width:1180px) and (min-width:901px){
@@ -2838,6 +2839,52 @@ body.jw-open #phone{position:fixed;z-index:1202;top:50%;right:calc((100vw - min(
   body.jw-open #phone{top:auto;bottom:4px;left:50%;right:auto;transform:translateX(-50%) scale(.475);transform-origin:bottom center;width:392px}
 }
 @media(max-width:900px) and (max-height:640px){.jw-box{height:50dvh}body.jw-open #phone{transform:translateX(-50%) scale(.40)}}
+body.jw-open .toast{z-index:100004}
+/* Short laptop viewports (1366x768, 1920x959): compact the fixed rows
+   so header, toggle, timeline, step card, controls and footer pill
+   are all visible without page scroll; extra step cards scroll
+   inside .jw-main only. */
+@media(min-width:901px) and (max-height:980px){
+  .jw-left{padding-top:16px;padding-bottom:10px}
+  .jw-brand,.jw-demo-title{font-size:26px}
+  .jw-motif svg{width:54px;height:42px}
+  .jw-path{margin-top:13px}.jw-path button{min-height:47px;padding:10px 14px;font-size:16px}
+  .jw-sub{margin-top:8px}
+  .jw-progress{margin-top:13px}.jw-progress:before,.jw-progress:after{top:20px}
+  .jw-step .n{width:42px;height:42px;font-size:15px}.jw-step{gap:7px}.jw-step b{font-size:13.5px}
+  .jw-main{padding-top:11px}
+  .jw-stepcard{padding:15px 22px 13px;margin-bottom:11px}
+  .jw-main h2{font-size:30px;margin:10px 0 6px}
+  .jw-lede{font-size:15.5px}
+  .jw-benefit{padding:11px 15px;margin-top:11px}
+  .jw-foot{padding-top:9px;padding-bottom:12px}
+  .jw-foot .where{margin-bottom:8px}
+  .jw-controls .jw-primary{min-height:52px;padding:12px 40px}
+  .jw-controls .jw-secondary{min-height:50px;padding:11px 24px}
+}
+@media(min-width:901px) and (max-height:820px){
+  .jw-box{top:10px;bottom:24px;height:calc(100dvh - 34px);max-height:calc(100dvh - 34px)}
+  .jw-head-btns{top:20px}
+  .jw-left{padding-top:13px}
+  .jw-brand,.jw-demo-title{font-size:23px}
+  .jw-tagline,.jw-demo-sub{font-size:12px;margin-top:2px}
+  .jw-motif svg{width:46px;height:36px}
+  .jw-path{margin-top:10px;padding:4px}.jw-path button{min-height:43px;padding:8px 12px;font-size:15px}
+  .jw-sub{display:none}
+  .jw-progress{margin-top:10px}.jw-progress:before,.jw-progress:after{top:18px}
+  .jw-step .n{width:38px;height:38px;font-size:14px}.jw-step b{font-size:12.5px}
+  .jw-main{padding-top:9px}
+  .jw-stepcard{padding:13px 20px 11px}
+  .jw-kicker{font-size:12.5px;padding:6px 15px}
+  .jw-main h2{font-size:26px;margin:8px 0 5px}
+  .jw-lede{font-size:14.5px;line-height:1.48}
+  .jw-benefit{padding:9px 14px;margin-top:9px}.jw-benefit span{font-size:14px}
+  .jw-phone-now{margin-top:10px}
+  .jw-foot{padding-top:7px;padding-bottom:10px}
+  .jw-controls .jw-primary{min-height:48px;padding:10px 36px;font-size:16px}
+  .jw-controls .jw-secondary{min-height:46px;padding:9px 22px;font-size:14.5px}
+  .jw-controls .jw-plain{min-height:46px}
+}
 @media(prefers-reduced-motion:reduce){.jw *{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -7171,8 +7218,13 @@ function doPay(){
   if(amt<=0){paying=false;toast("Nothing due on this tranche ✓ — overpayment blocked");auditLog("system","Overpayment blocked",state.payMode+" for "+state.booking.id+" already fully paid; no further charge taken.");goApp("tracker");return;}
   if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Initiated");
   btn.innerHTML='<span class="spinner"></span>Initiated · '+ref+' — processing simulated '+state.payMethod+' gateway…';btn.disabled=true;if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Processing (simulated gateway)");
+  var payBooking=state.booking;
   setTimeout(function(){
     paying=false;
+    /* Demo Replay/Reset (or a fresh booking) during the simulated
+       gateway window replaces state.booking — never settle a payment
+       onto a cleared/replaced booking. */
+    if(state.booking!==payBooking)return;
     if(state.failNextPay){state.failNextPay=false;if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Failed — gateway timeout (simulated)");if(typeof logAgent==="function")logAgent("execution","wait","Payment "+ref+" FAILED at simulated gateway — booking NOT confirmed, no money moved. Organiser can retry safely; matching untouched.");saveDemo();renderPay();toast("Payment failed (simulated) — your entered details are kept, please retry");return;}
     if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Confirmed (simulated gateway)");
     if(state.payMode==="advance"){state.booking.stage=5;recordStages(state.booking,[5]);auditLog("system","Payment tracking: advance tracked (simulated)","Advance "+fmtINR(amt)+" for "+state.booking.id+" tracked as paid in the payment tracker (simulated) — "+earlyReleaseText(ARTISTS[state.booking.artistId])+"; still-held remainder after performance confirmation. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.",state.booking.id);toast(earlyReleaseInfo(ARTISTS[state.booking.artistId]).eligible?"Advance paid ✓ Tracked in payment tracking (simulated) — 20% travel advance releases on confirmation (field-checked or above)":"Advance paid ✓ Tracked in payment tracking (simulated) — 0% early release while self-declared, full share held until performance");}
