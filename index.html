@@ -2657,6 +2657,10 @@ body.mode-main[data-screen="home"].phone-open #homeGuide{display:none!important}
 .voice-lang-pill{border:1.5px solid var(--line,#d8cfc0);background:#fff;color:var(--forest,#173D32);border-radius:999px;padding:8px 14px;font-weight:700;font-size:12.5px;font-family:inherit;cursor:pointer;min-height:40px}
 .voice-lang-pill.sel{background:var(--forest,#173D32);color:#F7F3EA;border-color:var(--forest,#173D32)}
 .voice-search-status{flex:1 1 140px;line-height:1.45}
+.voice-diag{margin:8px 18px 0;font-size:12px;line-height:1.5;color:#43544c;background:#fffdf7;border:1px dashed #cbbfa5;border-radius:10px;padding:7px 10px;overflow-wrap:anywhere}
+.voice-stop-btn{display:none;margin:10px 18px 0;min-height:48px;width:calc(100% - 36px);border-radius:999px;border:2px solid #9c3d1e;background:#fff1e8;color:#8a2f12;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;padding:10px 16px}
+.voice-stop-btn.on{display:block}
+.oc-voice-discover.listening{background:#9c3d1e}
 .oc-sidebar{display:none}
 @media(min-width:1024px){
   body{padding-left:212px}
@@ -3228,7 +3232,9 @@ body.jw-open .toast{z-index:100004}
               <button type="button" class="voice-lang-pill" id="voiceLangEn" onclick="setVoiceSearchLang('en')" aria-pressed="false">English · en-IN</button>
               <span class="voice-search-status" id="voiceSearchStatus" aria-live="polite">Ready — tap to speak.</span>
             </div>
-            <p class="oc-voice-discover-note">Try “ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು”. Kannada voice uses browser speech recognition (kn-IN) where supported and has <b>not yet been verified on a real Android device or in background noise</b>. If the mic is unavailable, type in the search box instead — the same artists are searched either way (typed fallback).</p>
+            <button type="button" class="voice-stop-btn" id="voiceStopBtn" onclick="voiceSearchStop()">■ Stop listening</button>
+            <p class="voice-diag" id="voiceDiag" aria-live="polite">Voice status: ready · locale kn-IN · last event: ready — tap Speak, then say the art form and city.</p>
+            <p class="oc-voice-discover-note">Try “ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು”. Listening stays on until your words are recognised or you tap <b>Stop listening</b>; heard words appear live in the search box and the voice status line shows the last event. Kannada voice uses browser speech recognition (kn-IN) where supported and has <b>not yet been verified on a real Android device or in background noise</b>. If the mic is unavailable, type in the search box instead — the same artists are searched either way (typed fallback).</p>
             <div class="voice-live" id="voiceSearchLive" aria-live="polite"></div>
             <div class="discover-chips" id="discoverCats" aria-label="Filter artists by art form"></div>
           </div>
@@ -6756,7 +6762,7 @@ function discoverArtists(query,catFilter){
     }
     if(!cand.length)return{list:[],parsed:parsed,reason:"No demo sample artist in Discover performs "+(parsed.spec||parsed.cat)+" yet. We will not substitute a different art form and call it a match — try Dollu Kunitha, Yakshagana, Janapada, Veena or folk storytelling, or clear the search."};
   }else{
-    var tokens=q.toLowerCase().split(/\s+/).filter(function(t){return t.length>1;});
+    var tokens=normalizeVoiceText(q).split(/\s+/).filter(function(t){return t.length>1;});
     cand=pool.filter(function(a){
       var hay=(a.name+" "+a.cat+" "+a.loc+" "+a.langs.join(" ")+" "+artistSpecText(a)).toLowerCase();
       return tokens.every(function(t){return hay.indexOf(t)>-1;});
@@ -7409,8 +7415,8 @@ var LANGCODE={kn:"kn-IN",en:"en-IN",te:"te-IN",hi:"hi-IN"};
 /* Real browser speech recognition — Kannada kn-IN default.
    Never fabricates a transcript: unsupported browser / denied mic = honest message + typed fallback. */
 var VOICE_TERMS=[
- {cat:"Dance",spec:"Dollu Kunitha",terms:["dollu","kunitha","ಡೊಳ್ಳು","ಕುಣಿತ","डोल्लु","कुनिता","డోల్లు","కుణిత"]},
- {cat:"Dance",spec:"Yakshagana",terms:["yakshagana","ಯಕ್ಷಗಾನ","यक्षगान","యక్షగానం"]},
+ {cat:"Dance",spec:"Dollu Kunitha",terms:["dollu kunitha","dollu kunita","dollu kunith","dolu kunita","dollu","dolu","kunitha","kunita","kunith","ಡೊಳ್ಳು ಕುಣಿತ","ಡೊಳ್ಳು","ಡೊಲ್ಲು","ದೊಳ್ಳು","ಕುಣಿತ","ಕುಣಿತಾ","डोल्लु","कुनिता","డోల్లు","కుణిత"]},
+ {cat:"Dance",spec:"Yakshagana",terms:["yakshagana","yaksha gana","yakshagan","yakshaganaa","ಯಕ್ಷಗಾನ","ಯಕ್ಷ ಗಾನ","यक्षगान","యక్షగానం"]},
  {cat:"Storytelling",spec:"folk storytelling",terms:["storytelling","story","kathe","ಕಥೆ","कहानी","लोक कथा","కథ"]},
  {cat:"Heritage Guide",spec:"heritage guide",terms:["heritage guide","guide","ಮಾರ್ಗದರ್ಶಿ","गाइड","గైడ్"]},
  {cat:"Folk Music",spec:"veena",terms:["veena","ವೀಣೆ","वीणा","వీణ"]},
@@ -7422,8 +7428,8 @@ var VOICE_TERMS=[
  {cat:"Dance",spec:"folk dance",terms:["folk dance","dance troupe","dance","ಜನಪದ ನೃತ್ಯ","ನೃತ್ಯ","ನಾಟ್ಯ","लोक नृत्य","नृत्य","జానపద నృత్యం","నృత్యం","troupe"]}
 ];
 var VOICE_CITIES=[
- {city:"Mysuru",terms:["mysuru","mysore","ಮೈಸೂರು","ಮೈಸೂರ","मैसूरु","మైసూరు"]},
- {city:"Bengaluru",terms:["bengaluru","bangalore","ಬೆಂಗಳೂರು","ಬೆಂಗಳೂರ","बेंगलुरु","బెంగళూరు"]},
+ {city:"Mysuru",terms:["mysuru","mysore","mysur","ಮೈಸೂರಿನಲ್ಲಿ","ಮೈಸೂರು","ಮೈಸೂರ","मैसूरु","మైసూరు"]},
+ {city:"Bengaluru",terms:["bengaluru","bangalore","banglore","ಬೆಂಗಳೂರು","ಬೆಂಗಳೂರ","बेंगलुरु","బెంగళూరు"]},
  {city:"Udupi",terms:["udupi","ಉಡುಪಿ","उडुपी","ఉడుపి"]},
  {city:"Haveri",terms:["haveri","ಹಾವೇರಿ","ಹಾವೇರ","हावेरी","హావేరి"]},
  {city:"Hampi",terms:["hampi","ಹಂಪಿ","ಹಂಪಿಯ","हम्पी","హంపి"]},
@@ -7436,8 +7442,21 @@ var VOICE_CITIES=[
  {city:"Chennai",terms:["chennai","madras","ಚೆನ್ನೈ","चेन्नई","చెన్నై"]},
  {city:"Kochi",terms:["kochi","cochin","ಕೊಚ್ಚಿ","कोच्चि","కొచ్చి"]}
 ];
+/* Real transcripts vary: Chrome may return "dollu kunita",
+   "Mysore", "yaksha gana" or filler-heavy sentences. Normalise
+   spelling variants and drop filler words before matching, so
+   recognised speech actually reaches the artists. This never
+   invents a transcript or a result — it only cleans real text. */
+var VOICE_FILLER=["find","search","show","looking","look","want","need","please","artist","artists","performer","performers","troupe","troupes","near","me","in","at","for","the","a","an","of","to","book","booking","get","give","i","we","my","our","some","any","ಬೇಕಾಗಿದೆ","ಹುಡುಕಿ","ಹುಡುಕು","ತೋರಿಸಿ","ನನಗೆ","ದಯವಿಟ್ಟು","ಕಲಾವಿದರು","ಕಲಾವಿದ","ಕಲಾವಿದರನ್ನು","ಬೇಕು"];
+var VOICE_SYNONYMS={kunita:"kunitha",kunith:"kunitha",kunithaa:"kunitha",dolu:"dollu",mysore:"mysuru",mysur:"mysuru",bangalore:"bengaluru",banglore:"bengaluru",yakshagan:"yakshagana",mangalore:"mangaluru",hubli:"hubballi",belgaum:"belagavi",kodagu:"coorg",madras:"chennai",cochin:"kochi"};
+function normalizeVoiceText(text){
+  var t=String(text||"").toLowerCase().replace(/[.,!?;:"'’‘“”()\[\]{}|/\\_-]+/g," ");
+  var words=t.split(/\s+/).filter(Boolean).map(function(w){return VOICE_SYNONYMS[w]||w;})
+    .filter(function(w){return VOICE_FILLER.indexOf(w)<0;});
+  return words.join(" ").replace(/yaksha gana/g,"yakshagana").trim();
+}
 function parseVoiceQuery(text){
-  var t=String(text||"").toLowerCase(),out={raw:String(text||"").trim(),cat:null,spec:"",city:null};
+  var t=normalizeVoiceText(text),out={raw:String(text||"").trim(),normalized:t,cat:null,spec:"",city:null};
   for(var i=0;i<VOICE_TERMS.length;i++){
     if(VOICE_TERMS[i].terms.some(function(term){return t.indexOf(term)>-1;})){out.cat=VOICE_TERMS[i].cat;out.spec=VOICE_TERMS[i].spec;break;}
   }
@@ -7465,93 +7484,147 @@ function voiceDiag(event,detail){
      length. Never audio, never transcript text. */
   try{if(window.console&&console.info)console.info("[KalaSetu voice]",event,detail||"");}catch(e){}
 }
-var __activeRecognition=null,__recognitionGen=0;
+var __activeRecognition=null,__recognitionGen=0,__recognitionStopRequested=false;
 function stopRecognition(){
+  __recognitionStopRequested=true;
   if(__activeRecognition){try{__activeRecognition.stop();}catch(e){voiceDiag("stop-error",String(e&&e.name||e));}}
 }
-function startRecognition(langKey,handlers){
-  handlers=handlers||{};
+function startRecognition(langKey,handlers,options){
+  handlers=handlers||{};options=options||{};
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  voiceDiag("start-requested",{lang:LANGCODE[langKey]||"kn-IN",supported:!!SR,secureContext:!!window.isSecureContext});
-  if(!SR){voiceDiag("unsupported");if(handlers.onUnsupported)handlers.onUnsupported();return false;}
-  if(!window.isSecureContext){voiceDiag("insecure-context");if(handlers.onError)handlers.onError("insecure-context");return false;}
+  var locale=LANGCODE[langKey]||"kn-IN";
+  function emit(name,detail){voiceDiag(name,detail||{lang:locale});if(handlers.onEvent)handlers.onEvent(name,detail||{},locale);}
+  emit("starting",{lang:locale,supported:!!SR,secureContext:!!window.isSecureContext});
+  if(!SR){emit("unsupported");if(handlers.onUnsupported)handlers.onUnsupported();return false;}
+  if(!window.isSecureContext){emit("error",{code:"insecure-context",lang:locale});if(handlers.onError)handlers.onError("insecure-context");return false;}
   /* Supersede any previous session and silence its late events:
      previously the old session was stop()ed and the new one started
      immediately, so the old session's async onerror("aborted")/onend
      overwrote the new session's UI and removed its listening state. */
   var gen=++__recognitionGen;
+  __recognitionStopRequested=false;
   if(__activeRecognition){try{__activeRecognition.abort();}catch(e){}__activeRecognition=null;}
-  var rec=new SR();
-  rec.lang=LANGCODE[langKey]||"kn-IN";
-  rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=3;
-  __activeRecognition=rec;
-  var finalText="",delivered=false,errored=false,ended=false,heardSpeech=false;
-  function alive(){return gen===__recognitionGen&&!ended;}
-  var watchdog=setTimeout(function(){
-    if(!alive()||delivered||errored)return;
-    voiceDiag("watchdog-timeout",{lang:rec.lang,heardSpeech:heardSpeech});
-    errored=true;
-    try{rec.abort();}catch(e){}
-    if(handlers.onError)handlers.onError(heardSpeech?"timeout":"no-speech");
-  },12000);
+  var delivered=false,errored=false,restarts=0,restartPending=false,interimText="",finalText="";
+  var watchdogMs=options.watchdogMs||25000;
+  var watchdog=null;
   function clearWatchdog(){if(watchdog){clearTimeout(watchdog);watchdog=null;}}
-  rec.onstart=function(){if(!alive())return;voiceDiag("onstart",{lang:rec.lang});if(handlers.onStart)handlers.onStart(rec.lang);};
-  rec.onaudiostart=function(){if(alive())voiceDiag("onaudiostart",{lang:rec.lang});};
-  rec.onspeechstart=function(){if(!alive())return;heardSpeech=true;voiceDiag("onspeechstart");if(handlers.onSpeechStart)handlers.onSpeechStart();};
-  rec.onspeechend=function(){
-    if(!alive())return;voiceDiag("onspeechend",{finalChars:finalText.trim().length});
-    if(!delivered&&handlers.onProcessing)handlers.onProcessing();
-  };
-  rec.onresult=function(e){
-    if(!alive())return;
-    heardSpeech=true;
-    var interim="";
-    for(var i=e.resultIndex;i<e.results.length;i++){
-      var result=e.results[i],best=result[0];
-      /* With maxAlternatives=3, prefer an alternative that names a
-         known art form/city; otherwise the top alternative. The
-         transcript still comes only from recognised speech. */
-      for(var a=1;a<result.length;a++){
-        var alt=result[a];
-        if(alt&&alt.transcript){
-          var parsedAlt=parseVoiceQuery(alt.transcript),parsedBest=parseVoiceQuery(best.transcript);
-          if((parsedAlt.spec||parsedAlt.city)&&!(parsedBest.spec||parsedBest.city))best=alt;
-        }
-      }
-      if(result.isFinal)finalText+=(finalText&&!/\s$/.test(finalText)?" ":"")+best.transcript;
-      else interim+=best.transcript;
-    }
-    voiceDiag("onresult",{interimChars:interim.length,finalChars:finalText.trim().length});
-    if(interim&&handlers.onInterim)handlers.onInterim(interim,finalText.trim());
-    var finalTrimmed=finalText.trim();
-    if(finalTrimmed&&!delivered){
-      delivered=true;clearWatchdog();
-      if(handlers.onProcessing)handlers.onProcessing();
-      if(handlers.onFinal)handlers.onFinal(finalTrimmed);
-    }
-  };
-  rec.onerror=function(e){
-    if(!alive())return;
-    var code=(e&&e.error)||"unknown";
-    voiceDiag("onerror",{code:code,lang:rec.lang});
-    if(errored)return; /* watchdog/first error already reported */
-    if(code==="aborted"&&delivered)return;
-    errored=true;clearWatchdog();
-    if(handlers.onError)handlers.onError(code);
-  };
-  rec.onend=function(){
-    if(gen!==__recognitionGen)return;
-    ended=true;clearWatchdog();
-    if(__activeRecognition===rec)__activeRecognition=null;
-    voiceDiag("onend",{finalChars:finalText.trim().length,errored:errored,delivered:delivered});
-    if(handlers.onEnd)handlers.onEnd(finalText.trim(),errored);
-  };
-  try{rec.start();}catch(err){
-    voiceDiag("start-threw",String(err&&err.name||err));
-    clearWatchdog();if(__activeRecognition===rec)__activeRecognition=null;
-    if(handlers.onError)handlers.onError("start-failed");
-    return false;
+  function armWatchdog(){
+    clearWatchdog();
+    watchdog=setTimeout(function(){
+      if(gen!==__recognitionGen||delivered||errored)return;
+      emit("watchdog-timeout",{lang:locale,interimChars:interimText.length});
+      /* Words the browser already recognised (interim) are real
+         speech — use them instead of showing nothing. */
+      if(interimText.trim()){deliver(interimText.trim());return;}
+      errored=true;
+      if(__activeRecognition){try{__activeRecognition.abort();}catch(e){}}
+      if(handlers.onError)handlers.onError("timeout");
+    },watchdogMs);
   }
+  function deliver(text){
+    if(delivered||!text)return;
+    delivered=true;clearWatchdog();
+    emit("final",{lang:locale,finalChars:text.length});
+    if(handlers.onProcessing)handlers.onProcessing();
+    if(handlers.onFinal)handlers.onFinal(text);
+    /* Continuous mode would keep listening after the answer;
+       stop cleanly once we have the final transcript. */
+    if(__activeRecognition){try{__activeRecognition.stop();}catch(e){}}
+  }
+  function maybeRestart(reason){
+    if(!options.autoRestart||restarts>=1||delivered||errored||__recognitionStopRequested||gen!==__recognitionGen)return false;
+    restarts++;restartPending=true;clearWatchdog();
+    emit("restarting",{lang:locale,reason:reason,attempt:restarts});
+    if(handlers.onRestart)handlers.onRestart(reason,locale);
+    /* Small delay: Chrome throws InvalidStateError if a new
+       session starts while the old one is still closing. */
+    setTimeout(function(){if(gen===__recognitionGen&&!delivered&&!errored&&!__recognitionStopRequested)begin();},350);
+    return true;
+  }
+  function begin(){
+    restartPending=false;
+    var rec=new SR();
+    rec.lang=locale;
+    rec.interimResults=true;
+    rec.continuous=!!options.continuous;
+    rec.maxAlternatives=3;
+    __activeRecognition=rec;
+    var ended=false,heardSpeech=false;
+    function alive(){return gen===__recognitionGen&&!ended;}
+    armWatchdog();
+    rec.onstart=function(){if(!alive())return;emit("listening",{lang:locale,restart:restarts});if(handlers.onStart)handlers.onStart(locale,restarts);};
+    rec.onaudiostart=function(){if(alive())emit("audio-start",{lang:locale});};
+    rec.onspeechstart=function(){if(!alive())return;heardSpeech=true;emit("speech-detected",{lang:locale});if(handlers.onSpeechStart)handlers.onSpeechStart();};
+    rec.onspeechend=function(){
+      if(!alive())return;emit("speech-ended",{lang:locale,finalChars:finalText.trim().length});
+      if(!delivered&&finalText.trim()&&handlers.onProcessing)handlers.onProcessing();
+    };
+    rec.onresult=function(e){
+      if(!alive())return;
+      heardSpeech=true;
+      var interim="";
+      for(var i=e.resultIndex;i<e.results.length;i++){
+        var result=e.results[i],best=result[0];
+        /* With maxAlternatives=3, prefer an alternative that names a
+           known art form/city; otherwise the top alternative. The
+           transcript still comes only from recognised speech. */
+        for(var a=1;a<result.length;a++){
+          var alt=result[a];
+          if(alt&&alt.transcript){
+            var parsedAlt=parseVoiceQuery(alt.transcript),parsedBest=parseVoiceQuery(best.transcript);
+            if((parsedAlt.spec||parsedAlt.city)&&!(parsedBest.spec||parsedBest.city))best=alt;
+          }
+        }
+        if(result.isFinal)finalText+=(finalText&&!/\s$/.test(finalText)?" ":"")+best.transcript;
+        else interim+=best.transcript;
+      }
+      if(interim)interimText=interim;
+      emit(interim?"heard-interim":"heard-final",{lang:locale,interimChars:interim.length,finalChars:finalText.trim().length});
+      if(interim&&handlers.onInterim)handlers.onInterim(interim,finalText.trim());
+      var finalTrimmed=finalText.trim();
+      if(finalTrimmed)deliver(finalTrimmed);
+    };
+    rec.onerror=function(e){
+      if(!alive())return;
+      var code=(e&&e.error)||"unknown";
+      emit("error",{code:code,lang:locale});
+      if(errored||delivered)return;
+      if(code==="aborted"&&__recognitionStopRequested)return;
+      /* Chrome often ends a quiet session with no-speech before
+         the user finishes starting to speak — restart once. */
+      if(code==="no-speech"&&!interimText.trim()&&maybeRestart("no-speech"))return;
+      if(code==="no-speech"&&interimText.trim()){deliver(interimText.trim());return;}
+      errored=true;clearWatchdog();
+      if(handlers.onError)handlers.onError(code);
+    };
+    rec.onend=function(){
+      if(gen!==__recognitionGen)return;
+      ended=true;
+      if(__activeRecognition===rec)__activeRecognition=null;
+      emit("ended",{lang:locale,finalChars:finalText.trim().length,interimChars:interimText.trim().length,errored:errored,delivered:delivered});
+      if(restartPending)return; /* a fresh attempt is already scheduled */
+      if(delivered||errored||__recognitionStopRequested){
+        clearWatchdog();
+        if(handlers.onEnd)handlers.onEnd(finalText.trim()||interimText.trim(),errored);
+        return;
+      }
+      /* Ended with interim words but no final: that is still the
+         user's recognised speech — search with it, don't drop it. */
+      if(interimText.trim()){deliver(interimText.trim());if(handlers.onEnd)handlers.onEnd(interimText.trim(),false);return;}
+      if(maybeRestart("ended-no-result"))return;
+      clearWatchdog();
+      if(handlers.onEnd)handlers.onEnd("",false);
+    };
+    try{rec.start();}catch(err){
+      emit("error",{code:"start-failed",lang:locale});
+      clearWatchdog();if(__activeRecognition===rec)__activeRecognition=null;
+      if(!maybeRestart("start-failed")){
+        errored=true;
+        if(handlers.onError)handlers.onError("start-failed");
+      }
+    }
+  }
+  begin();
   return true;
 }
 function speakReply(text,langKey){
@@ -7603,8 +7676,15 @@ function applyVoiceSearch(text,spoken){
   auditLog("agent","Voice search "+(spoken?"(spoken, "+LANGCODE[state.lang]+")":"(typed)"),"Transcript: “"+text+"” → "+(bits.join(", ")||"free text")+" → "+count+" strict matches.");
   return{parsed:parsed,count:count};
 }
-var __voiceSearchActive=false;
+var __voiceSearchActive=false,__voiceSearchUserStopped=false;
 function voiceLangLabel(key){return key==="en"?"English (en-IN)":"Kannada (kn-IN)";}
+/* Visible diagnostics: Arya/judges can read the exact last event
+   (starting / listening / heard interim / final / error code) and
+   locale on screen, without opening the console. */
+function setVoiceDiag(eventText,langKey){
+  var el=document.getElementById("voiceDiag");
+  if(el)el.textContent="Voice status: "+eventText+" · locale "+(LANGCODE[langKey]||"kn-IN");
+}
 function setVoiceSearchLang(key){
   if(key!=="kn"&&key!=="en")key="kn";
   state.lang=key;if(typeof obLang!=="undefined")obLang=key;
@@ -7612,49 +7692,90 @@ function setVoiceSearchLang(key){
   if(kn){kn.classList.toggle("sel",key==="kn");kn.setAttribute("aria-pressed",key==="kn"?"true":"false");}
   if(en){en.classList.toggle("sel",key==="en");en.setAttribute("aria-pressed",key==="en"?"true":"false");}
   var btn=document.getElementById("voiceSearchBtn");
-  if(btn)btn.innerHTML=key==="en"?"🎙 Speak in English to search artists":"🎙 Speak in ಕನ್ನಡ to search artists";
+  if(btn&&!__voiceSearchActive)btn.innerHTML=key==="en"?"🎙 Speak in English to search artists":"🎙 Speak in ಕನ್ನಡ to search artists";
   var mic=document.getElementById("searchMic");
   if(mic)mic.setAttribute("aria-label","Voice search in "+(key==="en"?"English (en-IN)":"Kannada (kn-IN)"));
   var status=document.getElementById("voiceSearchStatus");
-  if(status&&!__voiceSearchActive)status.textContent="Ready — tap to speak in "+voiceLangLabel(key)+".";
+  if(status&&!__voiceSearchActive){status.textContent="Ready — tap to speak in "+voiceLangLabel(key)+".";setVoiceDiag("ready — last event: ready",key);}
   if(typeof syncLangPills==="function")syncLangPills(key);
   var g=document.getElementById("greeting");if(g&&typeof GREET!=="undefined")g.textContent=GREET[key];
+}
+function voiceSearchRetryOther(){
+  var other=state.lang==="en"?"kn":"en";
+  setVoiceSearchLang(other);
+  voiceSearchMic();
+}
+function voiceSearchStop(){
+  if(!__voiceSearchActive)return;
+  __voiceSearchUserStopped=true;
+  __voiceSearchActive=false;
+  var langKey=state.lang==="en"?"en":"kn";
+  var bigBtn=document.getElementById("voiceSearchBtn"),btn=document.getElementById("searchMic"),
+      stopBtn=document.getElementById("voiceStopBtn"),status=document.getElementById("voiceSearchStatus"),
+      live=document.getElementById("voiceSearchLive");
+  [btn,bigBtn].forEach(function(b){if(b){b.classList.remove("listening");b.setAttribute("aria-pressed","false");}});
+  if(bigBtn)bigBtn.innerHTML=langKey==="en"?"🎙 Speak in English to search artists":"🎙 Speak in ಕನ್ನಡ to search artists";
+  if(stopBtn)stopBtn.classList.remove("on");
+  if(status)status.textContent="Stopped — tap to speak in "+voiceLangLabel(langKey)+".";
+  setVoiceDiag("stopped — last event: stopped by you",langKey);
+  if(live){live.innerHTML="Listening stopped. Ready — tap to speak in <b>"+voiceLangLabel(langKey)+"</b>.";live.classList.add("on");}
+  stopRecognition();
 }
 function voiceSearchMic(){
   var btn=document.getElementById("searchMic"),bigBtn=document.getElementById("voiceSearchBtn"),
       live=document.getElementById("voiceSearchLive"),status=document.getElementById("voiceSearchStatus"),
-      input=document.getElementById("searchInput");
+      input=document.getElementById("searchInput"),stopBtn=document.getElementById("voiceStopBtn");
   var langKey=state.lang==="en"?"en":"kn";
+  var otherKey=langKey==="en"?"kn":"en";
   function show(html){if(live){live.innerHTML=html;live.classList.add("on");}}
   function setStatus(text){if(status)status.textContent=text;}
   function setListening(on){
     [btn,bigBtn].forEach(function(b){if(b){b.classList.toggle("listening",on);b.setAttribute("aria-pressed",on?"true":"false");}});
+    if(stopBtn)stopBtn.classList.toggle("on",on);
+    if(bigBtn)bigBtn.innerHTML=on?"■ Stop listening — tap when done":(langKey==="en"?"🎙 Speak in English to search artists":"🎙 Speak in ಕನ್ನಡ to search artists");
   }
-  function retryHTML(){return '<div style="margin-top:10px"><button type="button" class="mini-btn gold" onclick="voiceSearchMic()">↻ Try again</button></div>';}
+  function retryHTML(withOtherLang){
+    return '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="mini-btn gold" onclick="voiceSearchMic()">↻ Try again in '+voiceLangLabel(langKey)+'</button>'+
+      (withOtherLang?'<button type="button" class="mini-btn" onclick="voiceSearchRetryOther()">Try in '+voiceLangLabel(otherKey)+' instead</button>':"")+"</div>";
+  }
   /* Second tap while listening stops cleanly instead of spawning a
      duplicate session that fights the first one. */
-  if(__voiceSearchActive&&__activeRecognition){
-    voiceDiag("user-stop");
-    __voiceSearchActive=false;setListening(false);
-    setStatus("Ready — tap to speak in "+voiceLangLabel(langKey)+".");
-    show("Listening stopped. Ready — tap to speak in <b>"+voiceLangLabel(langKey)+"</b>."+retryHTML());
-    stopRecognition();
-    return;
-  }
+  if(__voiceSearchActive){voiceSearchStop();return;}
   var gotFinal=false,gotError=false;
   __voiceSearchActive=true; /* pending counts: rapid 2nd tap stops, never duplicates */
+  __voiceSearchUserStopped=false;
+  setListening(true);
   setStatus("Starting microphone…");
-  /* Recognition starts synchronously inside this click handler. */
+  setVoiceDiag("starting — last event: starting",langKey);
+  /* Recognition starts synchronously inside this click handler.
+     Continuous listening until a final transcript or Stop, with
+     one automatic restart if Chrome ends a quiet session early. */
   var ok=startRecognition(langKey,{
-    onStart:function(code){
+    onEvent:function(name,detail){
+      if(name==="starting")setVoiceDiag("starting — last event: starting",langKey);
+      else if(name==="listening")setVoiceDiag("listening — last event: listening (speak now)",langKey);
+      else if(name==="audio-start")setVoiceDiag("listening — last event: microphone audio started",langKey);
+      else if(name==="speech-detected")setVoiceDiag("listening — last event: speech detected",langKey);
+      else if(name==="restarting")setVoiceDiag("listening again — last event: restarted after "+(detail.reason||"no result"),langKey);
+      else if(name==="error")setVoiceDiag("error — last event: error "+(detail.code||"unknown"),langKey);
+      else if(name==="ended"&&!gotFinal&&!gotError&&!__voiceSearchUserStopped)setVoiceDiag("ended — last event: ended with no transcript",langKey);
+    },
+    onStart:function(code,restartCount){
       __voiceSearchActive=true;setListening(true);
-      setStatus("Listening in "+voiceLangLabel(langKey)+" — speak now.");
-      show("🎙 Listening in <b>"+voiceLangLabel(langKey)+"</b> — speak an art form or city, e.g. “"+(langKey==="en"?"Find Dollu Kunitha artists in Mysuru":"ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು")+"”…");
+      if(restartCount){setStatus("Listening again in "+voiceLangLabel(langKey)+" — restarted once after hearing nothing. Speak now, tap Stop when done.");setVoiceDiag("listening again — last event: restarted after no result, now listening",langKey);}
+      else setStatus("Listening in "+voiceLangLabel(langKey)+" — speak now, tap Stop when done.");
+      show("🎙 Listening in <b>"+voiceLangLabel(langKey)+"</b> — speak an art form or city, e.g. “"+(langKey==="en"?"Find Dollu Kunitha artists in Mysuru":"ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು")+"”. Your words will appear here as you speak.");
+    },
+    onRestart:function(reason){
+      setListening(true);
+      setStatus("Didn't hear anything yet — listening again in "+voiceLangLabel(langKey)+". Speak now.");
+      show("🎙 Still listening in <b>"+voiceLangLabel(langKey)+"</b> — the first attempt heard nothing, so recognition restarted once. Speak now, or tap <b>Stop listening</b>.");
     },
     onInterim:function(interim){
       if(input)input.value=interim;
-      setStatus("Listening in "+voiceLangLabel(langKey)+"…");
-      show("🎙 Listening ("+LANGCODE[langKey]+")… <i>"+esc(interim)+"</i>");
+      setStatus("Heard so far: “"+interim+"” — keep speaking or tap Stop.");
+      setVoiceDiag("heard interim: “"+interim+"” — last event: heard interim",langKey);
+      show("🎙 Listening ("+LANGCODE[langKey]+")… heard so far: <i>"+esc(interim)+"</i>");
     },
     onProcessing:function(){
       if(!gotFinal)setStatus("Processing speech…");
@@ -7662,9 +7783,10 @@ function voiceSearchMic(){
     onFinal:function(text){
       gotFinal=true;__voiceSearchActive=false;setListening(false);
       setStatus("Success — recognised: “"+text+"”");
+      setVoiceDiag("success — last event: final transcript “"+text+"”",langKey);
       if(input)input.value=text;
       var r=applyVoiceSearch(text,true);
-      if(live)live.innerHTML+=retryHTML();
+      if(live)live.innerHTML+=retryHTML(false);
       markDiscoverContext();scrollPhoneTo("discoverArtists");
       var note=speakReply(FOUND_LINE[langKey](r.count),langKey);
       if(note&&live)live.innerHTML+="<br><span style=\"color:var(--mut);font-size:12px\">"+esc(note)+"</span>";
@@ -7672,27 +7794,31 @@ function voiceSearchMic(){
     onError:function(code){
       gotError=true;__voiceSearchActive=false;setListening(false);
       var msg=voiceErrorText(code);
+      if(code==="network"||code==="service-not-allowed")
+        msg+=" This is the browser recognition service, not your voice — check the connection, then try again.";
       setStatus(msg);
-      show("⚠ "+esc(msg)+retryHTML());
+      setVoiceDiag("error — last event: error "+code,langKey);
+      var noResult=(code==="no-speech"||code==="timeout"||code==="language-not-supported"||code==="network"||code==="service-not-allowed");
+      show("⚠ "+esc(msg)+(noResult?"<br>Speaking "+(langKey==="kn"?"English":"Kannada")+"? One tap switches the recognition language.":"")+retryHTML(noResult));
     },
     onUnsupported:function(){
       gotError=true;__voiceSearchActive=false;setListening(false);
       var msg="Unsupported — real speech recognition is not available in this browser (try Chrome/Edge). Type your search instead — we never fake a transcript.";
-      setStatus(msg);show("⚠ "+esc(msg));
+      setStatus(msg);setVoiceDiag("unsupported — last event: recognition unavailable",langKey);show("⚠ "+esc(msg));
     },
     onEnd:function(finalText,errored){
       __voiceSearchActive=false;setListening(false);
-      /* Previously onEnd only removed the listening class, so a
-         session that ended with no transcript and no error left
-         "Listening…" on screen forever — the reported bug. */
+      if(__voiceSearchUserStopped)return; /* Stop already set the UI */
       if(!gotFinal&&!gotError&&!errored){
-        var msg="We could not hear anything. Try again, or type your search instead.";
-        setStatus(msg);show("⚠ "+esc(msg)+retryHTML());
+        var msg="We could not hear anything in "+voiceLangLabel(langKey)+". Try again closer to the microphone, switch language below, or type your search instead.";
+        setStatus(msg);
+        setVoiceDiag("no result — last event: ended with no transcript",langKey);
+        show("⚠ "+esc(msg)+"<br>Speaking "+(langKey==="kn"?"English":"Kannada")+"? One tap switches the recognition language."+retryHTML(true));
       }else if(gotFinal){
         setStatus("Success — recognised text is in the search box. Tap to speak again.");
       }
     }
-  });
+  },{continuous:true,autoRestart:true,watchdogMs:25000});
   if(!ok){__voiceSearchActive=false;setListening(false);}
 }
 function syncLangPills(l){
@@ -7770,8 +7896,9 @@ function toggleMic(){
       status.textContent="Speech recognition unavailable in this browser";
       voiceReply("⚠ <b>Real speech recognition is not available in this browser</b> (try Chrome/Edge for Kannada kn-IN). Type below or tap a suggestion — we never fake a transcript.");
     },
+    onRestart:function(){status.textContent="🎙 Didn't hear anything yet — listening again in "+LANGCODE[state.lang]+", speak now";},
     onEnd:function(){listening=false;btn.classList.remove("listening");btn.setAttribute("aria-pressed","false");btn.setAttribute("aria-label","Tap to speak");wave.classList.remove("live");if(!gotFinal&&status.textContent.indexOf("Listening")>-1)status.textContent="Tap to speak";}
-  });
+  },{continuous:true,autoRestart:true,watchdogMs:25000});
 }
 /* ---------- artist onboarding ---------- */
 var ONBOARD=[
@@ -10230,8 +10357,9 @@ function obMic(){
     onFinal:function(text){var inp=document.getElementById("obInput");if(inp)inp.value=text;obAnswer(true);},
     onError:function(code){if(btn)btn.textContent="🎙 Speak ("+LANGCODE[obLang]+")";show("⚠ "+esc(voiceErrorText(code)));},
     onUnsupported:function(){show("⚠ <b>Real speech recognition is not available in this browser</b> (try Chrome/Edge for Kannada kn-IN). Type your answer above instead — we never fake a transcript.");},
+    onRestart:function(){show("🎙 Didn't hear anything yet — listening again in <b>"+LANGCODE[obLang]+"</b>. Answer aloud now.");},
     onEnd:function(){var b2=document.getElementById("obMicBtn");if(b2)b2.textContent="🎙 Speak ("+LANGCODE[obLang]+")";}
-  });
+  },{continuous:true,autoRestart:true,watchdogMs:25000});
 }
 function obConfirm(){
   if(!state.consent.onboard){var m=document.getElementById("obConsentMsg");if(m)m.innerHTML='<div class="dup-notice" role="alert"><b>Consent required:</b> tick the consent box above before creating your profile.</div>';auditLog("user","Onboarding blocked — consent missing","Guided onboarding confirm attempted without consent.");toast("Consent required before onboarding");window.scrollTo(0,0);return;}
