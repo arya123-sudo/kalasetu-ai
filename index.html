@@ -2775,6 +2775,10 @@ body.mode-main[data-screen="home"].phone-open #homeGuide{display:none!important}
 .jw-foot .where{flex-basis:100%;font-size:11px;color:#5f6f68;font-weight:700;line-height:1.35}
 .jw-foot .jw-primary{flex:1;min-width:0;font-size:13px;padding:11px 10px;min-height:46px}
 .jw-foot .jw-secondary{flex:0 0 auto;font-size:12.5px;padding:10px 12px;min-height:46px}
+.jw-bar{flex-basis:100%;height:7px;border-radius:999px;background:#e8dfca;overflow:hidden}
+.jw-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#B99A59,#C66A45);transition:width .35s ease}
+.jw-foot .jw-arrow{font-size:15px;font-weight:900}
+.jw-foot .jw-primary.jw-arrow{min-height:54px;box-shadow:0 10px 24px rgba(198,106,69,.35)}
 @media(max-width:760px){
   .jw-box{left:8px;right:8px;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:auto;max-height:54dvh;border-radius:22px}
   .jw-step{min-height:44px;padding:5px 6px}
@@ -3830,8 +3834,8 @@ end $$;</pre>
   <p><span class="status-pill st-sim">Simulated / sample</span> 8 labelled sample artists and ratings, payments (simulated tracking — no real money held or paid out), identity check (mock), heritage guides.</p>
   <p><span class="status-pill st-plan">Planned for production</span> Auth + per-user RLS, payment-provider settlement, authorised identity provider, field validation beyond the first recorded conversation (counter 1 — early field validation, not complete) and the production Lyzr integration — explained once in Six Agents + Orchestrator → Integration status.</p>
   <p><button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents + Orchestrator →</button> <button type="button" class="mini-btn" onclick="showModule('matching')">Matching Engine →</button> <button type="button" class="mini-btn" onclick="showModule('testing')">Testing &amp; Evidence →</button></p></div>
-  <div class="arch-card" id="judgePathCard" style="margin-top:16px;text-align:left"><h3>Judge Demo — compact box, two 7-step paths</h3>
-  <p>The judge-facing journey runs in the compact Judge Demo box over the real mobile app — two paths, seven steps each. <b>Organiser Demo:</b> Event Setup → AI Matching → Profile &amp; Trust → Booking &amp; Quotation → Artist Response → Organiser Confirmation → Payment &amp; AI Insights. <b>Artist Demo:</b> Artist Dashboard → Profile Creation → Evidence Submission → Verification Review → Approved Profile → Booking Response → History &amp; Earnings. Everything else in this console is backup detail for questions.</p>
+  <div class="arch-card" id="judgePathCard" style="margin-top:16px;text-align:left"><h3>Judge Demo — compact box, two 7-step journeys</h3>
+  <p>The judge-facing walkthrough is the compact Judge Demo box beside the real mobile app — two journeys, seven steps each, synchronised by the Next / Previous arrows (each step is performed automatically in the app as a labelled demo action; no phone taps required). <b>Organiser Journey:</b> Organiser Dashboard → Create Event → Discover Artists → AI Artist Matching → Artist Profile → Quotation and Booking → Booking and Payment Tracking. <b>Artist Journey:</b> Artist Dashboard → Artist Registration → Artist Profile → Portfolio and Evidence → Review and Verification → Booking Requests → Artist Dashboard and Earnings. Everything else in this console is backup detail for questions.</p>
   <p style="margin-top:12px"><button type="button" class="mini-btn gold" onclick="openJudgeWorkspace()">Start Judge Demo →</button> <button type="button" class="mini-btn" onclick="resetDemo();endTour()">↺ Reset demo</button></p>
   <details class="pay-detail" style="margin:12px 0 0"><summary>Technical Deep Dive — developer tour &amp; grouped technical sections</summary><div class="arch-card">
   <p>Advanced material stays here, grouped and expandable — never in the 7-step judge journey:</p>
@@ -4918,7 +4922,7 @@ create policy "parties update own" on public.bookings
         <button type="button" id="jwPathOrganiser" onclick="jwSetPath('organiser')">Organiser Demo</button>
         <button type="button" id="jwPathArtist" onclick="jwSetPath('artist')">Artist Demo</button>
       </div>
-      <p class="jw-sub">Compact guide — the real mobile app stays visible around this box. Tap either; they stay in sync. Sample data · simulated OTP / review / payment.</p>
+      <p class="jw-sub">Guided presentation — compact box on the left, the real mobile app on the right. <b>Just press Next →</b>; each step happens automatically in the app. Demo auto-actions · sample data · simulated OTP / review / payment.</p>
     </header>
     <nav class="jw-progress" id="jwProgress" aria-label="Judge demo progress, seven steps"></nav>
     <main class="jw-main" id="jwMain"></main>
@@ -11651,27 +11655,27 @@ function runTests(){
       if(heroBtn)heroBtn.click();
       var jwText=document.getElementById("judgeWorkspace").textContent.replace(/\s+/g," ");
       var jwMainText=document.getElementById("jwMain").textContent.replace(/\s+/g," ");
-      var jwStepsOk=["01 Event Setup","02 AI Matching","03 Profile & Trust","04 Booking & Quotation","05 Artist Response","06 Organiser Confirmation","07 Payment & AI Insights"].every(function(t){
+      var jwStepsOk=["01 Organiser Dashboard","02 Create Event","03 Discover Artists","04 AI Artist Matching","05 Artist Profile","06 Quotation and Booking","07 Booking and Payment Tracking"].every(function(t){
         var parts=t.split(" ");return jwText.indexOf(parts[0])>-1&&jwText.indexOf(t.slice(3))>-1;});
       var heroDemoOk=!!heroBtn&&/Start Judge Demo/.test(heroBtn.textContent)&&document.querySelectorAll(".home-entry-primary button").length===1&&/Judge Demo/.test(jwText)&&/Organiser Demo/.test(jwText)&&/Artist Demo/.test(jwText)&&
         !document.getElementById("judgeWorkspace").hidden&&/DEMO MODE/.test(jwText)&&jwStepsOk&&
-        /Step 01/.test(jwMainText)&&/Event Setup/.test(jwMainText)&&
+        /Step 1 of 7/.test(jwMainText)&&/Organiser Dashboard/.test(jwMainText)&&/Just press Next/.test(jwText)&&
         /Karnataka Cultural Festival/.test(jwMainText)&&/Bengaluru/.test(jwMainText)&&
         /20 Jan 2027/.test(jwMainText)&&/500 people/.test(jwMainText)&&
         /Dollu Kunitha/.test(jwMainText)&&/2 hours/.test(jwMainText)&&/₹40,000/.test(jwMainText);
       var jwDualOk=!document.getElementById("judgeWorkspace").contains(document.getElementById("phone"))&&
         !!document.querySelector("#judgeWorkspace .jw-box")&&!document.querySelector("#judgeWorkspace .jw-phone-panel")&&
         document.getElementById("app").contains(document.getElementById("phone"))&&
-        document.getElementById("pg-login").classList.contains("on")&&
-        /Organiser Dashboard/.test(document.getElementById("loginBox").textContent)&&
-        /Previous/.test(jwText)&&/Replay/.test(jwText)&&/Next:/.test(jwText);
+        document.getElementById("pg-home").classList.contains("on")&&
+        !!state.session&&state.session.role==="organiser"&&
+        /Previous/.test(jwText)&&/Replay/.test(jwText)&&/Exit/.test(jwText)&&/Next/.test(jwText);
       /* Artist path: seven artist steps, phone on dashboard choice. */
       var artPathBtn=document.getElementById("jwPathArtist");
       if(artPathBtn)artPathBtn.click();
       var jwArtText=document.getElementById("judgeWorkspace").textContent.replace(/\s+/g," ");
       var jwArtOk=!!artPathBtn&&jw.path==="artist"&&
-        ["Artist Dashboard","Profile Creation","Evidence Submission","Verification Review","Approved Profile","Booking Response","History & Earnings"].every(function(t){return jwArtText.indexOf(t)>-1;})&&
-        document.getElementById("pg-login").classList.contains("on");
+        ["Artist Dashboard","Artist Registration","Artist Profile","Portfolio and Evidence","Review and Verification","Booking Requests","Artist Dashboard and Earnings"].every(function(t){return jwArtText.indexOf(t)>-1;})&&
+        (document.getElementById("pg-onboard").classList.contains("on")||document.getElementById("pg-me").classList.contains("on"));
       var orgPathBtn=document.getElementById("jwPathOrganiser");
       if(orgPathBtn)orgPathBtn.click();
       jwDualOk=jwDualOk&&jwArtOk&&jw.path==="organiser";
@@ -11679,7 +11683,7 @@ function runTests(){
       var jwRestoredOk=document.getElementById("judgeWorkspace").hidden&&
         !document.getElementById("judgeWorkspace").contains(document.getElementById("phone"))&&
         document.getElementById("app").contains(document.getElementById("phone"))&&
-        document.getElementById("pg-login").classList.contains("on");
+        document.getElementById("pg-home").classList.contains("on");
       heroDemoOk=heroDemoOk&&jwDualOk&&jwRestoredOk;
       state.session=null;showScreen("home",false);goApp("login");
       var navBtn=document.querySelector('#roleNavOrganiser [data-rnav="discover"]');
@@ -11737,7 +11741,7 @@ function runTests(){
         profFromMatchOk&&backToMatchOk&&backToBriefOk&&backChainHomeOk&&
         tabBookBackOk&&tabPayBackOk&&tabProfBackOk;
       ok=freshOk&&homeOk&&discOk&&navClean&&ovOk&&testOk&&heroDiscoverOk&&heroDemoOk&&navDiscoverOk&&backAuditOk;
-      detail="parts webpageFirstThenDashboards="+freshOk+" home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" heroDemoWorkspace="+heroDemoOk+" topNavDiscoverFresh="+navDiscoverOk+" backAudit="+backAuditOk+"(discProfile="+profFromDiscOk+" backDiscover="+backToDiscOk+" featProfile="+profFromHomeOk+" backHome="+backToHomeOk+" brief="+briefOk+" matchProfile="+profFromMatchOk+" backMatches="+backToMatchOk+" backBrief="+backToBriefOk+" chainHome="+backChainHomeOk+" tabBookings="+tabBookBackOk+" tabPayments="+tabPayBackOk+" tabProfile="+tabProfBackOk+"). A fresh open shows the existing KalaSetu webpage first (hero, Judge Demo primary + Use Real Application secondary + Open Mobile App / Discover Artists entries, four steps, Why KalaSetu AI, final demo CTA; phone hidden), and the mobile-app entry opens the actual phone inside the webpage on its first screen — Organiser Dashboard / Artist Dashboard, neither forced, with Judge Demo and the separate Real Application pilot below and the in-phone bottom nav Home|Discover|Bookings|Payments|Profile; the phone home (header, greeting, quick actions, categories, featured artists, this-week shows, one Discover Artists section with search + Kannada voice; back on every in-phone screen, Help & account Log out in Profile) opens after dashboard login; bottom-nav Home opens the in-phone home, desktop Home returns to the webpage. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed. Console Overview/Testing show only their module. Hero Discover Artists clicked from a fresh state auto-enters the organiser demo and opens the 14-record Discover list (8 demo sample artists + 6 ICCR directory leads) directly; hero Start Judge Demo opens the compact step-by-step Judge Demo box inside the app experience (phone stays in its original place, visible around the box, never relocated; Previous/Replay/Next/Close + Reset, DEMO MODE, Organiser Demo steps 01 Event Setup, 02 AI Matching, 03 Profile & Trust, 04 Booking & Quotation, 05 Artist Response, 06 Organiser Confirmation, 07 Payment & AI Insights with dashboard + simulated OTP login inside Step 01, and Artist Demo steps Artist Dashboard, Profile Creation, Evidence Submission, Verification Review, Approved Profile, Booking Response, History & Earnings; Step 01 Karnataka Cultural Festival, Bengaluru, 20 Jan 2027, audience 500, Dollu Kunitha, 2 hours, budget ₹40,000) at Step 01 even after a dirty previous run, and Close returns to the normal application, and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enters the organiser demo and opens the Discover list directly — 8 demo sample artists + 6 ICCR directory leads with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. Back audit drives the real cards and back buttons: Discover list to artist profile (Discover highlighted in bottom + desktop nav) and back returns to the Discover list at its scroll position, not Home; Featured-on-Home to profile and back returns to Home with Home highlighted; brief to matches to profile unwinds back through matches and brief to home, one actual previous screen at a time; Bookings/Payments/Profile tab roots back to Home, never to whichever tab was open before. State restored after test.";
+      detail="parts webpageFirstThenDashboards="+freshOk+" home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" heroDemoWorkspace="+heroDemoOk+" topNavDiscoverFresh="+navDiscoverOk+" backAudit="+backAuditOk+"(discProfile="+profFromDiscOk+" backDiscover="+backToDiscOk+" featProfile="+profFromHomeOk+" backHome="+backToHomeOk+" brief="+briefOk+" matchProfile="+profFromMatchOk+" backMatches="+backToMatchOk+" backBrief="+backToBriefOk+" chainHome="+backChainHomeOk+" tabBookings="+tabBookBackOk+" tabPayments="+tabPayBackOk+" tabProfile="+tabProfBackOk+"). A fresh open shows the existing KalaSetu webpage first (hero, Judge Demo primary + Use Real Application secondary + Open Mobile App / Discover Artists entries, four steps, Why KalaSetu AI, final demo CTA; phone hidden), and the mobile-app entry opens the actual phone inside the webpage on its first screen — Organiser Dashboard / Artist Dashboard, neither forced, with Judge Demo and the separate Real Application pilot below and the in-phone bottom nav Home|Discover|Bookings|Payments|Profile; the phone home (header, greeting, quick actions, categories, featured artists, this-week shows, one Discover Artists section with search + Kannada voice; back on every in-phone screen, Help & account Log out in Profile) opens after dashboard login; bottom-nav Home opens the in-phone home, desktop Home returns to the webpage. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed. Console Overview/Testing show only their module. Hero Discover Artists clicked from a fresh state auto-enters the organiser demo and opens the 14-record Discover list (8 demo sample artists + 6 ICCR directory leads) directly; hero Start Judge Demo opens the compact synchronised Judge Demo box beside the real mobile app (phone stays in its original place, visible around the box, never relocated; arrow-only — Step 1 auto-performed, Next performs each step in the app as a labelled demo action, Previous/Replay/Exit + Reset, DEMO MODE, Organiser Journey steps 01 Organiser Dashboard, 02 Create Event, 03 Discover Artists, 04 AI Artist Matching, 05 Artist Profile, 06 Quotation and Booking, 07 Booking and Payment Tracking with simulated OTP login auto-completed at Step 1, and Artist Journey steps Artist Dashboard, Artist Registration, Artist Profile, Portfolio and Evidence, Review and Verification, Booking Requests, Artist Dashboard and Earnings; Step 1 Karnataka Cultural Festival, Bengaluru, 20 Jan 2027, audience 500, Dollu Kunitha, 2 hours, budget ₹40,000) at Step 1 even after a dirty previous run, and Exit returns to the normal application without resetting app data, and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enters the organiser demo and opens the Discover list directly — 8 demo sample artists + 6 ICCR directory leads with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. Back audit drives the real cards and back buttons: Discover list to artist profile (Discover highlighted in bottom + desktop nav) and back returns to the Discover list at its scroll position, not Home; Featured-on-Home to profile and back returns to Home with Home highlighted; brief to matches to profile unwinds back through matches and brief to home, one actual previous screen at a time; Bookings/Payments/Profile tab roots back to Home, never to whichever tab was open before. State restored after test.";
     }finally{state.session=prevSession;try{if(prevStored)localStorage.setItem("kalasetu-demo",prevStored);else localStorage.removeItem("kalasetu-demo");}catch(e){}
       iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();
       document.querySelectorAll(".pg").forEach(function(pg){pg.classList.toggle("on",pg.id==="pg-"+prevPage);});
@@ -12122,49 +12126,58 @@ function runTests(){
 
 
 
-/* ---------- Judge Demo: compact step-by-step box ----------
-   Compact elegant demo box overlaid within the mobile app
-   experience; the ACTUAL #phone stays in its original place,
-   visible behind/around the box and fully tappable. Two paths,
-   7 steps each: Organiser Demo and Artist Demo. The box drives
-   the real app through the same functions its buttons call
-   (chooseDashboard/login OTP simulated, submitBrief/readBriefForm,
-   runMatching, openProfile, selectMatch, agreeQuote consent gate,
-   artistAccept/artistDecline, enterArtistDashboard, evidence +
-   simulated-reviewer decision, publishArtist, resetDemo) on the
-   one shared state. No cloned phone, no screenshot, no second
-   booking state; matching, booking, payment, agents/Lyzr,
-   Supabase and ICCR records untouched. Sample artists; simulated
-   OTP, simulated review and simulated payment labelled. */
+/* ---------- Judge Demo: synchronised arrow-only walkthrough ----------
+   Compact guided box (left) + the ACTUAL mobile application in its
+   existing phone layout (right, visible around the box, never
+   relocated, never a screenshot or second app). Two journeys,
+   7 steps each: Organiser Journey and Artist Journey.
+   ARROW-ONLY: opening the demo auto-selects Step 1, and every
+   Next press automatically performs that step in the real app
+   through the same functions its own buttons call (simulated OTP
+   login, event brief, Discover example search, runMatching,
+   openProfile, selectMatch + consent + agreeQuote, artistAccept,
+   simulated advance payment via doPay; artist dashboard entry,
+   Saathi sample answers + obConfirm, evidence submission,
+   submitForReview + simulated reviewerDecision + publishArtist,
+   booking request + accept) on the one shared state. The judge
+   never has to tap inside the phone. Previous navigates box +
+   phone back through the visited screens preserving journey data;
+   Replay restarts the selected journey at Step 1 (no duplicate
+   booking/profile); Exit closes the box and returns to the normal
+   application without resetting app data; the header reset clears
+   the demo only. Normal-app consent/decision gates outside the
+   demo are unchanged — inside the demo the auto-actions are
+   disclosed in the box as demo actions. Sample artists; simulated
+   OTP, simulated review and simulated payment labelled; matching,
+   booking, payment, agents/Lyzr, Supabase and ICCR records use the
+   existing logic untouched. */
 var JW_STEPS=[
- {n:"01",t:"Event Setup"},
- {n:"02",t:"AI Matching"},
- {n:"03",t:"Profile & Trust"},
- {n:"04",t:"Booking & Quotation"},
- {n:"05",t:"Artist Response"},
- {n:"06",t:"Organiser Confirmation"},
- {n:"07",t:"Payment & AI Insights"}
+ {n:"01",t:"Organiser Dashboard"},
+ {n:"02",t:"Create Event"},
+ {n:"03",t:"Discover Artists"},
+ {n:"04",t:"AI Artist Matching"},
+ {n:"05",t:"Artist Profile"},
+ {n:"06",t:"Quotation and Booking"},
+ {n:"07",t:"Booking and Payment Tracking"}
 ];
-var JW_TITLES=["Event Setup","AI Artist Matching","Artist Profile and Verification","Booking Request and Quotation","Artist Response — Accept / Reject","Organiser Confirmation","Payment and AI Insights"];
+var JW_TITLES=["Organiser Dashboard","Create Event","Discover Artists","AI Artist Matching","Artist Profile","Quotation and Booking","Booking and Payment Tracking"];
 var JW_STEPS_ART=[
  {n:"01",t:"Artist Dashboard"},
- {n:"02",t:"Profile Creation"},
- {n:"03",t:"Evidence Submission"},
- {n:"04",t:"Verification Review"},
- {n:"05",t:"Approved Profile"},
- {n:"06",t:"Booking Response"},
- {n:"07",t:"History & Earnings"}
+ {n:"02",t:"Artist Registration"},
+ {n:"03",t:"Artist Profile"},
+ {n:"04",t:"Portfolio and Evidence"},
+ {n:"05",t:"Review and Verification"},
+ {n:"06",t:"Booking Requests"},
+ {n:"07",t:"Artist Dashboard and Earnings"}
 ];
-var JW_TITLES_ART=["Artist Dashboard Selection","Voice / Typing Profile Creation","Evidence and Portfolio Submission","Verification Review","Approved Artist Profile and Badge","Booking Request — Accept / Reject","Booking History and Earnings"];
+var JW_TITLES_ART=["Artist Dashboard","Artist Registration","Artist Profile","Portfolio and Evidence","Review and Verification","Booking Requests","Artist Dashboard and Earnings"];
 function jwSteps(){return jw.path==="artist"?JW_STEPS_ART:JW_STEPS;}
 function jwTitles(){return jw.path==="artist"?JW_TITLES_ART:JW_TITLES;}
-/* Organiser path keeps the festival flow: step 1 = dashboard + simulated
-   OTP login + event setup; steps 2-7 as titled above (matching, profile,
-   quote, acceptance/confirmation, payment status/history, insights). */
+function jwJourney(){return jw.path==="artist"?"Artist Journey":"Organiser Journey";}
 function jwDefaultEvent(){
   return{name:"Karnataka Cultural Festival",location:"Bengaluru",date:"2027-01-20",audience:500,art:"Dollu Kunitha",durationMins:120,budget:40000,groupSize:10};
 }
-var jw={open:false,path:"organiser",step:1,role:"organiser",organiserStep:1,artHistoryViewed:false,event:jwDefaultEvent(),matched:false,selectedId:null,profileViewed:false,quoteViewed:false,confirmationViewed:false,bookingId:null,msg:"",msgWarn:false,_syncKey:"",_renderedStep:0};
+var jw={open:false,path:"organiser",step:1,role:"organiser",organiserStep:1,artHistoryViewed:false,event:jwDefaultEvent(),eventCreated:false,discoverViewed:false,regFilled:false,matched:false,selectedId:null,profileViewed:false,quoteViewed:false,confirmationViewed:false,bookingId:null,msg:"",msgWarn:false,_syncKey:"",_renderedStep:0};
 /* phone is never relocated: the compact box overlays the app in place */
 function jwBooking(){
   var b=state.booking;
@@ -12180,15 +12193,15 @@ function jwMatchFor(id){
 function jwSelectedArtist(){
   return (jw.selectedId!=null&&ARTISTS[jw.selectedId])?ARTISTS[jw.selectedId]:null;
 }
-/* A step is earned only by the underlying action actually happening
-   in the shared state — never by clicking Next alone. */
 function jwOwnPublished(){var a=(state.myArtistId!=null)?ARTISTS[state.myArtistId]:null;return !!(a&&isPublishedArtist(a));}
+/* A step is earned only by the underlying action actually happening
+   in the shared state — in this demo the Next arrow performs it. */
 function jwEarnedArtist(step){
   var b=jwBooking(),g=state.joinGate||{};
-  if(step===1)return !!(pendingOwnArtist()||jwOwnPublished()||["onboard","me","artist"].indexOf(currentAppPage())>-1);
-  if(step===2)return !!(pendingOwnArtist()||jwOwnPublished());
-  if(step===3)return jwOwnPublished()||!!((g.evidenceItems&&g.evidenceItems.length)||g.talentSubmitted);
-  if(step===4)return jwOwnPublished()||reviewStatusOf()==="approved";
+  if(step===1)return !!(state.session&&state.session.role==="artist");
+  if(step===2)return !!(jw.regFilled||pendingOwnArtist()||jwOwnPublished());
+  if(step===3)return !!(pendingOwnArtist()||jwOwnPublished());
+  if(step===4)return !!(jwOwnPublished()||(g.evidenceItems&&g.evidenceItems.length));
   if(step===5)return jwOwnPublished();
   if(step===6)return !!(b&&(b.artistDecision==="accepted"||b.artistDecision==="declined"));
   if(step===7)return !!jw.artHistoryViewed;
@@ -12197,13 +12210,13 @@ function jwEarnedArtist(step){
 function jwEarned(step){
   if(jw.path==="artist")return jwEarnedArtist(step);
   var b=jwBooking();
-  if(step===1)return jw.matched&&state.matches.length>0;
-  if(step===2)return jw.profileViewed;
-  if(step===3)return jw.quoteViewed&&!!b;
-  if(step===4)return !!b&&b.stage>=4;
-  if(step===5)return !!(b&&(b.artistDecision==="accepted"||b.artistDecision==="declined"));
-  if(step===6)return jw.confirmationViewed;
-  if(step===7)return !!b&&b.stage>=5;
+  if(step===1)return !!(state.session&&state.session.role==="organiser");
+  if(step===2)return !!jw.eventCreated;
+  if(step===3)return !!jw.discoverViewed;
+  if(step===4)return jw.matched&&state.matches.length>0;
+  if(step===5)return jw.profileViewed;
+  if(step===6)return !!b&&b.stage>=4;
+  if(step===7)return !!b&&b.artistDecision==="accepted"&&b.stage>=5;
   return false;
 }
 function jwDateLabel(){
@@ -12233,129 +12246,396 @@ function jwEnsureSession(){
   if(!state.session){state.session={role:"organiser",contact:"",via:"Judge Demo box"};saveDemo();}
 }
 function jwPhonePageLabel(page){
-  return{login:"dashboard choice",home:"Home / Discover Artists",brief:"Plan Your Event (event setup)",
-    matches:"AI Matches",profile:"Artist Profile",quote:"Booking Quote",artist:"Artist View",
-    tracker:"Booking Tracker",bookings:"My Bookings",pay:"Pay Advance (simulated)",payments:"Payments",
-    voice:"Saathi voice",onboard:"Artist onboarding",me:"Profile",pilot:"Real-World Pilot"}[page]||page;
+  return{login:"dashboard choice",home:"Organiser Dashboard / Discover Artists",brief:"Create Event (Plan Your Event)",
+    matches:"AI Artist Matching",profile:"Artist Profile",quote:"Quotation and Booking",artist:"Artist Dashboard / Booking Requests",
+    tracker:"Booking and Payment Tracking",bookings:"My Bookings",pay:"Pay Advance (simulated)",payments:"Payments",
+    voice:"Saathi voice",onboard:"Artist Registration / Profile / Evidence",me:"Artist Profile",pilot:"Real-World Pilot"}[page]||page;
 }
-/* Drive the real phone to the screen for a guide step, reusing the
-   same navigation/render functions the app itself uses. */
-function jwSyncPhoneArtist(step,opts){
-  opts=opts||{};
-  if(step===1){
-    loginStage="demo";window.__loginCode=null;
-    goApp("login",{root:true,nav:"home",noPhoneScroll:true});
-  }else if(step===2){
-    if(typeof setRole==="function")setRole("artist");
-    if(!state.session||state.session.role!=="artist")state.session={role:"artist",contact:"",via:"Artist Demo (simulated)"};
-    saveDemo();
-    goApp(jwOwnPublished()?"me":"onboard",{nav:"profile",noPhoneScroll:true});
-  }else if(step===3||step===4){
-    if(typeof setRole==="function")setRole("artist");
-    goApp(jwOwnPublished()?"me":"onboard",{nav:"profile",noPhoneScroll:true});
-    if(typeof renderJoinGate==="function")renderJoinGate();
-  }else if(step===5){
-    if(typeof setRole==="function")setRole("artist");
-    if(jwOwnPublished())openProfile(state.myArtistId,"profile");
-    else{goApp("onboard",{nav:"profile",noPhoneScroll:true});if(typeof renderJoinGate==="function")renderJoinGate();}
-  }else if(step===6){
-    if(typeof setRole==="function")setRole("artist");
-    goApp("artist",{nav:"bookings",noPhoneScroll:true});
-    if(typeof renderArtist==="function")renderArtist();
-  }else if(step===7){
-    if(typeof setRole==="function")setRole("artist");
-    jw.artHistoryViewed=true;
-    goApp("artist",{nav:"bookings",noPhoneScroll:true});
-    if(typeof renderArtist==="function")renderArtist();
+/* ---------- shared auto-actions (existing app functions only) ---------- */
+function jwTopMatch(){
+  var exact=(state.matches||[]).filter(function(m){return m.tier!=="alternative";});
+  return exact[0]||state.matches[0]||null;
+}
+function jwEnsureMatching(){
+  if(jw.matched&&state.matches.length&&state.brief&&state.brief.source==="judge demo scenario"){
+    if(jw.selectedId==null||!jwMatchFor(jw.selectedId)){
+      var b=jwBooking(),top=jwTopMatch();
+      jw.selectedId=b?b.artistId:(top?top.artistId:null);
+    }
+    return state.matches.length>0;
   }
+  if(typeof syncBriefForm==="function")syncBriefForm(jwBrief());
+  runMatching(jwBrief());
+  jw.matched=true;
+  var t=jwTopMatch();
+  if(t&&(jw.selectedId==null||!jwMatchFor(jw.selectedId)))jw.selectedId=t.artistId;
+  return state.matches.length>0;
 }
-function jwSyncPhone(step,opts){
-  opts=opts||{};
-  if(jw.path==="artist")return jwSyncPhoneArtist(step,opts);
-  var b=jwBooking();
+/* Quotation + booking submission as a labelled demo auto-action:
+   select the matched artist through selectMatch (same call as
+   Select → Get Quote), tick the phone consent box, then agreeQuote
+   (same call as Approve). Idempotent: an already-submitted shared
+   booking is reused, never duplicated. A manually declined booking
+   is respected — the next exact match is quoted instead. */
+function jwEnsureBookingSubmitted(){
+  if(!jwEnsureMatching())return null;
+  var b=jwAdoptBooking();
+  if(b&&b.stage>=4&&b.artistDecision!=="declined"&&["rejected","cancelled"].indexOf(lifecycleOf(b))<0){
+    jw.selectedId=b.artistId;jw.quoteViewed=true;return b;
+  }
+  var declinedId=(b&&b.artistDecision==="declined")?b.artistId:null;
+  var cand=(state.matches||[]).filter(function(m){return m.tier!=="alternative"&&m.artistId!==declinedId;})[0];
+  if(!cand)return null;
+  if(!(b&&b.artistId===cand.artistId&&["rejected","cancelled"].indexOf(lifecycleOf(b))<0)){
+    state.dupNotice=null;state.matchNotice=null;
+    selectMatch(cand.artistId);
+    b=jwAdoptBooking();
+    if(!b||b.artistId!==cand.artistId)return null;
+  }
+  jw.selectedId=cand.artistId;state.selected=cand.artistId;
+  if(b.stage<4){
+    goApp("quote",{nav:"bookings",noPhoneScroll:true});
+    var cb=document.getElementById("bookingConsent");
+    if(cb)cb.checked=true;
+    setBookingConsent(true); /* demo auto-action, disclosed in the box */
+    agreeQuote();
+    b=jwAdoptBooking();
+  }
+  jw.quoteViewed=true;
+  return (b&&b.stage>=4)?b:null;
+}
+function jwScrollDiscover(){
+  var box=document.getElementById("screens"),el=document.getElementById("discoverArtists");
+  if(!box||!el)return;
+  window.__phoneScrollTarget=Date.now();
+  setTimeout(function(){window.__phoneScrollTarget=null;},700);
+  var top=box.scrollTop+el.getBoundingClientRect().top-box.getBoundingClientRect().top-6;
+  box.scrollTop=Math.max(0,top);
+  requestAnimationFrame(function(){box.scrollTop=Math.max(0,top);});
+}
+function jwClearDemoSearch(){
+  var s=document.getElementById("searchInput");
+  if(s&&s.value==="Dollu Kunitha"&&typeof clearFilters==="function")clearFilters();
+}
+/* ---------- Organiser Journey: one auto-action per step ---------- */
+function jwOrgAuto(step){
+  if(typeof setRole==="function")setRole("organiser");
   if(step===1){
-    if(typeof setRole==="function")setRole("organiser");
-    if(opts.resetForm&&typeof syncBriefForm==="function")syncBriefForm(jwBrief());
-    /* Step 1 starts at dashboard selection + simulated OTP login,
-       then the event brief — unless already logged in as organiser. */
-    if(state.session&&state.session.role==="organiser"&&!opts.toLogin){
-      goApp("brief",{nav:"discover",noPhoneScroll:true});
+    /* Organiser Dashboard: simulated OTP login performed for the
+       judge through the real login functions (demo number, code
+       shown on screen by the app itself, then verified). */
+    if(state.session&&state.session.role==="organiser"){
+      goApp("home",{nav:"home",noPhoneScroll:true});
     }else{
       loginStage="demo";window.__loginCode=null;
       goApp("login",{root:true,nav:"home",noPhoneScroll:true});
+      chooseDashboard("organiser");
+      var contact=document.getElementById("loginContact");
+      if(contact)contact.value="9876543210";
+      loginSendCode();
+      var otp=document.getElementById("loginOtp");
+      if(otp&&window.__loginCode)otp.value=window.__loginCode.code;
+      loginConfirm(); /* lands on the Organiser Dashboard (home) */
     }
-  }else if(step===2){
-    if(typeof setRole==="function")setRole("organiser");
-    if(opts.replay||!state.matches.length){
-      jwEnsureSession();
-      runMatching(state.brief&&state.brief.source==="judge demo scenario"?state.brief:jwBrief());
-      jw.matched=true;
-      if(jw.selectedId==null||!jwMatchFor(jw.selectedId)){
-        var top=(state.matches||[]).filter(function(m){return m.tier!=="alternative";})[0]||state.matches[0];
-        if(top)jw.selectedId=top.artistId;
-      }
-    }
+    return !!(state.session&&state.session.role==="organiser");
+  }
+  if(step===2){
+    jwEnsureSession();
+    if(typeof syncBriefForm==="function")syncBriefForm(jwBrief());
+    goApp("brief",{nav:"discover",noPhoneScroll:true});
+    if(typeof syncBriefForm==="function")syncBriefForm(jwBrief());
+    jw.eventCreated=true;
+    auditLog("user","Judge Demo event created (demo auto-action)",jw.event.name+", "+jw.event.location+", "+jwDateLabel()+", "+jw.event.art+", "+(jw.event.durationMins/60)+" hours, budget "+fmtINR(jw.event.budget)+" (demo scenario; audience "+jw.event.audience+" is scenario context only, sample artists, simulated payment).");
+    return true;
+  }
+  if(step===3){
+    jwEnsureSession();
+    goApp("home",{nav:"discover",noPhoneScroll:true});
+    if(typeof discoverSearch==="function")discoverSearch("Dollu Kunitha");
+    if(typeof markDiscoverContext==="function")markDiscoverContext();
+    jwScrollDiscover();
+    jw.discoverViewed=true;
+    return true;
+  }
+  if(step===4){
+    jwEnsureSession();jwClearDemoSearch();
+    var ok=jwEnsureMatching();
     goApp("matches",{nav:"discover",noPhoneScroll:true});
-  }else if(step===3){
-    if(typeof setRole==="function")setRole("organiser");
+    return ok;
+  }
+  if(step===5){
+    jwEnsureSession();
+    if(!jwEnsureMatching())return false;
     var a=jwSelectedArtist();
-    if(!a&&state.matches.length){jw.selectedId=state.matches[0].artistId;a=jwSelectedArtist();}
-    if(a){jw.profileViewed=true;openProfile(a.id,"discover");}
-    else goApp("matches",{nav:"discover",noPhoneScroll:true});
-  }else if(step===4){
-    if(typeof setRole==="function")setRole("organiser");
+    if(!a){var t=jwTopMatch();if(t){jw.selectedId=t.artistId;a=jwSelectedArtist();}}
+    if(!a)return false;
+    jw.profileViewed=true;
+    openProfile(a.id,"discover");
+    return true;
+  }
+  if(step===6){
+    jwEnsureSession();
+    var b=jwEnsureBookingSubmitted();
+    if(!b){goApp("matches",{nav:"discover",noPhoneScroll:true});return false;}
     goApp("quote",{nav:"bookings",noPhoneScroll:true});
-    jwAdoptBooking();
+    return true;
+  }
+  if(step===7){
+    jwEnsureSession();
+    var bk=jwEnsureBookingSubmitted();
+    if(!bk){goApp("matches",{nav:"discover",noPhoneScroll:true});return false;}
+    if(bk.artistDecision==="declined"){
+      goApp("tracker",{nav:"bookings",noPhoneScroll:true});
+      return false; /* respected: no payment on a rejected booking */
+    }
+    if(bk.artistDecision!=="accepted")artistAccept(); /* demo auto-action */
+    bk=jwAdoptBooking();
+    if(bk.stage>=5){
+      goApp("tracker",{nav:"bookings",noPhoneScroll:true});
+      jw.confirmationViewed=true;
+      return true;
+    }
+    /* Simulated advance through the real payment screen + doPay. */
+    state.payMode="advance";state.payMethod="UPI";
+    goApp("pay",{nav:"payments",noPhoneScroll:true});
+    var upi=document.getElementById("upiId");
+    if(upi)upi.value="demo@okhdfcbank";
+    if(typeof capturePayDraft==="function")capturePayDraft();
+    doPay();
+    setTimeout(function(){
+      if(!jw.open||jw.path!=="organiser"||jw.step!==7)return;
+      var bb=jwBooking();
+      if(bb&&bb.stage>=5){
+        jw.confirmationViewed=true;
+        jw.msg="✓ Artist accepted and the simulated advance of ₹13,125 is tracked as paid — booking "+bb.id+" confirmed on the same record. No real money moved.";
+        jw.msgWarn=false;
+      }else{
+        jw.msg="The simulated advance did not complete (gateway failure is simulated in this prototype) — press Replay to retry the same payment safely; no duplicate charge is created.";
+        jw.msgWarn=true;
+      }
+      jwRender();
+    },1750);
+    return true;
+  }
+  return false;
+}
+/* Previous / step-chip revisit: navigate the phone back to that
+   step's screen without undoing or re-performing anything. */
+function jwOrgDisplay(step){
+  if(typeof setRole==="function")setRole("organiser");
+  var b=jwBooking();
+  if(step===1){
+    if(state.session&&state.session.role==="organiser")goApp("home",{nav:"home",noPhoneScroll:true});
+    else{loginStage="demo";window.__loginCode=null;goApp("login",{root:true,nav:"home",noPhoneScroll:true});}
+  }else if(step===2){
+    if(typeof syncBriefForm==="function")syncBriefForm(jwBrief());
+    goApp("brief",{nav:"discover",noPhoneScroll:true});
+    if(typeof syncBriefForm==="function")syncBriefForm(jwBrief());
+  }else if(step===3){
+    goApp("home",{nav:"discover",noPhoneScroll:true});
+    if(typeof discoverSearch==="function")discoverSearch("Dollu Kunitha");
+    if(typeof markDiscoverContext==="function")markDiscoverContext();
+    jwScrollDiscover();
+  }else if(step===4){
+    jwClearDemoSearch();
+    goApp(state.matches.length?"matches":"brief",{nav:"discover",noPhoneScroll:true});
   }else if(step===5){
-    if(typeof setRole==="function")setRole("artist");
+    var a=jwSelectedArtist()||(b?ARTISTS[b.artistId]:null);
+    if(a)openProfile(a.id,"discover");
+    else goApp("matches",{nav:"discover",noPhoneScroll:true});
+  }else if(step===6){
+    if(b){state.selected=b.artistId;goApp("quote",{nav:"bookings",noPhoneScroll:true});}
+    else goApp("matches",{nav:"discover",noPhoneScroll:true});
+  }else if(step===7){
+    if(b){goApp("tracker",{nav:"bookings",noPhoneScroll:true});if(typeof renderTracker==="function")renderTracker();}
+    else goApp("payments",{nav:"payments",noPhoneScroll:true});
+  }
+}
+/* ---------- Artist Journey: one auto-action per step ---------- */
+function jwArtDisplay(step){
+  if(typeof setRole==="function")setRole("artist");
+  if(step===1||step===2){
+    if(jwOwnPublished())goApp("me",{nav:"profile",noPhoneScroll:true});
+    else goApp("onboard",{nav:"profile",noPhoneScroll:true});
+  }else if(step===3||step===4){
+    if(jwOwnPublished())goApp("me",{nav:"profile",noPhoneScroll:true});
+    else{goApp("onboard",{nav:"profile",noPhoneScroll:true});if(typeof renderJoinGate==="function")renderJoinGate();}
+  }else if(step===5){
+    if(jwOwnPublished())openProfile(state.myArtistId,"profile");
+    else{goApp("onboard",{nav:"profile",noPhoneScroll:true});if(typeof renderJoinGate==="function")renderJoinGate();}
+  }else if(step===6||step===7){
     goApp("artist",{nav:"bookings",noPhoneScroll:true});
     if(typeof renderArtist==="function")renderArtist();
-  }else if(step===6){
-    if(typeof setRole==="function")setRole("organiser");
-    goApp("tracker",{nav:"bookings",noPhoneScroll:true});
-    if(typeof renderTracker==="function")renderTracker();
-    if(jwEarned(5))jw.confirmationViewed=true;
-  }else if(step===7){
-    if(typeof setRole==="function")setRole("organiser");
-    if(b&&b.artistDecision==="accepted"&&b.stage<5){
-      state.payMode="advance";
-      goApp("pay",{nav:"payments",noPhoneScroll:true});
-    }else{
-      goApp("payments",{nav:"payments",noPhoneScroll:true});
-      if(typeof renderPaymentsList==="function")renderPaymentsList();
-    }
   }
+}
+function jwArtAuto(step){
+  if(step===1){
+    /* Artist Dashboard entry — the same function the dashboard
+       choice button calls. No profile yet: it opens registration;
+       pending profile: verification; published: own profile. */
+    enterArtistDashboard();
+    return !!(state.session&&state.session.role==="artist");
+  }
+  if(typeof setRole==="function")setRole("artist");
+  if(step===2){
+    if(pendingOwnArtist()||jwOwnPublished()){jw.regFilled=true;jwArtDisplay(2);return true;}
+    if(!state.session||state.session.role!=="artist")state.session={role:"artist",contact:"",via:"Artist Demo (simulated)"};
+    saveDemo();
+    goApp("onboard",{nav:"profile",noPhoneScroll:true});
+    if(typeof renderJoinGate==="function")renderJoinGate();
+    if(typeof renderOb==="function")renderOb();
+    /* Demo auto-action: consent ticked + Saathi sample answers
+       filled through the same obDemoAnswer path a tap would use.
+       Real voice (ಕನ್ನಡ kn-IN) / typing stays available in the app. */
+    state.consent.onboard=true;
+    var obc=document.getElementById("obConsent");if(obc)obc.checked=true;
+    var guard=0;
+    while(typeof obStep!=="undefined"&&obStep<OB_PROMPTS.length&&guard<10){
+      if(!document.getElementById("obInput"))break;
+      obDemoAnswer();guard++;
+    }
+    jw.regFilled=(typeof obStep!=="undefined"&&obStep>=OB_PROMPTS.length);
+    saveDemo();
+    return jw.regFilled;
+  }
+  if(step===3){
+    if(pendingOwnArtist()||jwOwnPublished()){jwArtDisplay(3);return true;}
+    if(!jwArtAuto(2))return false;
+    /* Capture district / group / experience / contact / portfolio
+       in the real profile fields, then Confirm Profile. */
+    var set=function(id,v){var e=document.getElementById(id);if(e)e.value=v;};
+    set("pxDistrict","Mysuru district (demo)");
+    set("pxType","Group");
+    set("pxExperience","8 years, temple & village festivals (demo)");
+    set("pxContact","artist.demo@example.com (demo)");
+    set("pxPortfolio","youtube.com/@kavya-dollu-demo (demo link)");
+    if(typeof saveProfileExtra==="function")saveProfileExtra();
+    obConfirm(); /* creates the profile, held private until review */
+    return !!(pendingOwnArtist()||jwOwnPublished());
+  }
+  if(step===4){
+    if(jwOwnPublished()){jwArtDisplay(4);return true;}
+    if(!pendingOwnArtist()&&!jwArtAuto(3))return false;
+    goApp("onboard",{nav:"profile",noPhoneScroll:true});
+    var g=joinGate();
+    if(!g.path)joinChoosePath("community");
+    /* Labelled demo shortcut completes the mock/demo verification
+       steps; evidence items are then added through addEvidence. */
+    if(!joinGateComplete())joinDemoShortcut();
+    var samples=[
+      {cat:"Award",title:"State Folk Dance Competition — sample evidence (demo)",link:"award-certificate-demo.pdf (name only)"},
+      {cat:"Original performance / demo video",title:"Dollu Kunitha live performance — sample video (demo)",link:"youtube.com/@kavya-dollu-demo (demo link)"},
+      {cat:"Community / troupe reference",title:"Village festival committee reference (demo)",link:"reference-letter-demo.pdf (name only)"}
+    ];
+    samples.forEach(function(s){
+      var exists=(joinGate().evidenceItems||[]).some(function(x){return x.title===s.title;});
+      if(exists)return;
+      var cat=document.getElementById("evCat"),title=document.getElementById("evTitle"),link=document.getElementById("evLink");
+      if(cat)cat.value=s.cat;
+      if(title)title.value=s.title;
+      if(link)link.value=s.link;
+      addEvidence();
+    });
+    goApp("onboard",{nav:"profile",noPhoneScroll:true});
+    if(typeof renderJoinGate==="function")renderJoinGate();
+    return !!((joinGate().evidenceItems||[]).length);
+  }
+  if(step===5){
+    if(jwOwnPublished()){openProfile(state.myArtistId,"profile");return true;}
+    if(!pendingOwnArtist()&&!jwArtAuto(4))return false;
+    if(!joinGateComplete()||!(joinGate().evidenceItems||[]).length){
+      if(!jwArtAuto(4))return false;
+    }
+    var status=reviewStatusOf();
+    if(status==="more-evidence"||status==="rejected"){
+      /* A manual reviewer decision is respected, never overridden. */
+      jwArtDisplay(5);
+      return false;
+    }
+    if(status!=="approved"){
+      submitForReview(); /* → Pending Review */
+      if(reviewStatusOf()==="pending-review")reviewerDecision("approve"); /* simulated reviewer, labelled */
+    }
+    if(reviewStatusOf()==="approved"&&pendingOwnArtist())publishArtist();
+    if(jwOwnPublished())openProfile(state.myArtistId,"profile");
+    return jwOwnPublished();
+  }
+  if(step===6){
+    /* Booking request on the one shared demo record: reuse the
+       organiser journey's submitted booking, or create the festival
+       request through the same organiser functions (consent +
+       approval as disclosed demo auto-actions). */
+    var b=jwAdoptBooking();
+    if(!b||b.stage<4||b.artistDecision==="declined"){
+      if(typeof setRole==="function")setRole("organiser");
+      b=jwEnsureBookingSubmitted();
+      if(typeof setRole==="function")setRole("artist");
+    }
+    goApp("artist",{nav:"bookings",noPhoneScroll:true});
+    if(typeof renderArtist==="function")renderArtist();
+    return !!(b&&b.stage>=4);
+  }
+  if(step===7){
+    var bk=jwAdoptBooking();
+    if(!bk||bk.stage<4){
+      if(!jwArtAuto(6))return false;
+      bk=jwAdoptBooking();
+    }
+    if(bk&&bk.artistDecision!=="accepted"&&bk.artistDecision!=="declined")artistAccept(); /* demo auto-action */
+    jw.artHistoryViewed=true;
+    goApp("artist",{nav:"bookings",noPhoneScroll:true});
+    if(typeof renderArtist==="function")renderArtist();
+    return true;
+  }
+  return false;
+}
+function jwSyncPhone(step,opts){
+  opts=opts||{};
+  if(opts.displayOnly){
+    if(jw.path==="artist")jwArtDisplay(step);else jwOrgDisplay(step);
+    return true;
+  }
+  return jw.path==="artist"?jwArtAuto(step):jwOrgAuto(step);
 }
 function jwResetGuideState(path){
   jw.path=(path==="artist")?"artist":"organiser";
   jw.step=1;jw.role=jw.path;jw.organiserStep=1;jw.event=jwDefaultEvent();jw.artHistoryViewed=false;
+  jw.eventCreated=false;jw.discoverViewed=false;jw.regFilled=false;
   jw.matched=false;jw.selectedId=null;jw.profileViewed=false;jw.quoteViewed=false;
   jw.confirmationViewed=false;jw.bookingId=state.booking?state.booking.id:null;
   jw.msg="";jw.msgWarn=false;jw._syncKey="";
 }
-function openJudgeWorkspace(path){
-  if(typeof endTour==="function")endTour();
-  /* Compact box inside the app experience: the phone stays in its
-     original place, visible around the box. Start means Step 01
-     (dashboard selection) even after a dirty previous run; the
-     shared demo booking itself is untouched (Reset clears it). */
-  jwResetGuideState(path==="artist"?"artist":"organiser");
-  jw.open=true;
+function jwShowBox(){
   if(typeof setMode==="function")setMode("main",false);
   if(typeof showScreen==="function")showScreen("home",false);
   document.body.classList.add("phone-open");
   document.getElementById("judgeWorkspace").hidden=false;
   document.body.classList.add("jw-open");
-  if(jw.path==="organiser"){state.session=null;saveDemo();}
-  jwSyncPhone(1,{resetForm:true,toLogin:true});
+}
+function openJudgeWorkspace(path){
+  if(typeof endTour==="function")endTour();
+  /* Compact box left, actual phone right in its original place.
+     Opening auto-selects Step 1 and performs it in the phone —
+     from here the judge only presses Next / Previous. Existing
+     demo data is preserved (Reset is the clean-slate control). */
+  jwResetGuideState(path==="artist"?"artist":"organiser");
+  jw.open=true;
+  jwShowBox();
+  jwSyncPhone(1);
+  jw.msg=jw.path==="artist"
+    ?"▶ Artist Journey, Step 1 of 7 — Artist Dashboard opened in the phone automatically. Just press Next →; every step happens in the real app. Sample profile · simulated review."
+    :"▶ Organiser Journey, Step 1 of 7 — simulated OTP login completed automatically (demo auto-action, no real SMS) and the Organiser Dashboard is open in the phone. Just press Next →; every step happens in the real app. Sample data · simulated payment.";
+  jw.msgWarn=false;
   jwRender();
   var main=document.getElementById("jwMain");if(main)main.scrollTop=0;
   jwScrollPhone();
 }
 function jwClose(backHome){
-  /* Closing the box returns to the normal application experience —
-     the phone is exactly where it always was, state preserved. */
+  /* Exit returns to the normal application context — app data is
+     NOT reset; only the demo's example Discover search is cleared
+     so Discover shows the full list again. */
   jw.open=false;
+  jwClearDemoSearch();
   document.getElementById("judgeWorkspace").hidden=true;
   document.body.classList.remove("jw-open");
   if(backHome!==false){
@@ -12365,19 +12645,15 @@ function jwClose(backHome){
   }
 }
 function jwRestart(){
+  /* Header reset: clean demo slate, then Step 1 auto-performed. */
   var path=jw.path;
   resetDemo();
   if(typeof endTour==="function")endTour();
   jwResetGuideState(path);jw.bookingId=null;
   jw.open=true;
-  if(typeof setMode==="function")setMode("main",false);
-  if(typeof showScreen==="function")showScreen("home",false);
-  document.body.classList.add("phone-open");
-  document.getElementById("judgeWorkspace").hidden=false;
-  document.body.classList.add("jw-open");
-  if(jw.path==="organiser"){state.session=null;saveDemo();}
-  jwSyncPhone(1,{resetForm:true,toLogin:true});
-  jw.msg="Demo reset — fresh sample journey in the phone. Nothing from the previous run is carried over, and real-application records were never touched.";
+  jwShowBox();
+  jwSyncPhone(1);
+  jw.msg="Demo reset — fresh sample journey, Step 1 of 7 already open in the phone. Just press Next →. Real-application (pilot) records were never part of the demo data.";
   jw.msgWarn=false;
   jwRender();
   var main=document.getElementById("jwMain");if(main)main.scrollTop=0;
@@ -12385,291 +12661,149 @@ function jwRestart(){
 }
 function jwSetPath(path){
   path=(path==="artist")?"artist":"organiser";
-  if(jw.path===path&&jw.step===1){jwSyncPhone(1,{toLogin:true});jwRender();return;}
   var keepBooking=jw.bookingId,keepMatched=jw.matched,keepSel=jw.selectedId;
   jwResetGuideState(path);
   jw.bookingId=keepBooking;jw.matched=keepMatched;jw.selectedId=keepSel;
-  if(path==="organiser"){state.session=null;saveDemo();}
-  jw.msg=path==="artist"?"Artist Demo — profile by voice/typing, evidence, simulated review, badge, booking response, earnings. The phone shows each real screen."
-                        :"Organiser Demo — dashboard + simulated OTP login, event setup, AI matching, quote, acceptance, simulated payment.";
+  jw.open=true;
+  jwShowBox();
+  jwSyncPhone(1);
+  jw.msg=path==="artist"
+    ?"▶ Artist Journey, Step 1 of 7 — Artist Dashboard open in the phone. Just press Next →: registration, profile, evidence, simulated review, booking requests, earnings."
+    :"▶ Organiser Journey, Step 1 of 7 — Organiser Dashboard open in the phone (simulated OTP login auto-completed). Just press Next →: event, Discover, AI matching, profile, quotation, payment tracking.";
   jw.msgWarn=false;
-  jwSyncPhone(1,{resetForm:path==="organiser",toLogin:true});
   jwRender();
   var main=document.getElementById("jwMain");if(main)main.scrollTop=0;
   jwScrollPhone();
 }
 function jwSetRole(role){
-  if(jw.path==="artist"){jwSyncPhone(jw.step);jwRender();return;}
-  if(role==="artist"){
-    if(jw.step!==5)jw.organiserStep=jw.step;
-    jw.role="artist";jw.step=5;
-  }else{
-    jw.role="organiser";
-    var b=jwBooking();
-    jw.step=(b&&(b.artistDecision==="accepted"||b.artistDecision==="declined")&&jw.organiserStep<6)?6:(jw.organiserStep||1);
-    if(jw.step===5)jw.step=6;
-  }
-  jw.msg="";jwSyncPhone(jw.step);jwRender();
+  /* Legacy alias: role views live inside the two journeys now. */
+  if(role==="artist"&&jw.path!=="artist")return jwGoStep(6);
+  if(role==="organiser"&&jw.path==="artist")return jwSetPath("organiser");
+  jwSyncPhone(jw.step,{displayOnly:true});jwRender();
 }
-function jwBlockedMsg(step){
-  if(jw.path==="artist"){
-    var st=(typeof reviewStatusLabel==="function")?reviewStatusLabel():"";
-    return {2:"Select Artist Dashboard in the phone first (Step 01), or press Next there.",
-      3:"Create the artist profile first — tick consent in the phone, answer by voice (ಕನ್ನಡ) or typing (sample answers work), then Confirm Profile.",
-      4:"Submit evidence first — add evidence items in the phone and finish the verification steps, then submit for review (Step 03).",
-      5:"Reviewer approval required — status is "+st+". Record the simulated reviewer decision in the phone (Step 04); artists are never auto-approved.",
-      6:"Publish the approved profile first (Step 05) so the badge shows and the artist is eligible for discovery/matching.",
-      7:"Accept or reject the booking request first — in the phone Artist View or with the buttons in this guide (Step 06)."}[step]||"Complete the current step in the phone first.";
-  }
+function jwStepMsg(step,ok){
   var b=jwBooking();
-  if(step===7&&!(b&&b.artistDecision==="accepted"))
-    return "Payment opens only after the artist accepts — this booking is "+(b&&b.artistDecision==="declined"?"rejected, so no payment is requested. Choose another artist or Reset Demo.":"still awaiting the artist response in Step 05.");
-  var need={2:"Run matching first — press Next on Step 01 (or tap Run Weighted Matching in the phone).",
-    3:"Open an artist profile first — press Next on Step 02, tap View Artist Profile in this guide, or tap Profile on a match card in the phone.",
-    4:"Create the quotation first — press Next on Step 03 (Request Booking) or tap Select → Get Quote in the phone.",
-    5:"Submit the booking request first — tick consent in the phone quote, then press Next on Step 04 (or tap Approve in the phone).",
-    6:"The artist must accept or reject first — use the buttons in the phone Artist View or in this guide (Step 05)."}[step];
-  return need||"Complete the current step in the phone first — the guide only advances when the real action has happened.";
+  if(jw.path==="artist"){
+    if(!ok){
+      var st=(typeof reviewStatusLabel==="function")?reviewStatusLabel():"";
+      return {5:"Review status is "+st+" (simulated reviewer) — a manual reviewer decision is never overridden by the demo. The profile stays hidden from Discover; Reset Demo restarts the journey cleanly.",
+        6:"The demo booking request could not be created — press Replay to retry, or Reset Demo for a clean journey."}[step]||"That step could not complete automatically — press Replay to retry it in the phone, or Reset Demo.";
+    }
+    return {1:"✓ Artist Dashboard open in the phone. Press Next → for registration.",
+      2:"✓ Demo auto-action: consent ticked and Saathi sample answers filled (voice ಕನ್ನಡ / typing is the real path in the app). Press Next → to create the profile.",
+      3:"✓ Artist profile created from those answers — held private, hidden from Discover until review. Press Next → for portfolio & evidence.",
+      4:"✓ Demo auto-action: sample evidence submitted and mock/demo verification steps completed (labelled). Press Next → for review.",
+      5:"✓ Submitted → Pending Review → simulated reviewer Approved → published with badge. An award alone never proves identity; no government verification is claimed. Press Next → for booking requests.",
+      6:"✓ Booking request is in the Artist Dashboard in the phone — the same shared record the organiser sees. Press Next → and the demo accepts it automatically (or use the optional buttons here).",
+      7:"✓ Booking accepted (demo auto-action) — dashboard, history and earnings are in the phone. Payment status is simulated; the artist receives the full agreed fee."}[step]||"";
+  }
+  if(!ok){
+    if(step===7&&b&&b.artistDecision==="declined")
+      return "Artist rejected booking "+b.id+" — not confirmed and no payment is requested. That manual decision is respected; Reset Demo restarts the journey, or Previous revisits the quotation.";
+    return "That step could not complete automatically — press Replay to retry it in the phone, or Reset Demo for a clean journey.";
+  }
+  var a=jwSelectedArtist(),m=a?jwMatchFor(a.id):null;
+  return {1:"✓ Organiser Dashboard open in the phone. Press Next → to create the event.",
+    2:"✓ Demo event created with labelled demo inputs in the phone brief. Press Next → to Discover Artists.",
+    3:"✓ Discover opened with the example search “Dollu Kunitha”. Press Next → and AI matching scores the sample artists for this event.",
+    4:"✓ AI matching ran on the event brief — ranked sample artists with explained scores are in the phone"+(a&&m?" (top: "+a.name+", "+m.total+"/100)":"")+". Press Next → to open the top artist profile.",
+    5:"✓ Artist profile open in the phone"+(a?" — "+a.name+" (sample artist)":"")+". Press Next → for quotation and booking.",
+    6:"✓ Demo auto-action: consent ticked and booking request submitted at ₹26,250 (simulated)"+(b?" — booking "+b.id:"")+". Press Next → and the artist accepts + simulated advance is tracked automatically.",
+    7:"✓ Artist accepted (demo auto-action) and the simulated advance is being tracked — watch the phone land on Booking and Payment Tracking. No real money moves."}[step]||"";
 }
 function jwGoStep(step){
   if(step<1||step>7)return false;
-  if(step>jw.step){
-    for(var i=1;i<step;i++){
-      if(!jwEarned(i)){jw.msg=jwBlockedMsg(step);jw.msgWarn=true;jwRender();return false;}
-    }
-    if(jw.path!=="artist"&&step===7&&!(jwBooking()&&jwBooking().artistDecision==="accepted")){
-      jw.msg=jwBlockedMsg(7);jw.msgWarn=true;jwRender();return false;
-    }
+  if(step<jw.step){
+    /* Previous: box + phone back together, journey data preserved. */
+    jw.step=step;
+    jw.role=jw.path;
+    if(jw.path!=="artist")jw.organiserStep=step;
+    jw.msg="← Back to Step "+step+" of 7 — "+jwTitles()[step-1]+". The phone shows that screen again; nothing was undone. Press Next → to continue.";
+    jw.msgWarn=false;
+    jwSyncPhone(step,{displayOnly:true});
+    jwRender();
+    return true;
   }
-  jw.step=step;
-  if(jw.path==="artist"){jw.role="artist";}
-  else{jw.role=(step===5)?"artist":"organiser";if(step!==5)jw.organiserStep=step;}
-  jw.msg="";jw.msgWarn=false;
-  jwSyncPhone(step);
+  if(step===jw.step){
+    jwSyncPhone(step,{displayOnly:true});
+    jwRender();
+    return true;
+  }
+  /* Forward (Next arrow or step chip): perform each step in the
+     real app, in order, so state is never skipped or faked. */
+  var ok=true;
+  for(var i=jw.step+1;i<=step;i++){
+    jw.step=i;
+    ok=jwSyncPhone(i);
+    if(!ok)break;
+  }
+  jw.role=jw.path;
+  if(jw.path!=="artist")jw.organiserStep=jw.step;
+  jw.msg=jwStepMsg(jw.step,ok);
+  jw.msgWarn=!ok;
   jwRender();
-  return true;
+  var main=document.getElementById("jwMain");if(main)main.scrollTop=0;
+  return ok;
 }
 function jwBack(){if(jw.step>1)jwGoStep(jw.step-1);}
-function jwReplay(){
-  jwSyncPhone(jw.step,{replay:true});
-  jw.msg="Replayed Step "+jwSteps()[jw.step-1].n+" — "+jwTitles()[jw.step-1]+" — in the phone. Same shared booking state; no duplicate booking was created.";
-  jw.msgWarn=false;jwRender();
+function jwContinue(){
+  /* The Next arrow is the primary interaction. */
+  if(jw.step>=7)return jwClose(true);
+  return jwGoStep(jw.step+1);
 }
-function jwFindArtists(){
-  /* Next on Step 01 reads the REAL phone brief form, validates it
-     with the app's own missing-fields check, then runs the existing
-     weighted matching engine and shows results in the phone. */
-  var formBrief=(typeof readBriefForm==="function"&&document.getElementById("bfName"))?readBriefForm():null;
-  if(formBrief){
-    var miss=missingFields(formBrief);
-    if(miss.length){
-      submitBrief(null); /* surfaces the clarification in the phone itself */
-      jw.msg="Event Intelligence still needs: "+miss.join(", ")+". Fill those in the phone brief — matching asks instead of guessing, so the guide has not advanced.";
-      jw.msgWarn=true;jwRender();return;
-    }
-    var dateEl=document.getElementById("bfDate");
-    jw.event.name=formBrief.eventName||jw.event.name;
-    jw.event.location=formBrief.city;
-    jw.event.art=formBrief.specialisation||formBrief.artForm;
-    jw.event.budget=formBrief.budget;
-    jw.event.groupSize=formBrief.groupSize;
-    jw.event.durationMins=formBrief.durationMins;
-    if(dateEl&&dateEl.value)jw.event.date=dateEl.value;
-  }
-  jwEnsureSession();
-  if(typeof setRole==="function")setRole("organiser");
-  var e=jw.event;
-  auditLog("user","Judge Demo event setup",e.name+", "+e.location+", "+jwDateLabel()+", "+e.art+", "+(e.durationMins/60)+" hours, budget "+fmtINR(e.budget)+" (demo scenario; audience "+e.audience+" shown in guide only, sample artists, simulated payment).");
-  runMatching(jwBrief());
-  jw.matched=true;
-  var top=(state.matches||[]).filter(function(m){return m.tier!=="alternative";})[0]||state.matches[0];
-  if(top)jw.selectedId=top.artistId;
-  jw.step=2;jw.role="organiser";jw.organiserStep=2;
-  jwSyncPhone(2);
-  jw.msg="✓ Event requirements received from the phone brief. The existing weighted matching engine just scored "+state.matches.length+" sample artists on 8 criteria — deterministic browser logic in this demo, ranked in the phone with every score explained.";
-  jw.msgWarn=false;jwRender();
+function jwReplay(){
+  /* Replay restarts the selected journey at Step 1. Shared demo
+     data is preserved and every step re-walks idempotently — no
+     duplicate booking or profile is created. */
+  jw.step=1;jw.role=jw.path;
+  if(jw.path!=="artist")jw.organiserStep=1;
+  jwSyncPhone(1);
+  jw.msg="↺ Replay — "+jwJourney()+" restarted at Step 1 of 7 in the phone. Same shared demo data, no duplicates. Just press Next →.";
+  jw.msgWarn=false;
+  jwRender();
+  var main=document.getElementById("jwMain");if(main)main.scrollTop=0;
+  jwScrollPhone();
 }
 function jwViewProfile(id){
   jw.selectedId=id;jw.profileViewed=true;state.selected=id;
-  jw.step=3;jw.role="organiser";jw.organiserStep=3;jw.msg="";jw.msgWarn=false;
-  jwSyncPhone(3);jwRender();
-}
-function jwSendRequest(){
-  var a=jwSelectedArtist(),m=a?jwMatchFor(a.id):null,b=jwBooking();
-  if(!a){jw.msg="Select a matched artist first (Step 02).";jw.msgWarn=true;jwRender();return;}
-  if(m&&m.fails&&m.fails.length){
-    jw.msg=a.name+" fails a hard constraint for this brief ("+m.fails.join(" · ")+") — KalaSetu will not quote a non-match. Choose a matching artist in Step 02 or edit the brief in Step 01.";
-    jw.msgWarn=true;jwRender();return;
-  }
-  if(b&&b.artistId===a.id&&b.artistDecision==="declined"){
-    jw.msg="This artist already declined booking "+b.id+" — it will not be resubmitted or shown as confirmed. Choose another artist in Step 02, or Reset Demo.";
-    jw.msgWarn=true;jwRender();return;
-  }
-  if(!(b&&b.artistId===a.id)){
-    state.dupNotice=null;state.matchNotice=null;
-    selectMatch(a.id); /* same call as Select → Get Quote in the phone */
-    b=jwAdoptBooking();
-    if(!b||b.artistId!==a.id||state.matchNotice){
-      jw.msg=(state.matchNotice||"The booking request could not be created for this artist on this date.")+" Choose another artist in Step 02, or Reset Demo — you are not stuck.";
-      jw.msgWarn=true;jwRender();return;
-    }
-  }
-  jw.quoteViewed=true;jw.step=4;jw.role="organiser";jw.organiserStep=4;
-  jwSyncPhone(4);
-  jw.msg="✓ Quotation created in the phone for booking "+b.id+" — ₹25,000 + ₹1,250 = ₹26,250 (simulated). Tick the consent box in the phone, then press Next here or Approve in the phone.";
-  jw.msgWarn=false;jwRender();
-}
-function jwSubmit(){
-  var a=jwSelectedArtist(),b=jwBooking();
-  if(!b){return jwSendRequest();}
-  if(a&&b.artistId===a.id&&b.artistDecision==="declined"){
-    jw.msg="This artist already declined booking "+b.id+" — it will not be resubmitted or shown as confirmed. Choose another artist in Step 02, or Reset Demo.";
-    jw.msgWarn=true;jwRender();return;
-  }
-  if(b.stage>=4){
-    jw.step=5;jw.role="artist";jwSyncPhone(5);
-    jw.msg="✓ Booking request already submitted — booking "+b.id+" is the same shared record in the phone Artist View. No duplicate was created.";
-    jw.msgWarn=false;jwRender();return;
-  }
-  var cb=document.getElementById("bookingConsent");
-  if(!(cb&&cb.checked)&&!b.consent){
-    jw.msg="Consent required: tick the consent box in the phone quote so KalaSetu may use the event details for matching/quotation and share organiser contact with the artist only after approval. Nothing was submitted, so the guide has not advanced.";
-    jw.msgWarn=true;jwRender();
-    if(typeof scrollPhoneTo==="function")scrollPhoneTo("bookingConsent");
-    return;
-  }
-  agreeQuote(); /* same call as Approve in the phone; consent-gated */
-  b=jwBooking();
-  if(!b||b.stage<4){
-    jw.msg="The quote was not approved — check the consent message in the phone and try again. The guide has not advanced.";
-    jw.msgWarn=true;jwRender();return;
-  }
-  jw.step=5;jw.role="artist";jwSyncPhone(5);
-  jw.msg="✓ Demo booking request submitted and organiser-approved at the exact total. Booking "+b.id+" now appears in the phone Artist View — the same shared record the organiser sees.";
-  jw.msgWarn=false;jwRender();
+  if(jw.path==="artist")return jwGoStep(5);
+  jw.step=5;jw.role="organiser";jw.organiserStep=5;
+  jw.msg=jwStepMsg(5,true);jw.msgWarn=false;
+  jwSyncPhone(5,{displayOnly:true});
+  jwRender();
 }
 function jwAccept(){
   var b=jwBooking();if(!b)return;
-  artistAccept(); /* same call as Accept booking in the phone */
+  artistAccept(); /* optional manual choice; Next would auto-accept */
   if(typeof renderArtist==="function")renderArtist();
   if(typeof renderTracker==="function")renderTracker();
-  jw.msg="✓ Artist accepted booking "+b.id+". Press Next — the organiser tracker in the phone shows the acceptance on the same record.";
+  jw.msg="✓ Artist accepted booking "+b.id+". Press Next → to continue the journey on the same record.";
   jw.msgWarn=false;jwRender();
 }
 function jwReject(){
   var b=jwBooking();if(!b)return;
-  artistDecline(); /* same call as Decline in the phone */
+  artistDecline(); /* optional manual choice, respected by Next */
   if(typeof renderArtist==="function")renderArtist();
   if(typeof renderTracker==="function")renderTracker();
-  jw.msg="Artist rejected booking "+b.id+". It is not confirmed and no payment is requested. Press Next to see the organiser view, choose another artist, or Reset Demo.";
+  jw.msg="Artist rejected booking "+b.id+" — not confirmed and no payment is requested. Press Next → to see the tracking view, or Reset Demo to restart.";
   jw.msgWarn=true;jwRender();
 }
 function jwChooseAnother(){
-  jw.step=2;jw.role="organiser";jw.organiserStep=2;
-  jw.msg="Choose another matched artist — the declined booking stays on record and a new request will be a separate shared booking.";
-  jw.msgWarn=false;jwSyncPhone(2);jwRender();
+  jw.step=4;jw.role="organiser";jw.organiserStep=4;
+  jw.msg="AI Artist Matching again — the declined booking stays on record; Next quotes the next exact match as a separate shared booking.";
+  jw.msgWarn=false;jwSyncPhone(4,{displayOnly:true});jwRender();
 }
 function jwExploreTech(){
   jwClose(false);
   if(typeof showModule==="function")showModule("agents");
 }
 function jwArtCreateBooking(){
-  /* Artist Demo step 6 with no shared booking yet: create the real
-     festival quote through the organiser functions; consent + approval
-     still happen in the phone (never bypassed), then the artist
-     accepts/rejects the same record. */
-  jwEnsureSession();
-  if(typeof setRole==="function")setRole("organiser");
-  runMatching(jwBrief());jw.matched=true;
-  var top=(state.matches||[]).filter(function(m){return m.tier!=="alternative";})[0]||state.matches[0];
-  if(!top){jw.msg="No matching artist for the festival brief — Reset Demo and try again.";jw.msgWarn=true;jwRender();return;}
-  jw.selectedId=top.artistId;state.selected=top.artistId;
-  var b=jwBooking();
-  if(!(b&&b.artistId===top.artistId)){selectMatch(top.artistId);b=jwAdoptBooking();}
-  if(!b){jw.msg="The booking request could not be created — Reset Demo and try again.";jw.msgWarn=true;jwRender();return;}
-  jw.quoteViewed=true;
-  goApp("quote",{nav:"bookings",noPhoneScroll:true});
-  jw.msg="Booking quote created for "+ARTISTS[b.artistId].name+" (₹25,000 + ₹1,250 = ₹26,250, simulated). Tick consent and tap Approve in the phone — then this guide opens the Artist View for Accept / Reject.";
-  jw.msgWarn=false;jwRender();jwScrollPhone();
+  if(jw.path!=="artist")return;
+  jw.step=6;
+  var ok=jwArtAuto(6);
+  jw.msg=jwStepMsg(6,ok);jw.msgWarn=!ok;jwRender();jwScrollPhone();
 }
-function jwContinueArtist(){
-  var g=state.joinGate||{},status=reviewStatusOf();
-  if(jw.step===1){
-    enterArtistDashboard();
-    jw.step=2;jw.role="artist";jw.msg="Artist Dashboard selected in the phone. Create the profile by voice (ಕನ್ನಡ) or typing — consent first, sample answers work.";
-    jw.msgWarn=false;jwRender();return;
-  }
-  if(jw.step===2){
-    if(jwEarnedArtist(2)){jw.step=3;jwSyncPhone(3);jw.msg="✓ Profile created — held private, hidden from Discover. Now evidence + verification steps in the phone.";jw.msgWarn=false;jwRender();return;}
-    jw.msg=jwBlockedMsg(3);jw.msgWarn=true;jwSyncPhone(2);jwRender();return;
-  }
-  if(jw.step===3){
-    if(jwOwnPublished()||status==="pending-review"||status==="approved"){jw.step=4;jwSyncPhone(4);jw.msg="";jwRender();return;}
-    if(joinGateComplete()&&jwEarnedArtist(3)){
-      submitForReview();
-      if(reviewStatusOf()==="pending-review"){jw.step=4;jwSyncPhone(4);jw.msg="⏳ Evidence submitted — Pending Review. Record the simulated reviewer decision in the phone; no auto-approval.";jw.msgWarn=false;jwRender();return;}
-    }
-    jw.msg=jwBlockedMsg(4);jw.msgWarn=true;jwSyncPhone(3);jwRender();return;
-  }
-  if(jw.step===4){
-    if(jwEarnedArtist(4)){jw.step=5;jwSyncPhone(5);jw.msg="✓ Approved by the reviewer (simulated). Publish in the phone — or press Next — to show the badge and join Discover/matching.";jw.msgWarn=false;jwRender();return;}
-    jw.msg=jwBlockedMsg(5);jw.msgWarn=true;jwSyncPhone(4);jwRender();return;
-  }
-  if(jw.step===5){
-    if(!jwOwnPublished()&&reviewStatusOf()==="approved")publishArtist();
-    if(jwOwnPublished()){jw.step=6;jwSyncPhone(6);jw.msg="✓ Approved profile published with badge — now eligible for organiser discovery and AI matching. Booking requests land in the Artist View.";jw.msgWarn=false;jwRender();return;}
-    jw.msg=jwBlockedMsg(6);jw.msgWarn=true;jwSyncPhone(5);jwRender();return;
-  }
-  if(jw.step===6){
-    var b=jwBooking();
-    if(b&&b.stage<4){jw.msg="Tick consent and tap Approve in the phone quote first — the request then lands in the Artist View.";jw.msgWarn=true;goApp("quote",{nav:"bookings",noPhoneScroll:true});jwRender();return;}
-    if(jwEarnedArtist(6)){jw.step=7;jwSyncPhone(7);jw.msg="";jwRender();return;}
-    jw.msg=jwBlockedMsg(7);jw.msgWarn=true;jwSyncPhone(6);jwRender();return;
-  }
-  if(jw.step===7)return jwClose(true);
-}
-function jwContinue(){
-  if(jw.path==="artist")return jwContinueArtist();
-  if(jw.step===1){
-    var page=currentAppPage();
-    if(page==="login"&&loginStage!=="organiser"){
-      chooseDashboard("organiser");
-      jw.msg="Organiser Dashboard selected — enter a 10-digit phone number in the phone. The OTP is simulated and shown on screen; no real SMS or account.";
-      jw.msgWarn=false;jwRender();return;
-    }
-    if(page==="login"){
-      if(state.session&&state.session.role==="organiser"){jwSyncPhone(1);jw.msg="✓ Logged in (simulated OTP). Event brief is in the phone — festival scenario prefilled, edit any field, then Next runs matching.";jw.msgWarn=false;jwRender();return;}
-      jw.msg="Complete the simulated OTP login in the phone first: phone number → Send OTP (simulated) → enter the code shown → Verify. The guide advances only when login really happened.";
-      jw.msgWarn=true;jwRender();return;
-    }
-    if(page!=="brief"){
-      jwSyncPhone(1);
-      jw.msg="✓ Logged in (simulated OTP). Event brief is in the phone — festival scenario prefilled, edit any field, then Next runs matching.";
-      jw.msgWarn=false;jwRender();return;
-    }
-    return jwFindArtists();
-  }
-  if(jw.step===2){var a=jwSelectedArtist();if(a)return jwViewProfile(a.id);
-    jw.msg="No matched artist is selected yet — run matching in Step 01 first.";jw.msgWarn=true;jwRender();return;}
-  if(jw.step===3)return jwSendRequest();
-  if(jw.step===4)return jwSubmit();
-  if(jw.step===5){
-    if(jwEarned(5))return jwGoStep(6);
-    jw.msg="The artist has not responded yet — tap Accept booking or Decline in the phone Artist View (or the buttons in this guide). The guide advances only when the real decision is recorded.";
-    jw.msgWarn=true;jwRender();return;
-  }
-  if(jw.step===6){
-    var b=jwBooking();
-    if(b&&b.artistDecision==="accepted")return jwGoStep(7);
-    jw.msg=jwBlockedMsg(7);jw.msgWarn=true;jwRender();return;
-  }
-  if(jw.step===7)return jwClose(true);
-}
-/* --- guide recognises direct interaction with the phone --- */
-/* Fingerprint of everything the guide copy displays, so any phone
-   action that changes it (consent tick, artist Accept/Decline,
-   reviewer Approve/Publish, evidence, verification steps, login)
-   re-renders the guide immediately instead of lagging until Next. */
+/* --- guide recognises optional direct interaction with the phone --- */
 function jwStateKey(page,b){
   var g=state.joinGate||{},cb=document.getElementById("bookingConsent"),ob=document.getElementById("obConsent");
   return [page,jw.path,jw.step,b?b.id:"",b?b.artistDecision:"",b?b.stage:"",b&&b.consent?"bconsent":"",
@@ -12682,104 +12816,90 @@ function jwStateKey(page,b){
     g.saathi?"saathi":"",g.docDone?"doc":"",g.talentDone?"talent":"",g.talentSubmitted?"talentsub":"",
     (g.evidenceItems||[]).length].join("|");
 }
-/* A guide message must never contradict the phone: once the action it
-   was waiting for has happened, replace it on the very next render. */
+/* A guide message must never contradict the phone state. */
 function jwRefreshMsg(){
   if(!jw.msg)return;
   var b=jwBooking(),cb=document.getElementById("bookingConsent");
   var consent=!!((cb&&cb.checked)||(b&&b.consent));
-  if(consent&&/Consent required|tick the consent box|Tick consent and tap Approve/.test(jw.msg)){
-    jw.msg="✓ Consent ticked in the phone — press Next here or Approve in the phone to submit the booking request.";
+  if(consent&&/consent ticked|tick the consent box/i.test(jw.msg)&&jw.step===6&&jw.path!=="artist"){
+    jw.msg="✓ Consent ticked and booking request submitted — press Next → for artist acceptance + simulated advance tracking.";
     jw.msgWarn=false;return;
   }
-  if(b&&(b.artistDecision==="accepted"||b.artistDecision==="declined")&&
-     /has not responded|Awaiting artist|still awaiting|Accept or reject the booking request first/.test(jw.msg)){
+  if(b&&b.artistDecision==="accepted"&&b.stage>=5&&/being tracked|watch the phone/.test(jw.msg)){
+    jw.msg="✓ Artist accepted and the simulated advance of ₹13,125 is tracked as paid — booking "+b.id+" confirmed on the same record. No real money moved.";
+    jw.msgWarn=false;return;
+  }
+  if(b&&(b.artistDecision==="accepted"||b.artistDecision==="declined")&&/has not responded|awaiting artist/i.test(jw.msg)){
     jw.msg=b.artistDecision==="accepted"
-      ?"✓ Artist accepted booking "+b.id+" — press Next for the organiser confirmation on the same record."
-      :"Artist rejected booking "+b.id+" — not confirmed and no payment is requested. Press Next to see the organiser view.";
+      ?"✓ Artist accepted booking "+b.id+" — press Next → to continue on the same record."
+      :"Artist rejected booking "+b.id+" — not confirmed and no payment is requested.";
     jw.msgWarn=b.artistDecision!=="accepted";return;
   }
   var st=(typeof reviewStatusOf==="function")?reviewStatusOf():"";
-  if(jwOwnPublished()&&/Pending Review|reviewer|Approved by/.test(jw.msg)&&!/published/i.test(jw.msg)){
-    jw.msg="✓ Approved profile published with badge — now eligible for organiser discovery and AI matching.";
-    jw.msgWarn=false;return;
-  }
-  if(st==="approved"&&/Pending Review|Record the simulated reviewer|Reviewer approval required/.test(jw.msg)){
-    jw.msg="✓ Approved by the reviewer (simulated). Publish in the phone — or press Next — to show the badge and join Discover/matching.";
+  if(jwOwnPublished()&&/Pending Review|simulated reviewer/i.test(jw.msg)&&jw.step<5){
+    jw.msg="✓ Approved profile published with badge — press Next → to continue; now eligible for organiser discovery and AI matching.";
     jw.msgWarn=false;return;
   }
   if((st==="more-evidence"||st==="rejected")&&/Pending Review/.test(jw.msg)){
     jw.msg=st==="more-evidence"
-      ?"More Evidence Required (simulated reviewer) — add evidence in the phone and resubmit; the profile stays hidden meanwhile."
+      ?"More Evidence Required (simulated reviewer) — the profile stays hidden meanwhile; that decision is respected."
       :"✕ Rejected (simulated reviewer) — the profile stays private, hidden from Discover and matching.";
     jw.msgWarn=true;return;
-  }
-  if((pendingOwnArtist()||jwOwnPublished())&&/Create the artist profile first|Create the profile by voice/.test(jw.msg)){
-    jw.msg="✓ Profile created — held private, hidden from Discover. Press Next for evidence + verification review.";
-    jw.msgWarn=false;return;
   }
 }
 function jwSyncFromPhone(){
   if(!jw.open)return;
   var page=(typeof currentAppPage==="function")?currentAppPage():"home";
   /* Reset tapped inside the phone: guide restarts cleanly too. */
-  if(page==="login"&&!state.booking&&!state.matches.length&&(jw.matched||jw.step!==1)&&!(pendingOwnArtist()||jwOwnPublished())){
+  if(page==="login"&&!state.booking&&!state.matches.length&&jw.step!==1&&!(pendingOwnArtist()||jwOwnPublished())){
     var keepPath=jw.path;
     jwResetGuideState(keepPath);jw.bookingId=null;
-    jwSyncPhone(1,{resetForm:true,toLogin:true});
-    jw.msg="Demo reset from the phone — guide and app are back at Step 01 together.";
+    jwSyncPhone(1);
+    jw.msg="Demo reset from the phone — guide and app are back at Step 1 of 7 together. Just press Next →.";
     jw.msgWarn=false;jwRender();return;
-  }
-  if(jw.path==="artist"){
-    var ab=jwBooking();
-    if(state.booking&&(page==="quote"||page==="artist"))ab=jwAdoptBooking();
-    var ainf={login:1,onboard:0,me:jwOwnPublished()?5:4,profile:jwOwnPublished()?5:0,artist:6,bookings:7,payments:7}[page]||0;
-    if(page==="onboard"){
-      ainf=pendingOwnArtist()?(reviewStatusOf()==="pending-review"||reviewStatusOf()==="approved"?4:3):2;
-      if(jw.step===2&&pendingOwnArtist())ainf=2; /* stay until Next after profile creation */
-      if(jw.step===3&&ainf===4&&reviewStatusOf()!=="pending-review")ainf=3;
-    }
-    var akey=jwStateKey(page,ab);
-    if(ainf&&ainf!==jw.step&&ainf>jw.step){
-      var supported=ainf===2||(ainf===3&&jwEarnedArtist(2))||(ainf===4&&jwEarnedArtist(3))||
-        (ainf===5&&jwOwnPublished())||(ainf===6&&jwEarnedArtist(5))||(ainf===7&&jwEarnedArtist(6));
-      if(supported){
-        jw.step=ainf;jw.role="artist";
-        if(ainf===7)jw.artHistoryViewed=true;
-        jw.msg="Guide followed the phone — Step "+jwSteps()[ainf-1].n+": "+jwTitles()[ainf-1]+".";
-        jw.msgWarn=false;jw._syncKey=akey;jwRender();return;
-      }
-    }
-    if(akey!==jw._syncKey){jw._syncKey=akey;jwRender();}
-    return;
   }
   var b=jwBooking();
   if(state.booking&&(page==="quote"||page==="artist"||page==="tracker"||page==="pay"))b=jwAdoptBooking();
-  if(state.matches.length&&state.brief)jw.matched=true;
-  var inferred={brief:1,matches:2,profile:3,quote:4,artist:5,tracker:6,pay:7,payments:7}[page]||0;
-  if(page==="profile"&&state.selected!=null&&ARTISTS[state.selected]){
-    jw.selectedId=state.selected;jw.profileViewed=true;
+  if(state.matches.length&&state.brief&&state.brief.source==="judge demo scenario")jw.matched=true;
+  var inferred=0;
+  if(jw.path==="artist"){
+    if(page==="login")inferred=1;
+    else if(page==="onboard")inferred=pendingOwnArtist()?(reviewStatusOf()==="pending-review"||reviewStatusOf()==="approved"?5:4):(jw.regFilled?2:2);
+    else if(page==="me"||page==="profile")inferred=jwOwnPublished()?5:0;
+    else if(page==="artist")inferred=(b&&(b.artistDecision==="accepted"||b.artistDecision==="declined"))?7:6;
+    else if(page==="bookings"||page==="payments")inferred=7;
+    if(page==="onboard"&&pendingOwnArtist()&&jw.step===3)inferred=3;
+    if(page==="onboard"&&jwOwnPublished())inferred=5;
+  }else{
+    if(page==="login")inferred=1;
+    else if(page==="home")inferred=(typeof currentNavKey==="function"&&currentNavKey()==="discover"&&jw.eventCreated)?3:1;
+    else if(page==="brief")inferred=2;
+    else if(page==="matches")inferred=4;
+    else if(page==="profile")inferred=5;
+    else if(page==="quote")inferred=6;
+    else if(page==="artist")inferred=6;
+    else if(page==="tracker"||page==="pay"||page==="payments"||page==="bookings")inferred=7;
+    if(page==="profile"&&state.selected!=null&&ARTISTS[state.selected]){
+      jw.selectedId=state.selected;jw.profileViewed=true;
+    }
+    if(page==="quote"&&b){jw.quoteViewed=true;jw.selectedId=b.artistId;}
+    if(page==="brief")jw.eventCreated=true;
+    if(page==="home"&&inferred===3)jw.discoverViewed=true;
   }
-  if(page==="quote"&&b){jw.quoteViewed=true;jw.selectedId=b.artistId;}
-  if(page==="matches"&&jw.selectedId==null&&state.matches.length){
-    var top=state.matches.filter(function(m){return m.tier!=="alternative";})[0]||state.matches[0];
-    if(top)jw.selectedId=top.artistId;
-  }
-  /* Simulated advance just paid in the phone lands on the tracker;
-     the guide stays on Payment & AI Insights and updates status. */
-  if(jw.step===7&&page==="tracker"&&b&&b.stage>=5)inferred=7;
   var changed=false;
-  if(inferred&&inferred!==jw.step){
-    /* Only follow the phone to a stage the shared state supports. */
-    var supported=inferred===1||inferred===2||inferred===3||
-      (inferred===4&&!!b)||(inferred===5&&!!b&&b.stage>=4)||
-      (inferred===6&&!!b)||(inferred===7&&!!b&&b.artistDecision==="accepted");
+  if(inferred&&inferred!==jw.step&&inferred>jw.step){
+    /* Only follow the phone forward to a stage the shared state
+       actually supports; the arrows remain the primary control. */
+    var supported=jw.path==="artist"
+      ?(inferred===2||(inferred===3&&jwEarnedArtist(2))||(inferred===4&&jwEarnedArtist(3))||
+        (inferred===5&&jwOwnPublished())||(inferred===6&&jwEarnedArtist(5))||(inferred===7&&jwEarnedArtist(6)))
+      :(inferred===2||(inferred===3&&jw.eventCreated)||(inferred===4&&jw.matched)||
+        (inferred===5&&jw.matched)||(inferred===6&&!!b)||(inferred===7&&!!b&&b.artistDecision==="accepted"));
     if(supported){
-      jw.step=inferred;
-      jw.role=(inferred===5)?"artist":"organiser";
-      if(inferred!==5)jw.organiserStep=inferred;
-      if(inferred===6&&jwEarned(5))jw.confirmationViewed=true;
-      jw.msg="Guide followed the phone — Step "+jwSteps()[inferred-1].n+": "+jwTitles()[inferred-1]+".";
+      jw.step=inferred;jw.role=jw.path;
+      if(jw.path!=="artist")jw.organiserStep=inferred;
+      if(inferred===7&&jw.path==="artist")jw.artHistoryViewed=true;
+      jw.msg="Guide followed the phone — Step "+inferred+" of 7: "+jwTitles()[inferred-1]+". Press Next → to continue.";
       jw.msgWarn=false;changed=true;
     }
   }
@@ -12790,16 +12910,12 @@ function jwSyncFromPhone(){
   if(document.__jwSyncBound)return;
   document.__jwSyncBound=true;
   /* Capture phase: many phone handlers re-render their container,
-     detaching the tapped element before the event bubbles to
-     document — a bubble-phase listener then never sees #phone and
-     the guide lagged until Next. Capturing first records the tap
-     while the element is still attached; the timers run after the
-     phone handler has updated the shared state. */
+     detaching the tapped element before the event bubbles. */
   function jwPhoneTap(e){
     if(jw.open&&e.target&&e.target.closest&&e.target.closest("#phone")){
       setTimeout(jwSyncFromPhone,0);
       setTimeout(jwSyncFromPhone,420);
-      setTimeout(jwSyncFromPhone,1500); /* simulated payment settles ~1.3s */
+      setTimeout(jwSyncFromPhone,1750); /* simulated payment settles ~1.3s */
     }
   }
   document.addEventListener("click",jwPhoneTap,true);
@@ -12809,8 +12925,8 @@ function jwSyncFromPhone(){
 function jwQuoteHTML(){
   return '<div class="jw-rows">'+
     '<div class="jw-row"><span>Artist performance fee (agreed, demo)</span><b>₹25,000</b></div>'+
-    '<div class="jw-row"><span>KalaSetu platform fee — 5%, organiser-paid</span><b>₹1,250</b></div>'+
-    '<div class="jw-row total"><span>Total</span><b>₹26,250</b></div>'+
+    '<div class="jw-row"><span>KalaSetu service fee — 5%, organiser-paid</span><b>₹1,250</b></div>'+
+    '<div class="jw-row total"><span>Total quotation</span><b>₹26,250</b></div>'+
     '<div class="jw-row"><span>Advance (50%)</span><b>₹13,125</b></div>'+
     '<div class="jw-row"><span>Remaining balance (50%)</span><b>₹13,125</b></div>'+
     '<div class="jw-row"><span>Artist receives</span><b>₹25,000 in full</b></div></div>';
@@ -12832,23 +12948,36 @@ function jwPhoneNowHTML(){
   var b=jwBooking();
   return '<div class="jw-phone-now">📱 In the phone now: <b>'+esc(jwPhonePageLabel(page))+'</b>'+
   (b?' · Booking <b>'+esc(b.id)+'</b> · '+esc(bookingStatusLabel(b)):"")+
-  '<br>Tap anything in the app — this guide follows the real screen and state.</div>';
+  '<br>Just press <b>Next →</b> — each step happens automatically in the real app. Tapping the phone is optional; this guide stays in sync.</div>';
 }
 function jwHeadHTML(lede,compact){
-  var view=jw.path==="artist"?"Artist Demo":(jw.role==="artist"?"Organiser Demo · Artist View":"Organiser Demo");
-  return '<div class="jw-kicker">Step '+jwSteps()[jw.step-1].n+' of 07 · '+view+' · Demo data</div>'+
+  return '<div class="jw-kicker">KalaSetu AI · '+jwJourney()+' · Step '+jw.step+' of 7 · Demo data</div>'+
   '<h2>'+esc(jwTitles()[jw.step-1])+'</h2>'+(compact?"":'<p class="jw-lede">'+lede+'</p>'+jwPhoneNowHTML());
 }
 function jwStep1HTML(){
-  return jwHeadHTML("First <b>Organiser Dashboard</b> + phone login in the phone — OTP is <b>simulated</b> and shown on screen, no real SMS. Then the organiser enters event requirements once in <b>Plan Your Event</b>; the festival scenario is prefilled — edit any field there, then Next runs matching on your inputs.")+
-  '<div class="jw-card"><h3>Sample scenario</h3>'+jwEventSummaryHTML()+
-  '<p class="jw-note" style="margin-top:12px">Audience size is scenario context only — it never gates matching; artists needed does. Matching then scores every sample artist on 8 weighted criteria and explains every point in the phone. Sample artists, simulated payment, demo only.</p></div>';
+  return jwHeadHTML("Welcome to <b>KalaSetu AI</b> — organisers discover traditional folk artists, book them transparently, and the artist receives the full agreed fee. The <b>Organiser Dashboard</b> is open in the phone; login used a <b>simulated OTP</b> completed automatically for this demo (no real SMS, no real account).")+
+  '<div class="jw-card"><h3>Demo scenario — Karnataka Cultural Festival</h3>'+jwEventSummaryHTML()+
+  '<p class="jw-note" style="margin-top:12px">Sample scenario and sample artists throughout. Press <b>Next →</b> and the event is created in the phone for you.</p></div>';
 }
 function jwStep2HTML(){
-  var head=jwHeadHTML("The existing weighted matching engine scored the sample registry against that exact brief — ranked results with per-criterion breakdowns are in the phone <b>AI Matches</b> screen. Deterministic browser logic in this demo; no live agent execution is claimed for this run.");
+  return jwHeadHTML("The organiser enters event date, location, art form, budget, audience size and performance requirements once. The phone <b>Create Event</b> form is already filled with clearly labelled demo inputs — nothing to type.")+
+  '<div class="jw-card"><h3>Event requirements (demo inputs)</h3>'+jwEventSummaryHTML()+
+  '<p class="jw-note" style="margin-top:12px">Audience size is scenario context only — it never gates matching; artists needed (troupe size) does. Press <b>Next →</b> to Discover Artists.</p></div>';
+}
+function jwStep3HTML(){
+  var count=document.querySelectorAll("#artistList .artist-card").length;
+  return jwHeadHTML("KalaSetu helps organisers discover artists by art form, location, budget and availability. <b>Discover</b> is open in the phone with the example search <b>“Dollu Kunitha”</b>"+(count?" — "+count+" result"+(count===1?"":"s")+" shown":"")+".")+
+  '<div class="jw-card"><h3>What Discover shows</h3><div class="jw-rows">'+
+  '<div class="jw-row"><span>Example search</span><b>Dollu Kunitha</b></div>'+
+  '<div class="jw-row"><span>Sample demo artists</span><b>8 · labelled sample</b></div>'+
+  '<div class="jw-row"><span>ICCR public-directory leads</span><b>6 · Not Yet Contacted</b></div>'+
+  '<div class="jw-row"><span>Directory leads bookable?</span><b>No — not contacted / consented</b></div></div>'+
+  '<p class="jw-note" style="margin-top:11px">Directory leads stay separate from demo artists and are never scored or quoted. Press <b>Next →</b> and AI matching ranks artists for this exact event.</p></div>';
+}
+function jwStep4HTML(){
+  var head=jwHeadHTML("The matching system evaluates suitability and ranks potential artists — every score is explained criterion by criterion in the phone <b>AI Artist Matching</b> screen. Deterministic browser logic in this demo; no live agent execution is claimed for this run.");
   if(!jw.matched||!state.matches.length){
-    return head+'<div class="jw-card"><p class="jw-note">No matching run yet in this demo session. Complete Event Setup first.</p>'+
-    '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwGoStep(1)">← Go to Event Setup</button></div></div>';
+    return head+'<div class="jw-card"><p class="jw-note">Matching has not run yet in this session — press <b>Next →</b> is not needed: use Previous to revisit Create Event, or Replay to restart the journey.</p></div>';
   }
   var exact=state.matches.filter(function(m){return m.tier!=="alternative";}).length;
   var cards=state.matches.slice(0,4).map(function(m,i){
@@ -12861,119 +12990,84 @@ function jwStep2HTML(){
     '<span class="jw-chip gold">Sample artist</span>'+
     (alt&&m.fails&&m.fails.length?'<p class="jw-note" style="color:#7a3410;margin-top:9px"><b>Why not a match:</b> '+esc(m.fails.join(" · "))+'</p>':"")+
     '<p class="jw-note" style="margin-top:9px">'+esc(m.why)+'</p>'+
-    '<div class="jw-actions"><button type="button" class="'+(alt?"jw-secondary":"jw-primary")+'" onclick="jwViewProfile('+a.id+')">View Artist Profile →</button></div></div>';
+    (alt?"":'<div class="jw-actions"><button type="button" class="jw-secondary" onclick="jwViewProfile('+a.id+')">Optional: view this profile →</button></div>')+'</div>';
   }).join("");
-  return head+'<p class="jw-note" style="margin-bottom:12px"><b>'+exact+'</b> sample artist'+(exact===1?"":"s")+' pass'+(exact===1?"es":"")+' every hard constraint. Top 4 of '+state.matches.length+' below; full breakdowns and the unconfirmed ICCR directory leads (never scored) are in the phone.</p>'+cards;
+  return head+'<p class="jw-note" style="margin-bottom:12px"><b>'+exact+'</b> sample artist'+(exact===1?"":"s")+' pass'+(exact===1?"es":"")+' every hard constraint (art form 30 · specialisation 15 · group size 10 · availability 10 · location 10 · budget 10 · language 10 · rating/trust 5 = 100). Top 4 of '+state.matches.length+' below; full breakdowns are in the phone. Press <b>Next →</b> for the top artist profile.</p>'+cards;
 }
 function jwVerifyHTML(a){
   return '<div class="jw-verify"><b>Verification — honest status: '+esc(verifyBadgeLabel(a))+'</b><br>'+
   'Levels, in order: <b>Self-declared</b> profile → <b>Community endorsed</b> → <b>Saathi field-checked</b> → <b>Document checked</b>, with identity only through an authorised provider in production (mock-only in this prototype, labelled where shown). '+
-  'This sample artist is <b>'+esc(verifyLabel(a))+'</b> in the demo workflow — no government verification is claimed, and no badge appears unless its check has passed. Trust score '+trustScore(a)+'/100 feeds matching as one small input (rating/trust, 5 of 100).</div>';
+  'This sample artist is <b>'+esc(verifyLabel(a))+'</b> in the demo workflow — no government verification is claimed, and no badge appears unless its check has passed.</div>';
 }
-function jwStep3HTML(){
-  var head=jwHeadHTML("The selected artist's real profile is open in the phone — portfolio, location, art form, availability and verification evidence, exactly as organisers see it.");
-  var a=jwSelectedArtist();
+function jwStep5HTML(){
+  var head=jwHeadHTML("The organiser can inspect the artist's art form, location, troupe size, experience, portfolio and verification status. The real <b>Artist Profile</b> is open in the phone, exactly as organisers see it.");
+  var a=jwSelectedArtist(),b=jwBooking();
+  if(!a&&b)a=ARTISTS[b.artistId];
   if(!a){
-    return head+'<div class="jw-card"><p class="jw-note">No artist selected yet. Run matching and open a profile from Step 02.</p>'+
-    '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwGoStep('+(jw.matched?2:1)+')">← '+(jw.matched?"Back to Matching":"Go to Event Setup")+'</button></div></div>';
+    return head+'<div class="jw-card"><p class="jw-note">No artist selected yet — Previous returns to AI Artist Matching.</p></div>';
   }
   var m=jwMatchFor(a.id),alt=m&&m.fails&&m.fails.length;
   return head+'<div class="jw-card"><h3>'+esc(a.name)+' <span class="jw-chip gold">Sample artist</span></h3>'+
   '<p class="jw-note">'+esc(a.about)+'</p><div class="jw-rows">'+
   '<div class="jw-row"><span>Art form</span><b>'+esc(a.cat)+' · '+esc(SPECS[a.id]||a.cat)+'</b></div>'+
-  '<div class="jw-row"><span>Location · group</span><b>'+esc(a.loc)+' · '+esc(a.group)+'</b></div>'+
+  '<div class="jw-row"><span>Location · troupe size</span><b>'+esc(a.loc)+' · '+esc(a.group)+'</b></div>'+
+  '<div class="jw-row"><span>Experience</span><b>'+esc(a.events?(""+a.events+"+ events · sample data"):"New artist · sample data")+'</b></div>'+
   '<div class="jw-row"><span>Languages</span><b>'+esc(a.langs.join(", "))+'</b></div>'+
   (m?'<div class="jw-row"><span>Match score</span><b>'+esc(m.total)+' / 100'+(alt?" · alternative":"")+'</b></div>':"")+
   '</div>'+jwVerifyHTML(a)+
-  (alt?'<div class="jw-status bad" style="margin-top:13px"><b>Booking gated for this brief:</b> '+esc(m.fails.join(" · "))+'. Edit the event in Step 01 or choose a matching artist in Step 02.</div>':"")+
-  '<p class="jw-note" style="margin-top:12px">Press Next to request this booking for the festival quote — the real Booking Quote screen opens in the phone.</p></div>';
+  (alt?'<div class="jw-status bad" style="margin-top:13px"><b>Booking gated for this brief:</b> '+esc(m.fails.join(" · "))+'.</div>':"")+
+  '<p class="jw-note" style="margin-top:12px">Press <b>Next →</b> for quotation and booking — consent and submission happen automatically as a labelled demo action.</p></div>';
 }
-function jwStep4HTML(){
-  var head=jwHeadHTML("The real <b>Booking Quote</b> is in the phone. Review the exact total, tick the consent box there, then press Next here or Approve in the phone — both call the same approval gate.");
+function jwStep6HTML(){
+  var head=jwHeadHTML("Transparent quotation: the artist's fee, the 5% KalaSetu service fee paid by the organiser, and the 50/50 advance–balance split. The real <b>Quotation and Booking</b> screen is in the phone — consent was ticked and the booking request submitted automatically for this demo.");
   var a=jwSelectedArtist(),b=jwBooking();
+  if(!a&&b)a=ARTISTS[b.artistId];
   if(!a||!b){
-    return head+'<div class="jw-card"><p class="jw-note">Select an artist and request the booking first (Steps 02–03).</p>'+
-    '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwGoStep('+(jw.matched?2:1)+')">← '+(jw.matched?"Back to Matching":"Go to Event Setup")+'</button></div></div>';
+    return head+'<div class="jw-card"><p class="jw-note">No quotation yet — Previous returns to the artist profile.</p></div>';
   }
-  var cb=document.getElementById("bookingConsent");
-  var consent=(cb&&cb.checked)||b.consent;
   return head+'<div class="jw-card"><h3>Quotation — '+esc(a.name)+' (sample)</h3>'+jwQuoteHTML()+
   '<div class="jw-sim">SIMULATED PAYMENT — NO REAL MONEY TRANSFERRED<small>Demo-mode disclaimer: no payment is taken, no funds are held, and no payout is made in this prototype. Production settlement requires an authorised payment provider.</small></div>'+
   '<div class="jw-rows"><div class="jw-row"><span>Booking</span><b>'+esc(b.id)+' · '+esc(bookingStatusLabel(b))+'</b></div>'+
-  '<div class="jw-row"><span>Consent (in phone)</span><b>'+(consent?"Ticked ✓":"Not yet — tick it in the phone quote")+'</b></div></div>'+
-  (b.stage>=4?'<p class="jw-note" style="margin-top:10px">Already submitted and approved — Next opens the same record in the Artist View. No duplicate will be created.</p>':"")+
-  '</div>';
-}
-function jwStep5HTML(){
-  var head=jwHeadHTML("",true);
-  var b=jwBooking();
-  if(!b){
-    return head+'<div class="jw-card"><h3>Booking inbox</h3><p class="jw-note">No incoming request yet. As organiser, complete Steps 01–04 and submit the demo booking request — it lands here instantly, on the same record.</p>'+
-    '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwSetRole(\'organiser\')">← Organiser View — create the request</button></div></div>';
-  }
-  var a=ARTISTS[b.artistId],dec=b.artistDecision||"pending",brief=b.briefSnapshot||jwBrief();
-  var status=dec==="accepted"?'<div class="jw-status ok"><b>✅ Accepted.</b> Booking '+esc(b.id)+' is accepted on the shared record. Press Next for the organiser confirmation.</div>':
-    dec==="declined"?'<div class="jw-status bad"><b>✕ Rejected.</b> Booking '+esc(b.id)+' is not confirmed and no payment is requested. Press Next to see the organiser view.</div>':
-    '<div class="jw-status wait"><b>⏳ New booking request — please respond.</b> Tap Accept booking or Decline in the phone, or use the buttons below. The advance unlocks only after acceptance.</div>';
-  return head+(dec==="pending"?'<div class="jw-actions" style="margin:0 0 14px"><button type="button" class="jw-primary" onclick="jwAccept()">✓ Accept Booking</button><button type="button" class="jw-secondary" onclick="jwReject()">✕ Reject Booking</button></div>':"")+status+
-  '<p class="jw-lede">You are now the artist. The incoming request in the phone <b>Artist View</b> is the exact booking the organiser submitted — one shared record, not a copy.</p>'+jwPhoneNowHTML()+'<div class="jw-card"><h3>Incoming request — '+esc(a.name)+' (sample)</h3><div class="jw-rows">'+
-  '<div class="jw-row"><span>Booking ID</span><b>'+esc(b.id)+'</b></div>'+
-  '<div class="jw-row"><span>Event</span><b>'+esc(brief.eventName||jw.event.name)+'</b></div>'+
-  '<div class="jw-row"><span>Location · date</span><b>'+esc(brief.city||jw.event.location)+' · '+esc(brief.dateLabel||jwDateLabel())+'</b></div>'+
-  '<div class="jw-row"><span>Art form · duration</span><b>'+esc(brief.specialisation||jw.event.art)+' · '+((brief.durationMins||120)/60)+' hours</b></div>'+
-  '<div class="jw-row"><span>Your fee</span><b>₹25,000 in full</b></div>'+
-  '<div class="jw-row"><span>Your advance / balance share</span><b>₹12,500 / ₹12,500 (simulated)</b></div>'+
-  '<div class="jw-row"><span>Status</span><b>'+esc(bookingStatusLabel(b))+'</b></div></div>'+
-
-  '</div>';
-}
-function jwStep6HTML(){
-  var head=jwHeadHTML("Back as organiser: the phone <b>Booking Tracker</b> shows the same booking, updated by the artist's decision — proof both views share one state.");
-  var b=jwBooking();
-  if(!b){
-    return head+'<div class="jw-card"><p class="jw-note">No demo booking yet. Submit the booking request in Step 04 and the artist response will appear here on the same record.</p>'+
-    '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwGoStep(1)">← Start at Event Setup</button></div></div>';
-  }
-  var a=ARTISTS[b.artistId],dec=b.artistDecision||"pending";
-  var banner=dec==="accepted"?'<div class="jw-status ok"><b>✅ Artist accepted — booking '+esc(b.id)+'.</b> Final confirmation completes with the simulated advance in Step 07; no real money moves.</div>':
-    dec==="declined"?'<div class="jw-status bad"><b>✕ Not confirmed — the artist rejected booking '+esc(b.id)+'.</b> No payment is requested. Choose another artist or Reset Demo; Previous returns to the artist response.</div>':
-    '<div class="jw-status wait"><b>⏳ Awaiting artist response</b> on booking '+esc(b.id)+'. Switch to Artist View to accept or reject — this screen updates on the same record.</div>';
-  function li(done,label,bad){
-    return '<li class="'+(bad?"bad":done?"done":"")+'"><span class="dot">'+(bad?"✕":done?"✓":"·")+'</span><span>'+label+'</span></li>';
-  }
-  return head+banner+'<div class="jw-card"><h3>Booking journey — '+esc(a.name)+' (sample)</h3><ul class="jw-timeline">'+
-  li(true,"Request sent — booking "+esc(b.id)+" at ₹26,250 (simulated)")+
-  li(dec==="accepted",dec==="accepted"?"Artist accepted":dec==="declined"?"Artist rejected — not confirmed, no payment requested":"Artist accepted — awaiting artist response",dec==="declined")+
-  li(b.stage>=5,dec==="accepted"?(b.stage>=5?"Awaiting advance — simulated advance tracked as paid":"Awaiting advance — simulated advance in Step 07"):"Awaiting advance")+
-  li(b.stage>=5&&dec==="accepted",b.stage>=5&&dec==="accepted"?"Confirmed — artist accepted and simulated advance tracked":"Confirmed")+
-  li(b.stage>=8||lifecycleOf(b)==="completed",(b.stage>=8||lifecycleOf(b)==="completed")?"Completed":"Completed — after performance and simulated balance")+
-  '</ul><p class="jw-note" style="margin-top:11px">Only stages the shared demo state has actually reached are ticked — nothing is shown confirmed before artist acceptance and the simulated advance.</p>'+
-  '<div class="jw-actions">'+
-  (dec==="declined"?'<button type="button" class="jw-primary" onclick="jwChooseAnother()">Choose Another Artist →</button><button type="button" class="jw-secondary" onclick="jwRestart()">↺ Reset Demo</button>':
-   dec==="pending"?'<button type="button" class="jw-primary" onclick="jwSetRole(\'artist\')">Switch to Artist View →</button>':"")+
-  '</div></div>';
+  '<div class="jw-row"><span>Consent</span><b>Ticked ✓ (demo auto-action)</b></div>'+
+  '<div class="jw-row"><span>Artist response</span><b>'+(b.artistDecision==="accepted"?"Accepted ✓":b.artistDecision==="declined"?"Rejected ✕":"Awaiting — Next accepts automatically (demo)")+'</b></div></div>'+
+  '<p class="jw-note" style="margin-top:11px">Outside this demo, the organiser ticks consent and approves personally — that gate is unchanged in the normal app. Press <b>Next →</b> for booking and payment tracking.</p></div>';
 }
 function jwStep7HTML(){
-  var head=jwHeadHTML("The simulated payment screen is in the phone. Below: exactly which parts are live, browser-based or simulated — no inflated claims.");
+  var head=jwHeadHTML("Booking status and payment tracking on one shared record — organiser and artist see the same booking. <b>Payment is simulated: no real money is transferred</b> in this prototype.");
   var b=jwBooking();
   var agents=[
    ["1 · Saathi Onboarding","Voice-first artist registration, Kannada first.","Spoken / typed answers (6 prompts)","Guided conversation; real browser speech recognition (kn-IN) with typed fallback; consent gate","Structured artist profile draft","Profile Intelligence","Browser: real kn-IN speech recognition · Lyzr: executed live 12 Dec"],
    ["2 · Profile Intelligence","Structures each artist record for matching and quotation.","Onboarding answers","Extraction and normalisation into art form, group, fee, languages, availability, verification status","One complete artist record","Event Intelligence / Matching","Browser demo logic here · Lyzr: executed live 12 Dec"],
-   ["3 · Event Intelligence","Parses the organiser brief and asks for missing essentials.","Event type, art form, date, city, budget, duration","Structured extraction; clarification gate instead of guessing","Structured brief (Step 01 phone brief)","Matching","Browser demo logic here · Lyzr: executed live 12 Dec, clarification gate resolved"],
-   ["4 · Matching","Scores every artist on 8 weighted criteria and explains every point.","Structured brief + artist records","Hard gates first, then the 100-point weighted rubric within tier","Ranked matches with per-criterion breakdown (Step 02)","Quotation & Agreement","Browser deterministic engine in this demo · Lyzr: live run reached Matching, then credits ran out — completion not claimed"],
+   ["3 · Event Intelligence","Parses the organiser brief and asks for missing essentials.","Event type, art form, date, city, budget, duration","Structured extraction; clarification gate instead of guessing","Structured brief (Create Event step)","Matching","Browser demo logic here · Lyzr: executed live 12 Dec, clarification gate resolved"],
+   ["4 · Matching","Scores every artist on 8 weighted criteria and explains every point.","Structured brief + artist records","Hard gates first, then the 100-point weighted rubric within tier","Ranked matches with per-criterion breakdown","Quotation & Agreement","Browser deterministic engine in this demo · Lyzr: live run reached Matching, then credits ran out — completion not claimed"],
    ["5 · Quotation & Agreement","Computes fee + 5% organiser-paid platform fee and the 50/50 split.","Selected artist record + brief","Quote maths, consent and organiser approval gate; artist acceptance gate","₹25,000 + ₹1,250 = ₹26,250 · ₹13,125 / ₹13,125","Execution & Impact Tracking","Browser demo logic here · Lyzr: not reached in the partial live run"],
    ["6 · Execution & Impact Tracking","Drives lifecycle, tracker, reminders and the impact record.","Approved, artist-accepted booking","Status tracking, simulated payment tracking, rescue re-match on decline","Status timeline, payment record, artist income record","Organiser + artist dashboards (same state)","Browser demo logic + simulated payment · Lyzr: not reached in the partial live run"]
   ];
-  return head+'<div class="jw-card"><h3>Payment breakdown</h3>'+jwQuoteHTML()+
+  function li(done,label,bad){
+    return '<li class="'+(bad?"bad":done?"done":"")+'"><span class="dot">'+(bad?"✕":done?"✓":"·")+'</span><span>'+label+'</span></li>';
+  }
+  var dec=b?(b.artistDecision||"pending"):"none";
+  var banner=!b?'<div class="jw-status wait"><b>No demo booking yet.</b> Previous revisits Quotation and Booking.</div>':
+    dec==="declined"?'<div class="jw-status bad"><b>✕ Not confirmed — the artist rejected booking '+esc(b.id)+'.</b> No payment is requested.</div>':
+    (dec==="accepted"&&b.stage>=5)?'<div class="jw-status ok"><b>✅ Confirmed — artist accepted and simulated advance tracked as paid.</b> Booking '+esc(b.id)+' · balance ₹13,125 after the performance (simulated).</div>':
+    dec==="accepted"?'<div class="jw-status wait"><b>⏳ Artist accepted — simulated advance processing in the phone…</b> The tracker opens automatically; no real money moves.</div>':
+    '<div class="jw-status wait"><b>⏳ Awaiting artist response</b> on booking '+esc(b.id)+'.</div>';
+  return head+banner+'<div class="jw-card"><h3>Booking &amp; payment tracking</h3>'+
+  (b?'<ul class="jw-timeline">'+
+  li(true,"Request submitted — booking "+esc(b.id)+" at ₹26,250 (simulated)")+
+  li(dec==="accepted",dec==="accepted"?"Artist accepted":dec==="declined"?"Artist rejected — not confirmed, no payment requested":"Artist acceptance pending",dec==="declined")+
+  li(b.stage>=5,b.stage>=5?"Advance ₹13,125 tracked as paid (simulated)":"Advance ₹13,125 — simulated payment")+
+  li(dec==="accepted"&&b.stage>=5,dec==="accepted"&&b.stage>=5?"Confirmed":"Confirmed — after acceptance + simulated advance")+
+  li(b.stage>=8||lifecycleOf(b)==="completed",(b.stage>=8||lifecycleOf(b)==="completed")?"Completed":"Completed — after performance and simulated balance")+
+  '</ul>':"")+jwQuoteHTML()+
   '<div class="jw-sim">SIMULATED PAYMENT — NO REAL MONEY TRANSFERRED<small>KalaSetu does not hold funds or make payouts in this prototype. Production requires an authorised payment provider with provider-approved settlement.</small></div>'+
-  '<div class="jw-rows"><div class="jw-row"><span>Advance status</span><b>'+(b&&b.stage>=5?"Paid (simulated) ✓":"Due now in the phone — simulated")+'</b></div>'+
-  '<div class="jw-row"><span>Balance status</span><b>After performance — simulated</b></div>'+
-  '<div class="jw-row"><span>Booking</span><b>'+(b?esc(b.id)+" · "+esc(bookingStatusLabel(b)):"No demo booking yet")+'</b></div></div>'+
-  '<p class="jw-note" style="margin-top:11px">Pay the advance in the phone (demo UPI, e.g. demo@okhdfcbank) and watch this guide and the tracker update on the same record.</p></div>'+
+  '<div class="jw-rows"><div class="jw-row"><span>Advance status</span><b>'+(b&&b.stage>=5?"Paid (simulated) ✓":dec==="declined"?"Not requested — booking rejected":"Processing / due — simulated")+'</b></div>'+
+  '<div class="jw-row"><span>Balance status</span><b>₹13,125 after performance — simulated</b></div>'+
+  '<div class="jw-row"><span>Booking</span><b>'+(b?esc(b.id)+" · "+esc(bookingStatusLabel(b)):"No demo booking yet")+'</b></div></div></div>'+
   '<div class="jw-card"><h3>Live vs browser vs simulated</h3><div class="jw-rows">'+
   '<div class="jw-row"><span>Live agent execution</span><b>Lyzr SuperFlow: 3 agents executed 12 Dec, reached Matching</b></div>'+
   '<div class="jw-row"><span>Browser demo logic</span><b>Matching, quotation, booking state in this demo</b></div>'+
-  '<div class="jw-row"><span>Simulated</span><b>Payment, sample artists, identity mock where labelled</b></div>'+
+  '<div class="jw-row"><span>Simulated</span><b>OTP, payment, sample artists, identity mock where labelled</b></div>'+
   '<div class="jw-row"><span>Pending integration</span><b>Payment provider, authorised identity provider, production auth</b></div></div>'+
   '<p class="jw-note" style="margin-top:11px">The six specialists are coordinated by a separate Orchestrator passing one case file. No completed live six-agent run is claimed.</p></div>'+
   '<h3 style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:26px;color:#173D32;margin:4px 0 10px">The six AI agents</h3>'+
@@ -12982,15 +13076,14 @@ function jwStep7HTML(){
     '<div class="io"><b>Input:</b> '+esc(g[2])+'<br><b>Task:</b> '+esc(g[3])+'<br><b>Output:</b> '+esc(g[4])+'<br><b>Supports next:</b> '+esc(g[5])+'</div>'+
     '<span class="jw-chip gold">'+esc(g[6])+'</span></details>';
   }).join("")+
-  '<div class="jw-card"><h3>Walkthrough complete</h3><p class="jw-note" style="font-size:14.5px">KalaSetu AI helps organisers discover suitable folk artists, understand recommendations, coordinate bookings and manage transparent payment information.</p>'+
-  '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwExploreTech()">Explore Technical Architecture →</button>'+
-  '<button type="button" class="jw-secondary" onclick="jwRestart()">↺ Reset Demo</button>'+
+  '<div class="jw-card"><h3>Organiser Journey complete</h3><p class="jw-note" style="font-size:14.5px">KalaSetu AI helps organisers discover suitable folk artists, understand recommendations, coordinate bookings and manage transparent payment information. Switch to the Artist Journey above, Replay, or Exit — app data stays as you left it.</p>'+
+  '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwSetPath(\'artist\')">Artist Journey →</button>'+
+  '<button type="button" class="jw-secondary" onclick="jwExploreTech()">Technical Architecture</button>'+
   '<button type="button" class="jw-secondary" onclick="jwClose(true)">Exit Demo</button></div></div>';
 }
-
-/* --- Artist Demo step content (detail lives in the phone) --- */
+/* --- Artist Journey guide content --- */
 function jwArtStatusHTML(){
-  var pend=pendingOwnArtist(),own=(state.myArtistId!=null)?ARTISTS[state.myArtistId]:null;
+  var own=(state.myArtistId!=null)?ARTISTS[state.myArtistId]:null;
   return '<div class="jw-rows">'+
   '<div class="jw-row"><span>Profile</span><b>'+(own?esc(own.name):"Not created yet")+'</b></div>'+
   '<div class="jw-row"><span>Review status</span><b>'+esc(reviewStatusLabel())+'</b></div>'+
@@ -12999,68 +13092,91 @@ function jwArtStatusHTML(){
   '</div>';
 }
 function jwArtStepHTML(){
-  var b=jwBooking(),pend=pendingOwnArtist(),own=(state.myArtistId!=null)?ARTISTS[state.myArtistId]:null;
+  var b=jwBooking(),own=(state.myArtistId!=null)?ARTISTS[state.myArtistId]:null,g=state.joinGate||{};
   if(jw.step===1){
-    return jwHeadHTML("The phone first screen offers <b>Organiser Dashboard</b> and <b>Artist Dashboard</b> — neither is forced. Tap <b>Artist Dashboard</b> in the phone, or press Next here.")+
-    '<div class="jw-card"><h3>Artist journey</h3><p class="jw-note">Profile by Kannada/English voice or typing → evidence submission → verification review (simulated reviewer, labelled) → approved badge → booking requests → history &amp; earnings. Unapproved profiles stay private.</p></div>';
+    return jwHeadHTML("This is the artist side of <b>KalaSetu AI</b>: join by voice in your own language, prove your art with evidence, earn a badge only after review, and receive your full agreed fee. The <b>Artist Dashboard</b> was selected automatically in the phone"+(own?"":" — with no profile yet, it opens registration")+".")+
+    '<div class="jw-card"><h3>Artist Journey — 7 steps</h3><p class="jw-note">Registration by voice/typing → artist profile → portfolio &amp; evidence → review &amp; verification (simulated reviewer, labelled) → booking requests → dashboard &amp; earnings. Unapproved profiles stay private. Just press <b>Next →</b>.</p>'+jwArtStatusHTML()+'</div>';
   }
   if(jw.step===2){
-    return jwHeadHTML("Saathi asks one question at a time in the phone — <b>ಕನ್ನಡ voice</b> where supported, typing always. Name, art form, town, troupe size, fee, languages, plus district / individual-or-group / experience / contact / portfolio.")+
-    '<div class="jw-card"><h3>Profile status</h3>'+jwArtStatusHTML()+
-    '<p class="jw-note" style="margin-top:10px">Tick consent in the phone, answer (sample answers work), then <b>Confirm Profile</b>. Next unlocks only when the profile really exists.</p></div>';
+    return jwHeadHTML("Artists provide their details using <b>voice (ಕನ್ನಡ kn-IN where supported) or typing</b> in supported languages — Saathi asks one question at a time in the phone. For this demo, consent and <b>sample answers were filled automatically</b> (labelled demo action); the real voice/typing path is unchanged in the app.")+
+    '<div class="jw-card"><h3>Sample registration answers</h3><div class="jw-rows">'+
+    '<div class="jw-row"><span>Name</span><b>'+esc(OB_DEMO.name)+'</b></div>'+
+    '<div class="jw-row"><span>Art form</span><b>'+esc(OB_DEMO.artForm)+' · Dollu Kunitha</b></div>'+
+    '<div class="jw-row"><span>Town / region</span><b>'+esc(OB_DEMO.region)+'</b></div>'+
+    '<div class="jw-row"><span>Troupe size</span><b>'+esc(OB_DEMO.groupSize)+' artists</b></div>'+
+    '<div class="jw-row"><span>Fee per event</span><b>'+fmtINR(+OB_DEMO.fee)+'</b></div>'+
+    '<div class="jw-row"><span>Languages</span><b>'+esc(OB_DEMO.languages)+'</b></div></div>'+
+    '<p class="jw-note" style="margin-top:11px">Press <b>Next →</b> to capture the full artist profile and create it.</p></div>';
   }
   if(jw.step===3){
-    var g=state.joinGate||{};
-    return jwHeadHTML("In the phone: finish a verification path and add <b>evidence</b> — competitions, certificates, awards, original performance videos, previous performance evidence, community references — with preview before submitting.")+
-    '<div class="jw-card"><h3>Evidence so far</h3>'+jwArtStatusHTML()+
-    '<div class="jw-rows"><div class="jw-row"><span>Evidence items</span><b>'+((g.evidenceItems||[]).length)+'</b></div>'+
-    '<div class="jw-row"><span>Verification steps</span><b>'+(joinGateComplete()?"Complete (demo/mock)":"In progress in the phone")+'</b></div></div>'+
-    '<p class="jw-note" style="margin-top:10px">Name/link preview only — no real upload storage in this prototype. Identity is mock-only; no government verification, no Aadhaar number/OTP.</p></div>';
+    var x=g.profileExtra||{};
+    return jwHeadHTML("The profile captures artist/troupe name, art form, district, group size, experience and performance fee — created in the phone and <b>held private</b>: hidden from Discover and matching until review approval.")+
+    '<div class="jw-card"><h3>Artist profile (sample)</h3><div class="jw-rows">'+
+    '<div class="jw-row"><span>Artist / troupe</span><b>'+esc(own?own.name:OB_DEMO.name)+'</b></div>'+
+    '<div class="jw-row"><span>Art form</span><b>'+esc(own?own.cat:OB_DEMO.artForm)+' · Dollu Kunitha</b></div>'+
+    '<div class="jw-row"><span>District</span><b>'+esc(x.district||"Mysuru district (demo)")+'</b></div>'+
+    '<div class="jw-row"><span>Individual / group</span><b>'+esc(x.type||"Group")+' · '+esc(own?own.group:OB_DEMO.groupSize+" artists")+'</b></div>'+
+    '<div class="jw-row"><span>Experience</span><b>'+esc(x.experience||"8 years (demo)")+'</b></div>'+
+    '<div class="jw-row"><span>Performance fee</span><b>'+fmtINR(own?own.fee:+OB_DEMO.fee)+'</b></div>'+
+    '<div class="jw-row"><span>Contact</span><b>Shared only after an approved booking</b></div>'+
+    '<div class="jw-row"><span>Portfolio</span><b>'+esc(x.portfolio||"Demo portfolio link")+'</b></div></div>'+
+    jwArtStatusHTML()+
+    '<p class="jw-note" style="margin-top:11px">Press <b>Next →</b> for portfolio and evidence submission.</p></div>';
   }
   if(jw.step===4){
-    return jwHeadHTML("The profile is <b>"+esc(reviewStatusLabel())+"</b>. The reviewer interface in the phone inspects profile + evidence and records Approve / More Evidence Required / Reject — a <b>simulated reviewer</b>, labelled; production needs authorised reviewers.")+
-    '<div class="jw-card"><h3>Review gate</h3>'+jwArtStatusHTML()+
-    '<p class="jw-note" style="margin-top:10px">Artists are <b>never auto-approved</b>. Next unlocks only on an Approved decision.</p></div>';
+    var items=(g.evidenceItems||[]).map(function(e){
+      return '<div class="jw-row"><span>'+esc(e.cat)+'</span><b>'+esc(e.title||e.link)+'</b></div>';
+    }).join("");
+    return jwHeadHTML("Artists submit certificates, awards, competition participation, original performance videos, previous performance evidence and community references. Sample evidence was submitted automatically in the phone (demo action), with mock/demo verification steps completed through the labelled shortcut.")+
+    '<div class="jw-card"><h3>Portfolio &amp; evidence submitted</h3>'+
+    (items?'<div class="jw-rows">'+items+'</div>':'<p class="jw-note">No evidence items yet.</p>')+
+    '<div class="jw-rows" style="margin-top:8px"><div class="jw-row"><span>Verification path</span><b>'+esc(g.path&&JOIN_PATHS[g.path]?JOIN_PATHS[g.path].label:"—")+' (demo/mock)</b></div>'+
+    '<div class="jw-row"><span>Review status</span><b>'+esc(reviewStatusLabel())+'</b></div></div>'+
+    '<p class="jw-note" style="margin-top:11px"><b>Honest limit:</b> evidence here is name/link preview only — no file is uploaded or stored in this prototype; real evidence storage needs the backend. Identity is mock-only; no Aadhaar number/OTP is collected. Press <b>Next →</b> for review.</p></div>';
   }
   if(jw.step===5){
-    return jwHeadHTML(jwOwnPublished()?"Approved and published — the real public profile with its badge is open in the phone. The artist is now eligible for organiser discovery and AI matching."
-      :"Approved by the reviewer (simulated). Publish in the phone — or press Next — and only then the badge appears and the artist joins Discover/matching.")+
-    '<div class="jw-card"><h3>Approved profile</h3>'+jwArtStatusHTML()+
-    (own?'<p class="jw-note" style="margin-top:10px">'+esc(own.cat)+' · 📍 '+esc(own.loc)+(own.district?' · '+esc(own.district):"")+' · '+esc(own.group)+' · fee '+fmtINR(own.fee)+'</p>':"")+'</div>';
+    return jwHeadHTML("Submitted evidence is reviewed before any badge: <b>Pending Review → simulated reviewer decision → Approved → published</b>. An award or certificate alone does not automatically prove identity or verification, and no government verification is claimed. The reviewer action here is a <b>labelled simulation</b> performed automatically for the demo.")+
+    '<div class="jw-card"><h3>Review &amp; verification</h3>'+jwArtStatusHTML()+
+    (jwOwnPublished()
+      ?'<div class="jw-status ok" style="margin-top:12px"><b>✓ Approved (simulated reviewer) and published.</b> The public profile with its badge is open in the phone — only now is the artist eligible for organiser discovery and AI matching.</div>'
+      :'<div class="jw-status wait" style="margin-top:12px"><b>Status: '+esc(reviewStatusLabel())+'.</b> The profile stays private and hidden from Discover until a reviewer approves and it is published. Artists are never auto-approved in the normal app.</div>')+
+    '<p class="jw-note" style="margin-top:11px">Production needs authorised reviewers and real evidence storage. Press <b>Next →</b> for booking requests.</p></div>';
   }
   if(jw.step===6){
     var dec=b?(b.artistDecision||"pending"):"none";
     var body="";
-    if(!b){
-      body='<p class="jw-note">No booking request yet. Create the festival demo request through the real organiser quote — consent and approval still happen in the phone — then accept or reject it here.</p>'+
-      '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwArtCreateBooking()">Create demo booking request →</button></div>';
-    }else if(b.stage<4){
-      body='<p class="jw-note">Quote created for <b>'+esc(ARTISTS[b.artistId].name)+'</b> (₹26,250 simulated). Tick consent and tap <b>Approve</b> in the phone quote, then press Next.</p>'+
-      '<div class="jw-actions"><button type="button" class="jw-primary" onclick="goApp(\'quote\',{nav:\'bookings\',noPhoneScroll:true});jwRender()">Open phone quote →</button></div>';
+    if(!b||b.stage<4){
+      body='<p class="jw-note">No submitted booking request yet — press <b>Next →</b> is not needed here: Replay restarts the journey, or Reset Demo clears it.</p>';
     }else if(dec==="pending"){
-      body='<div class="jw-status wait"><b>⏳ New booking request '+esc(b.id)+'.</b> Accept or reject in the phone Artist View, or here — same shared record.</div>'+
+      body='<div class="jw-status wait"><b>⏳ New booking request '+esc(b.id)+'.</b> Press <b>Next →</b> and the demo accepts it automatically — or choose here (optional):</div>'+
       '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwAccept()">✓ Accept Booking</button><button type="button" class="jw-secondary" onclick="jwReject()">✕ Reject Booking</button></div>';
     }else{
-      body='<div class="jw-status '+(dec==="accepted"?"ok":"bad")+'"><b>'+(dec==="accepted"?"✅ Accepted":"✕ Rejected")+' — booking '+esc(b.id)+'.</b> '+(dec==="accepted"?"Advance unlocks for the organiser (simulated).":"Not confirmed; no payment requested.")+' Press Next for history &amp; earnings.</div>';
+      body='<div class="jw-status '+(dec==="accepted"?"ok":"bad")+'"><b>'+(dec==="accepted"?"✅ Accepted":"✕ Rejected")+' — booking '+esc(b.id)+'.</b> '+(dec==="accepted"?"The simulated advance unlocks for the organiser.":"Not confirmed; no payment requested.")+' Press <b>Next →</b> for dashboard &amp; earnings.</div>';
     }
-    return jwHeadHTML("Booking requests land in the real <b>Artist View</b> in the phone — accept or reject updates the same shared booking the organiser sees.")+
-    '<div class="jw-card"><h3>Booking request</h3>'+body+'</div>';
+    return jwHeadHTML("Approved, eligible artist profiles receive relevant organiser booking requests and respond. The request in the phone <b>Artist Dashboard</b> is the one shared demo booking"+(b?" for sample troupe <b>"+esc(ARTISTS[b.artistId].name)+"</b> (₹25,000 + ₹1,250 = ₹26,250, simulated)":"")+" — the same record the organiser sees, not a copy.")+
+    '<div class="jw-card"><h3>Booking request</h3>'+body+
+    (b?'<div class="jw-rows" style="margin-top:10px"><div class="jw-row"><span>Booking</span><b>'+esc(b.id)+' · '+esc(bookingStatusLabel(b))+'</b></div>'+
+    '<div class="jw-row"><span>Artist fee</span><b>₹25,000 in full</b></div>'+
+    '<div class="jw-row"><span>Advance / balance share</span><b>₹12,500 / ₹12,500 (simulated)</b></div></div>':"")+'</div>';
   }
   /* step 7 */
   var mine=(state.bookings||[]).filter(function(x){return own&&x.artistId===own.id;});
-  return jwHeadHTML("The Artist View in the phone shows requests, availability, booking history, competition/certificate history, videos, earnings and payment status — simulated payment, full fee, 5% organiser-paid.")+
-  '<div class="jw-card"><h3>History &amp; earnings</h3>'+jwArtStatusHTML()+
+  return jwHeadHTML("Artists monitor bookings, availability, payment status and their performance portfolio from the <b>Artist Dashboard</b> in the phone — requests, earnings breakdown, verification ladder and notifications, on the same shared state.")+
+  '<div class="jw-card"><h3>Dashboard &amp; earnings</h3>'+jwArtStatusHTML()+
   '<div class="jw-rows"><div class="jw-row"><span>Shared demo booking</span><b>'+(b?esc(b.id)+" · "+esc(bookingStatusLabel(b)):"None yet")+'</b></div>'+
-  '<div class="jw-row"><span>Your bookings</span><b>'+mine.length+'</b></div>'+
+  '<div class="jw-row"><span>Artist fee (shared booking)</span><b>₹25,000 in full — 5% organiser-paid, never deducted</b></div>'+
+  '<div class="jw-row"><span>Advance status</span><b>'+(b&&b.stage>=5?"Tracked as paid (simulated) ✓":b&&b.artistDecision==="accepted"?"Due from organiser — simulated":"—")+'</b></div>'+
+  '<div class="jw-row"><span>Your own bookings</span><b>'+mine.length+'</b></div>'+
+  '<div class="jw-row"><span>Availability &amp; portfolio</span><b>In the phone dashboard / profile</b></div>'+
   '<div class="jw-row"><span>Notifications</span><b>🔔 bell in the phone app</b></div></div>'+
-  '<div class="jw-actions"><button type="button" class="jw-secondary" onclick="goApp(\'bookings\',{nav:\'bookings\',noPhoneScroll:true});jwRender()">Booking history →</button>'+
-  '<button type="button" class="jw-secondary" onclick="goApp(\'me\',{nav:\'profile\',noPhoneScroll:true});jwRender()">Profile, videos &amp; certificates →</button>'+
-  '<button type="button" class="jw-secondary" onclick="jwRestart()">↺ Reset Demo</button></div>'+
-  '<p class="jw-note" style="margin-top:10px">KalaSetu AI helps folk artists join by voice, prove their art with evidence, earn a badge only after review, and receive their full agreed fee.</p></div>';
+  '<div class="jw-actions"><button type="button" class="jw-secondary" onclick="goApp(\'bookings\',{nav:\'bookings\',noPhoneScroll:true});jwRender()">Optional: booking history →</button>'+
+  '<button type="button" class="jw-secondary" onclick="goApp(\'me\',{nav:\'profile\',noPhoneScroll:true});jwRender()">Optional: profile &amp; videos →</button></div>'+
+  '<p class="jw-note" style="margin-top:11px">Payment is simulated — no real money moves in this prototype. Artist Journey complete: switch to the Organiser Journey above, Replay, or Exit.</p>'+
+  '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwSetPath(\'organiser\')">Organiser Journey →</button>'+
+  '<button type="button" class="jw-secondary" onclick="jwClose(true)">Exit Demo</button></div></div>';
 }
 function jwRender(){
   jwRefreshMsg(); /* guide copy never contradicts the phone state */
-  if(jw.step===6&&jwEarned(5))jw.confirmationViewed=true;
   var prog=document.getElementById("jwProgress"),main=document.getElementById("jwMain"),foot=document.getElementById("jwFoot");
   if(!prog||!main||!foot)return;
   var orgBtn=document.getElementById("jwPathOrganiser"),artBtn=document.getElementById("jwPathArtist");
@@ -13068,26 +13184,23 @@ function jwRender(){
   if(artBtn){artBtn.classList.toggle("on",jw.path==="artist");artBtn.setAttribute("aria-pressed",jw.path==="artist");}
   prog.innerHTML=jwSteps().map(function(s,i){
     var step=i+1,done=jwEarned(step)&&step!==jw.step,cur=step===jw.step;
-    return '<button type="button" class="jw-step'+(done?" done":"")+(cur?" current":"")+'" aria-current="'+(cur?"step":"false")+'" onclick="jwGoStep('+step+')">'+
+    return '<button type="button" class="jw-step'+(done?" done":"")+(cur?" current":"")+'" aria-current="'+(cur?"step":"false")+'" aria-label="Step '+step+' of 7: '+esc(s.t)+'" onclick="jwGoStep('+step+')">'+
       '<span class="n">'+(done?"✓":s.n)+'</span><span class="tx"><b>'+esc(s.t)+'</b><small>'+(cur?"Current step":done?"Completed":"Upcoming")+'</small></span></button>';
   }).join("");
-  var keepScroll=(jw._renderedStep===jw.step)?main.scrollTop:0;
+  var keepScroll=(jw._renderedStep===jw.step&&jw._renderedPath===jw.path)?main.scrollTop:0;
   var openAgents=Array.prototype.map.call(main.querySelectorAll(".jw-agent"),function(d){return d.open;});
   var html=jw.path==="artist"?jwArtStepHTML():(jw.step===1?jwStep1HTML():jw.step===2?jwStep2HTML():jw.step===3?jwStep3HTML():jw.step===4?jwStep4HTML():jw.step===5?jwStep5HTML():jw.step===6?jwStep6HTML():jwStep7HTML());
   main.innerHTML=(jw.msg?'<div class="jw-msg'+(jw.msgWarn?" warn":"")+'" role="status">'+esc(jw.msg)+'</div>':"")+html;
   Array.prototype.forEach.call(main.querySelectorAll(".jw-agent"),function(d,i){if(openAgents[i])d.open=true;});
   main.scrollTop=keepScroll;
-  jw._renderedStep=jw.step;
-  var b=jwBooking();
-  var cont=jw.path==="artist"
-    ?{1:"Next: Artist Dashboard →",2:"Next: Evidence Submission →",3:"Next: Submit for Review →",4:"Next: Approved Profile →",5:"Next: Booking Requests →",6:"Next: History & Earnings →",7:"Finish — Close Demo"}[jw.step]
-    :{1:"Next: Find Matching Artists →",2:"Next: View Artist Profile →",3:"Next: Request Booking →",4:"Next: Send Booking Request →",5:"Next: Organiser Confirmation →",6:"Next: Payment & AI Insights →",7:"Finish — Close Demo"}[jw.step];
-  if(jw.path!=="artist"&&jw.step===1&&currentAppPage()==="login")cont=loginStage==="organiser"?"Next: Event Setup →":"Next: Organiser Login (simulated OTP) →";
-  if(jw.path!=="artist"&&jw.step===4&&b&&b.stage>=4)cont="Next: Artist Response →";
-  foot.innerHTML='<span class="where">Step '+jwSteps()[jw.step-1].n+' of 07 · '+esc(jwTitles()[jw.step-1])+' · '+(jw.path==="artist"?"Artist Demo":"Organiser Demo")+' · DEMO MODE · sample data · simulated OTP / review / payment</span>'+
-    '<button type="button" class="jw-secondary" onclick="jwBack()"'+(jw.step===1?" disabled":"")+'>← Previous</button>'+
-    '<button type="button" class="jw-secondary" onclick="jwReplay()" aria-label="Replay this step in the phone">↺ Replay</button>'+
-    '<button type="button" class="jw-primary" onclick="jwContinue()">'+cont+'</button>';
+  jw._renderedStep=jw.step;jw._renderedPath=jw.path;
+  var cont=jw.step>=7?"Finish ✓":"Next →";
+  foot.innerHTML='<span class="where">Step '+jw.step+' of 7 · '+esc(jwTitles()[jw.step-1])+' · '+jwJourney()+' · DEMO MODE · just press Next → · sample data · simulated OTP / review / payment</span>'+
+    '<span class="jw-bar" aria-hidden="true"><i style="width:'+Math.round(jw.step/7*100)+'%"></i></span>'+
+    '<button type="button" class="jw-secondary jw-arrow" onclick="jwBack()" aria-label="Previous step"'+(jw.step===1?" disabled":"")+'>← Previous</button>'+
+    '<button type="button" class="jw-secondary" onclick="jwReplay()" aria-label="Replay this journey from Step 1">↺ Replay</button>'+
+    '<button type="button" class="jw-secondary" onclick="jwClose(true)" aria-label="Exit Judge Demo">Exit</button>'+
+    '<button type="button" class="jw-primary jw-arrow" onclick="jwContinue()" aria-label="'+(jw.step>=7?"Finish and exit demo":"Next step: "+esc(jwTitles()[jw.step]))+'">'+cont+'</button>';
 }
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&jw.open)jwClose(true);
