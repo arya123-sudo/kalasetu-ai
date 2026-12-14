@@ -2610,7 +2610,7 @@ body>.toast{max-width:min(88vw,392px)}
           <div class="discover-tools">
             <div class="searchbar">
               <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
-              <input id="searchInput" type="text" placeholder="Search artists, art forms, cities — or speak ಕನ್ನಡ" aria-label="Search artists in Discover" oninput="renderArtists()"/>
+              <input id="searchInput" type="text" placeholder="Search artists, art forms, cities — or speak ಕನ್ನಡ" aria-label="Search artists in Discover" onfocus="markDiscoverContext()" oninput="renderArtists()"/>
               <button type="button" class="mic-mini" id="searchMic" onclick="voiceSearchMic()" aria-label="Voice search in Kannada"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
             </div>
             <div class="voice-live" id="voiceSearchLive" aria-live="polite"></div>
@@ -3935,7 +3935,7 @@ function resetDemo(keepAuditNote){
   if(typeof renderField==="function")renderField();
   if(typeof renderVoiceTests==="function")renderVoiceTests();
   if(typeof renderEconomics==="function")renderEconomics();
-  goApp("login");
+  goApp("login",{root:true,nav:"home"});
   auditLog("system","Demo reset","Judge reset: all session state cleared atomically (bookings, case, workflow log, payments, audit, disputes, feedback, voice, brief form, connector keys, restored storage). Panels agree on the deterministic first-run state; this entry starts the fresh audit trail.",null,true);
   toast("↺ Judge Reset ✓ Demo cleared — fresh first-run state");
 }
@@ -5154,34 +5154,92 @@ function econPreset(name){
 
 /* navigation */
 var NAVMAP={login:"home",home:"home",brief:"discover",matches:"discover",profile:"discover",quote:"bookings",pay:"payments",tracker:"bookings",bookings:"bookings",payments:"payments",voice:"discover",onboard:"profile",artist:"bookings",me:"profile"};
-/* in-phone navigation history: Back returns to the previous app
-   screen (profile -> home/discover, quote -> profile/matches, …),
-   with a sensible fallback when there is no history. */
+var NAV_KEYS=["home","discover","bookings","payments","profile"];
+/* In-phone navigation history. Discover is a scrolled section of the
+   home page, not its own page, so a bare page name cannot tell Home
+   from the Discover list. Every history entry therefore snapshots
+   the full previous view — page + desktop screen (iaScreen) +
+   bottom-nav tab + phone scroll — and Back restores all four, so
+   profile-from-Discover returns to the Discover list with Discover
+   highlighted in both navs, profile-from-featured returns to Home,
+   quote returns to matches/profile, and so on. Tab taps are roots:
+   they clear the stack, and Back from a tab root uses the parent
+   fallback below instead of whichever tab was tapped before. */
 var appHist=[],appBacking=false;
 function currentAppPage(){var on=document.querySelector(".pg.on");return on?on.id.replace("pg-",""):"home";}
+function currentNavKey(){var b=document.querySelector("#bottomNav button.on");return b&&NAV_KEYS.indexOf(b.dataset.nav)>-1?b.dataset.nav:null;}
+function discoverScrollTop(){
+  var box=document.getElementById("screens"),el=document.getElementById("discoverArtists");
+  if(!box||!el)return 0;
+  return Math.max(0,box.scrollTop+el.getBoundingClientRect().top-box.getBoundingClientRect().top-6);
+}
+function navSnapshot(page,fromNav){
+  var box=document.getElementById("screens");
+  var nav=fromNav&&NAV_KEYS.indexOf(fromNav)>-1?fromNav:(currentNavKey()||NAVMAP[page]||"home");
+  /* Scrolled down to the Discover list on the home page counts as
+     Discover even if the tab still says Home. */
+  if(page==="home"&&!fromNav&&nav!=="discover"&&box&&box.scrollTop>=discoverScrollTop()-160&&discoverScrollTop()>0)nav="discover";
+  var scroll=box?box.scrollTop:0;
+  if(page==="home"&&nav==="discover")scroll=Math.max(scroll,discoverScrollTop());
+  return{page:page,nav:nav,screen:nav,scroll:scroll};
+}
+/* One context key drives the desktop screen + desktop nav highlight
+   (via applyScreens/iaScreen) and the in-phone bottom-nav highlight
+   together, so the two navs can never disagree. */
+function applyNavContext(nav){
+  if(!nav||NAV_KEYS.indexOf(nav)<0)return false;
+  var changed=typeof iaScreen==="string"&&iaScreen!==nav;
+  if(typeof iaMode==="string"&&iaMode==="main"&&typeof iaScreen==="string"&&typeof applyScreens==="function"){
+    iaScreen=nav;applyScreens(); /* syncs desktop nav + bottom nav */
+  }
+  if(typeof syncBottomNav==="function")syncBottomNav(nav);
+  return changed;
+}
+function markDiscoverContext(){
+  if(currentAppPage()!=="home")return;
+  if(applyNavContext("discover")){
+    var phone=document.getElementById("phone");
+    if(phone)phone.scrollIntoView({behavior:"auto",block:"start"});
+  }
+}
 /* Back (←) is on every in-phone screen after a dashboard is opened.
-   It returns to the previous app screen from history; with no
+   It returns to the actual previous view from history; with no
    history it uses a sensible parent screen — never a dead end.
    Home / artist onboarding back out to the dashboard choice. */
 var BACK_FALLBACK={login:"login",home:"login",brief:"home",matches:"brief",profile:"home",quote:"profile",pay:"quote",tracker:"bookings",bookings:"home",payments:"home",voice:"home",onboard:"login",artist:"me",me:"home"};
+function backFallbackEntry(cur,fallback){
+  var target=fallback||BACK_FALLBACK[cur]||"home";
+  if((cur==="me"||cur==="artist")&&state.session&&state.session.role==="artist")target="login";
+  /* Parent context: a profile/brief with no history belongs to the
+     Discover list (not the top of Home); other parents keep their
+     own tab. */
+  if(target==="home"&&(cur==="profile"||cur==="brief"))
+    return{page:"home",nav:"discover",screen:"discover",scroll:discoverScrollTop()};
+  var nav=NAVMAP[target]||"home";
+  return{page:target,nav:nav,screen:nav,scroll:0};
+}
 function appBack(fallback){
-  var cur=currentAppPage(),target=null;
-  while(appHist.length){var t=appHist.pop();if(t!==cur&&document.getElementById("pg-"+t)){target=t;break;}}
-  if(!target){
-    target=fallback||BACK_FALLBACK[cur]||"home";
-    if((cur==="me"||cur==="artist")&&state.session&&state.session.role==="artist")target="login";
+  var cur=currentAppPage(),entry=null;
+  while(appHist.length){
+    var t=appHist.pop();
+    var e=typeof t==="string"?{page:t,nav:NAVMAP[t]||"home",screen:NAVMAP[t]||"home",scroll:t==="home"&&(NAVMAP[t]==="discover")?discoverScrollTop():0}:t;
+    if(e&&e.page!==cur&&document.getElementById("pg-"+e.page)){entry=e;break;}
   }
-  if(target==="login"&&typeof loginStage!=="undefined"){loginStage="choice";window.__loginCode=null;}
-  appBacking=true;goApp(target);appBacking=false;
-  if(target==="home"&&typeof syncBottomNav==="function")syncBottomNav("home");
+  if(!entry)entry=backFallbackEntry(cur,fallback);
+  if(entry.page==="login"&&typeof loginStage!=="undefined"){loginStage="choice";window.__loginCode=null;}
+  appBacking=true;
+  goApp(entry.page,{nav:entry.nav,scroll:entry.scroll,back:true});
+  appBacking=false;
   return currentAppPage();
 }
 /* Discover lives on the home screen: its ← returns to the top of
-   home (the previous view), keeping filters/search as they are. */
+   home (the previous view), keeping filters/search as they are,
+   with Home highlighted in both navs. The history stack is kept,
+   so Home's own ← still reaches the dashboard choice. */
 function discoverBack(){
   var box=document.getElementById("screens");
+  applyNavContext("home");
   if(box)box.scrollTo({top:0,behavior:"smooth"});
-  if(typeof syncBottomNav==="function")syncBottomNav("home");
   return currentAppPage();
 }
 function resetPhoneScroll(){var box=document.getElementById("screens");if(box)box.scrollTop=0;}
@@ -5215,7 +5273,7 @@ function renderFeaturedArtists(){
   var list=ARTISTS.filter(isPublishedArtist).slice(0,6);
   if(state.myArtistId!=null&&ARTISTS[state.myArtistId]&&isPublishedArtist(ARTISTS[state.myArtistId])&&!list.some(function(x){return x.id===state.myArtistId;}))list=[ARTISTS[state.myArtistId]].concat(list.slice(0,5));
   box.innerHTML=list.map(function(a){
-    return '<button type="button" class="featured-card" onclick="openProfile('+a.id+')" aria-label="View '+esc(a.name)+'">'+
+    return '<button type="button" class="featured-card" onclick="openProfile('+a.id+',\'home\')" aria-label="View '+esc(a.name)+'">'+
       '<div class="ph"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'"/><span class="sample-tag">'+(isOwnArtist(a)?"Your profile · Sample":"Sample")+'</span><span class="vbadge">'+(typeof verifyBadgeShort==="function"?verifyBadgeShort(a):"Self-declared*")+'</span></div>'+
       '<div class="bd"><h4>'+esc(a.name)+'</h4><div class="meta">'+esc(a.cat)+' · '+esc(a.loc)+'<br>'+(a.rating?("★ "+a.rating+" · sample rating"):"New artist")+'</div>'+
       '<div class="fee"><b>'+fmtINR(a.fee)+'</b> from</div></div></button>';
@@ -5238,7 +5296,12 @@ function renderHomeEvents(){
   return HG_EVENTS.length;
 }
 function renderHomeExtras(){renderFeaturedArtists();renderHomeEvents();refreshAppHome();}
-function goApp(page){
+/* ctx (optional): a nav key string, or {nav, fromNav, root, scroll,
+   back, noPhoneScroll}. root = tab/dashboard destination: clears the
+   back stack instead of pushing. fromNav = explicit origin tab
+   (Discover list vs Featured-on-Home) for the snapshot + highlight. */
+function goApp(page,ctx){
+  var c=typeof ctx==="string"?{nav:ctx}:(ctx||{});
   if(page!=="login"&&!state.session){state.session={role:"organiser",contact:"",via:"desktop demo entry"};saveDemo();}
   if(page==="pay"){
     if(state.booking&&["rejected","cancelled","completed"].indexOf(lifecycleOf(state.booking))>-1){toast("Booking "+state.booking.id+" is "+LIFE_LABEL[lifecycleOf(state.booking)]+" — payment is closed");page="tracker";}
@@ -5247,8 +5310,17 @@ function goApp(page){
     else if(state.payMode==="balance"&&state.booking.stage<7){toast("Balance is due after the performance");page="tracker";}
     else if(state.payMode==="balance"&&state.booking.stage>=8){toast("Completed ✓ Artist paid in full");page="tracker";}
   }
-  var prevPage=currentAppPage();
-  if(!appBacking&&prevPage&&prevPage!==page){appHist.push(prevPage);if(appHist.length>24)appHist.shift();}
+  var prevPage=currentAppPage(),prevNav=currentNavKey();
+  if(c.root)appHist=[];
+  else if(!appBacking&&!c.back&&prevPage&&prevPage!==page){appHist.push(navSnapshot(prevPage,c.fromNav));if(appHist.length>24)appHist.shift();}
+  /* Destination tab: explicit ctx wins; artist profile / artist view
+     inherit the tab they were opened from (Discover, Home, Profile,
+     Bookings, Payments); re-entering Home from the Discover list
+     stays Discover; everything else uses its own tab. */
+  var nav=c.nav&&NAV_KEYS.indexOf(c.nav)>-1?c.nav:
+    (page==="profile"||page==="artist")?(c.fromNav||prevNav||NAVMAP[page]):
+    page==="home"?(prevPage==="home"&&prevNav==="discover"?"discover":"home"):
+    (NAVMAP[page]||"home");
   document.querySelectorAll(".pg").forEach(function(p){p.classList.remove("on");});
   document.getElementById("pg-"+page).classList.add("on");
   if(page==="home"&&typeof refreshAppHome==="function")refreshAppHome();
@@ -5261,8 +5333,7 @@ function goApp(page){
   document.getElementById("screen").classList.toggle("login-on",page==="login");
   if(page==="login"&&typeof renderLogin==="function")renderLogin();
   if(page==="onboard"&&typeof renderJoinGate==="function")renderJoinGate();
-  var nav=NAVMAP[page]||"home";
-  syncBottomNav(nav);
+  var screenChanged=applyNavContext(nav);
   document.querySelectorAll("#journeySteps .jstep").forEach(function(b){b.classList.toggle("active",b.dataset.step===page);});
   if(page==="quote")renderQuote();
   if(page==="pay")renderPay();
@@ -5274,8 +5345,25 @@ function goApp(page){
   if(page==="matches"&&typeof renderMatches==="function")renderMatches();
   if(page==="brief"&&typeof syncBriefForm==="function"){syncBriefForm();if(typeof renderDemoPresets==="function")renderDemoPresets();}
   if(page==="onboard"&&typeof renderOb==="function")renderOb();
-  resetPhoneScroll();
-  requestAnimationFrame(function(){if(!window.__phoneScrollTarget)resetPhoneScroll();});
+  if(c.scroll!=null){
+    /* Back: restore the exact previous phone scroll (e.g. the
+       Discover list position), held across the next frame. */
+    var sbox=document.getElementById("screens");
+    window.__phoneScrollTarget=Date.now();
+    clearTimeout(window.__phoneScrollClear);
+    window.__phoneScrollClear=setTimeout(function(){window.__phoneScrollTarget=null;},700);
+    if(sbox)sbox.scrollTop=c.scroll;
+    requestAnimationFrame(function(){if(sbox)sbox.scrollTop=c.scroll;});
+  }else{
+    resetPhoneScroll();
+    requestAnimationFrame(function(){if(!window.__phoneScrollTarget)resetPhoneScroll();});
+  }
+  /* Desktop sections move when the screen changes; keep the phone
+     itself in view (root/tab callers position the page themselves). */
+  if(screenChanged&&!c.root&&!c.noPhoneScroll&&typeof iaMode==="string"&&iaMode==="main"){
+    var phoneEl=document.getElementById("phone");
+    if(phoneEl)phoneEl.scrollIntoView({behavior:c.back?"auto":"smooth",block:"start"});
+  }
 }
 function scrollToPhone(){if(typeof ensurePhoneScreen==="function")ensurePhoneScreen();document.getElementById("phone").scrollIntoView({behavior:"smooth",block:"start"});}
 function goVoice(){goApp("voice");scrollToPhone();}
@@ -5290,7 +5378,7 @@ function renderCats(){
     return '<button type="button" class="discover-chip'+(state.cat===c.name?" sel":"")+'" aria-pressed="'+(state.cat===c.name)+'" onclick="pickCat(\''+c.name+'\')">'+c.name+'</button>';
   }).join("");
 }
-function pickCat(name){state.cat=(state.cat===name?null:name);renderCats();renderArtists();if(state.cat&&currentAppPage()==="home")scrollPhoneTo("discoverArtists");}
+function pickCat(name){state.cat=(state.cat===name?null:name);renderCats();renderArtists();if(state.cat&&currentAppPage()==="home"){markDiscoverContext();scrollPhoneTo("discoverArtists");}}
 function discoverSearch(v){var s=document.getElementById("searchInput");if(s)s.value=v;renderArtists();} /* the one Discover search */
 function clearFilters(){state.cat=null;window.__voiceQuery=null;var vl=document.getElementById("voiceSearchLive");if(vl){vl.classList.remove("on");vl.innerHTML="";}document.getElementById("searchInput").value="";renderCats();renderArtists();}
 
@@ -5374,7 +5462,7 @@ function renderArtists(){
   }
   box.innerHTML=res.list.map(function(x){
     var a=x.a;
-    return '<button class="artist-card" onclick="openProfile('+a.id+')">'+
+    return '<button class="artist-card" onclick="openProfile('+a.id+',\'discover\')">'+
       '<div class="ph"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'"/><span class="sample-tag">'+(isOwnArtist(a)?"Your profile · "+registryId(a):"Sample artist · "+registryId(a))+'</span><span class="vbadge">'+(typeof verifyBadgeShort==="function"?verifyBadgeShort(a):"Self-declared*")+'</span></div>'+
       '<div class="bd"><div><h4>'+esc(a.name)+'</h4><div class="meta">📍 '+esc(a.loc)+' · '+esc(a.langs.join(" · "))+'<br>'+ratingText(a)+' · '+esc(a.cat)+
       (x.why?'<br><span style="color:#12703c;font-weight:600">'+esc(x.why)+'</span>':'')+
@@ -5415,12 +5503,19 @@ function pickCalDate(el,off,st){
   document.querySelectorAll(".cal-day").forEach(function(c){c.classList.remove("sel");});
   toast("Date selected: "+futureLabel(off));
 }
-function openProfile(id){
+/* origin: explicit tab the profile was opened from — "discover" for
+   the Discover list, "home" for Featured artists on Home. Without
+   it, the current tab is inherited (matches → Discover, own
+   profile → Profile, artist view → Bookings/Payments). Back then
+   returns to that exact previous view, scroll included. */
+function openProfile(id,origin){
   if(state.selected!==id||state.dateOff==null)state.dateOff=ARTISTS[id].availOff[0];state.selected=id;
   var a=artist();
+  var fromNav=origin&&NAV_KEYS.indexOf(origin)>-1?origin:(currentNavKey()||"discover");
+  var backLabel={home:"Back to home",discover:"Back to Discover artists",bookings:"Back to bookings",payments:"Back to payments",profile:"Back to your profile"}[fromNav]||"Back";
   document.getElementById("profileBox").innerHTML=
     '<div class="prof-ph"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'"/>'+
-    '<button type="button" class="back" aria-label="Back" onclick="appBack()">←</button>'+
+    '<button type="button" class="back" aria-label="'+backLabel+'" onclick="appBack()">←</button>'+
     '<button class="heart'+(state.favs[id]?" on":"")+'" id="heartBtn" onclick="toggleFav()" aria-label="Save artist">'+(state.favs[id]?"♥":"♡")+'</button>'+
     '<div class="comm-badge">✓ '+(typeof verifyBadgeLabel==="function"?verifyBadgeLabel(a):a.badge)+' · trust '+(typeof trustScore==="function"?trustScore(a):40)+'/100 (prototype workflow)</div>'+
     '<div class="prof-body">'+dupNoticeHTML()+(isOwnArtist(a)?'<div class="vj-ok" style="margin:0 0 12px"><b>This is your profile</b> — organisers see this page, including your verification badge above. <button class="mini-btn gold" style="margin-left:6px" onclick="vjGoStep(\'contact\')">Continue verification →</button></div>':"")+'<h3>'+esc(a.name)+'</h3>'+
@@ -5442,7 +5537,7 @@ function openProfile(id){
     '<div class="book-bar"><div class="p"><b>'+fmtINR(a.fee)+'</b><span>Travel &amp; food included within fee</span></div>'+
     (isOwnArtist(a)?'<button class="btn-navy" style="width:auto;padding:14px 22px" onclick="vjGoStep(\'contact\')">Continue verification</button></div><button class="btn-outline" style="margin-top:10px" onclick="bookNow()">Preview booking as organiser (demo)</button></div>'
     :'<button class="btn-navy" style="width:auto;padding:14px 26px" onclick="bookNow()">Book Now</button></div></div>');
-  goApp("profile");
+  goApp("profile",{fromNav:fromNav,nav:fromNav});
 }
 function toggleFav(){state.favs[state.selected]=!state.favs[state.selected];saveDemo();var h=document.getElementById("heartBtn");h.classList.toggle("on",state.favs[state.selected]);h.textContent=state.favs[state.selected]?"♥":"♡";toast(state.favs[state.selected]?"Saved to your shortlist ♥":"Removed from shortlist");}
 function pickDate(el,off){
@@ -5673,7 +5768,7 @@ function stageTime(i){
 function renderTracker(){
   var box=document.getElementById("trackerBox");
   if(!state.booking){
-    box.innerHTML='<div class="empty" style="margin:10px 0">No booking yet.<br>Discover an artist and tap <b>Book Now</b> to start the tracker.<br><button class="btn-navy" style="margin-top:16px" onclick="goApp(\'home\')">Discover Artists</button></div>';
+    box.innerHTML='<div class="empty" style="margin:10px 0">No booking yet.<br>Discover an artist and tap <b>Book Now</b> to start the tracker.<br><button class="btn-navy" style="margin-top:16px" onclick="appGo(\'discover\')">Discover Artists</button></div>';
     return;
   }
   var a=ARTISTS[state.booking.artistId],q=quote(a),st=state.booking.stage;
@@ -5727,7 +5822,7 @@ function renderTracker(){
     '<div class="tracker-actions">'+actions+
     (st>=5?'<button class="btn-outline" onclick="downloadReceipt()">⬇ Download Receipt / Invoice</button>':"")+
     ((lc==="pending"||lc==="approved")?'<div class="field" style="text-align:left"><label for="cancelReason">Cancel this booking — reason</label><select id="cancelReason"><option>Event cancelled by organiser</option><option>Date changed</option><option>Budget changed</option><option>Artist unavailable</option><option>Other reason</option></select></div><button class="btn-outline" style="border-color:#b42318;color:#b42318" onclick="cancelFromTracker()">Cancel booking'+(st>=5?" + simulated refund of amount paid":"")+'</button>':"")+
-    '<button class="btn-outline" onclick="goApp(\'home\')">Book Another Artist</button></div>';
+    '<button class="btn-outline" onclick="appGo(\'discover\')">Book Another Artist</button></div>';
 }
 function markPerformed(){if(lifecycleOf(state.booking)!=="approved"){toast("⛔ Only an Approved booking can be marked performed");return;}if(state.booking.artistDecision!=="accepted"){toast("⏸ Artist acceptance pending — performance is blocked until the artist accepts");goApp("artist");return;}state.booking.stage=7;recordStages(state.booking,[6,7]);bumpCase("performance confirmed — balance due");auditLog("user","Performance confirmed — payment tracking updated (simulated)","Booking "+state.booking.id+" performed and confirmed by organiser; held advance released to artist (simulated payment tracking), balance now due.");state.booking.rescue=false;if(typeof logAgent==="function")logAgent("execution","done","Performance marked complete — balance of "+fmtINR(quote(ARTISTS[state.booking.artistId]).half)+" now due; reminder sent to organiser.");saveDemo();renderTracker();if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();toast("Performed 🎭 Payment tracking updated — balance due");}
 function simulateDecline(){state.booking.rescue=true;state.booking.artistDecision="declined";state.booking.artistDecisionAt=new Date().toISOString();state.booking.artistDecisionSource="simulated decline (demo)";bumpCase("artist declined (simulated) — rescue started");auditLog("agent","Artist declined — rescue started","Matching re-runs on the same case "+state.booking.id+"; lifecycle stays Approved while a replacement is offered.");if(typeof logAgent==="function")logAgent("matching","wait","Artist declined — Matching re-ran on the same case brief to find a replacement; any fee change is shown before the organiser accepts.");saveDemo();renderTracker();syncDashboard();toast("Artist declined — rescue plan generated");}
@@ -5784,7 +5879,7 @@ function ownStripHTML(){
 function renderBookings(){
   var box=document.getElementById("bookingsBox");
   if(!state.bookings.length){
-    box.innerHTML=ownStripHTML()+'<div class="empty" style="margin:10px 0">No bookings yet — your performances will appear here.<br><button class="btn-navy" style="margin-top:16px" onclick="goApp(\'home\')">Find your next performance</button></div>';
+    box.innerHTML=ownStripHTML()+'<div class="empty" style="margin:10px 0">No bookings yet — your performances will appear here.<br><button class="btn-navy" style="margin-top:16px" onclick="appGo(\'discover\')">Find your next performance</button></div>';
     return;
   }
   box.innerHTML=ownStripHTML()+dupNoticeHTML()+state.bookings.slice().reverse().map(function(b){
@@ -5796,7 +5891,7 @@ function renderBookings(){
       ((lc==="cancelled"||lc==="rejected")?'<button class="btn-outline" onclick="removeBooking(\''+esc(b.id)+'\')">Remove from list</button>':"")+'</div>';
     return '<div class="booking-card"><button type="button" class="bk-main" onclick="viewBooking(\''+esc(b.id)+'\')"><span class="status-chip">'+esc(bookingStatusLabel(b))+'</span><b>'+esc(a.name)+'</b>'+
       '<div style="font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.7"><span class="bid">'+esc(b.id)+'</span><br>📅 '+futureLabel(b.dateOff)+' · 📍 '+esc(a.loc)+'<br>Total '+fmtINR(qq.total)+' · Artist receives '+fmtINR(qq.fee)+'</div></button>'+actions+'</div>';
-  }).join("")+'<img src="data:image/jpeg;base64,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" alt="Festival crowd" style="width:100%;height:104px;object-fit:cover;border-radius:14px;margin:4px 0 12px"/><button class="btn-outline" onclick="goApp(\'home\')">+ Book Another Artist</button>';
+  }).join("")+'<img src="data:image/jpeg;base64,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" alt="Festival crowd" style="width:100%;height:104px;object-fit:cover;border-radius:14px;margin:4px 0 12px"/><button class="btn-outline" onclick="appGo(\'discover\')">+ Book Another Artist</button>';
 }
 function cancelQuotedBooking(id){
   var b=state.bookings.filter(function(x){return x.id===id;})[0];if(!b)return;
@@ -5821,7 +5916,7 @@ function removeBooking(id){
 function renderPaymentsList(){
   var box=document.getElementById("paymentsBox");if(!box)return;
   if(!state.bookings.length){
-    box.innerHTML=ownStripHTML()+'<div class="empty" style="margin:10px 0">No payments yet.<br>When you book an artist, the advance and balance for each booking will be listed here (simulated).<br><button class="btn-navy" style="margin-top:16px" onclick="goApp(\'home\')">Find an artist</button></div>';
+    box.innerHTML=ownStripHTML()+'<div class="empty" style="margin:10px 0">No payments yet.<br>When you book an artist, the advance and balance for each booking will be listed here (simulated).<br><button class="btn-navy" style="margin-top:16px" onclick="appGo(\'discover\')">Find an artist</button></div>';
     return;
   }
   box.innerHTML=ownStripHTML()+'<p style="font-size:12.5px;color:var(--mut);line-height:1.6;margin:2px 0 14px">Advance and balance per booking. Payments are <b>simulated</b> in this prototype — no real money moves.</p>'+
@@ -5995,7 +6090,7 @@ function voiceSearchMic(){
     onFinal:function(text){
       if(btn)btn.classList.remove("listening");
       var r=applyVoiceSearch(text,true);
-      scrollPhoneTo("discoverArtists");
+      markDiscoverContext();scrollPhoneTo("discoverArtists");
       var note=speakReply(FOUND_LINE[state.lang](r.count),state.lang);
       if(note&&live)live.innerHTML+="<br><span style=\"color:var(--mut);font-size:12px\">"+esc(note)+"</span>";
     },
@@ -6038,16 +6133,16 @@ function voiceCommand(raw,spoken){
     if(typeof voiceToBrief==="function"&&voiceToBrief(text,t,spoken)){/* handled: brief extracted + matching ran */}
     else if(/story|kathe|ಕಥೆ|कहानी|కథ/.test(t)){
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Found storytelling artists for you — opening matches…");
-      setTimeout(function(){state.cat="Storytelling";renderCats();renderArtists();goApp("home");scrollPhoneTo("discoverArtists");},900);
+      setTimeout(function(){state.cat="Storytelling";renderCats();renderArtists();goApp("home","discover");scrollPhoneTo("discoverArtists");},900);
     }else if(/guide|heritage|hampi|temple tour|ಮಾರ್ಗದರ್ಶಿ|गाइड|గైడ్/.test(t)){
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Heritage guides near Hampi, from ₹2,000 — opening matches…");
-      setTimeout(function(){state.cat="Heritage Guide";renderCats();renderArtists();goApp("home");scrollPhoneTo("discoverArtists");},900);
+      setTimeout(function(){state.cat="Heritage Guide";renderCats();renderArtists();goApp("home","discover");scrollPhoneTo("discoverArtists");},900);
     }else if(/music|veena|dollu|drum|song|ಹಾಡು|ಸಂಗೀತ|संगीत|సంగీతం/.test(t)){
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Folk music artists near you — opening matches…");
-      setTimeout(function(){state.cat="Folk Music";renderCats();renderArtists();goApp("home");scrollPhoneTo("discoverArtists");},900);
+      setTimeout(function(){state.cat="Folk Music";renderCats();renderArtists();goApp("home","discover");scrollPhoneTo("discoverArtists");},900);
     }else if(/dance|troupe|kunitha|ನೃತ್ಯ|नृत्य|నృత్యం/.test(t)){
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>I found <b>3 folk dance troupes</b> near you. Lakshmi Folk Dance Troupe is sample-rated ★4.8 in Mysuru — opening matches…");
-      setTimeout(function(){state.cat="Dance";renderCats();renderArtists();goApp("home");scrollPhoneTo("discoverArtists");},1000);
+      setTimeout(function(){state.cat="Dance";renderCats();renderArtists();goApp("home","discover");scrollPhoneTo("discoverArtists");},1000);
     }else if(/book|performer|ಬುಕ್|बुक|బుక్/.test(t)){
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Let's book <b>Lakshmi Folk Dance Troupe</b> (sample rating ★4.8, Mysuru). Opening their profile…");
       setTimeout(function(){openProfile(0);},1000);
@@ -6059,7 +6154,7 @@ function voiceCommand(raw,spoken){
     }else if(parseVoiceQuery(text).city){
       var r=applyVoiceSearch(text,spoken);
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Showing "+r.count+" sample artists for <b>"+esc(r.parsed.city)+"</b> — opening results…");
-      setTimeout(function(){goApp("home");scrollPhoneTo("discoverArtists");},900);
+      setTimeout(function(){goApp("home","discover");scrollPhoneTo("discoverArtists");},900);
     }else{
       voiceReply("🎙 <b>“"+esc(text)+"”</b><br>I can find dance troupes, folk music, storytellers and heritage guides — try saying “ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು” or “Find folk dance troupe near me”.");
     }
@@ -6639,7 +6734,7 @@ function voiceToBrief(text,t,spoken){
   if(spec&&!ARTISTS.some(function(a){return specMatches(a,spec);})){
     voiceReply("🎙 <b>“"+esc(text)+"”</b><br>Understood: <b>"+esc(spec)+"</b>"+(parsed.city?" in <b>"+esc(parsed.city)+"</b>":"")+" — but <b>no artist in our sample registry performs "+esc(spec)+" yet</b>, so I will not substitute another art form. Opening strict search so you can correct the art form or city…");
     auditLog("agent","Voice brief — art form unavailable","Transcript: “"+text+"” → "+spec+" recognised, zero registry artists; accurate no-result, no substitution.");
-    setTimeout(function(){applyVoiceSearch(text,spoken);goApp("home");},1100);
+    setTimeout(function(){applyVoiceSearch(text,spoken);goApp("home","discover");scrollPhoneTo("discoverArtists");},1100);
     return true;
   }
   if(!parsed.city){
@@ -7688,9 +7783,9 @@ function enterArtistDashboard(){
   if(typeof setRole==="function")setRole("artist");
   saveDemo();
   var pending=pendingOwnArtist();
-  if(pending){goApp("onboard");toast("🎭 Profile saved — finish verification to get your badge");}
-  else if(state.myArtistId!=null&&ARTISTS[state.myArtistId]){goApp("me");toast("Welcome back 🎭 Your artist profile, badge & history");}
-  else{goApp("onboard");toast("🎭 Create your profile by voice (ಕನ್ನಡ) or typing");}
+  if(pending){goApp("onboard",{fromNav:"home",nav:"profile"});toast("🎭 Profile saved — finish verification to get your badge");}
+  else if(state.myArtistId!=null&&ARTISTS[state.myArtistId]){goApp("me",{fromNav:"home",nav:"profile"});toast("Welcome back 🎭 Your artist profile, badge & history");}
+  else{goApp("onboard",{fromNav:"home",nav:"profile"});toast("🎭 Create your profile by voice (ಕನ್ನಡ) or typing");}
   scrollToPhone();
 }
 function loginOneTap(role){chooseDashboard(role);}
@@ -7715,7 +7810,7 @@ function loginConfirm(){
   auditLog("user","Organiser login (demo OTP)","Logged in as organiser with phone ••••••"+phone.slice(-4)+" + simulated OTP. No real account or identity check.");
   saveDemo();
   if(typeof setRole==="function")setRole("organiser");
-  goApp("home");toast("Welcome 🎪 Discover folk artists near you");
+  goApp("home",{fromNav:"home",nav:"home"});toast("Welcome 🎪 Discover folk artists near you");
   scrollToPhone();
 }
 function logoutDemo(){
@@ -7723,11 +7818,11 @@ function logoutDemo(){
   state.session=null;window.__loginCode=null;window.__loginContact="";loginStage="choice";saveDemo();
   if(typeof setRole==="function")setRole("organiser");
   if(typeof showScreen==="function")showScreen("home",false);
-  goApp("login");appHist=[];scrollToPhone();
+  goApp("login",{root:true,nav:"home"});scrollToPhone();
   toast("Logged out — choose Organiser or Artist Dashboard");
 }
 function demoWalkthrough(chapter){
-  if(chapter==="login"){state.session=null;loginStage="choice";saveDemo();goApp("login");}
+  if(chapter==="login"){state.session=null;loginStage="choice";saveDemo();goApp("login",{root:true,nav:"home"});}
   else if(chapter==="verify"){state.session={role:"artist",contact:"",via:"demo walkthrough"};if(typeof setRole==="function")setRole("artist");saveDemo();goApp("onboard");}
   else if(chapter==="discover"){if(!state.session)state.session={role:"organiser",contact:"",via:"demo walkthrough"};saveDemo();appGo("discover");return;}
   else if(chapter==="match"){if(typeof runDemoPreset==="function")runDemoPreset(0);}
@@ -9827,6 +9922,7 @@ function runTests(){
   check("53 · Two experiences: screen-based Main App, module-based console, hero/top-nav Discover opens artist list from fresh state",function(){
     var prevMode=iaMode,prevRole=iaRole,prevScreen=iaScreen,prevModule=iaModule,prevAdv=!document.body.classList.contains("adv-off"),ok=false,detail="";
     var prevSession=state.session,prevPage=currentAppPage(),prevHist=appHist.slice(),prevStored=null;
+    var prevSelected53=state.selected,prevDateOff53=state.dateOff,prevCat53=state.cat;
     try{prevStored=localStorage.getItem("kalasetu-demo");}catch(e){}
     function vis(id){return getComputedStyle(document.getElementById(id)).display!=="none";}
     try{
@@ -9880,12 +9976,63 @@ function runTests(){
       var navBtn=document.querySelector('#roleNavOrganiser [data-rnav="discover"]');
       if(navBtn)navBtn.click();
       var navDiscoverOk=!!navBtn&&discoverLanded();
-      ok=homeOk&&discOk&&navClean&&ovOk&&testOk&&heroDiscoverOk&&navDiscoverOk;
-      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" topNavDiscoverFresh="+navDiscoverOk+". Main App Home shows the editorial landing with the phone app (its own home screen: header with ← back, greeting, quick actions, categories, featured artists, this-week shows, and one Discover Artists section with the single search + Kannada voice inside it; ← back on every in-phone screen and a clear Help & account Log out in Profile) below it on desktop, and that app home full-screen with no landing clutter on a real phone; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. Hero Discover Artists and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enter the organiser demo and open the Discover list directly — 8 sample artists with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. State restored after test.";
+      /* Back-destination audit: every \u2190 returns to the actual
+         previous view (page + scroll), with the same tab highlighted
+         in the bottom nav and the desktop nav. */
+      function navBoth(key){
+        var b=document.querySelector('#bottomNav [data-nav="'+key+'"]');
+        var d=document.querySelector('#roleNavOrganiser [data-rnav="'+key+'"]');
+        return iaScreen===key&&!!b&&b.classList.contains("on")&&!!d&&d.classList.contains("on");
+      }
+      function tapBack(sel){var b=document.querySelector(sel+" .back");if(b)b.click();return !!b;}
+      var sbox=document.getElementById("screens");
+      /* Discover list -> artist profile -> back = Discover list */
+      var discCard=document.querySelector("#artistList .artist-card");
+      if(discCard)discCard.click();
+      var profFromDiscOk=!!discCard&&currentAppPage()==="profile"&&navBoth("discover")&&
+        (document.querySelector("#pg-profile .back")||{}).getAttribute("aria-label")==="Back to Discover artists";
+      tapBack("#pg-profile");
+      var headEl=document.getElementById("discoverArtists");
+      var backToDiscOk=currentAppPage()==="home"&&navBoth("discover")&&
+        sbox.scrollTop>=discoverScrollTop()-2&&
+        headEl.getBoundingClientRect().top<=sbox.getBoundingClientRect().top+60&&
+        document.querySelectorAll("#artistList .artist-card").length===8;
+      /* Featured on Home -> profile -> back = Home (top, Home tab) */
+      appGo("home");
+      var featCard=document.querySelector("#featuredRow .featured-card");
+      if(featCard)featCard.click();
+      var profFromHomeOk=!!featCard&&currentAppPage()==="profile"&&navBoth("home");
+      tapBack("#pg-profile");
+      var backToHomeOk=currentAppPage()==="home"&&navBoth("home")&&sbox.scrollTop<discoverScrollTop()-160;
+      /* Brief -> matches -> profile: backs unwind one actual screen
+         at a time (matches, then brief, then home). */
+      goApp("brief");
+      var briefOk=currentAppPage()==="brief"&&navBoth("discover");
+      goApp("matches");openProfile(0);
+      var profFromMatchOk=currentAppPage()==="profile"&&navBoth("discover");
+      tapBack("#pg-profile");
+      var backToMatchOk=currentAppPage()==="matches"&&navBoth("discover");
+      tapBack("#pg-matches");
+      var backToBriefOk=currentAppPage()==="brief"&&navBoth("discover");
+      tapBack("#pg-brief");
+      var backChainHomeOk=currentAppPage()==="home"&&navBoth("home");
+      /* Tab roots: Back uses the parent (Home), never the tab that
+         was open before the tap. */
+      appGo("bookings");tapBack("#pg-bookings");
+      var tabBookBackOk=currentAppPage()==="home"&&navBoth("home");
+      appGo("payments");tapBack("#pg-payments");
+      var tabPayBackOk=currentAppPage()==="home"&&navBoth("home");
+      appGo("profile");tapBack("#pg-me");
+      var tabProfBackOk=currentAppPage()==="home"&&navBoth("home");
+      var backAuditOk=profFromDiscOk&&backToDiscOk&&profFromHomeOk&&backToHomeOk&&briefOk&&
+        profFromMatchOk&&backToMatchOk&&backToBriefOk&&backChainHomeOk&&
+        tabBookBackOk&&tabPayBackOk&&tabProfBackOk;
+      ok=homeOk&&discOk&&navClean&&ovOk&&testOk&&heroDiscoverOk&&navDiscoverOk&&backAuditOk;
+      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" topNavDiscoverFresh="+navDiscoverOk+" backAudit="+backAuditOk+"(discProfile="+profFromDiscOk+" backDiscover="+backToDiscOk+" featProfile="+profFromHomeOk+" backHome="+backToHomeOk+" brief="+briefOk+" matchProfile="+profFromMatchOk+" backMatches="+backToMatchOk+" backBrief="+backToBriefOk+" chainHome="+backChainHomeOk+" tabBookings="+tabBookBackOk+" tabPayments="+tabPayBackOk+" tabProfile="+tabProfBackOk+"). Main App Home shows the editorial landing with the phone app (its own home screen: header with ← back, greeting, quick actions, categories, featured artists, this-week shows, and one Discover Artists section with the single search + Kannada voice inside it; ← back on every in-phone screen and a clear Help & account Log out in Profile) below it on desktop, and that app home full-screen with no landing clutter on a real phone; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. Hero Discover Artists and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enter the organiser demo and open the Discover list directly — 8 sample artists with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. Back audit drives the real cards and back buttons: Discover list to artist profile (Discover highlighted in bottom + desktop nav) and back returns to the Discover list at its scroll position, not Home; Featured-on-Home to profile and back returns to Home with Home highlighted; brief to matches to profile unwinds back through matches and brief to home, one actual previous screen at a time; Bookings/Payments/Profile tab roots back to Home, never to whichever tab was open before. State restored after test.";
     }finally{state.session=prevSession;try{if(prevStored)localStorage.setItem("kalasetu-demo",prevStored);else localStorage.removeItem("kalasetu-demo");}catch(e){}
       iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();
       document.querySelectorAll(".pg").forEach(function(pg){pg.classList.toggle("on",pg.id==="pg-"+prevPage);});
-      syncBottomNav(NAVMAP[prevPage]||"home");appHist=prevHist;clearFilters();}
+      syncBottomNav(prevScreen||"home");appHist=prevHist;state.selected=prevSelected53;state.dateOff=prevDateOff53;clearFilters();state.cat=prevCat53;renderCats();renderArtists();}
     return{pass:ok,detail:detail};
   });
   check("54 · Role journeys: same categories, role-specific content",function(){
@@ -10088,7 +10235,7 @@ function runTests(){
       try{if(_svStored)localStorage.setItem("kalasetu-demo",_svStored);else localStorage.removeItem("kalasetu-demo");}catch(e){}
       setRole(_svRole);iaScreen=_svScreen;iaMode=_svMode;applyScreens();
       document.querySelectorAll(".pg").forEach(function(pg){pg.classList.toggle("on",pg.id==="pg-"+_svPage);});
-      syncBottomNav(NAVMAP[_svPage]||"home");appHist=_svHist;
+      syncBottomNav(_svScreen||"home");appHist=_svHist;
       renderPaymentsList();renderTracker();renderBookings();
     }
     return{pass:cardOk&&gateOk&&trustOk&&guideOk&&earnOk&&navOk&&claimOk&&codeOk&&dupOk&&payTabOk,
@@ -11372,8 +11519,8 @@ function ensurePhoneScreen(){
 function enterRole(role){
   setRole(role);
   if(!state.session){loginStage="choice";showScreen("home",false);goApp("login");scrollToPhone();toast("Choose Organiser Dashboard or Artist Dashboard");return;}
-  if(role==="artist"){showScreen("profile",false);goApp(pendingOwnArtist()?"onboard":(state.myArtistId!=null?"me":"onboard"));scrollToPhone();toast(pendingOwnArtist()?"Artist: finish verification to get your badge":"Artist: Profile → Verification → Badge → Bookings → Earnings");}
-  else{showScreen("discover",false);goApp("brief");scrollToPhone();toast("Organiser: Event brief → Matches → Quote → Acceptance → Advance → Tracker → Balance");}
+  if(role==="artist"){showScreen("profile",false);goApp(pendingOwnArtist()?"onboard":(state.myArtistId!=null?"me":"onboard"),{root:true,nav:"profile"});scrollToPhone();toast(pendingOwnArtist()?"Artist: finish verification to get your badge":"Artist: Profile → Verification → Badge → Bookings → Earnings");}
+  else{showScreen("discover",false);goApp("brief",{root:true,nav:"discover"});scrollToPhone();toast("Organiser: Event brief → Matches → Quote → Acceptance → Advance → Tracker → Balance");}
 }
 function markRoleNav(key){iaScreen=key;applyScreens();}
 function openArtForm(art,spec,city){
@@ -11397,12 +11544,13 @@ function appGo(key){
   if(key==="earnings")key="payments";
   if(MAIN_SCREENS.indexOf(key)<0)key="home";
   showScreen(key,false);
-  appHist=[];
-  if(key==="home"){clearFilters();goApp("home");scrollToPhone();}
-  else if(key==="bookings"){goApp(iaRole==="artist"?"artist":"bookings");scrollToPhone();}
-  else if(key==="payments"){goApp(iaRole==="artist"?"artist":"payments");scrollToPhone();}
-  else if(key==="profile"){goApp("me");scrollToPhone();}
-  syncBottomNav(key); /* tapped tab stays highlighted in the phone */
+  /* Tab tap = root: stack cleared, tapped tab highlighted in both
+     navs; Back from here uses the parent fallback, not the tab
+     that happened to be open before. */
+  if(key==="home"){clearFilters();goApp("home",{root:true,nav:"home"});scrollToPhone();}
+  else if(key==="bookings"){goApp(iaRole==="artist"?"artist":"bookings",{root:true,nav:"bookings"});scrollToPhone();}
+  else if(key==="payments"){goApp(iaRole==="artist"?"artist":"payments",{root:true,nav:"payments"});scrollToPhone();}
+  else if(key==="profile"){goApp("me",{root:true,nav:"profile"});scrollToPhone();}
   return iaScreen;
 }
 /* Discover Artists (hero, top nav, bottom nav) opens the artist list
@@ -11415,10 +11563,9 @@ function openDiscoverArtists(){
     state.session={role:"organiser",contact:"",via:"Discover Artists browse (demo)"};
     setRole("organiser");saveDemo();
   }
-  showScreen("discover",false);appHist=[];
+  showScreen("discover",false);
   clearFilters();renderArtists();
-  goApp("home");
-  syncBottomNav("discover");
+  goApp("home",{root:true,nav:"discover"});
   /* Land on the list deterministically: instant scrolls (no smooth
      race), repeated once after layout settles — but only while the
      user is still on this Discover view. */
@@ -11440,9 +11587,9 @@ function openDiscoverArtists(){
   return iaScreen;
 }
 function openPlanEvent(){
-  showScreen("discover",false);appHist=[];
-  goApp("brief");
-  scrollToPhone();syncBottomNav("discover");
+  showScreen("discover",false);
+  goApp("brief",{root:true,nav:"discover"});
+  scrollToPhone();
   return iaScreen;
 }
 /* Desktop top navigation: Home is the editorial landing front page
@@ -11452,10 +11599,9 @@ function roleGo(key){
   if(key==="opportunities")key="discover";
   if(key==="earnings")key="payments";
   if(key==="home"){
-    showScreen("home",false);appHist=[];clearFilters();
-    goApp(iaRole==="artist"?"artist":"home");
+    showScreen("home",false);clearFilters();
+    goApp(iaRole==="artist"?"artist":"home",{root:true,nav:"home",noPhoneScroll:true});
     window.scrollTo({top:0,behavior:"smooth"});
-    syncBottomNav("home");
     return iaScreen;
   }
   if(key==="discover"){
