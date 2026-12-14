@@ -2714,7 +2714,7 @@ body>.toast{max-width:min(88vw,392px)}
               </div>
               <div class="field"><label for="bfSpec">Specialisation (optional)</label><input id="bfSpec" type="text" value="Dollu Kunitha" placeholder="e.g. Dollu Kunitha, Yakshagana, veena"/></div>
               <div class="grid2">
-                <div class="field"><label for="bfDate">Event date</label><input id="bfDate" type="date"/></div>
+                <div class="field"><label for="bfDate">Event date</label><input id="bfDate" type="date" onchange="state.profileDateOff=null"/></div>
                 <div class="field"><label for="bfCity">City / venue</label><input id="bfCity" type="text" value="Mysuru" placeholder="e.g. Mysuru"/></div>
               </div>
               <div class="grid2">
@@ -3972,7 +3972,7 @@ function resetDemo(keepAuditNote){
   try{localStorage.removeItem("kalasetu-demo");}catch(e){}
   try{Object.keys(sessionStorage).filter(function(k){return k.indexOf("ks_")===0||k.indexOf("kalasetu-")===0;}).forEach(function(k){sessionStorage.removeItem(k);});}catch(e){}
   for(var i=ARTISTS.length-1;i>=8;i--)ARTISTS.splice(i,1);
-  state.booking=null;state.bookings=[];state.audit=[];state.disputes=[];state.feedback=[];state.verifyMeta={};state.consent={booking:false,onboard:false};state.dupNotice=null;state.matchNotice=null;state.exploreBrief=null;state.caseSeq=0;state.favs={};state.onboarded=[];state.selected=0;state.cat=null;state.dateOff=null;state.payMode="advance";state.payMethod="UPI";state.lang="kn";state.rating=0;state.brief=null;state.matches=[];state.caseFile=null;state.verifications={};state.payments=[];state.bookedSlots=[];state.failNextPay=false;state.customArtists=[];state.performRequests=[];state.trustMeta={};state.fieldInterviews=[];state.voiceTests=[];state.guideBookings=[];state.rsvps=[];state.myArtistId=null;state.verifyJourney={};state.session=null;state.joinGate=null;state.artistExtras={};
+  state.booking=null;state.bookings=[];state.audit=[];state.disputes=[];state.feedback=[];state.verifyMeta={};state.consent={booking:false,onboard:false};state.dupNotice=null;state.matchNotice=null;state.exploreBrief=null;state.caseSeq=0;state.favs={};state.onboarded=[];state.selected=0;state.cat=null;state.dateOff=null;state.profileDateOff=null;state.payMode="advance";state.payMethod="UPI";state.lang="kn";state.rating=0;state.brief=null;state.matches=[];state.caseFile=null;state.verifications={};state.payments=[];state.bookedSlots=[];state.failNextPay=false;state.customArtists=[];state.performRequests=[];state.trustMeta={};state.fieldInterviews=[];state.voiceTests=[];state.guideBookings=[];state.rsvps=[];state.myArtistId=null;state.verifyJourney={};state.session=null;state.joinGate=null;state.artistExtras={};
   window.__voiceQuery=null;window.__obHeard=null;window.__obHeardLang=null;
   if(typeof __guidePick!=="undefined")__guidePick=null;
   var toastEl=document.getElementById("toast");if(toastEl){toastEl.classList.remove("on");toastEl.textContent="";}
@@ -4226,7 +4226,7 @@ function dupNoticeHTML(){
   return '<div class="dup-notice" role="alert"><b>Duplicate booking protection:</b> '+esc(ARTISTS[d.artistId].name)+' is already booked on '+futureLabel(d.dateOff)+' under booking <span class="bid">'+esc(d.existingId)+'</span>. A second booking for the same artist, date and organiser was <b>blocked</b> — no duplicate ID, no double charge.<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:11px"><button class="mini-btn gold" onclick="viewExistingBooking()">View existing booking</button><button class="mini-btn" onclick="state.dupNotice=null;openProfile('+d.artistId+')">Choose another date</button><button class="mini-btn" onclick="state.dupNotice=null;goApp(\'matches\')">Choose another artist</button><button class="mini-btn" onclick="startNewCase()">Start new case</button></div></div>';
 }
 function startNewCase(){
-  state.dupNotice=null;state.matchNotice=null;state.brief=null;state.matches=[];state.caseFile=null;state.exploreBrief=null;
+  state.dupNotice=null;state.matchNotice=null;state.brief=null;state.matches=[];state.caseFile=null;state.exploreBrief=null;state.profileDateOff=null;
   auditLog("user","New case started","Organiser started a fresh case; existing bookings stay untouched in My Bookings/dashboard.");
   saveDemo();if(typeof renderWorkflow==="function")renderWorkflow();goApp("brief");scrollToPhone();
 }
@@ -5581,7 +5581,7 @@ function pickCalDate(el,off,st){
     toast("⛔ "+futureLabel(off)+" is "+st+" — pick a free date");
     return;
   }
-  state.dateOff=off;openProfile(a.id);state.dateOff=off;
+  state.dateOff=off;state.profileDateOff=off;var bd=document.getElementById("bfDate");if(bd)bd.value=inputDateForOffset(off);openProfile(a.id);state.dateOff=off;
   document.querySelectorAll(".cal-day").forEach(function(c){c.classList.remove("sel");});
   toast("Date selected: "+futureLabel(off));
 }
@@ -5625,7 +5625,7 @@ function toggleFav(){state.favs[state.selected]=!state.favs[state.selected];save
 function pickDate(el,off){
   var a=artist(),st=slotState(a.id,off,state.booking&&state.booking.artistId===a.id?state.booking.id:null);
   if(st==="booked"||st==="unavailable"){pickCalDate(el,off,st);return;}
-  state.dateOff=off;var _sc=document.getElementById("screens").scrollTop;openProfile(a.id);document.getElementById("screens").scrollTop=_sc;toast("Date selected: "+futureLabel(off));
+  state.dateOff=off;state.profileDateOff=off;var bd=document.getElementById("bfDate");if(bd)bd.value=inputDateForOffset(off);var _sc=document.getElementById("screens").scrollTop;openProfile(a.id);document.getElementById("screens").scrollTop=_sc;toast("Date selected: "+futureLabel(off));
 }
 function bookNow(){
   var a=artist();
@@ -5634,7 +5634,8 @@ function bookNow(){
   /* No invented brief: only the artist + art form are prefilled.
      City, budget, group size and event type are the organiser's to
      confirm; date/duration/language are labelled sample defaults. */
-  state.directArtistId=a.id;
+  var pickedOnProfile=(state.profileDateOff===off);
+  state.directArtistId=a.id;state.profileDateOff=off;
   var set=function(id,v){var e=document.getElementById(id);if(e)e.value=v;};
   set("bfName","");set("bfType","");set("bfArt",a.cat);
   set("bfSpec",(typeof SPECS!=="undefined"&&SPECS[a.id])?SPECS[a.id].split(" ").slice(0,2).join(" "):a.cat);
@@ -5644,7 +5645,7 @@ function bookNow(){
   GUIDE_SERVICES.forEach(function(sv,i){var c=document.getElementById("bfSvc"+i);if(c)c.checked=false;});
   var msg=document.getElementById("briefMsg");if(msg)msg.innerHTML="";
   var note=document.getElementById("briefPrefillNote");
-  if(note)note.innerHTML="<b>Booking "+esc(a.name)+"</b> (sample artist) — only the artist and art form are prefilled. Add your city, budget, group size and event type; the date ("+futureLabel(off)+"), 60-minute duration and Kannada language are <b>sample defaults</b> — change or confirm them before running matching. Nothing is booked yet.";
+  if(note)note.innerHTML="<b>Booking "+esc(a.name)+"</b> (sample artist) — only the artist and art form are prefilled. Add your city, budget, group size and event type; "+(pickedOnProfile?"the date ("+futureLabel(off)+") is the <b>free date you selected</b> on the artist profile, and the 60-minute duration and Kannada language are <b>sample defaults</b>":"the date ("+futureLabel(off)+"), 60-minute duration and Kannada language are <b>sample defaults</b>")+" — change or confirm them before running matching. Nothing is booked yet.";
   auditLog("user","Book Now — brief started for artist",a.name+" ("+a.cat+", sample artist). Only artist + art form prefilled; organiser confirms city/budget/group/type, sample defaults labelled.");
   goApp("brief");
   toast("Tell us about your event — "+a.name+" prefilled, the rest is yours to confirm");
@@ -6388,7 +6389,7 @@ function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"
 function groupRange(a){var m=String(a.group).match(/(\d+)\s*[–-]\s*(\d+)/);if(m)return[+m[1],+m[2]];if(/solo/i.test(a.group))return[1,1];var n=String(a.group).match(/\d+/);return n?[+n[0],+n[0]]:[1,10];}
 function durMins(a){var m=String(a.dur).match(/(\d+)\s*[–-]\s*(\d+)\s*(hour|mins)/i);if(m)return (+m[2])*(/hour/i.test(m[3])?60:1);m=String(a.dur).match(/(\d+)\s*(hour|mins)/i);return m?(+m[1])*(/hour/i.test(m[2])?60:1):60;}
 function dateOffsetFromInput(v){if(!v)return null;var d=new Date(v+"T12:00:00"),t=new Date();t.setHours(12,0,0,0);return Math.round((d-t)/86400000);}
-function inputDateForOffset(off){var d=new Date();d.setDate(d.getDate()+off);return d.toISOString().slice(0,10);}
+function inputDateForOffset(off){var d=new Date();d.setDate(d.getDate()+off);var p=function(n){return (n<10?"0":"")+n;};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
 /* Three judge demo presets: ready briefs whose dates are listed free
    days for the expected sample artist (availOff), with art form,
    specialisation, home city, group size, language and budget all
@@ -6441,15 +6442,21 @@ function runDemoPreset(i){
   toast("Sample demo brief run — matching results below");
 }
 function syncBriefForm(briefOverride){
+  /* A free date picked on the artist profile wins over any earlier
+     brief/sample date (e.g. picked 21 Dec, not the sample 18 Dec)
+     until a brief is actually submitted or a preset/voice brief
+     explicitly replaces it. */
+  if(briefOverride)state.profileDateOff=null;
+  var picked=(!briefOverride&&state.profileDateOff!=null)?state.profileDateOff:null;
   var src=briefOverride||state.brief;
-  var d=document.getElementById("bfDate");if(d&&!d.value)d.value=inputDateForOffset(src?src.dateOff:4);
-  if(!src)return;var b=src;
+  var d=document.getElementById("bfDate");if(d&&!d.value)d.value=inputDateForOffset(picked!=null?picked:(src?src.dateOff:4));
+  if(!src){if(d&&picked!=null)d.value=inputDateForOffset(picked);return;}var b=src;
   var set=function(id,v){var e=document.getElementById(id);if(e&&v!=null)e.value=v;};
   set("bfName",b.eventName||"");set("bfType",b.eventType);set("bfArt",b.artForm);set("bfSpec",b.specialisation);set("bfCity",b.city);
   set("bfGroup",b.groupSize);set("bfDuration",b.durationMins);set("bfLang",b.language);set("bfBudget",b.budget);
   var bg=document.getElementById("bfGuide");if(bg)bg.checked=!!b.guideNeeded;
   GUIDE_SERVICES.forEach(function(sv,i){var c=document.getElementById("bfSvc"+i);if(c)c.checked=(b.guideServices||[]).indexOf(sv)>-1;});
-  if(d)d.value=inputDateForOffset(b.dateOff);
+  if(d)d.value=inputDateForOffset(picked!=null?picked:b.dateOff);
 }
 function tryClarification(){document.getElementById("bfBudget").value="";document.getElementById("bfCity").value="";submitBrief(null);toast("Event Intelligence is asking for the missing fields");}
 function readBriefForm(){
@@ -6567,7 +6574,7 @@ function runMatching(b,opts){
   }else if(!sameBrief&&opts.amend){
     state.caseFile.version=(state.caseFile.version||1)+1;state.caseFile.lastUpdate="brief amended";state.caseFile.updatedAt=new Date().toISOString();state.caseFile.briefKey=key;
   }
-  state.brief=b;state.exploreBrief=null;
+  state.brief=b;state.exploreBrief=null;state.profileDateOff=null;
   var matchPool=ARTISTS.filter(isPublishedArtist);
   state.matches=matchPool.map(function(a){return normalizeMatch(scoreArtist(a,b));}).sort(function(x,y){
     var rank={exact:0,statewide:1,nearby:2,alternative:3};
