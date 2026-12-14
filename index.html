@@ -2627,6 +2627,65 @@ body.mode-main[data-screen="home"].phone-open #homeGuide{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.home-entry button,.home-final button{transition:none}}
 </style>
+<style id="option-c-css">
+/* ===== OPTION C (additive): opening explanation, six-scene story,
+   verification ladder, prominent Kannada voice, desktop sidebar,
+   frameless mobile app. No logic/data/handlers changed. ===== */
+.oc-opening{max-width:640px;margin:14px 0 0;font-size:15.5px;line-height:1.65;color:#f3ead6;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.oc-opening b{color:#ffd873}
+.oc-voice-btn{display:inline-flex;align-items:center;gap:9px;min-height:52px;border-radius:999px;border:2px solid #ffd873;background:#173D32;color:#F7F3EA;font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;padding:12px 24px}
+.oc-voice-btn:hover{background:#21503f}
+.oc-voice-note{margin:0;font-size:12.5px;color:#eadfce;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.oc-scenes{margin-top:34px}
+.oc-scene-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:6px}
+.oc-scene{position:relative;padding:20px 14px 16px 0;border-bottom:1px solid var(--line,#e2d7c2);color:#173D32}
+.oc-scene+.oc-scene{padding-left:14px}
+.oc-scene:before{content:"";position:absolute;top:37px;left:50px;right:0;border-top:2px dashed rgba(185,154,89,.65)}
+.oc-scene:last-child:before{display:none}
+.oc-scene .n{position:relative;z-index:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#C66A45;color:#fff;font-weight:800;font-size:15px}
+.oc-scene b{display:block;font-size:15px;line-height:1.3;margin-top:11px}
+.oc-scene small{display:block;font-size:12.5px;line-height:1.55;color:#5f6f68;margin-top:4px}
+.oc-verify{margin-top:26px;border:1.5px solid var(--line,#e2d7c2);border-radius:18px;background:#fffdf7;padding:6px 20px}
+.oc-verify summary{display:flex;align-items:center;min-height:52px;cursor:pointer;font-weight:800;color:#173D32;font-size:16px}
+.oc-verify ol{margin:4px 0 12px;padding-left:22px;color:#43544c;font-size:14px;line-height:1.65}
+.oc-verify li{margin:7px 0}
+.oc-verify li b{color:#173D32}
+.oc-verify p{font-size:13.5px;line-height:1.65;color:#5f6f68;margin:0 0 14px}
+.oc-voice-discover{display:flex;align-items:center;justify-content:center;gap:9px;width:calc(100% - 36px);margin:10px 18px 2px;min-height:50px;border-radius:999px;border:2px solid #B99A59;background:#173D32;color:#F7F3EA;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;padding:11px 16px}
+.oc-voice-discover-note{margin:6px 18px 0;font-size:11.5px;line-height:1.5;color:var(--mut)}
+.oc-sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:212px}
+  .oc-sidebar{display:flex;flex-direction:column;gap:4px;position:fixed;left:0;top:0;bottom:0;width:212px;z-index:65;background:#173D32;color:#F7F3EA;padding:22px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto}
+  .oc-sidebar .oc-brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;font-weight:700;line-height:1.05;margin-bottom:4px}
+  .oc-sidebar .oc-brand span{color:#d8c08a}
+  .oc-sidebar .oc-tag{font-size:11.5px;line-height:1.5;color:#cfe0d4;margin:0 0 18px}
+  .oc-sidebar button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;border-radius:12px;background:transparent;color:#F7F3EA;font-family:inherit;font-size:14.5px;font-weight:700;text-align:left;padding:11px 13px;cursor:pointer}
+  .oc-sidebar button:hover{background:rgba(247,243,234,.12)}
+  .oc-sidebar button:focus-visible{outline:3px solid #d8c08a;outline-offset:2px}
+  .oc-sidebar .oc-side-demo{background:#C66A45;margin-top:14px;justify-content:center}
+  .oc-sidebar .oc-side-demo:hover{background:#b25a38}
+  .oc-sidebar .oc-side-foot{margin-top:auto;font-size:11px;line-height:1.55;color:#b9cec0}
+}
+@media(max-width:980px){.oc-opening{color:#2f4038;text-shadow:0 1px 0 rgba(247,243,234,.9),0 0 14px rgba(247,243,234,.85)}.oc-opening b{color:#9c4a28}.oc-voice-note{color:#43544c;text-shadow:0 1px 0 rgba(247,243,234,.9)}}
+@media(max-width:980px){.oc-scene-grid{grid-template-columns:repeat(3,1fr)}.oc-scene:nth-child(3):before{display:none}}
+@media(max-width:640px){
+  .oc-opening{font-size:14.5px}
+  .oc-voice-btn{flex:1 1 100%;justify-content:center;min-height:54px}
+  .oc-scene-grid{grid-template-columns:1fr 1fr}
+  .oc-scene:before{display:none}
+  .oc-scene{min-height:0;padding:16px 10px 14px 0}
+  .oc-verify{padding:4px 16px}
+  /* Full-screen app on real phones: no simulated phone frame/status bar */
+  body:not(.jw-open) #app{padding:0}
+  body:not(.jw-open) #app .wrap{padding:0}
+  body:not(.jw-open) .phone{width:100%;padding:0;border-radius:0;box-shadow:none;background:transparent}
+  body:not(.jw-open) .phone:before{display:none}
+  body:not(.jw-open) .screen{border-radius:0;height:min(840px,calc(100svh - 118px));min-height:520px}
+  body:not(.jw-open) .statusbar{display:none}
+}
+@media(prefers-reduced-motion:reduce){.oc-sidebar button,.oc-voice-btn{transition:none}}
+</style>
 <style>
 /* ---------- Judge Demo: presentation panel (reference design) ----------
    Large rounded dark navy/indigo panel, thin antique-gold border,
@@ -2881,6 +2940,18 @@ body.jw-open .toast{z-index:100004}
     <div class="jw-footpill" aria-hidden="true">Step through the complete organiser and artist journey</div>
   </div>
 </div>
+<nav class="oc-sidebar" aria-label="KalaSetu desktop navigation">
+  <div class="oc-brand">KalaSetu <span>AI</span></div>
+  <p class="oc-tag">Folk artists, found by voice — booked with trust, paid in full.</p>
+  <button type="button" onclick="roleGo('home')">Home</button>
+  <button type="button" onclick="roleGo('discover')">Discover Artists</button>
+  <button type="button" onclick="roleGo('bookings')">Bookings</button>
+  <button type="button" onclick="roleGo('payments')">Payments</button>
+  <button type="button" onclick="roleGo('profile')">Profile</button>
+  <button type="button" class="oc-side-demo" onclick="openJudgeWorkspace()">Start Judge Demo →</button>
+  <button type="button" onclick="setMode('console')">Judge / Technical Console</button>
+  <p class="oc-side-foot">Demo sample artists · simulated payment · artist fee paid in full in the model.</p>
+</nav>
 <div class="modebar" id="modebar">
   <div class="modebar-in">
     <div class="mb-brand">KalaSetu <span>AI</span></div>
@@ -2921,6 +2992,7 @@ body.jw-open .toast{z-index:100004}
     <h1 class="wordmark">KalaSetu <span class="ai">AI</span></h1>
     <p class="land-head">Connecting India's Folk Artists to the Events That Matter.</p>
     <p class="land-sub">Discover authentic folk talent, match intelligently and book confidently — while preserving India's cultural heritage.</p>
+    <p class="oc-opening"><b>Every folk artist deserves a stage, a fair fee, and a voice.</b> Today organisers find artists through middlemen and word of mouth, while artists miss bookings and wait on unclear payments. KalaSetu connects both sides directly: the organiser describes an event, AI matching explains who fits and why, and the artist's full fee is shown in a transparent quote before anyone commits.</p>
     <div class="home-entries" aria-label="Choose judge demo or real application">
       <div class="home-entry home-entry-primary">
         <h2>Judge Demo</h2>
@@ -2938,7 +3010,8 @@ body.jw-open .toast{z-index:100004}
     <div class="home-hero-actions">
       <button type="button" class="home-discover-btn" onclick="openMobileApp()" aria-label="Open the KalaSetu mobile application — Organiser or Artist Dashboard">📱 Open Mobile App →</button>
       <button type="button" class="home-discover-btn" onclick="openDiscoverArtists()" aria-label="Discover Artists — open the artist list">Discover Artists →</button>
-      <p class="home-voice-line">Kannada voice search lives in Discover — <button type="button" class="home-voice-link" onclick="goVoice()">Speak in ಕನ್ನಡ →</button></p>
+      <button type="button" class="oc-voice-btn" onclick="goVoice()" aria-label="Speak in Kannada to find folk artists by voice">🎙 Speak in ಕನ್ನಡ — find artists by voice</button>
+      <p class="oc-voice-note">Real browser speech recognition (kn-IN) with typed fallback if the mic is unavailable.</p>
     </div>
   </div>
   <svg class="skyline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
@@ -2976,6 +3049,28 @@ body.jw-open .toast{z-index:100004}
       <div class="home-why-item"><span class="n">03</span><h3>Simplified Booking Coordination</h3><p>Help organisers and artists manage requests, agreements and payment information.</p></div>
     </div>
   </div>
+  <div class="oc-scenes" aria-label="KalaSetu in six scenes">
+    <div class="home-guide-head"><h2>KalaSetu in six scenes</h2><span>The story</span></div>
+    <div class="oc-scene-grid">
+      <div class="oc-scene"><span class="n">1</span><b>The problem</b><small>Skilled folk artists stay invisible; bookings run on middlemen, unclear fees and delayed payment.</small></div>
+      <div class="oc-scene"><span class="n">2</span><b>Voice onboarding</b><small>Saathi helps an artist join by speaking ಕನ್ನಡ — no English form stands between them and work.</small></div>
+      <div class="oc-scene"><span class="n">3</span><b>Discover &amp; match</b><small>The organiser's event brief is scored against artists out of 100, with every criterion explained.</small></div>
+      <div class="oc-scene"><span class="n">4</span><b>Trust &amp; verification</b><small>Evidence levels and consent are shown honestly — no verified badge without checks behind it.</small></div>
+      <div class="oc-scene"><span class="n">5</span><b>Quote &amp; booking</b><small>Artist fee in full + 5% organiser-paid fee, counter-offer supported, agreement generated, artist accepts.</small></div>
+      <div class="oc-scene"><span class="n">6</span><b>Paid &amp; tracked</b><small>50% advance, 50% balance, tracked to completion — simulated in this prototype, labelled as such.</small></div>
+    </div>
+  </div>
+  <details class="oc-verify">
+    <summary>How artist verification works — five honest levels</summary>
+    <ol>
+      <li><b>Profile submitted</b> — the artist (or Saathi, with consent) has shared their details. A profile alone is never called verified.</li>
+      <li><b>Contact evidence checked</b> — phone/contact reachability confirmed, so an organiser can actually reach the artist.</li>
+      <li><b>Performance evidence reviewed</b> — photos, audio or video of real performances are reviewed as supporting evidence.</li>
+      <li><b>Community reference obtained</b> — a Saathi field-check or community endorsement adds human evidence, kept separate from identity checks.</li>
+      <li><b>Verified status approved</b> — only after the checks above pass does an artist carry a verified badge.</li>
+    </ol>
+    <p>Consent and evidence are captured before anything is published. The 8 artists in this demo are labelled sample artists, separate from real pilot artists. Identity verification here is a labelled mock — no government identity claim is made, and no Aadhaar number or OTP is collected.</p>
+  </details>
   <div class="home-final">
     <p>Experience how technology connects culture with opportunity.</p>
     <button type="button" onclick="openJudgeWorkspace()">Start Judge Demo →</button>
@@ -3071,6 +3166,8 @@ body.jw-open .toast{z-index:100004}
               <input id="searchInput" type="text" placeholder="Search artists, art forms, cities" aria-label="Search artists in Discover" onfocus="markDiscoverContext()" oninput="discoverSearchInput()"/>
               <button type="button" class="mic-mini" id="searchMic" onclick="voiceSearchMic()" aria-label="Voice search in Kannada"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
             </div>
+            <button type="button" class="oc-voice-discover" onclick="voiceSearchMic()" aria-label="Speak in Kannada to search artists">🎙 Speak in ಕನ್ನಡ to search artists</button>
+            <p class="oc-voice-discover-note">Try “ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು”. If the mic or browser speech recognition is unavailable, type in the search box instead — the same artists are searched either way.</p>
             <div class="voice-live" id="voiceSearchLive" aria-live="polite"></div>
             <div class="discover-chips" id="discoverCats" aria-label="Filter artists by art form"></div>
           </div>
@@ -11616,8 +11713,9 @@ function runTests(){
       var pay=(mob57||vis("paymentsInfo"))&&vis("app")&&!vis("trust")&&!vis("top");
       showScreen("profile",false);
       var prof=!vis("trust")&&vis("app")&&!vis("paymentsInfo")&&!vis("top");
-      ok=home&&book&&pay&&prof;
-      detail="Fresh open = existing KalaSetu webpage first (hero + introductory entries + four steps + three reasons + final demo CTA, phone hidden); the mobile-app entry opens the actual phone inside the webpage on Organiser/Artist Dashboard choice, art forms/field-evidence audio on Discover and artist dashboard on Profile, duplicate core-loop/journey retired; Bookings = phone bookings list (tracker reachable per booking); Payments = transparent payments + in-phone payments list; Profile = phone profile only — the admin evidence queue now lives in Console Verification, not Main App. Navigation shows only the relevant screen.";
+      var oc=document.querySelectorAll("#homeGuide .oc-scene").length===6&&!!document.querySelector("#homeGuide .oc-verify")&&/Every folk artist deserves a stage/.test(document.getElementById("top").textContent)&&!!document.querySelector(".oc-sidebar")&&!!document.querySelector(".oc-voice-discover");
+      ok=home&&book&&pay&&prof&&oc;
+      detail="Fresh open = existing KalaSetu webpage first (hero + introductory entries + four steps + three reasons + final demo CTA, phone hidden); the mobile-app entry opens the actual phone inside the webpage on Organiser/Artist Dashboard choice, art forms/field-evidence audio on Discover and artist dashboard on Profile, duplicate core-loop/journey retired; Option C opening explanation, six-scene story strip, verification ladder, desktop sidebar and prominent Kannada voice present; Bookings = phone bookings list (tracker reachable per booking); Payments = transparent payments + in-phone payments list; Profile = phone profile only — the admin evidence queue now lives in Console Verification, not Main App. Navigation shows only the relevant screen.";
     }finally{iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);applyScreens();}
     return{pass:ok,detail:detail};
   });
