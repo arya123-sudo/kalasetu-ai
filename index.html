@@ -2375,6 +2375,25 @@ body>.toast{max-width:min(88vw,392px)}
 .discover-chip.sel{background:var(--forest);border-color:var(--forest);color:#F7F3EA}
 .discover-chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
+<style id="nav-back-logout">
+/* ===== Back (←) on every in-phone screen + clear logout =====
+   One back control, same place (top-left), 44px touch target,
+   previous-screen history via appBack(). Logout lives in the
+   Profile "Help & account" card for both roles. */
+.back{width:44px;height:44px;flex:0 0 44px;font-size:20px;line-height:1;cursor:pointer;font-family:inherit}
+.back:focus-visible,.logout-btn:focus-visible,.back-row-btn:focus-visible{outline:3px solid var(--gold,#B99A59);outline-offset:2px}
+.back.on-dark{background:rgba(247,243,234,.14);border-color:rgba(247,243,234,.5);color:#F7F3EA}
+.app-brand-left{display:flex;align-items:center;gap:10px;min-width:0}
+.feat-head .feat-title{display:flex;align-items:center;gap:10px;min-width:0}
+.feat-head button.back{background:#fff;border:1px solid var(--line);color:var(--forest,#173D32);font-size:20px;padding:0;min-height:44px}
+.voice-back-row{display:flex;justify-content:flex-start;margin-bottom:6px}
+.back-row-btn{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;margin:14px 0 6px;font-family:inherit;font-size:15px;font-weight:700;color:var(--forest,#173D32);cursor:pointer;min-height:44px}
+.help-card{border-color:#ecd9c8}
+.logout-btn{display:block;width:100%;min-height:56px;margin-top:12px;border-radius:999px;border:1.5px solid var(--terra,#C66A45);background:#fff8ee;color:#8a3d1e;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;padding:13px 16px}
+.logout-btn:active{transform:scale(.99)}
+.discover-tools .voice-live{margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){.logout-btn:active{transform:none}}
+</style>
 </head>
 <body class="adv-off mode-main role-organiser">
 <div class="modebar" id="modebar">
@@ -2560,7 +2579,10 @@ body>.toast{max-width:min(88vw,392px)}
         <div class="pg app-home" id="pg-home">
           <div class="home-head">
             <div class="app-brand-row">
+              <div class="app-brand-left">
+              <button type="button" class="back on-dark" aria-label="Back to dashboards" onclick="appBack()">←</button>
               <div class="app-brand"><svg class="app-brand-mark" viewBox="0 0 140 92" fill="none" aria-hidden="true"><path d="M14 84 C14 44 34 30 52 22 C60 12 66 6 70 2 C74 6 80 12 88 22 C106 30 126 44 126 84" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M4 88 C34 76 106 76 136 88" stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity=".65"/><circle cx="70" cy="34" r="9" fill="currentColor"/></svg><span>KalaSetu <b>AI</b></span></div>
+              </div>
               <div class="app-head-actions">
                 <button type="button" class="app-icon-btn" id="appBell" onclick="appBell()" aria-label="Notifications"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="app-bell-dot" id="appBellDot" hidden></span></button>
                 <button type="button" class="app-avatar" onclick="appGo('profile')" aria-label="Open your profile">O</button>
@@ -2569,13 +2591,7 @@ body>.toast{max-width:min(88vw,392px)}
             <div class="namaste">Namaskara!</div>
             <h3>Find your next performance</h3>
             <p class="app-home-sub" id="appHomeSub">Folk artists near you — bookable by voice, in ಕನ್ನಡ.</p>
-            <div class="searchbar">
-              <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
-              <input id="searchInput" type="text" placeholder="Search artists — or speak ಕನ್ನಡ" aria-label="Search artists" oninput="renderArtists()" onkeydown="if(event.key==='Enter'){renderArtists();scrollPhoneTo('discoverArtists');}"/>
-              <button type="button" class="mic-mini" id="searchMic" onclick="voiceSearchMic()" aria-label="Voice search in Kannada"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-            </div>
           </div>
-          <div class="voice-live" id="voiceSearchLive" aria-live="polite"></div>
           <div class="quick-actions" aria-label="Quick actions">
             <button type="button" class="quick-action primary" onclick="goApp('brief')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v6M9 16h6"/></svg><span>Organise Event</span></button>
             <button type="button" class="quick-action" onclick="goApp('voice')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Speak in ಕನ್ನಡ</span></button>
@@ -2590,13 +2606,14 @@ body>.toast{max-width:min(88vw,392px)}
           <div class="home-events" id="homeEvents"></div>
           <div id="rsvpNote"></div>
           <p class="app-home-note">Sample shows for the demo — Join saves your interest (RSVP) for that show. No ticket is issued and no event brief is created.</p>
-          <div class="feat-head" id="discoverArtists"><b id="discoverHeading">Discover artists</b><button onclick="clearFilters()">See all →</button></div>
+          <div class="feat-head" id="discoverArtists"><span class="feat-title"><button type="button" class="back" aria-label="Back to home" onclick="discoverBack()">←</button><b id="discoverHeading">Discover artists</b></span><button onclick="clearFilters()">See all →</button></div>
           <div class="discover-tools">
             <div class="searchbar">
               <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
-              <input id="discoverSearchInput" type="text" placeholder="Search artists, art forms, cities…" aria-label="Search artists in Discover" oninput="discoverSearch(this.value)"/>
-              <button type="button" class="mic-mini" onclick="voiceSearchMic()" aria-label="Voice search in Kannada"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+              <input id="searchInput" type="text" placeholder="Search artists, art forms, cities — or speak ಕನ್ನಡ" aria-label="Search artists in Discover" oninput="renderArtists()"/>
+              <button type="button" class="mic-mini" id="searchMic" onclick="voiceSearchMic()" aria-label="Voice search in Kannada"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
             </div>
+            <div class="voice-live" id="voiceSearchLive" aria-live="polite"></div>
             <div class="discover-chips" id="discoverCats" aria-label="Filter artists by art form"></div>
           </div>
           <div class="filter-bar" id="filterBar" aria-live="polite"></div>
@@ -2607,7 +2624,7 @@ body>.toast{max-width:min(88vw,392px)}
 
         <!-- EVENT BRIEF -->
         <div class="pg" id="pg-brief">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('home')">‹</button><h3>Plan Your Event</h3></div>
+          <div class="pg-head"><button type="button" class="back" aria-label="Back" onclick="appBack()">←</button><h3>Plan Your Event</h3></div>
           <div class="pg-body">
             <p style="font-size:13px;color:var(--mut);line-height:1.6;margin:2px 0 4px">Tell us about your event once — we match artists against it and show a transparent quote. Missing essentials are asked, never guessed.</p>
             <div class="brief-note" id="briefPrefillNote">Sample defaults are shown in the form below so you can see the shape of a brief — edit and confirm every field; nothing is booked from these defaults.</div>
@@ -2651,7 +2668,7 @@ body>.toast{max-width:min(88vw,392px)}
 
         <!-- MATCHES -->
         <div class="pg" id="pg-matches">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('brief')">‹</button><h3>AI Matches</h3></div>
+          <div class="pg-head"><button type="button" class="back" aria-label="Back" onclick="appBack()">←</button><h3>AI Matches</h3></div>
           <div class="pg-body" id="matchesBox"></div>
         </div>
 
@@ -2660,25 +2677,25 @@ body>.toast{max-width:min(88vw,392px)}
 
         <!-- QUOTE -->
         <div class="pg" id="pg-quote">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('profile')">‹</button><h3>Booking Quote</h3></div>
+          <div class="pg-head"><button type="button" class="back" aria-label="Back" onclick="appBack()">←</button><h3>Booking Quote</h3></div>
           <div class="pg-body" id="quoteBox"></div>
         </div>
 
         <!-- PAY -->
         <div class="pg" id="pg-pay">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('quote')">‹</button><h3 id="payTitle">Pay Advance</h3></div>
+          <div class="pg-head"><button type="button" class="back" aria-label="Back" onclick="appBack()">←</button><h3 id="payTitle">Pay Advance</h3></div>
           <div class="pg-body" id="payBox"></div>
         </div>
 
         <!-- TRACKER -->
         <div class="pg" id="pg-tracker">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('bookings')">‹</button><h3>Booking Tracker</h3></div>
+          <div class="pg-head"><button type="button" class="back" aria-label="Back" onclick="appBack()">←</button><h3>Booking Tracker</h3></div>
           <div class="pg-body" id="trackerBox"></div>
         </div>
 
         <!-- BOOKINGS -->
         <div class="pg" id="pg-bookings">
-          <div class="pg-head"><h3>My Bookings</h3></div>
+          <div class="pg-head"><button type="button" class="back" aria-label="Back" onclick="appBack()">←</button><h3>My Bookings</h3></div>
           <div class="pg-body">
             <div class="role-seg" role="group" aria-label="Switch role view">
               <button type="button" class="on" onclick="goApp('bookings')">Organiser</button>
@@ -2690,7 +2707,7 @@ body>.toast{max-width:min(88vw,392px)}
 
         <!-- PAYMENTS LIST -->
         <div class="pg" id="pg-payments">
-          <div class="pg-head"><h3>Payments</h3></div>
+          <div class="pg-head"><button type="button" class="back" aria-label="Back" onclick="appBack()">←</button><h3>Payments</h3></div>
           <div class="pg-body">
             <div class="role-seg" role="group" aria-label="Switch role view">
               <button type="button" class="on" onclick="goApp('payments')">Organiser</button>
@@ -2703,6 +2720,7 @@ body>.toast{max-width:min(88vw,392px)}
         <!-- VOICE -->
         <div class="pg" id="pg-voice">
           <div class="voice-pg">
+            <div class="voice-back-row"><button type="button" class="back on-dark" aria-label="Back" onclick="appBack()">←</button></div>
             <h3>Saathi</h3>
             <div class="sub">Your Voice Booking Assistant</div>
             <div class="greeting" id="greeting">ನಮಸ್ಕಾರ! ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?</div>
@@ -2738,7 +2756,7 @@ body>.toast{max-width:min(88vw,392px)}
 
         <!-- ONBOARD -->
         <div class="pg" id="pg-onboard">
-          <div class="pg-head"><button class="back" aria-label="Back" onclick="appBack('home')">‹</button><h3 id="obTitle">Artist Dashboard</h3></div>
+          <div class="pg-head"><button type="button" class="back" aria-label="Back to dashboards" onclick="appBack()">←</button><h3 id="obTitle">Artist Dashboard</h3></div>
           <div class="pg-body">
             <p id="obIntro" style="font-size:13.5px;color:var(--mut);line-height:1.6;margin:4px 0 12px"><b style="color:var(--navy2)">Saathi guided voice onboarding.</b> Kannada kn-IN by default — tap 🎙 Speak and answer aloud, or type instead. Only the necessary information: name, art form, town, troupe size, fee, languages. Nothing is faked.</p>
             <div class="lang-pills" style="justify-content:flex-start;margin:0 0 14px" id="obLangs">
@@ -2764,7 +2782,7 @@ body>.toast{max-width:min(88vw,392px)}
 
         <!-- ARTIST VIEW -->
         <div class="pg" id="pg-artist">
-          <div class="pg-head"><h3>Artist View</h3></div>
+          <div class="pg-head"><button type="button" class="back" aria-label="Back" onclick="appBack()">←</button><h3>Artist View</h3></div>
           <div class="pg-body">
             <div class="role-seg" role="group" aria-label="Switch role view">
               <button type="button" onclick="goApp('bookings')">Organiser</button>
@@ -2776,7 +2794,7 @@ body>.toast{max-width:min(88vw,392px)}
 
         <!-- PROFILE TAB: own artist profile + verification ladder -->
         <div class="pg" id="pg-me">
-          <div class="pg-head"><h3>Profile</h3></div>
+          <div class="pg-head"><button type="button" class="back" aria-label="Back" onclick="appBack()">←</button><h3>Profile</h3></div>
           <div class="pg-body">
             <div id="meBox"></div>
           </div>
@@ -4756,7 +4774,7 @@ function renderArtist(){
   var box=document.getElementById("artistBox");if(!box)return;
   var b=state.booking;
   if(!b){
-    box.innerHTML=artistJourneyHTML(currentArtist())+vjLadderHTML(currentArtist())+guideProviderHTML()+'<div class="empty" style="margin:10px 0"><b>Booking inbox:</b> no request yet.<br>As organiser, plan an event and agree a quote — the request then lands here for the artist to accept or decline.<br><button class="btn-navy" style="margin-top:16px" onclick="goApp(\'brief\')">Plan an event (organiser)</button></div>';
+    box.innerHTML=artistJourneyHTML(currentArtist())+(typeof helpLogoutHTML==="function"?helpLogoutHTML():"")+vjLadderHTML(currentArtist())+guideProviderHTML()+'<div class="empty" style="margin:10px 0"><b>Booking inbox:</b> no request yet.<br>As organiser, plan an event and agree a quote — the request then lands here for the artist to accept or decline.<br><button class="btn-navy" style="margin-top:16px" onclick="goApp(\'brief\')">Plan an event (organiser)</button></div>';
     return;
   }
   var a=ARTISTS[b.artistId],q=quote(a),lc=lifecycleOf(b),dec=b.artistDecision||"pending";
@@ -4799,7 +4817,7 @@ function renderArtist(){
     '<div class="earn-row"><span>&nbsp;&nbsp;→ platform share of balance tranche</span><span>'+fmtINR(L.balance.platform)+'</span></div>'+
 
     '<div class="earn-row"><span>Payment status</span><span style="text-align:right">'+payLine+'</span></div>'+
-    escrowNoteHTML(b,q)+'</div>'+
+    escrowNoteHTML(b,q)+'</div>'+(typeof helpLogoutHTML==="function"?helpLogoutHTML():"")+
     vjLadderHTML(ja)+guideProviderHTML();
 }
 function artistAccept(){
@@ -5141,10 +5159,29 @@ var NAVMAP={login:"home",home:"home",brief:"discover",matches:"discover",profile
    with a sensible fallback when there is no history. */
 var appHist=[],appBacking=false;
 function currentAppPage(){var on=document.querySelector(".pg.on");return on?on.id.replace("pg-",""):"home";}
+/* Back (←) is on every in-phone screen after a dashboard is opened.
+   It returns to the previous app screen from history; with no
+   history it uses a sensible parent screen — never a dead end.
+   Home / artist onboarding back out to the dashboard choice. */
+var BACK_FALLBACK={login:"login",home:"login",brief:"home",matches:"brief",profile:"home",quote:"profile",pay:"quote",tracker:"bookings",bookings:"home",payments:"home",voice:"home",onboard:"login",artist:"me",me:"home"};
 function appBack(fallback){
   var cur=currentAppPage(),target=null;
   while(appHist.length){var t=appHist.pop();if(t!==cur&&document.getElementById("pg-"+t)){target=t;break;}}
-  appBacking=true;goApp(target||fallback||"home");appBacking=false;
+  if(!target){
+    target=fallback||BACK_FALLBACK[cur]||"home";
+    if((cur==="me"||cur==="artist")&&state.session&&state.session.role==="artist")target="login";
+  }
+  if(target==="login"&&typeof loginStage!=="undefined"){loginStage="choice";window.__loginCode=null;}
+  appBacking=true;goApp(target);appBacking=false;
+  if(target==="home"&&typeof syncBottomNav==="function")syncBottomNav("home");
+  return currentAppPage();
+}
+/* Discover lives on the home screen: its ← returns to the top of
+   home (the previous view), keeping filters/search as they are. */
+function discoverBack(){
+  var box=document.getElementById("screens");
+  if(box)box.scrollTo({top:0,behavior:"smooth"});
+  if(typeof syncBottomNav==="function")syncBottomNav("home");
   return currentAppPage();
 }
 function resetPhoneScroll(){var box=document.getElementById("screens");if(box)box.scrollTop=0;}
@@ -5254,8 +5291,8 @@ function renderCats(){
   }).join("");
 }
 function pickCat(name){state.cat=(state.cat===name?null:name);renderCats();renderArtists();if(state.cat&&currentAppPage()==="home")scrollPhoneTo("discoverArtists");}
-function discoverSearch(v){var s=document.getElementById("searchInput");if(s)s.value=v;renderArtists();}
-function clearFilters(){state.cat=null;window.__voiceQuery=null;var vl=document.getElementById("voiceSearchLive");if(vl){vl.classList.remove("on");vl.innerHTML="";}document.getElementById("searchInput").value="";var ds=document.getElementById("discoverSearchInput");if(ds)ds.value="";renderCats();renderArtists();}
+function discoverSearch(v){var s=document.getElementById("searchInput");if(s)s.value=v;renderArtists();} /* the one Discover search */
+function clearFilters(){state.cat=null;window.__voiceQuery=null;var vl=document.getElementById("voiceSearchLive");if(vl){vl.classList.remove("on");vl.innerHTML="";}document.getElementById("searchInput").value="";renderCats();renderArtists();}
 
 /* ---------- STRICT DISCOVERY ENGINE ----------
    Hard constraints first (art form / specialisation / location tier),
@@ -5321,8 +5358,6 @@ function discoverArtists(query,catFilter){
 }
 function renderArtists(){
   var q=(document.getElementById("searchInput").value||"").trim();
-  var ds=document.getElementById("discoverSearchInput");
-  if(ds&&document.activeElement!==ds&&ds.value!==q)ds.value=q;
   var res=discoverArtists(q,state.cat);
   var box=document.getElementById("artistList");
   var head=document.getElementById("discoverHeading"),bar=document.getElementById("filterBar");
@@ -5385,7 +5420,7 @@ function openProfile(id){
   var a=artist();
   document.getElementById("profileBox").innerHTML=
     '<div class="prof-ph"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'"/>'+
-    '<button class="back" aria-label="Back" onclick="appBack(\'home\')">‹</button>'+
+    '<button type="button" class="back" aria-label="Back" onclick="appBack()">←</button>'+
     '<button class="heart'+(state.favs[id]?" on":"")+'" id="heartBtn" onclick="toggleFav()" aria-label="Save artist">'+(state.favs[id]?"♥":"♡")+'</button>'+
     '<div class="comm-badge">✓ '+(typeof verifyBadgeLabel==="function"?verifyBadgeLabel(a):a.badge)+' · trust '+(typeof trustScore==="function"?trustScore(a):40)+'/100 (prototype workflow)</div>'+
     '<div class="prof-body">'+dupNoticeHTML()+(isOwnArtist(a)?'<div class="vj-ok" style="margin:0 0 12px"><b>This is your profile</b> — organisers see this page, including your verification badge above. <button class="mini-btn gold" style="margin-left:6px" onclick="vjGoStep(\'contact\')">Continue verification →</button></div>':"")+'<h3>'+esc(a.name)+'</h3>'+
@@ -7559,6 +7594,18 @@ function vjDocReview(){
   vjMaybeAdvance(a);vjRefresh(a);
   toast("✓ Document checked (demo) — trust "+trustScore(a)+"/100");
 }
+/* Help & account: clear Logout for both roles. Logging out clears
+   only the demo session; demo bookings/profile stay in this browser
+   (Judge Reset in the Console clears demo data). */
+function helpLogoutHTML(){
+  var s=state.session;
+  var who=s?("Signed in (demo) as "+esc(s.role)+(s.contact?" · "+esc(s.contact):"")+" · "+esc(s.via)):"Demo session";
+  return '<div class="vj-card help-card"><h4>Help &amp; account</h4>'+
+    '<div class="vj-sub">'+who+'<br>Need help? Saathi facilitators assist artists in their village (demo). '+
+    'Logging out clears this demo session and returns to the Organiser / Artist dashboard choice. '+
+    'Demo bookings and profile data stay in this browser — Judge Reset in the Technical Console clears demo data.</div>'+
+    '<button type="button" class="logout-btn" onclick="logoutDemo()">Log out</button></div>';
+}
 /* Profile tab: own artist profile + verification ladder + menu */
 function renderMe(){
   var box=document.getElementById("meBox");if(!box)return;
@@ -7567,7 +7614,7 @@ function renderMe(){
     '<div class="vj-own"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'"/><div style="min-width:0"><b style="color:var(--forest,#173D32)">'+esc(a.name)+'</b>'+
     '<div class="vj-sub">'+esc(a.cat)+' · 📍 '+esc(a.loc)+' · '+esc(a.langs.join(", "))+'<br>'+registryId(a)+' · '+(own?"Your artist profile (sample record)":"Sample artist — demo identity")+' · fee '+fmtINR(a.fee)+'</div>'+
     '<span class="vj-badge">'+esc(verifyBadgeLabel(a))+'</span><span class="vj-badge">Trust '+trustScore(a)+'/100</span></div></div>'+
-    journeyPillsHTML(a,"profile")+
+    journeyPillsHTML(a,"profile")+helpLogoutHTML()+
     (own&&a.pendingVerify?'<div class="clarify" style="margin:10px 0 14px"><b>⏳ Verification pending — you are not in Discover yet.</b> Finish verification to get your badge and publish your profile.<br><button class="mini-btn gold" style="margin-top:10px" onclick="goApp(\'onboard\')">Continue verification →</button></div>':"")+
     (own?"":'<div class="clarify" style="margin:10px 0 14px"><b>This is a sample artist.</b> Join as an artist: create your profile by voice or typing, then complete verification — only after your badge is issued do you appear in Discover and matching.<br><button class="mini-btn gold" style="margin-top:10px" onclick="goApp(\'onboard\')">Join as an Artist (Voice) →</button></div>')+
     vjLadderHTML(a)+extrasEditorHTML(a)+(own?'<div class="vj-card">'+artistReviewsHTML(a)+'<div class="vj-sub">Tracked after every completed booking — new artists honestly show “No reviews yet” until a real completed-booking review exists.</div></div>':"")+
@@ -7578,7 +7625,6 @@ function renderMe(){
     '<button class="menu-row" onclick="goApp(\'voice\')"><span class="ic">🎙</span>Speak to Saathi (Voice)<span class="arr">›</span></button>'+
     '<button class="menu-row" onclick="goApp(\'onboard\')"><span class="ic">✍</span>'+(own?"Create another artist profile (Voice)":"Join as an Artist (Voice)")+'<span class="arr">›</span></button>'+
     '<button class="menu-row" onclick="toast(\'Saathi facilitators assist artists in their village — demo\')"><span class="ic">🤝</span>Saathi Facilitator Support<span class="arr">›</span></button>'+
-    '<button class="menu-row" onclick="logoutDemo()"><span class="ic">↩</span>Log out (demo session'+(state.session?": "+esc(state.session.role)+(state.session.contact?" · "+esc(state.session.contact):"")+" · "+esc(state.session.via):"")+')<span class="arr">›</span></button>'+
     '<div style="display:flex;gap:13px;align-items:center;background:#fff;border:1px solid #f0e6d2;border-radius:18px;padding:14px 16px;margin-top:4px">'+
     '<div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),#e07b1f);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;flex:0 0 44px">O</div>'+
     '<div><b style="color:var(--forest,#173D32)">Event Organiser</b><div class="vj-sub">Bengaluru · Contact self-declared (prototype) — organiser side of this demo</div></div></div>';
@@ -7617,7 +7663,7 @@ function renderLogin(){
   }
   var sent=window.__loginCode&&window.__loginCode.role==="organiser";
   box.innerHTML=loginBrandHTML('<b>Organiser login</b> · phone number + OTP<br>Simulated OTP shown on screen — no real SMS, no real account')+
-    '<button type="button" class="mini-btn" style="margin:14px 0 4px" onclick="loginBack()">← Back to dashboards</button>'+
+    '<button type="button" class="back-row-btn" aria-label="Back to dashboards" onclick="loginBack()"><span class="back" aria-hidden="true">←</span>Back to dashboards</button>'+
     '<div class="flow-steps" aria-label="Organiser login steps"><span class="'+(sent?"done":"on")+'">1 · Phone number</span><span class="'+(sent?"on":"")+'">2 · Enter OTP</span><span>3 · Organiser home</span></div>'+
     '<div class="field"><label for="loginContact">Organiser phone number (10 digits)</label><input id="loginContact" type="tel" inputmode="numeric" autocomplete="tel" placeholder="e.g. 9876543210" value="'+esc(window.__loginContact||"")+'" onkeydown="if(event.key===\'Enter\')'+(sent?"loginConfirm()":"loginSendCode()")+'"/></div>'+
     (sent?'<div class="vj-sms">📩 <b>Simulated SMS (demo)</b><br>Your KalaSetu organiser OTP is <b>'+esc(window.__loginCode.code)+'</b><br><span style="opacity:.85">Shown here because this is a prototype — no real message was sent.</span></div>'+
@@ -7673,9 +7719,12 @@ function loginConfirm(){
   scrollToPhone();
 }
 function logoutDemo(){
-  auditLog("user","Demo logout","Logged out of the demo session; app returns to the login screen.");
-  state.session=null;window.__loginCode=null;loginStage="choice";saveDemo();
-  goApp("login");scrollToPhone();toast("Logged out (demo) — choose your dashboard");
+  auditLog("user","Demo logout","Logged out of the demo session (session cleared; demo bookings/profile stay in this browser until Judge Reset); app returns to the Organiser / Artist dashboard choice.");
+  state.session=null;window.__loginCode=null;window.__loginContact="";loginStage="choice";saveDemo();
+  if(typeof setRole==="function")setRole("organiser");
+  if(typeof showScreen==="function")showScreen("home",false);
+  goApp("login");appHist=[];scrollToPhone();
+  toast("Logged out — choose Organiser or Artist Dashboard");
 }
 function demoWalkthrough(chapter){
   if(chapter==="login"){state.session=null;loginStage="choice";saveDemo();goApp("login");}
@@ -9783,7 +9832,11 @@ function runTests(){
     try{
       setMode("main",false);showScreen("home",false);
       var mob=window.matchMedia("(max-width:760px)").matches;
-      var appHomeOk=!!document.getElementById("pg-home")&&!!document.getElementById("featuredRow")&&
+      var backOk=["pg-home","pg-brief","pg-matches","pg-quote","pg-pay","pg-tracker","pg-bookings","pg-payments","pg-voice","pg-onboard","pg-artist","pg-me"].every(function(id){var b=document.querySelector("#"+id+" .back");return !!b&&b.textContent.trim()==="←";})&&
+        !!document.querySelector("#discoverArtists .back")&&
+        /Help &amp; account|Help & account/.test(document.getElementById("meBox").innerHTML)&&
+        !!document.querySelector("#meBox .logout-btn");
+      var appHomeOk=backOk&&!!document.getElementById("pg-home")&&!!document.getElementById("featuredRow")&&
         document.querySelectorAll("#featuredRow .featured-card").length>=4&&
         document.querySelectorAll("#homeEvents .home-event").length===3&&
         !!document.getElementById("searchInput")&&!!document.getElementById("searchMic")&&
@@ -9813,7 +9866,8 @@ function runTests(){
           !document.getElementById("pg-brief").classList.contains("on")&&
           !document.getElementById("pg-login").classList.contains("on")&&
           document.querySelectorAll("#artistList .artist-card").length===8&&
-          !!document.getElementById("discoverSearchInput")&&
+          !!document.querySelector(".discover-tools #searchInput")&&
+          document.querySelectorAll("#pg-home .searchbar").length===1&&
           document.querySelectorAll("#discoverCats .discover-chip").length>=4&&
           !!state.session&&state.session.role==="organiser";
       }
@@ -9827,7 +9881,7 @@ function runTests(){
       if(navBtn)navBtn.click();
       var navDiscoverOk=!!navBtn&&discoverLanded();
       ok=homeOk&&discOk&&navClean&&ovOk&&testOk&&heroDiscoverOk&&navDiscoverOk;
-      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" topNavDiscoverFresh="+navDiscoverOk+". Main App Home shows the editorial landing with the phone app (its own home screen: header, greeting, Kannada voice search, quick actions, categories, featured artists, this-week shows) below it on desktop, and that app home full-screen with no landing clutter on a real phone; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. Hero Discover Artists and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enter the organiser demo and open the Discover list directly — 8 sample artists with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. State restored after test.";
+      detail="parts home="+homeOk+" discover="+discOk+" navClean="+navClean+"("+Object.keys(navParts).map(function(k){return k+"="+navParts[k];}).join(",")+") overview="+ovOk+" testing="+testOk+" heroDiscoverFresh="+heroDiscoverOk+" topNavDiscoverFresh="+navDiscoverOk+". Main App Home shows the editorial landing with the phone app (its own home screen: header with ← back, greeting, quick actions, categories, featured artists, this-week shows, and one Discover Artists section with the single search + Kannada voice inside it; ← back on every in-phone screen and a clear Help & account Log out in Profile) below it on desktop, and that app home full-screen with no landing clutter on a real phone; bottom-nav Home opens the in-phone home screen, never the desktop landing. Discover shows phone + heritage. Hero duplicate nav and console duplicate nav removed; the in-phone bottom nav is visible inside the phone frame with Home|Discover|Bookings|Payments|Profile icons + labels. Console Overview/Testing show only their module. Hero Discover Artists and top-nav DISCOVER ARTISTS, clicked from a fresh/Judge Reset state (no session, login screen showing), auto-enter the organiser demo and open the Discover list directly — 8 sample artists with search + art-form filters above them, pg-brief (Plan Your Event) and pg-login both off. State restored after test.";
     }finally{state.session=prevSession;try{if(prevStored)localStorage.setItem("kalasetu-demo",prevStored);else localStorage.removeItem("kalasetu-demo");}catch(e){}
       iaScreen=prevScreen;iaModule=prevModule;setMode(prevMode,false);setRole(prevRole);setAdvanced(prevAdv,false);applyScreens();
       document.querySelectorAll(".pg").forEach(function(pg){pg.classList.toggle("on",pg.id==="pg-"+prevPage);});
