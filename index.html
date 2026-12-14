@@ -2501,6 +2501,23 @@ body>.toast{max-width:min(88vw,392px)}
 .pilot-check{font-size:12.5px;line-height:1.65;margin-top:10px}
 .pilot-check li{margin-bottom:5px}
 .role-banner.pilot{background:var(--terra,#C66A45);color:#fff}
+.pilot-sync{margin-top:12px;background:#f7f3ea;border:1.5px solid var(--sand,#e8ddc8);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:var(--mut);overflow-wrap:anywhere}
+.pilot-sync b{color:var(--forest,#173D32)}
+.pilot-loading{display:none;align-items:center;gap:9px;margin-top:10px;font-size:13px;font-weight:700;color:var(--forest,#173D32)}
+.pilot-loading.on{display:flex}
+.pilot-spin{width:18px;height:18px;flex:0 0 18px;border-radius:50%;border:3px solid #e8ddc8;border-top-color:var(--terra,#C66A45);animation:pilotspin .8s linear infinite}
+@keyframes pilotspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pilot-spin{animation:none}}
+.pilot-card input[type=file]{width:100%;min-width:0;font-size:13.5px;padding:10px 0}
+.pilot-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}
+.pilot-filters .field{margin-top:0;min-width:0}
+.pilot-filters input,.pilot-filters select{width:100%;min-width:0;min-height:48px}
+@media(max-width:380px){.pilot-filters{grid-template-columns:minmax(0,1fr)}}
+.pilot-group{margin:16px 0 8px;font-size:14px;color:var(--forest,#173D32)}
+.pilot-card a{overflow-wrap:anywhere}
+.pilot-video{width:100%;max-width:100%;border-radius:12px;margin-top:8px;background:#111820}
+.pilot-badge.pay-demo{background:#5c6a86}.pilot-badge.pay-sandbox{background:#96650a}.pilot-badge.pay-confirmed{background:#12703c}.pilot-badge.pay-unpaid{background:#b42318}
+.pilot-actions button,.pilot-actions a{min-height:48px}
 </style>
 </head>
 <body class="adv-off mode-main role-organiser">
@@ -2926,6 +2943,8 @@ body>.toast{max-width:min(88vw,392px)}
               <p style="margin-top:10px"><b style="color:var(--ink)">This is the real pilot, kept completely separate from the demo.</b> Demo/sample artists, demo bookings and simulated payments never appear here, and pilot records never enter the demo. Only people who register with a real email and save a profile to Supabase appear below.</p>
               <p><span class="pilot-badge demo">Demo / sample</span> <span class="pilot-badge real">Real registered</span> <span class="pilot-badge req">Booking request</span> <span class="pilot-badge conf">Confirmed booking</span></p>
               <div id="pilotStatus" class="pilot-msg" aria-live="polite"></div>
+              <div id="pilotSyncStatus" class="pilot-sync" aria-live="polite">Sync: not connected. Real pilot records load only from Supabase after the team pastes the publishable key; demo/sample data is never substituted.</div>
+              <div id="pilotLoading" class="pilot-loading" role="status" aria-live="polite"><span class="pilot-spin" aria-hidden="true"></span><span>Working with Supabase…</span></div>
             </div>
 
             <div class="pilot-card">
@@ -2983,8 +3002,14 @@ body>.toast{max-width:min(88vw,392px)}
                   <div class="field"><label for="paLangs">Languages (comma separated)</label><input id="paLangs" type="text" placeholder="Kannada, English"/></div>
                 </div>
                 <div class="field"><label for="paDates">Availability — available dates (YYYY-MM-DD, comma separated)</label><textarea id="paDates" placeholder="2026-12-20, 2026-12-27"></textarea></div>
-                <div class="field"><label for="paPhoto">Performance photograph link (https, optional)</label><input id="paPhoto" type="url" placeholder="https://…"/></div>
-                <div class="field"><label for="paVideo">Performance video link (https, optional)</label><input id="paVideo" type="url" placeholder="https://…"/></div>
+                <div class="field"><label for="paPhotoFile">Upload a real performance photograph (optional, max 10 MB)</label><input id="paPhotoFile" type="file" accept="image/*" aria-label="Upload a real performance photograph"/></div>
+                <div class="pilot-actions" style="margin-top:2px"><button type="button" class="btn-outline" onclick="pilotUploadMedia('photo')">⬆ Upload photograph to Supabase Storage</button></div>
+                <div class="field"><label for="paPhoto">…or paste a photograph link (https, optional)</label><input id="paPhoto" type="url" placeholder="https://…"/></div>
+                <div class="field"><label for="paVideoFile">Upload a real performance video (optional, max 50 MB)</label><input id="paVideoFile" type="file" accept="video/*" aria-label="Upload a real performance video"/></div>
+                <div class="pilot-actions" style="margin-top:2px"><button type="button" class="btn-outline" onclick="pilotUploadMedia('video')">⬆ Upload video to Supabase Storage</button></div>
+                <div class="field"><label for="paVideo">…or paste a performance video link (https, optional)</label><input id="paVideo" type="url" placeholder="https://…"/></div>
+                <p>Uploads go to the <b>artist-media</b> Supabase Storage bucket under your own account folder (run the pilot SQL once to create it). Uploaded media is viewable by anyone with its link, so upload only performance media you are happy to show publicly. After uploading, tap <b>Save artist profile</b> to publish it. If upload is unavailable, the https link fields above are the fallback — nothing is faked either way.</p>
+                <div id="pilotUploadMsg" class="pilot-msg" aria-live="polite"></div>
                 <div class="field"><label for="paAbout">About your performance (optional)</label><textarea id="paAbout" placeholder="What you perform, for which occasions…"></textarea></div>
                 <label class="consent-row"><input type="checkbox" id="paConsent"/><span><b>Consent to display:</b> I agree KalaSetu may show this profile (name, art form, location, fee, photo/video links) to organisers in Pilot Mode. My phone is shared only with an organiser whose booking I accept. Without this tick my profile stays private and undiscoverable.</span></label>
                 <div class="pilot-actions"><button type="button" class="btn-gold-full" onclick="pilotSaveArtist()">Save artist profile to Supabase</button></div>
@@ -3047,14 +3072,24 @@ body>.toast{max-width:min(88vw,392px)}
 
             <div class="pilot-card">
               <h4>Real registered artists <span class="pilot-badge real">Pilot</span></h4>
-              <p>Consented pilot profiles from Supabase. If nobody has registered yet, this honestly stays empty — sample demo artists are never substituted here.</p>
-              <div class="pilot-actions"><button type="button" class="btn-outline" onclick="pilotRefreshAll(true)">↻ Refresh pilot data</button></div>
+              <p>Consented pilot profiles from Supabase. If nobody has registered yet, this honestly stays empty — sample demo artists are never substituted here. Search and filter the real records:</p>
+              <div class="pilot-filters">
+                <div class="field"><label for="pfSearch">Search name / specialisation</label><input id="pfSearch" type="search" placeholder="e.g. Dollu" oninput="pilotRenderArtists()"/></div>
+                <div class="field"><label for="pfArt">Art form</label><select id="pfArt" onchange="pilotRenderArtists()"><option value="">Any art form</option><option>Dance</option><option>Folk Music</option><option>Storytelling</option><option>Heritage Guide</option></select></div>
+                <div class="field"><label for="pfLocation">Location contains</label><input id="pfLocation" type="text" placeholder="e.g. Mysuru" oninput="pilotRenderArtists()"/></div>
+                <div class="field"><label for="pfMaxFee">Maximum fee (₹)</label><input id="pfMaxFee" type="number" min="1" step="100" placeholder="e.g. 16000" oninput="pilotRenderArtists()"/></div>
+                <div class="field"><label for="pfDate">Available on date</label><input id="pfDate" type="date" onchange="pilotRenderArtists()"/></div>
+                <div class="field"><label for="pfVerify">Verification status</label><select id="pfVerify" onchange="pilotRenderArtists()"><option value="">Verified + unverified</option><option value="verified">Verified only</option><option value="unverified">Unverified / self-declared only</option></select></div>
+              </div>
+              <div class="pilot-actions"><button type="button" class="btn-outline" onclick="pilotClearFilters()">Clear filters</button><button type="button" class="btn-outline" onclick="pilotRefreshAll(true)">↻ Refresh pilot data</button></div>
+              <div id="pfCount" class="pilot-msg" aria-live="polite"></div>
               <div id="pilotArtists" style="margin-top:12px"></div>
             </div>
 
             <div class="pilot-card">
               <h4>My pilot bookings</h4>
-              <p>Booking requests, artist acceptance / rejection, organiser cancellation, quotation and confirmation — the same record on both phones, refreshed from Supabase (auto-refresh every 15 seconds while this screen is open, or tap Refresh).</p>
+              <p>Booking requests, artist acceptance / rejection, organiser cancellation, quotation and confirmation — the same record on both phones. Updates arrive live over a Supabase Realtime websocket on <b>pilot_bookings</b> when connected and signed in, with a 15-second database refresh as fallback while this screen is open (or tap Refresh). The sync status at the top of Pilot Mode always shows which is active.</p>
+              <p><span class="pilot-badge pay-demo">Demo payment — simulated, in demo tabs only</span> <span class="pilot-badge pay-sandbox">Sandbox payment — test record, not paid</span> <span class="pilot-badge pay-confirmed">Provider-confirmed — only with provider reference</span></p>
               <p><b>Payment readiness:</b> artist fee in full + 5% organiser-paid platform fee, 50% advance / 50% balance. Payments stay in <b>sandbox / test readiness</b> until merchant onboarding with an authorised payment provider is complete. A payment is shown successful <b>only</b> when the provider confirms it in the database — this page cannot mark one paid, and KalaSetu does not hold your money.</p>
               <div class="pilot-actions"><button type="button" class="btn-outline" onclick="pilotRefreshAll(true)">↻ Refresh bookings</button></div>
               <div id="pilotBookings" style="margin-top:12px"></div>
@@ -3062,8 +3097,8 @@ body>.toast{max-width:min(88vw,392px)}
 
             <div class="pilot-card">
               <h4>Pilot setup — one-time (team)</h4>
-              <p>To switch the pilot on for real users, the team must: <b>(1)</b> run the SQL below once in the Supabase SQL editor, <b>(2)</b> enable Email auth (Authentication → Providers → Email, with the OTP code template), <b>(3)</b> paste the publishable key above on each phone, and <b>(4)</b> complete payment-provider merchant onboarding before any real payment. Until then this screen honestly shows “not connected” and saves nothing.</p>
-              <p>Tables: <b>artist_profiles, organiser_profiles, event_requests, pilot_bookings, payments</b>. Pilot bookings intentionally use <b>pilot_bookings</b> instead of <i>bookings</i> because the existing demo already owns a <i>bookings</i> table in this project — real records must never mix with demo records. Row Level Security: users touch only their own rows; public discovery reads a phone-free view of consented artist profiles (phone is visible only to the artist and to an organiser whose booking they accepted); verification status and payment confirmation cannot be changed from the browser.</p>
+              <p>To switch the pilot on for real users, the team must: <b>(1)</b> run the SQL below once in the Supabase SQL editor, <b>(2)</b> enable Email auth (Authentication → Providers → Email, with the OTP code template), <b>(3)</b> paste the publishable key above on each phone, and <b>(4)</b> the same SQL also creates the <b>artist-media</b> Storage bucket (photo/video upload) and adds <b>pilot_bookings</b> to the Realtime publication, and <b>(5)</b> complete payment-provider merchant onboarding before any real payment. Until then this screen honestly shows “not connected” and saves nothing.</p>
+              <p>Tables: <b>artist_profiles, organiser_profiles, event_requests, pilot_bookings, payments</b>, plus the <b>artist-media</b> Storage bucket and Realtime on pilot_bookings. Pilot bookings intentionally use <b>pilot_bookings</b> instead of <i>bookings</i> because the existing demo already owns a <i>bookings</i> table in this project — real records must never mix with demo records. Row Level Security: users touch only their own rows; public discovery reads a phone-free view of consented artist profiles (phone is visible only to the artist and to an organiser whose booking they accepted); verification status and payment confirmation cannot be changed from the browser.</p>
               <div class="pilot-actions">
                 <button type="button" class="btn-navy" onclick="pilotCopySql()">Copy pilot SQL</button>
                 <button type="button" class="btn-outline" onclick="pilotSelfCheck()">Run pilot self-check</button>
@@ -3348,7 +3383,49 @@ create trigger pilot_fill_booking_artist
 drop trigger if exists pilot_guard_booking on public.pilot_bookings;
 create trigger pilot_guard_booking
   before update on public.pilot_bookings
-  for each row execute function public.pilot_guard_booking();</pre>
+  for each row execute function public.pilot_guard_booking();
+
+-- Real photo/video upload: public-read bucket (media is shown to
+-- organisers; anyone with the link can view it), but only the signed-in
+-- artist can write, and only inside their own &lt;user_id&gt;/ folder.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('artist-media','artist-media',true,52428800,
+  array['image/jpeg','image/png','image/webp','image/gif',
+        'video/mp4','video/webm','video/quicktime'])
+on conflict (id) do update
+  set public = true, file_size_limit = 52428800,
+      allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists "artist-media public read" on storage.objects;
+create policy "artist-media public read" on storage.objects
+  for select to anon, authenticated using (bucket_id = 'artist-media');
+drop policy if exists "artist-media own upload" on storage.objects;
+create policy "artist-media own upload" on storage.objects
+  for insert to authenticated with check (
+    bucket_id = 'artist-media'
+    and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "artist-media own replace" on storage.objects;
+create policy "artist-media own replace" on storage.objects
+  for update to authenticated using (
+    bucket_id = 'artist-media'
+    and (storage.foldername(name))[1] = auth.uid()::text)
+  with check (
+    bucket_id = 'artist-media'
+    and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "artist-media own delete" on storage.objects;
+create policy "artist-media own delete" on storage.objects
+  for delete to authenticated using (
+    bucket_id = 'artist-media'
+    and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Two-phone live sync: Realtime postgres_changes on pilot_bookings
+-- (Row Level Security still applies: each phone only receives rows it
+-- may read). The page also refreshes every 15s as a fallback.
+alter table public.pilot_bookings replica identity full;
+do $$
+begin
+  alter publication supabase_realtime add table public.pilot_bookings;
+exception when duplicate_object then null;
+end $$;</pre>
               </details>
             </div>
             <div style="height:10px"></div>
@@ -4472,7 +4549,7 @@ function resetDemo(keepAuditNote){
   if(typeof setEngineMode==="function")setEngineMode("browser");
   var badge=document.getElementById("lyzrStatusBadge");if(badge){badge.textContent="● Not connected — optional connector (Advanced / Dev only)";badge.classList.remove("on");}
   if(typeof supa!=="undefined"){supa.connected=false;supa.lastSync=null;}
-  if(typeof pilot!=="undefined"){pilot.user=null;pilot.session=null;pilot.artists=[];pilot.events=[];pilot.bookings=[];pilot.payments=[];pilot.myArtist=null;pilot.myOrganiser=null;pilot.matches=[];pilot.connected=false;pilot.lastSync=null;var pk=document.getElementById("pilotKey");if(pk)pk.value="";if(typeof pilotRenderAll==="function")pilotRenderAll();}
+  if(typeof pilot!=="undefined"){if(typeof pilotRtDisconnect==="function")pilotRtDisconnect(true);pilot.user=null;pilot.session=null;pilot.artists=[];pilot.events=[];pilot.bookings=[];pilot.payments=[];pilot.myArtist=null;pilot.myOrganiser=null;pilot.matches=[];pilot.connected=false;pilot.lastSync=null;var pk=document.getElementById("pilotKey");if(pk)pk.value="";if(typeof pilotRenderAll==="function")pilotRenderAll();}
   var ss=document.getElementById("supaStatus");if(ss)ss.textContent="Not connected — previously tested 12 Dec (evidence above); enter the runtime key to test again";
   var sl=document.getElementById("supaLastSync");if(sl)sl.textContent="Last synced: never";
   appHist=[];renderCats();renderArtists();renderDashArtists();if(typeof renderHomeExtras==="function")renderHomeExtras();
@@ -12405,7 +12482,12 @@ function initIA(){
    pilot_bookings / payments and never mix with demo state, sample artists
    or the demo bookings table. No key is embedded; nothing is saved while
    disconnected, and no success is claimed without a Supabase response. */
-var pilot={role:"organiser",user:null,session:null,artists:[],events:[],bookings:[],payments:[],myArtist:null,myOrganiser:null,contactArtists:[],contactOrganisers:[],matches:[],matchEventId:null,lastSync:null,connected:false,pollTimer:null,busy:{}};
+var pilot={role:"organiser",user:null,session:null,artists:[],events:[],bookings:[],payments:[],myArtist:null,myOrganiser:null,contactArtists:[],contactOrganisers:[],matches:[],matchEventId:null,lastSync:null,connected:false,pollTimer:null,busy:{},inflight:0,rt:{ws:null,status:"off",ref:0,attempt:0,timer:null,heartbeat:null,manual:false,lastEvent:null}};
+function pilotLoading(delta){
+  pilot.inflight=Math.max(0,(pilot.inflight||0)+delta);
+  var el=pilotEl("pilotLoading");if(el)el.classList.toggle("on",pilot.inflight>0);
+  var pg=pilotEl("pg-pilot");if(pg)pg.setAttribute("aria-busy",pilot.inflight>0?"true":"false");
+}
 function pilotEl(id){return document.getElementById(id);}
 function pilotVal(id){var e=pilotEl(id);return e?String(e.value||"").trim():"";}
 function pilotSetVal(id,v){var e=pilotEl(id);if(e)e.value=(v==null?"":v);}
@@ -12436,6 +12518,7 @@ function pilotFetch(path,opts){
   if(!cfg.ok)return Promise.reject(new Error(cfg.error));
   pilotRememberKey(cfg);
   var url=cfg.base+path;
+  pilotLoading(1);
   return fetch(url,{method:opts.method||"GET",headers:pilotHeaders(cfg,opts.jwt!==false,opts.headers),body:opts.body?JSON.stringify(opts.body):undefined}).then(function(res){
     return res.text().then(function(text){
       var data=null;try{data=text?JSON.parse(text):null;}catch(e){}
@@ -12448,7 +12531,7 @@ function pilotFetch(path,opts){
       }
       return data;
     });
-  });
+  }).then(function(v){pilotLoading(-1);return v;},function(e){pilotLoading(-1);throw e;});
 }
 function pilotRest(table,query,opts){
   opts=opts||{};
@@ -12525,6 +12608,18 @@ function pilotRenderStatus(){
   if(ab)ab.innerHTML=pilot.user
     ?'<div class="pilot-quote"><span class="pilot-badge real">Real account</span> <b>'+esc(pilot.user.email||"")+'</b><br><span class="pilot-kv">Pilot role selected: <b>'+esc(pilot.role)+'</b>. The same account may also hold the other profile — switch the toggle above.</span></div>'
     :'<p>No real account signed in on this tab yet.</p>';
+  pilotRenderSync();
+}
+function pilotRenderSync(){
+  var el=pilotEl("pilotSyncStatus");if(!el)return;
+  var cfg=pilotConfig(),rt=pilot.rt||{};
+  var live=rt.status==="live",connecting=rt.status==="connecting";
+  var state=!cfg.ok?"<b>Sync: not connected</b> — no key entered, nothing loads or saves; demo/sample data is never substituted."
+    :!pilot.user?"<b>Sync: key entered, not signed in</b> — log in (step 2) for live booking updates; public consented artist profiles can still load."
+    :live?"<b>Sync: ● LIVE</b> — Supabase Realtime websocket subscribed to pilot_bookings; changes on the other phone appear here without refresh. 15-second refresh fallback also on."
+    :connecting?"<b>Sync: connecting live updates…</b> — Realtime websocket to pilot_bookings; 15-second refresh fallback is on meanwhile."
+    :"<b>Sync: refresh fallback</b> — Realtime websocket is "+esc(rt.status||"off")+" (needs the pilot SQL run once + signed-in account); bookings still auto-refresh every 15 seconds on this screen.";
+  el.innerHTML=state+(pilot.lastSync?"<br>Last database sync "+esc(new Date(pilot.lastSync).toLocaleTimeString("en-IN"))+" · "+pilot.artists.length+" real artist(s) · "+pilot.bookings.length+" booking(s) in your history.":"")+(rt.lastEvent?"<br>Last live update: "+esc(rt.lastEvent):"");
 }
 function pilotConnect(){
   var cfg=pilotConfig();
@@ -12537,6 +12632,7 @@ function pilotConnect(){
   });
 }
 function pilotForget(){
+  pilotRtDisconnect(true);
   pilotSetVal("pilotKey","");
   try{sessionStorage.removeItem("ks_pilot_key");}catch(e){}
   pilot.connected=false;pilot.artists=[];pilot.events=[];pilot.bookings=[];pilot.payments=[];
@@ -12576,6 +12672,7 @@ function pilotVerifyOtp(){
 }
 function pilotSignOut(){
   var done=function(){
+    pilotRtDisconnect(true);
     pilotSaveSession(null);pilot.myArtist=null;pilot.myOrganiser=null;pilot.events=[];pilot.bookings=[];pilot.payments=[];
     pilotRenderAll();pilotOk("pilotAuthMsg","Signed out of the pilot account on this tab.");
   };
@@ -12654,6 +12751,11 @@ function pilotSaveArtist(){
   if(!pilotRequireUser("pilotArtistMsg"))return Promise.resolve(false);
   var v=pilotReadArtist(),errs=pilotValidateArtist(v);
   if(errs.length){pilotErr("pilotArtistMsg","Please add / fix: "+errs.join(", ")+". Nothing was saved.");return Promise.resolve(false);}
+  var pending=["photo","video"].filter(function(k){
+    var f=pilotEl(k==="photo"?"paPhotoFile":"paVideoFile");
+    return f&&f.files&&f.files[0]&&f.dataset.uploadedFor!==pilotFileKey(f.files[0]);
+  });
+  if(pending.length){pilotErr("pilotArtistMsg","You chose a "+pending.join(" and ")+" file but have not uploaded it yet — tap its Upload button first (or clear the file and use a link). Nothing was saved, so no file is silently dropped.");return Promise.resolve(false);}
   if(pilot.busy.artist)return Promise.resolve(false);
   pilot.busy.artist=true;
   var row=Object.assign({user_id:pilot.user.id},v);
@@ -12891,20 +12993,48 @@ function pilotContactHTML(b,iAmArtist){
   if(other&&other.phone)return '<div class="pilot-kv" style="margin-top:7px">📞 <b>Contact shared after acceptance:</b> '+esc(other.phone)+' · '+esc(other.full_name||"")+'</div>';
   return '<div class="pilot-kv" style="margin-top:7px">📞 Contact sharing unlocks after acceptance — refresh if the number has not loaded yet.</div>';
 }
+/* ---- organiser search / filters over REAL pilot rows only ---- */
+function pilotFilterArtists(rows,f){
+  f=f||{};
+  var q=String(f.search||"").trim().toLowerCase(),loc=String(f.location||"").trim().toLowerCase();
+  return (rows||[]).filter(function(r){
+    if(q&&(String(r.full_name||"")+" "+String(r.specialisation||"")+" "+String(r.art_form||"")).toLowerCase().indexOf(q)<0)return false;
+    if(f.art&&r.art_form!==f.art)return false;
+    if(loc&&String(r.location||"").toLowerCase().indexOf(loc)<0)return false;
+    if(f.maxFee>0&&!(+r.fee<=f.maxFee))return false;
+    if(f.date&&(r.available_dates||[]).indexOf(f.date)<0)return false;
+    if(f.verify&&String(r.verification_status||"unverified")!==f.verify)return false;
+    return true;
+  });
+}
+function pilotReadFilters(){
+  return{search:pilotVal("pfSearch"),art:pilotVal("pfArt"),location:pilotVal("pfLocation"),
+    maxFee:+pilotVal("pfMaxFee")||0,date:pilotVal("pfDate"),verify:pilotVal("pfVerify")};
+}
+function pilotClearFilters(){
+  ["pfSearch","pfArt","pfLocation","pfMaxFee","pfDate","pfVerify"].forEach(function(id){pilotSetVal(id,"");});
+  pilotRenderArtists();
+}
 function pilotRenderArtists(){
   var box=pilotEl("pilotArtists");if(!box)return;
-  if(!pilotConfig().ok){box.innerHTML='<div class="empty" style="margin:0">Not connected — paste the publishable key above to load real registered artists. Sample demo artists are never shown here.</div>';return;}
-  if(!pilot.artists.length){box.innerHTML='<div class="empty" style="margin:0">No consented real artist profiles in Supabase yet. Artists register above on their own phone; once saved with consent, they appear here for every organiser.</div>';return;}
-  box.innerHTML=pilot.artists.map(function(r){
+  var count=pilotEl("pfCount");
+  if(!pilotConfig().ok){if(count)count.innerHTML="";box.innerHTML='<div class="empty" style="margin:0">Not connected — paste the publishable key above to load real registered artists. Sample demo artists are never shown here.</div>';return;}
+  if(!pilot.artists.length){if(count)count.innerHTML="";box.innerHTML='<div class="empty" style="margin:0">No consented real artist profiles in Supabase yet. Artists register above on their own phone; once saved with consent, they appear here for every organiser. This stays honestly empty until then — no sample artists are substituted.</div>';return;}
+  var rows=pilotFilterArtists(pilot.artists,pilotReadFilters());
+  if(count)count.innerHTML="Showing <b>"+rows.length+"</b> of "+pilot.artists.length+" real registered artist(s)"+(rows.length<pilot.artists.length?" after filters.":"")+"." ;
+  if(!rows.length){box.innerHTML='<div class="empty" style="margin:0"><b>No real registered artist matches these filters.</b> Try widening the fee, location or date, or clear filters. Sample demo artists are never substituted for a real result.</div>';return;}
+  box.innerHTML=rows.map(function(r){
+    var vid=r.video_url&&/\.(mp4|webm|mov)(\?|$)/i.test(r.video_url)
+      ?'<video class="pilot-video" controls preload="metadata" src="'+esc(r.video_url)+'"></video>':"";
     return '<div class="pilot-card" style="margin-bottom:10px"><div class="pilot-artist">'+
       (r.photo_url?'<img src="'+esc(r.photo_url)+'" alt="'+esc(r.full_name)+'"/>':'<div class="ph">🎭</div>')+
       '<div style="min-width:0"><b style="color:var(--forest)">'+esc(r.full_name)+'</b> <span class="pilot-badge real">Real registered</span> '+
-      (r.verification_status==="verified"?'<span class="pilot-badge conf">Verified</span>':'<span class="pilot-badge req">Unverified</span>')+
+      (r.verification_status==="verified"?'<span class="pilot-badge conf">Verified</span>':'<span class="pilot-badge req">Unverified / self-declared</span>')+
       '<div class="pilot-kv">'+esc(r.art_form)+' · '+esc(r.specialisation)+' · 📍 '+esc(r.location)+'<br>'+
       'Group '+(r.group_min===r.group_max?r.group_min:r.group_min+"–"+r.group_max)+' · <b>'+fmtINR(r.fee)+'</b> actual fee · '+esc((r.languages||[]).join(", ")||"language not listed")+'<br>'+
       'Available: '+esc((r.available_dates||[]).join(", ")||"no dates listed — ask the artist")+
       (r.video_url?'<br><a href="'+esc(r.video_url)+'" target="_blank" rel="noopener">Watch performance video →</a>':"")+
-      '</div></div></div></div>';
+      '</div>'+vid+'</div></div></div>';
   }).join("");
 }
 function pilotRenderEvents(){
@@ -12927,13 +13057,16 @@ function pilotRenderBookings(){
   if(!pilotConfig().ok){box.innerHTML='<div class="empty" style="margin:0">Not connected — pilot bookings load from Supabase after you paste the publishable key and log in.</div>';return;}
   if(!pilot.user){box.innerHTML='<div class="empty" style="margin:0">Log in with your email code to see your real booking requests and history. Demo bookings stay in the demo tabs.</div>';return;}
   if(!pilot.bookings.length){box.innerHTML='<div class="empty" style="margin:0">No pilot bookings yet. Organisers: save an event, run matching, send a request. Artists: requests sent to you appear here to accept or reject.</div>';return;}
-  box.innerHTML=pilot.bookings.map(function(b){
+  var groups=pilotBookingGroups(pilot.bookings,pilot.user.id);
+  var summary='<p style="font-size:13px;line-height:1.6;margin:0 0 4px"><b>'+pilot.bookings.length+' booking(s) in your pilot history</b> — '+groups.action.length+' need your action · '+groups.upcoming.length+' confirmed / upcoming · '+groups.history.length+' in history (rejected / cancelled / completed). The same record and status show on the other phone.</p>';
+  function card(b){
     var iAmArtist=pilot.user&&b.artist_user_id===pilot.user.id;
     var iAmOrganiser=pilot.user&&b.organiser_id===pilot.user.id;
     var pays=pilot.payments.filter(function(p){return p.booking_id===b.id;});
     var payHtml=pays.length?pays.map(function(p){
-      return '<div class="pilot-kv">'+esc(p.kind)+' · '+fmtINR(p.amount)+' · provider: '+esc(p.provider)+' · status: <b>'+esc(p.status)+'</b>'+(p.status==="confirmed"?" (provider-confirmed)":" — not paid until the provider confirms")+'</div>';
-    }).join(""):'<div class="pilot-kv">No payment record yet. Sandbox readiness only — no real charge is possible from this page.</div>';
+      var lab=pilotPaymentLabel(p);
+      return '<div class="pilot-kv" style="margin-top:5px"><span class="pilot-badge '+lab.cls+'">'+esc(lab.badge)+'</span> '+esc(p.kind)+' · '+fmtINR(p.amount)+' · provider: '+esc(p.provider)+' · status: <b>'+esc(p.status)+'</b><br>'+esc(lab.note)+'</div>';
+    }).join(""):'<div class="pilot-kv"><span class="pilot-badge pay-sandbox">Sandbox readiness</span> No payment record yet — no real charge is possible from this page, and nothing here is a demo/simulated payment either.</div>';
     var actions=[];
     if(iAmArtist&&b.status==="requested"){
       actions.push('<button type="button" class="btn-gold-full" onclick="pilotBookingAction(\''+b.id+'\',\'accepted\')">Accept request</button>');
@@ -12954,7 +13087,15 @@ function pilotRenderBookings(){
       '<div class="pilot-quote"><b>Quotation:</b> artist fee '+fmtINR(b.artist_fee)+' + 5% platform fee '+fmtINR(b.platform_fee)+' = <b>'+fmtINR(b.total)+'</b><br>Advance due '+fmtINR(b.advance_due)+' · balance due '+fmtINR(b.balance_due)+'<br>'+payHtml+'</div>'+
       (actions.length?'<div class="pilot-actions">'+actions.join("")+'</div>':"")+
       '</div>';
-  }).join("");
+  }
+  function section(title,rows,empty){
+    return '<h5 class="pilot-group">'+esc(title)+' ('+rows.length+')</h5>'+
+      (rows.length?rows.map(card).join(""):'<div class="empty" style="margin:0 0 10px">'+esc(empty)+'</div>');
+  }
+  box.innerHTML=summary+
+    section(pilot.role==="artist"?"Incoming requests — accept or reject":"Needs your action",groups.action,"Nothing waiting for you right now.")+
+    section("Confirmed & upcoming bookings",groups.upcoming,"No accepted or confirmed bookings yet.")+
+    section("Booking history",groups.history,"No rejected, cancelled or completed bookings yet — finished bookings stay here as history for both sides.");
 }
 function pilotRenderMine(){
   var ma=pilotEl("pilotMyArtist"),mo=pilotEl("pilotMyOrganiser");
@@ -13005,7 +13146,7 @@ function pilotRefreshAll(announce){
     }
     return Promise.all(jobs).then(function(){
       pilot.connected=true;pilot.lastSync=new Date().toISOString();
-      pilotRenderAll();
+      pilotRenderAll();pilotRtEnsure();
       if(announce)toast("Pilot data refreshed from Supabase ✓");
       return true;
     });
@@ -13024,6 +13165,169 @@ function pilotCopySql(){
       function(){toast("Open the SQL below and copy it manually");});
   }else toast("Open the SQL below and copy it manually");
 }
+
+/* ---- payment honesty: demo vs sandbox vs provider-confirmed ---- */
+function pilotPaymentLabel(p){
+  p=p||{};
+  var provider=String(p.provider||"sandbox").toLowerCase(),status=String(p.status||"initiated");
+  if(status==="confirmed"&&provider!=="sandbox"&&p.provider_ref)
+    return{cls:"pay-confirmed",badge:"Provider-confirmed payment",paid:true,
+      note:"Confirmed by "+provider+" (reference "+p.provider_ref+"). This is the only state shown as paid."};
+  if(status==="confirmed"&&provider==="sandbox")
+    return{cls:"pay-sandbox",badge:"Sandbox confirmed — test only",paid:false,
+      note:"A sandbox/test confirmation. No real money moved; never shown as a real payment success."};
+  if(status==="confirmed")
+    return{cls:"pay-unpaid",badge:"Confirmed without provider reference — not treated as paid",paid:false,
+      note:"No provider reference is recorded, so this is not displayed as paid. The team must verify with the provider."};
+  if(status==="failed")return{cls:"pay-unpaid",badge:"Payment failed — not paid",paid:false,note:"The provider did not confirm this payment."};
+  if(status==="refunded")return{cls:"pay-demo",badge:"Refunded",paid:false,note:"Recorded as refunded by the provider."};
+  return{cls:"pay-sandbox",badge:"Sandbox payment — NOT PAID",paid:false,
+    note:"Test-mode record only ("+status+"). It becomes successful only when an authorised provider confirms it with a reference — this page cannot mark it paid, and KalaSetu holds no escrow funds."};
+}
+/* ---- booking groups for both sides ---- */
+function pilotBookingGroups(bookings,uid){
+  var g={action:[],upcoming:[],history:[]};
+  (bookings||[]).forEach(function(b){
+    var iAmArtist=b.artist_user_id===uid,iAmOrganiser=b.organiser_id===uid;
+    if((iAmArtist&&b.status==="requested")||(iAmOrganiser&&b.status==="accepted"))g.action.push(b);
+    else if(["accepted","confirmed"].indexOf(b.status)>-1)g.upcoming.push(b);
+    else if(["requested"].indexOf(b.status)>-1)g.upcoming.push(b);
+    else g.history.push(b);
+  });
+  return g;
+}
+/* ---- real photo/video upload to Supabase Storage ---- */
+function pilotFileKey(f){return f?String(f.name||"")+"|"+(f.size||0)+"|"+(f.lastModified||0):"";}
+function pilotValidateUpload(f,kind){
+  if(!f)return["choose a "+kind+" file first"];
+  var type=String(f.type||""),size=+f.size||0,e=[];
+  if(kind==="photo"){if(type.indexOf("image/")!==0)e.push("photograph must be an image file");if(size>10*1024*1024)e.push("photograph must be 10 MB or smaller");}
+  else{if(type.indexOf("video/")!==0)e.push("video must be a video file");if(size>50*1024*1024)e.push("video must be 50 MB or smaller");}
+  if(!(size>0))e.push("file looks empty");
+  return e;
+}
+function pilotUploadMedia(kind){
+  var input=pilotEl(kind==="photo"?"paPhotoFile":"paVideoFile");
+  var file=input&&input.files&&input.files[0];
+  if(!pilotRequireUser("pilotUploadMsg"))return Promise.resolve(false);
+  var errs=pilotValidateUpload(file,kind);
+  if(errs.length){pilotErr("pilotUploadMsg","Cannot upload: "+errs.join(", ")+". You can still paste an https link instead.");return Promise.resolve(false);}
+  if(pilot.busy["up"+kind])return Promise.resolve(false);
+  var cfg=pilotConfig();
+  var safe=String(file.name||kind).toLowerCase().replace(/[^a-z0-9._-]+/g,"-").slice(-80);
+  var path=pilot.user.id+"/"+kind+"-"+Date.now()+"-"+safe;
+  pilot.busy["up"+kind]=true;pilotLoading(1);
+  pilotMsg("pilotUploadMsg","Uploading "+esc(file.name)+" to Supabase Storage (artist-media)… keep this screen open.");
+  return pilotSessionFresh().then(function(){
+    return fetch(cfg.base+"/storage/v1/object/artist-media/"+path.split("/").map(encodeURIComponent).join("/"),{
+      method:"POST",
+      headers:{"apikey":cfg.key,"Authorization":"Bearer "+(pilot.session?pilot.session.access_token:cfg.key),
+        "Content-Type":file.type||"application/octet-stream","x-upsert":"true"},
+      body:file});
+  }).then(function(res){
+    return res.text().then(function(text){
+      if(!res.ok)throw new Error("HTTP "+res.status+" — "+text.slice(0,220)+
+        ((res.status===404||/bucket/i.test(text))?" The artist-media bucket may not exist yet — run the pilot SQL below once, or paste an https link instead.":""));
+      var url=cfg.base+"/storage/v1/object/public/artist-media/"+path;
+      pilotSetVal(kind==="photo"?"paPhoto":"paVideo",url);
+      if(input)input.dataset.uploadedFor=pilotFileKey(file);
+      pilotOk("pilotUploadMsg",(kind==="photo"?"Photograph":"Video")+" uploaded to Supabase Storage ✓ Now tap “Save artist profile to Supabase” to publish it on your profile.");
+      toast("Pilot "+kind+" uploaded ✓");
+      return true;
+    });
+  }).catch(function(err){
+    pilotErr("pilotUploadMsg","Upload failed: "+err.message+" Nothing was saved — paste an https link as the fallback if needed.");
+    return false;
+  }).then(function(v){pilot.busy["up"+kind]=false;pilotLoading(-1);return v;});
+}
+/* ---- Supabase Realtime websocket on pilot_bookings (Phoenix protocol)
+   Live postgres_changes with RLS; 15s refresh remains the fallback. ---- */
+function pilotRtUrl(cfg){
+  return cfg.base.replace(/^https:/,"wss:").replace(/^http:/,"ws:")+
+    "/realtime/v1/websocket?apikey="+encodeURIComponent(cfg.key)+"&vsn=1.0.0";
+}
+function pilotRtJoinFrame(ref,token){
+  return{topic:"realtime:public:pilot_bookings",event:"phx_join",ref:String(ref),
+    payload:{config:{broadcast:{self:false},presence:{key:""},
+      postgres_changes:[{event:"*",schema:"public",table:"pilot_bookings"}]},
+      access_token:token||""}};
+}
+function pilotRtParse(raw){
+  var m;try{m=typeof raw==="string"?JSON.parse(raw):raw;}catch(e){return{type:"unparseable"};}
+  if(!m||typeof m!=="object")return{type:"unparseable"};
+  if(m.event==="postgres_changes"){
+    var d=(m.payload&&m.payload.data)||{};
+    return{type:"change",change:d.type||"UPDATE",record:d.record||null,oldRecord:d.old_record||null,topic:m.topic||""};
+  }
+  if(m.event==="phx_reply")return{type:"reply",status:(m.payload&&m.payload.status)||"",topic:m.topic||""};
+  if(m.event==="phx_error"||m.event==="phx_close")return{type:"channel-error",topic:m.topic||""};
+  return{type:m.event||"message",topic:m.topic||""};
+}
+function pilotRtEnsure(){
+  var cfg=pilotConfig();
+  if(!cfg.ok||!pilot.user||!pilot.session||typeof WebSocket==="undefined"){pilotRenderSync();return false;}
+  var ws=pilot.rt.ws;
+  if(ws&&(ws.readyState===0||ws.readyState===1))return true;
+  return pilotRtConnect();
+}
+function pilotRtConnect(){
+  var cfg=pilotConfig();
+  if(!cfg.ok||!pilot.session||typeof WebSocket==="undefined")return false;
+  pilot.rt.manual=false;pilot.rt.status="connecting";pilotRenderSync();
+  var ws;
+  try{ws=new WebSocket(pilotRtUrl(cfg));}catch(e){pilot.rt.status="unavailable";pilotRenderSync();pilotRtSchedule();return false;}
+  pilot.rt.ws=ws;
+  ws.onopen=function(){
+    pilot.rt.ref+=1;
+    try{ws.send(JSON.stringify(pilotRtJoinFrame(pilot.rt.ref,pilot.session.access_token)));}catch(e){}
+    if(pilot.rt.heartbeat)clearInterval(pilot.rt.heartbeat);
+    pilot.rt.heartbeat=setInterval(function(){
+      if(ws.readyState===1){pilot.rt.ref+=1;
+        try{ws.send(JSON.stringify({topic:"phoenix",event:"heartbeat",payload:{},ref:String(pilot.rt.ref)}));}catch(e){}}
+    },25000);
+  };
+  ws.onmessage=function(ev){
+    var m=pilotRtParse(ev.data);
+    if(m.type==="reply"&&m.topic.indexOf("pilot_bookings")>-1){
+      if(m.status==="ok"){pilot.rt.status="live";pilot.rt.attempt=0;}
+      else{pilot.rt.status="rejected — run the pilot SQL (Realtime publication) once";}
+      pilotRenderSync();return;
+    }
+    if(m.type==="change"){
+      var rec=m.record||m.oldRecord||{};
+      pilot.rt.lastEvent=(m.change||"change")+" on booking "+String(rec.id||"").slice(0,8)+
+        (rec.status?" → "+rec.status:"")+" at "+new Date().toLocaleTimeString("en-IN");
+      pilotRenderSync();
+      toast("Live pilot update: booking "+(rec.status||m.change)+" — refreshing both sides ✓");
+      pilotRefreshAll(false);
+    }
+  };
+  ws.onerror=function(){if(pilot.rt.status!=="live")pilot.rt.status="error";pilotRenderSync();};
+  ws.onclose=function(){
+    if(pilot.rt.heartbeat)clearInterval(pilot.rt.heartbeat);
+    if(pilot.rt.ws===ws)pilot.rt.ws=null;
+    if(!pilot.rt.manual){pilot.rt.status="reconnecting";pilotRenderSync();pilotRtSchedule();}
+    else{pilot.rt.status="off";pilotRenderSync();}
+  };
+  return true;
+}
+function pilotRtSchedule(){
+  if(pilot.rt.timer)clearTimeout(pilot.rt.timer);
+  pilot.rt.attempt=Math.min((pilot.rt.attempt||0)+1,6);
+  var wait=Math.min(30000,2000*Math.pow(2,pilot.rt.attempt-1));
+  pilot.rt.timer=setTimeout(function(){
+    if(!pilot.rt.manual&&pilotConfig().ok&&pilot.session)
+      pilotSessionFresh().then(function(){pilotRtConnect();});
+  },wait);
+}
+function pilotRtDisconnect(manual){
+  pilot.rt.manual=!!manual;
+  if(pilot.rt.timer)clearTimeout(pilot.rt.timer);
+  if(pilot.rt.heartbeat)clearInterval(pilot.rt.heartbeat);
+  var ws=pilot.rt.ws;pilot.rt.ws=null;pilot.rt.status="off";
+  if(ws){try{ws.onclose=null;ws.close();}catch(e){}}
+  pilotRenderSync();
+}
 function pilotSelfCheck(){
   var rows=[];
   function t(name,ok,detail){rows.push({name:name,ok:!!ok,detail:detail});}
@@ -13037,13 +13341,24 @@ function pilotSelfCheck(){
   var sql=(pilotEl("pilotSql")||{}).textContent||"";
   var tables=["artist_profiles","organiser_profiles","event_requests","pilot_bookings","payments"];
   var viewSql=sql.slice(sql.indexOf("artist_profiles_public as"),sql.indexOf("from public.artist_profiles",sql.indexOf("artist_profiles_public as")));
-  t("Pilot SQL present",tables.every(function(x){return sql.indexOf("public."+x)>-1;})&&sql.indexOf("enable row level security")>-1&&sql.indexOf("auth.uid()")>-1&&sql.indexOf("artist_profiles_public")>-1&&viewSql.indexOf("phone")<0,"5 tables + RLS + auth.uid() policies + phone-free public view of consented profiles");
+  t("Pilot SQL present",tables.every(function(x){return sql.indexOf("public."+x)>-1;})&&sql.indexOf("enable row level security")>-1&&sql.indexOf("auth.uid()")>-1&&sql.indexOf("artist_profiles_public")>-1&&viewSql.indexOf("phone")<0&&sql.indexOf("artist-media")>-1&&sql.indexOf("storage.objects")>-1&&sql.indexOf("supabase_realtime add table public.pilot_bookings")>-1,"5 tables + RLS + auth.uid() policies + phone-free public view + artist-media Storage bucket (own-folder write) + Realtime publication on pilot_bookings");
   var m=pilotScore({id:"selfcheck",user_id:"selfcheck",full_name:"Self-check Troupe",art_form:"Dance",specialisation:"Dollu Kunitha",location:"Mysuru",group_min:5,group_max:10,fee:15000,languages:["Kannada"],available_dates:[future],verification_status:"unverified",rating:null,events_count:0},
     {event_type:"Wedding",event_date:future,location:"Mysuru",budget:16000,art_form:"Dance",specialisation:"Dollu Kunitha",artists_needed:8,duration_mins:60,preferred_language:"Kannada"});
   t("Matching engine on a real-row shape",m.parts.length===8&&m.parts.map(function(p){return p[2];}).join(",")==="30,15,10,10,10,10,10,5"&&m.tier==="exact","same 8 weights (30/15/10/10/10/10/10/5); fixture scores "+fmtScore(m.total)+"/100 exact — fixture only, never saved or shown as an artist");
   var cfg=pilotConfig();
   t("Honest connection state",true,cfg.ok?"publishable key entered for this tab — live calls go to Supabase":"not connected (no key) — forms validate locally and save nothing; demo untouched");
   t("Demo separation",!!pilotEl("pg-pilot")&&ARTISTS.length>=8,"pilot page is separate; sample registry ("+ARTISTS.length+" artists) is never read into pilot lists");
+  var fx=[{full_name:"Fixture A",specialisation:"Dollu Kunitha",art_form:"Dance",location:"Mysuru",fee:15000,available_dates:[future],verification_status:"unverified"},
+          {full_name:"Fixture B",specialisation:"Yakshagana",art_form:"Dance",location:"Udupi",fee:30000,available_dates:[],verification_status:"verified"}];
+  t("Real-artist filters + empty state",pilotFilterArtists(fx,{art:"Dance",location:"mys",maxFee:16000,date:future,verify:"unverified"}).length===1&&pilotFilterArtists(fx,{search:"no-such-artist"}).length===0&&pilotFilterArtists([],{}).length===0,"art/location/fee/availability/verification filters narrow real rows; no match returns an honest empty list (fixtures only, never saved or shown)");
+  t("Photo/video upload validation",pilotValidateUpload({type:"image/jpeg",size:2000000},"photo").length===0&&pilotValidateUpload({type:"video/mp4",size:20000000},"video").length===0&&pilotValidateUpload({type:"application/pdf",size:10},"photo").length>0&&pilotValidateUpload({type:"video/mp4",size:60000000},"video").length>0&&pilotValidateUpload(null,"photo").length>0,"image ≤10 MB / video ≤50 MB accepted; wrong type, oversize and missing file rejected before upload; https link remains the fallback");
+  t("Payment honesty labels",pilotPaymentLabel({provider:"sandbox",status:"initiated"}).paid===false&&pilotPaymentLabel({provider:"sandbox",status:"confirmed"}).paid===false&&pilotPaymentLabel({provider:"razorpay",status:"confirmed",provider_ref:null}).paid===false&&pilotPaymentLabel({provider:"razorpay",status:"confirmed",provider_ref:"pay_fixture"}).paid===true,"sandbox initiated/confirmed and reference-less confirmations are never shown paid; only provider-confirmed with a reference counts (5% quote checked above; no escrow claim)");
+  var join=pilotRtJoinFrame(7,"fixture-token");
+  var change=pilotRtParse(JSON.stringify({topic:"realtime:public:pilot_bookings",event:"postgres_changes",payload:{data:{type:"UPDATE",record:{id:"fixture-booking",status:"accepted"}}}}));
+  t("Realtime code path (mocked frames)",join.topic==="realtime:public:pilot_bookings"&&join.payload.config.postgres_changes[0].table==="pilot_bookings"&&change.type==="change"&&change.record.status==="accepted"&&pilotRtUrl({base:"https://example.supabase.co",key:"k"}).indexOf("wss://example.supabase.co/realtime/v1/websocket")===0,"join frame subscribes to pilot_bookings postgres_changes; a mocked UPDATE frame parses to the new status (live two-phone run still needs key + SQL + accounts)");
+  var groups=pilotBookingGroups([{artist_user_id:"me",organiser_id:"org",status:"requested"},{artist_user_id:"me",organiser_id:"org",status:"confirmed"},{artist_user_id:"me",organiser_id:"org",status:"rejected"}],"me");
+  t("Incoming / confirmed / history grouping",groups.action.length===1&&groups.upcoming.length===1&&groups.history.length===1,"artist sees incoming request, confirmed booking and history separately; organiser side mirrors the same record");
+  t("Disconnected honesty",validateSupaConfig("","").ok===false&&!!pilotEl("pilotSyncStatus")&&!!pilotEl("pfSearch"),"with no key the config is invalid, sync status says not connected, and pilot lists show empty states instead of sample artists");
   var passed=rows.filter(function(r){return r.ok;}).length;
   pilotMsg("pilotCheckBox",'<b style="color:var(--forest)">Pilot self-check: '+passed+' / '+rows.length+' passed</b> (no credentials needed; live two-phone test still needs the key + SQL + Email auth).<ul class="pilot-check">'+
     rows.map(function(r){return '<li>'+(r.ok?"✓":"✕")+' <b>'+esc(r.name)+'</b> — '+esc(r.detail)+'</li>';}).join("")+"</ul>");
@@ -13057,6 +13372,7 @@ function pilotInit(){
   pilot.pollTimer=setInterval(function(){
     if(currentAppPage()==="pilot"&&pilotConfig().ok&&!document.hidden)pilotRefreshAll(false);
   },15000);
+  if(pilotConfig().ok&&pilot.session)pilotRefreshAll(false);
 }
 
 /* init */
