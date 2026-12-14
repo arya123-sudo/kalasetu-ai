@@ -2519,6 +2519,46 @@ body>.toast{max-width:min(88vw,392px)}
 .pilot-badge.pay-demo{background:#5c6a86}.pilot-badge.pay-sandbox{background:#96650a}.pilot-badge.pay-confirmed{background:#12703c}.pilot-badge.pay-unpaid{background:#b42318}
 .pilot-actions button,.pilot-actions a{min-height:48px}
 </style>
+<style id="reviewer-gaps-css">
+/* Reviewer-gap sections + two-entry first screen + Judge Demo scenario.
+   Console cards stay charcoal; phone scenario card stays ivory. */
+.entry-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.entry-strip button{flex:1 1 260px;min-height:60px;border-radius:16px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;padding:13px 16px;line-height:1.35;text-align:left}
+.entry-strip button small{display:block;font-size:12.5px;font-weight:600;opacity:.9;margin-top:2px}
+.entry-real{background:var(--forest,#173D32);color:#F7F3EA;border:2px solid var(--gold,#B99A59)}
+.entry-demo{background:var(--terra,#C66A45);color:#fff;border:2px solid rgba(255,255,255,.35)}
+.entry-strip button:focus-visible,.scenario-card button:focus-visible{outline:3px solid var(--gold,#B99A59);outline-offset:2px}
+.scenario-card{margin:14px 18px 4px;background:#fff8ee;border:1.5px solid #ecd9c8;border-radius:18px;padding:16px;color:var(--ink);text-align:left}
+.scenario-card h4{margin:0 0 6px;font-size:17px;color:var(--forest,#173D32)}
+.scenario-card p{font-size:13px;line-height:1.6;color:var(--mut);margin:6px 0}
+.scenario-card .sc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.scenario-card .sc-actions button{flex:1 1 140px;min-height:48px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;padding:11px 12px}
+.scenario-card .sc-main{background:var(--terra,#C66A45);color:#fff;border:1.5px solid var(--terra,#C66A45)}
+.scenario-card .sc-alt{background:#fff;color:var(--forest,#173D32);border:1.5px solid var(--forest,#173D32)}
+.gap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:14px;text-align:left}
+.gap-mini{border:1px solid #3a4a5c;border-radius:14px;padding:14px 16px;background:#1d2733;color:#c9d4dc;min-width:0;overflow-wrap:break-word}
+.gap-mini h4{margin:0 0 7px;font-size:16px;color:#F7F3EA}
+.gap-mini p,.gap-mini li{font-size:13px;line-height:1.65;color:#aeb9c2}
+.gap-mini ul,.gap-mini ol{margin:6px 0;padding-left:19px}
+.gap-mini b{color:#e8e2d4}
+body.mode-main .gap-mini{background:#fffdf7;border-color:var(--sand,#e8ddc8);color:var(--ink)}
+body.mode-main .gap-mini h4{color:var(--forest,#173D32)}
+body.mode-main .gap-mini p,body.mode-main .gap-mini li{color:var(--mut)}
+body.mode-main .gap-mini b{color:var(--ink)}
+.gap-answer{border:1.5px solid var(--gold,#B99A59);border-radius:14px;padding:14px 16px;margin-top:14px;text-align:left;background:rgba(185,154,89,.12)}
+.gap-answer p{margin:0}
+.evidence-big{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px;text-align:left}
+.evidence-zero{font-size:56px;font-weight:800;line-height:1;color:var(--terra,#C66A45);background:#fff;border:2px solid #ecd9c8;border-radius:18px;padding:14px 20px;text-align:center}
+.evidence-zero small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:5px}
+.shot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:12px}
+.shot-slot{border:1.5px dashed #8a7f68;border-radius:14px;padding:14px;min-height:104px;background:rgba(247,243,234,.05)}
+.shot-slot b{display:block;margin-bottom:5px}
+.shot-slot span{font-size:12.5px;line-height:1.55;color:#aeb9c2}
+.path-list{margin:10px 0 0;padding-left:20px;text-align:left}
+.path-list li{margin:5px 0;line-height:1.6}
+@media(max-width:560px){.entry-strip button{flex-basis:100%}.evidence-zero{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.entry-strip button,.scenario-card button{transition:none}}
+</style>
 </head>
 <body class="adv-off mode-main role-organiser">
 <div class="modebar" id="modebar">
@@ -2575,6 +2615,10 @@ body>.toast{max-width:min(88vw,392px)}
       <button class="btn-ghost" onclick="goVoice()">🎙&nbsp; Speak in ಕನ್ನಡ</button>
       <button class="btn-ghost" onclick="showScreen('discover',false);runDemoPreset(0);scrollToPhone()">▶&nbsp; 1-minute demo match</button>
       <button class="btn-ghost" onclick="openDemoVideo(0)">🎬&nbsp; Watch demo video</button>
+    </div>
+    <div class="entry-strip" aria-label="Choose real application or judge demo">
+      <button type="button" class="entry-real" onclick="pilotOpen()">Use KalaSetu — Real Application<small>Real-World Pilot · real artists &amp; organisers · Supabase account · separate from the demo</small></button>
+      <button type="button" class="entry-demo" onclick="exploreJudgeDemo()">Explore Judge Demo — Try Complete Experience<small>Sample artists · simulated payments · organiser + artist views on one shared demo booking</small></button>
     </div>
     <p class="lang-note">Voice-first in <b>ಕನ್ನಡ</b> · English · తెలుగు · हिन्दी — real kn-IN recognition (Chrome/Edge), typed fallback everywhere.</p>
   </div>
@@ -2729,6 +2773,19 @@ body>.toast{max-width:min(88vw,392px)}
           </div>
           <button type="button" class="home-demo-video" onclick="openDemoVideo(0)">🎬 Watch demo video · with narration (5:34)</button>
           <button type="button" class="pilot-entry" onclick="pilotOpen()"><span><span class="pilot-badge">● Pilot</span><b>Real-World Pilot — real artists &amp; organisers</b><small>Register with your real email, save a real profile / event, match and book. Completely separate from the sample demo above.</small></span><span class="arr">›</span></button>
+          <div class="scenario-card" id="judgeScenarioCard">
+            <span class="pilot-badge demo">Judge Demo scenario · sample / simulated</span>
+            <h4>Karnataka Cultural Festival — Bengaluru</h4>
+            <p><b>20 Jan 2027</b> · audience <b>500</b> (demo scenario only) · <b>Dollu Kunitha</b> · <b>2 hours</b> · budget <b>₹40,000</b> for the artist fee. One shared demo state: the organiser creates the request, the artist accepts or rejects it, and the organiser sees the updated status on the same booking.</p>
+            <p><b>Payment example (demo explanation):</b> agreed artist fee <b>₹25,000</b> + 5% organiser-paid service fee <b>₹1,250</b> = <b>₹26,250</b> total · advance (50%) <b>₹13,125</b> · balance (50%) <b>₹13,125</b>. The artist receives the full agreed fee. In this demo the payment is simulated — no real money moves. The live quote below uses the matched sample troupe's listed fee, shown on its card.</p>
+            <div class="sc-actions">
+              <button type="button" class="sc-main" onclick="runJudgeFestival()">▶ Start festival demo match</button>
+              <button type="button" class="sc-alt" onclick="startJudgePath()">⏱ 5-minute judge path</button>
+              <button type="button" class="sc-alt" onclick="judgeDemoSwitch('artist')">View as Artist — accept / reject</button>
+              <button type="button" class="sc-alt" onclick="judgeDemoSwitch('organiser')">Back to Organiser — see status</button>
+              <button type="button" class="sc-alt" onclick="resetDemo();endTour()">↺ Reset demo</button>
+            </div>
+          </div>
           <div class="app-sec-head"><b>Browse by art form</b></div>
           <div class="cats" id="cats"></div>
           <div class="app-sec-head"><b>Featured artists</b><button type="button" onclick="appGo('discover')">See all →</button></div>
@@ -2778,7 +2835,7 @@ body>.toast{max-width:min(88vw,392px)}
               </div>
               <div class="grid2">
                 <div class="field"><label for="bfGroup">Artists needed</label><input id="bfGroup" type="number" min="1" value="8"/></div>
-                <div class="field"><label for="bfDuration">Duration</label><select id="bfDuration"><option value="45">45 mins</option><option value="60" selected>60 mins</option><option value="90">90 mins</option><option value="180">3 hours</option></select></div>
+                <div class="field"><label for="bfDuration">Duration</label><select id="bfDuration"><option value="45">45 mins</option><option value="60" selected>60 mins</option><option value="90">90 mins</option><option value="120">2 hours</option><option value="180">3 hours</option></select></div>
               </div>
               <div class="grid2">
                 <div class="field"><label for="bfLang">Language</label><select id="bfLang"><option>Kannada</option><option>English</option><option>Telugu</option><option>Hindi</option><option>Tulu</option></select></div>
@@ -3047,7 +3104,7 @@ body>.toast{max-width:min(88vw,392px)}
                   <div class="field"><label for="peAudience">Audience size (pilot only)</label><input id="peAudience" type="number" min="1" placeholder="e.g. 300"/></div>
                 </div>
                 <div class="pilot-grid">
-                  <div class="field"><label for="peDuration">Performance duration *</label><select id="peDuration"><option value="45">45 mins</option><option value="60" selected>60 mins</option><option value="90">90 mins</option><option value="180">3 hours</option></select></div>
+                  <div class="field"><label for="peDuration">Performance duration *</label><select id="peDuration"><option value="45">45 mins</option><option value="60" selected>60 mins</option><option value="90">90 mins</option><option value="120">2 hours</option><option value="180">3 hours</option></select></div>
                   <div class="field"><label for="peArtists">Artists needed *</label><input id="peArtists" type="number" min="1" max="100" placeholder="e.g. 8"/></div>
                 </div>
                 <div class="pilot-grid">
@@ -3510,6 +3567,29 @@ end $$;</pre>
   <p><span class="status-pill st-sim">Simulated / sample</span> 8 labelled sample artists and ratings, payments (simulated tracking — no real money held or paid out), identity check (mock), heritage guides.</p>
   <p><span class="status-pill st-plan">Planned for production</span> Auth + per-user RLS, payment-provider settlement, authorised identity provider, field validation (counter 0) and the production Lyzr integration — explained once in Six Agents + Orchestrator → Integration status.</p>
   <p><button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents + Orchestrator →</button> <button type="button" class="mini-btn" onclick="showModule('matching')">Matching Engine →</button> <button type="button" class="mini-btn" onclick="showModule('testing')">Testing &amp; Evidence →</button></p></div>
+  <div class="arch-card" id="judgePathCard" style="margin-top:16px;text-align:left"><h3>5-minute judge path — one thread, depth only if asked</h3>
+  <p>One tap runs a simple guided sequence. Everything else in this console is backup detail for questions — you do not need it to follow the demo.</p>
+  <ol class="path-list">
+    <li><b>Problem</b> — folk artists are hard to find and often underpaid.</li>
+    <li><b>Demo match</b> — Karnataka Cultural Festival brief, explained matching.</li>
+    <li><b>Quote / payment / tracker</b> — transparent total, simulated advance, tracked status.</li>
+    <li><b>Artist / voice</b> — artist accepts or rejects on the same booking; Kannada voice discovery.</li>
+    <li><b>AI honesty</b> — what is proven, what is not (Six Agents module).</li>
+    <li><b>Pilot close</b> — real application, evidence counter, next steps.</li>
+  </ol>
+  <p style="margin-top:12px"><button type="button" class="mini-btn gold" onclick="startJudgePath()">▶ Start 5-minute judge path</button> <button type="button" class="mini-btn" onclick="runJudgeFestival()">Festival demo match only</button> <button type="button" class="mini-btn" onclick="resetDemo();endTour()">↺ Reset demo</button></p>
+  <details class="pay-detail" style="margin:12px 0 0"><summary>Backup depth — only if asked</summary><div class="arch-card"><p>Matching weights and tiers (Matching Engine), verification levels and trust roadmap (Artist Verification), payment architecture and proposed settlement rule (Payment Architecture), unit-economics resolution paths (Business Model expandable below), runnable tests and the Evidence Kit (Testing &amp; Evidence), and the full 24-step guided tour from the Main App. None of this is needed for the 5-minute thread.</p></div></details>
+  </div>
+  <div class="arch-card" id="aiTechnicalOverview" style="margin-top:16px;text-align:left"><h3>AI &amp; Technical Overview — separate from the Main App</h3>
+  <p>The Main App stays simple for organisers and artists. This console is the separate technical layer for judges: six specialist agents + Orchestrator, matching engine, verification, payment architecture, and testing &amp; evidence — each in its own module above.</p>
+  <p><button type="button" class="mini-btn gold" onclick="showModule('agents')">Six Agents + Orchestrator →</button> <button type="button" class="mini-btn" onclick="showModule('matching')">Matching Engine →</button> <button type="button" class="mini-btn" onclick="showModule('verification')">Verification →</button> <button type="button" class="mini-btn" onclick="showModule('payments')">Payments →</button> <button type="button" class="mini-btn" onclick="showModule('testing')">Testing &amp; Evidence →</button></p>
+  <details class="pay-detail" style="margin:12px 0 0"><summary>What is real, what is demo, what still needs setup — expand</summary><div class="arch-card">
+  <div class="gap-grid">
+    <div class="gap-mini"><h4>Real in this prototype</h4><ul><li>Kannada speech recognition in the browser (kn-IN, typed fallback).</li><li>Weighted matching, quote maths, booking lifecycle and test panel running live in the page.</li><li>Real-World Pilot code: Supabase Auth, database, matching and booking sync — ready to connect.</li></ul></div>
+    <div class="gap-mini"><h4>Demo / sample / simulated</h4><ul><li>8 labelled sample artists, sample ratings and the festival scenario.</li><li>Simulated payments — no real money held or paid out.</li><li>Mock identity check — no Aadhaar number or OTP is collected.</li><li>Deterministic in-browser agent services as the resilient demo engine.</li></ul></div>
+    <div class="gap-mini"><h4>Needs setup / approval</h4><ul><li><b>Supabase:</b> team runs the pilot SQL once, enables Email OTP, pastes the publishable key at runtime — then the two-phone test.</li><li><b>Lyzr:</b> live completion and production server-side key handling are incomplete — see Six Agents + Orchestrator.</li><li><b>Payments:</b> authorised payment-provider merchant onboarding before any real payment.</li><li><b>Evidence:</b> field conversations not done yet — counter 0 (Testing &amp; Evidence).</li></ul></div>
+  </div></div></details>
+  </div>
   <p><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false" onclick="toggleAdvanced()">Advanced / Dev ▾</button>
   <button type="button" class="btn-gold" style="padding:11px 22px;font-size:14px;margin-left:8px" onclick="resetDemo()">↺ Judge Reset</button>
   <button type="button" class="btn-ghost" style="padding:10px 20px;font-size:14px;margin-left:8px" onclick="gotoSection('operations');runTests()">▶ Run test panel</button></p>
@@ -3621,6 +3701,33 @@ end $$;</pre>
   <p>The optional connector (API configuration and payloads) is collapsed below and opens only on request; it runs only when the team enters its key at runtime — tab session only, never in code, never auto-run. Sample artists and simulated payments stay labelled.</p><p style="margin-top:10px"><b>Four states, kept distinct everywhere:</b> (1) <b>Deterministic browser execution</b> — six specialist agents + Orchestrator run in this page as deterministic in-browser services (extraction, weighted matching, quote maths — not LLM inference), so the demo never breaks. (2) <b>Deployed Lyzr SuperFlow workflow</b> — the same six roles + Orchestrator deployed as LLM agents. (3) <b>Actual partial live execution</b> — 12 Dec run reached Matching, then credits exhausted (402); no completed live six-agent execution is claimed (history below). (4) <b>Production integration still required</b> — a deployed production backend/proxy holding the API key server-side, never in the frontend, is planned, not implemented; <code>backend/lyzr_client.py</code> exists only as an existing client scaffold, not a deployed production backend or proxy.</p></div>
   <div class="arch-card" id="lyzrExecutionHistory" style="text-align:left;margin:0 auto 16px;max-width:980px"><h3>Execution history</h3>
   <p>The live run on 12 Dec executed Onboarding + Profile Intelligence + Event Intelligence, resolved the clarification gate, reached Matching, then workspace credits were exhausted (402). No top-up is planned, and a completed live run is not claimed. Execution <code>e0a7076e38c63e8a30b26fbf5ac5200b</code> (12 Dec 2026): Saathi Onboarding → Profile Intelligence → Event Intelligence → Merge → Inputs Complete; the clarification loop (missing <code>preferred_language</code>, <code>contact_information.email</code>, <code>required_specialisations</code>) was resolved with exact <code>field: value;</code> answers, advancing to Prepare Matching Context, where Artist Matching failed with platform 402 “Credits exhausted”. This connector now sends those fields up front. In-browser execution plus SuperFlow screenshots carry the submission story; the in-browser engine remains the full fallback.</p></div>
+  <div class="arch-card" id="agentEvidence" style="text-align:left;margin:0 auto 16px;max-width:980px"><h3>Agent evidence — proven / not proven</h3>
+  <p>One clear record so judges never have to guess. Detail and dates are in Integration status + Execution history above; this card does not repeat them.</p>
+  <div class="gap-grid">
+    <div class="gap-mini"><h4>✓ Proven</h4><ul>
+      <li>Six specialist agents + Orchestrator are <b>deployed</b> as a Lyzr SuperFlow workflow.</li>
+      <li>On 12 Dec 2026 the live workflow <b>executed Saathi Onboarding, Profile Intelligence and Event Intelligence</b>, resolved its clarification gate, and <b>reached Matching</b>.</li>
+      <li>The connector sends the exact required contract fields up front, so approval forms render prefilled.</li>
+      <li>The full pipeline also runs in this browser as deterministic services, so the demo never breaks.</li>
+      <li>Kannada voice discovery uses real browser speech recognition (kn-IN).</li></ul></div>
+    <div class="gap-mini"><h4>✕ Not proven yet</h4><ul>
+      <li><b>No completed live six-agent execution is claimed.</b> Matching, Quotation &amp; Agreement and Execution &amp; Impact Tracking have not completed live on Lyzr.</li>
+      <li>Repeatability, LLM answer quality, latency and cost per run are unmeasured.</li>
+      <li>Production integration (server-side key, auth, webhooks) is planned, not implemented.</li>
+      <li>Kannada dialect / background-noise accuracy is unproven until field entries exist.</li></ul></div>
+  </div>
+  <div class="gap-answer"><p><b>30-second judge answer:</b> “Our six agents are deployed on Lyzr SuperFlow. On 12 December the live workflow ran Saathi Onboarding, Profile Intelligence and Event Intelligence, resolved its clarification gate and reached Matching, where workspace credits ran out. We will not buy credits to stage a finish, and we do not claim a completed live run. In this page the same pipeline runs as deterministic in-browser services — labelled as such — so you can test matching, quotation and tracking end to end, and Kannada speech recognition is real.”</p></div>
+  <h4 style="margin:18px 0 4px;color:#F7F3EA">SuperFlow screenshot checklist — from existing runs only</h4>
+  <p>Placeholders only. Nothing below is attached yet, and no screenshot will be recreated or staged.</p>
+  <div class="shot-grid">
+    <div class="shot-slot"><b>1 · Workflow canvas</b><span>Six agents + Orchestrator in SuperFlow.<br><b>Pending — Sanjana to attach</b> from her Lyzr workspace.</span></div>
+    <div class="shot-slot"><b>2 · Execution log</b><span>Onboarding → Profile → Event Intelligence completed.<br><b>Pending — Sanjana to attach.</b></span></div>
+    <div class="shot-slot"><b>3 · Clarification gate</b><span>Missing fields requested, then resolved.<br><b>Pending — Sanjana to attach.</b></span></div>
+    <div class="shot-slot"><b>4 · Matching stop</b><span>Credits-exhausted message at Matching.<br><b>Pending — Sanjana to attach.</b></span></div>
+    <div class="shot-slot"><b>5 · Approval form</b><span>Prefilled approval fields from the case file.<br><b>Pending — Sanjana to attach.</b></span></div>
+  </div>
+  <p style="margin-top:12px"><span class="status-pill st-sim">No completed live claim</span><span class="status-pill st-plan">No credit purchase planned</span><span class="status-pill st-live">In-browser execution labelled deterministic</span></p>
+  </div>
   <details class="lyzr-config-details" id="lyzrConfigDetails" style="max-width:980px;margin:0 auto 16px;text-align:left"><summary style="cursor:pointer;font-weight:700;color:var(--gold2);padding:12px 4px">API configuration &amp; payloads — expand on request (Advanced / Dev)</summary>
   <div class="lyzr-panel adv-only" id="lyzrConnect">
     <div class="lyzr-head">
@@ -4025,6 +4132,38 @@ end $$;</pre>
 </div></section>
 
 
+<!-- TRUST ROADMAP: SHOW-UP + MONEY SAFETY -->
+<section class="console-only" id="trustRoadmap" data-cmodule="verification payments"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker">Trust roadmap</div>
+    <h2>Will the artist show up? <span class="ai">Will the money be safe?</span></h2>
+    <p>These are the two questions that decide whether a trust marketplace works. Today both identity and payment are simulated and labelled; below is exactly what already guards the demo, and the approval path that makes each one real in production.</p>
+  </div>
+  <div class="arch-card" style="text-align:left;margin:0 auto 16px;max-width:980px"><h3>Show-up safety</h3>
+  <div class="gap-grid">
+    <div class="gap-mini"><h4>Acceptance gate <span class="status-pill st-live">In demo</span></h4><p>Nothing is confirmed and no advance unlocks until the organiser approves the exact total <b>and</b> the artist accepts the same booking. Decline triggers a rescue re-match on the same case.</p></div>
+    <div class="gap-mini"><h4>Calendar block <span class="status-pill st-live">In demo</span></h4><p>A booked or unavailable date cannot be selected again; duplicate artist + date + organiser requests return the existing booking instead of creating a second one.</p></div>
+    <div class="gap-mini"><h4>Reminders &amp; check-in <span class="status-pill st-plan">Proposed</span></h4><p>Production: event-day reminders to both sides, artist travel check-in, and a Saathi facilitator escalation if there is no response — measured in the pilot, not claimed today.</p></div>
+    <div class="gap-mini"><h4>No-show consequence <span class="status-pill st-plan">Proposed rule</span></h4><p>Under the proposed settlement rule the organiser is refunded the still-held portion, early travel money is recoverable from later payouts, trust drops, and new bookings pause until it is recovered. Detail: Payment Architecture.</p></div>
+  </div></div>
+  <div class="arch-card" style="text-align:left;margin:0 auto 16px;max-width:980px"><h3>Money safety</h3>
+  <div class="gap-grid">
+    <div class="gap-mini"><h4>Today <span class="status-pill st-sim">Simulated</span></h4><p>Payments are simulated and tracked with references, failure/retry and reconciliation. <b>No real money is held or paid out</b>, and KalaSetu does not operate a regulated escrow account.</p></div>
+    <div class="gap-mini"><h4>Early release <span class="status-pill st-plan">Proposed</span></h4><p>Trust-tiered, provider-dependent: self-declared artists 0% early; Saathi field-checked or above 20% of the artist advance share on confirmation for travel/costume, remainder after performance confirmation. Requires provider approval — not a live provider feature.</p></div>
+    <div class="gap-mini"><h4>Provider approval path <span class="status-pill st-plan">Planned</span></h4><ol><li>Merchant onboarding with an authorised payment provider.</li><li>Provider-approved settlement / split arrangement agreed in writing.</li><li>Server-side confirmation + provider webhooks — a frontend click never marks anything paid.</li><li>Sandbox first, then live only after approval.</li></ol></div>
+    <div class="gap-mini"><h4>Identity approval path <span class="status-pill st-sim">Mock today</span></h4><ol><li>Level 1: contact ownership check (OTP/email) — planned.</li><li>Level 2: identity only through an authorised provider where legally supported; KalaSetu never collects or stores Aadhaar numbers/OTPs.</li><li>Level 3: artist/talent evidence (portfolio, video, references).</li></ol><p>Saathi field-check, endorsement and document review are separate evidence — never Aadhaar-equivalent.</p></div>
+  </div>
+  <div class="gap-answer"><p><b>Judge line:</b> “Problem well-modelled, pilot roadmap clear — not problem solved. Trust is designed and gated in the demo; making it real needs the authorised identity provider, the payment provider's approved settlement, and field evidence.”</p></div>
+  </div>
+  <details class="pay-detail" style="max-width:980px"><summary>Verification meanings — what each label does and does not mean</summary><div class="arch-card">
+  <div class="gap-grid">
+    <div class="gap-mini"><h4>Self-declared</h4><p>The artist typed/ spoke their own profile. <b>Not verified.</b> Every sample artist starts here.</p></div>
+    <div class="gap-mini"><h4>Community / Local (demo)</h4><p>Demo evidence states: two distinct endorsements, or a Saathi field-check checklist. Evidence only — <b>not government identity verification</b>.</p></div>
+    <div class="gap-mini"><h4>Government Verified (demo label)</h4><p>Demo workflow label only, with mock identity. <b>No real government check has happened</b> for any sample artist, and no badge is shown unless its demo gate passed.</p></div>
+    <div class="gap-mini"><h4>Verified (pilot)</h4><p>In the Real-World Pilot, verification starts unverified/self-declared and changes only after a real team check recorded in the database — never from the registration form.</p></div>
+  </div></div></details>
+</div></section>
+
 <!-- OPERATIONS: ADMIN / AUDIT / PRIVACY / TESTS / FIELD VALIDATION -->
 <section class="ops-sec adv-only console-only" id="operations" data-cmodule="testing"><div class="wrap">
   <div class="sec-head">
@@ -4368,6 +4507,18 @@ create policy "parties update own" on public.bookings
       </div>
     </div>
   </div>
+  <div class="econ-panel" id="econResolution">
+    <h3>Resolution paths — how the solo gap gets closed (to test in the pilot)</h3>
+    <p>The gap stays on the table: a <b>₹1,500 solo programme earns ₹75</b> and a <b>₹2,000 booking earns ₹100</b> at 5%. Naming that is not solving it. Below are the five paths we will actually test — every figure is a <b>labelled projection / hypothesis, not a result</b>, and the artist's fee is never deducted from in any of them.</p>
+    <div class="gap-grid">
+      <div class="gap-mini"><h4>1 · Troupe-first mix</h4><p>Lead with festival / wedding / college troupes: a ₹15,000 troupe fee earns <b>₹750</b> — ten solo programmes in one booking. Solo artists stay listed and bookable; they are not the revenue engine.</p><p><b>Pilot test:</b> measure booking mix and average ticket over 25 bookings. <span class="status-pill st-plan">Projection</span></p></div>
+      <div class="gap-mini"><h4>2 · Heritage-guide attach</h4><p>Artist + guide bundles raise the ticket: ₹15,000 + ₹2,000 guide = <b>₹850</b> platform fee at the same 5% buyer-paid rate, guide paid in full too.</p><p><b>Pilot test:</b> guide attach rate per booking (calculator above models it). <span class="status-pill st-plan">Projection</span></p></div>
+      <div class="gap-mini"><h4>3 · Minimum-fee test</h4><p>Hypothesis only: an organiser-paid <b>minimum service fee floor</b> (for example ₹199) on very small bookings, so a ₹1,500 programme is not served at a loss — artist fee unchanged, total shown before approval.</p><p><b>Pilot test:</b> offer it transparently and measure organiser acceptance / drop-off. If organisers reject it, the floor does not ship. <span class="status-pill st-plan">Hypothesis — not implemented</span></p></div>
+      <div class="gap-mini"><h4>4 · Institutional partnerships</h4><p>Colleges, temples, venues, hotels and tourism programmes: curated cultural-programme listings, organiser premium (priority matching, multi-artist curation) and sponsored Saathi onboarding — paid by institutions/partners, never by artists.</p><p><b>Pilot test:</b> signed interest + price each stream in the calculator. <span class="status-pill st-plan">Projection</span></p></div>
+      <div class="gap-mini"><h4>5 · Community CAC</h4><p>Acquire through Saathi facilitators and existing community / jatha networks village by village instead of paid advertising, so customer-acquisition cost stays near facilitator time.</p><p><b>Pilot test:</b> measure cost per onboarded artist and per first booking; compare with the ₹75 solo / ₹750 troupe fee. If CAC exceeds fee income, the model must change. <span class="status-pill st-plan">To measure</span></p></div>
+      <div class="gap-mini"><h4>What would prove it</h4><p>25 pilot bookings with real mix, attach rate, minimum-fee acceptance and CAC recorded — then the calculator stops being a projection. Until then: <b>no revenue has been earned</b> and no path above is claimed as working.</p></div>
+    </div>
+  </div>
 </div></section>
 
 
@@ -4377,6 +4528,29 @@ create policy "parties update own" on public.bookings
     <div class="kicker">Evidence, honestly</div>
     <h2>Field validation: <span class="ai">not done yet</span> — kit ready</h2>
     <p>No folk artist or organiser has tested KalaSetu in the field so far. We will not invent quotes or results. This kit is ready for 3–5 real conversations; the counter starts at <b>0</b> and only moves when a real entry is captured below with consent.</p>
+  </div>
+  <div class="kit-card" id="evidenceJudgeAnswer" style="margin-bottom:18px">
+    <h3>Judge answer — real-world evidence</h3>
+    <div class="evidence-big">
+      <div class="evidence-zero" aria-label="Evidence counter zero">0<small>real conversations</small></div>
+      <div style="flex:1 1 320px;min-width:0">
+        <p><b>Honest answer:</b> no folk artist, organiser or guide has tested KalaSetu in the field yet. The counter starts at <b>0</b> and only moves when a real conversation is captured below with consent. We will not invent testimonials, quotes or validation.</p>
+        <p><b>Next step:</b> three real conversations before the finale — one artist, one organiser / college coordinator, one heritage guide — using the interview kit on this screen. Even one honest “no, because…” is evidence.</p>
+      </div>
+    </div>
+    <h4>What we will learn — which blocker is real?</h4>
+    <p>Our model assumes trust and discovery are the blockers. That may be wrong. Each conversation is designed to separate three competing explanations:</p>
+    <div class="gap-grid">
+      <div class="gap-mini"><h4>Blocker A · Trust</h4><p><b>If true:</b> artists fear non-payment and organisers fear no-shows, even when they can find each other.</p><p><b>Signal:</b> they ask who holds the advance, what proof exists, and whether 20% travel advance (field-checked) changes their answer.</p><p><b>Decision:</b> prioritise verification + provider settlement.</p></div>
+      <div class="gap-mini"><h4>Blocker B · Smartphone / data / literacy</h4><p><b>If true:</b> the artist cannot or will not use an app alone, however trustworthy it is.</p><p><b>Signal:</b> voice onboarding needs Saathi help, data cost or phone sharing comes up unprompted, task cannot be completed unaided.</p><p><b>Decision:</b> Saathi-assisted onboarding becomes the product, not an add-on.</p></div>
+      <div class="gap-mini"><h4>Blocker C · Existing networks already work</h4><p><b>If true:</b> local jatha / community networks already fill programmes fairly, and KalaSetu solves a problem they do not have.</p><p><b>Signal:</b> steady bookings, low middleman cut, “why would I change?” — recorded exactly, not argued with.</p><p><b>Decision:</b> reposition toward new-city / institutional demand or stop.</p></div>
+    </div>
+    <h4>Interview kit — ready to use</h4>
+    <div class="gap-grid">
+      <div class="gap-mini"><h4>Questions ready</h4><p>5 artist questions + 5 organiser questions in Kannada and English (below), plus a 2-minute show-don't-pitch task and a dialect/noise voice-accuracy protocol.</p></div>
+      <div class="gap-mini"><h4>Consent ready</h4><p>Consent first: student prototype, voluntary, stop anytime, quote used only with explicit permission, no promise of bookings, income or government benefits.</p></div>
+      <div class="gap-mini"><h4>Log fields ready</h4><p>Role · place · date · consent confirmed + timestamp · problem described · task result · would-use feedback · suggested improvement · honest quote + quote permission · evidence reference. Export as JSON from the capture form.</p></div>
+    </div>
   </div>
   <div class="kit-grid">
     <div class="kit-card" id="fieldCard">
@@ -8487,21 +8661,32 @@ function renderMe(){
    No Aadhaar number/OTP is ever asked for, collected or stored;
    badges keep mock/demo labels and never claim real verification. */
 var loginRole="organiser";
-var loginStage="choice"; /* "choice" = two dashboards only · "organiser" = phone + OTP */
+var loginStage="choice"; /* "choice" = Real Application / Judge Demo · "demo" = Organiser/Artist dashboards · "organiser" = phone + OTP */
 function loginBrandHTML(sub){
   return '<div class="login-brand"><svg viewBox="0 0 140 92" width="72" fill="none" aria-hidden="true"><path d="M14 84 C14 44 34 30 52 22 C60 12 66 6 70 2 C74 6 80 12 88 22 C106 30 126 44 126 84" stroke="#173D32" stroke-width="7" stroke-linecap="round"/><path d="M4 88 C34 76 106 76 136 88" stroke="#C66A45" stroke-width="7" stroke-linecap="round" opacity=".7"/><circle cx="70" cy="34" r="9" fill="#B99A59"/></svg>'+
     '<h3>KalaSetu AI</h3><div class="vj-sub">'+sub+'</div></div>';
 }
 function renderLogin(){
   var box=document.getElementById("loginBox");if(!box)return;
-  if(loginStage!=="organiser"){
-    /* FIRST SCREEN: two big options only. */
+  if(loginStage==="choice"){
+    /* FIRST SCREEN: two entries only — real application vs judge demo. */
     box.innerHTML=loginBrandHTML('Every folk artist deserves a stage, a fair fee, and a voice.<br><b>Voice. Trust. Paid.</b>')+
       '<div class="login-onetap dash-choice">'+
-      '<button type="button" class="as-org" onclick="chooseDashboard(\'organiser\')"><span class="ic">🎪</span><span>Organiser Dashboard<small>Login with phone + OTP · discover artists · AI match · book &amp; pay</small></span><span class="arr">›</span></button>'+
+      '<button type="button" class="as-artist" onclick="pilotOpen()"><span class="ic">●</span><span>Use KalaSetu — Real Application<small>Real-World Pilot · real artists &amp; organisers · register / log in with email · Supabase account</small></span><span class="arr">›</span></button>'+
+      '<button type="button" class="as-org" onclick="exploreJudgeDemo()"><span class="ic">🎭</span><span>Explore Judge Demo — Try Complete Experience<small>Sample artists · simulated OTP &amp; payments · organiser + artist on one shared demo booking</small></span><span class="arr">›</span></button></div>'+
+      '<div class="vj-sub" style="text-align:center;margin-top:14px">Real and demo are kept completely separate — sample artists never appear in the real pilot, and real records never enter the demo.</div>'+
+      '<div id="loginMsg" aria-live="polite"></div>';
+    return;
+  }
+  if(loginStage!=="organiser"){
+    /* JUDGE DEMO: organiser / artist dashboards + festival scenario. */
+    box.innerHTML=loginBrandHTML('<b>Judge Demo</b> · sample artists, simulated payments<br>Choose a side — both share the same demo booking')+
+      '<button type="button" class="back-row-btn" aria-label="Back to real application or judge demo choice" onclick="loginStage=\'choice\';renderLogin()"><span class="back" aria-hidden="true">←</span>Back</button>'+
+      '<div class="login-onetap dash-choice">'+
+      '<button type="button" class="as-org" onclick="chooseDashboard(\'organiser\')"><span class="ic">🎪</span><span>Organiser Dashboard<small>Login with phone + OTP (simulated) · discover artists · AI match · book &amp; pay</small></span><span class="arr">›</span></button>'+
       '<button type="button" class="as-artist" onclick="chooseDashboard(\'artist\')"><span class="ic">🎭</span><span>Artist Dashboard<small>Create profile by voice (ಕನ್ನಡ) or typing · then verification · then your badge</small></span><span class="arr">›</span></button></div>'+
-      '<div class="vj-sub" style="text-align:center;margin-top:14px">Demo prototype — sample artists, simulated OTP &amp; payments, clearly labelled.</div>'+
-      '<button type="button" class="pilot-login-entry" onclick="pilotOpen()">● Real-World Pilot — register / log in with email<small>Real artists &amp; organisers only · separate from the demo · Supabase account</small></button>'+
+      '<div class="scenario-card" style="margin:16px 0 0"><span class="pilot-badge demo">Judge Demo scenario · sample / simulated</span><h4>Karnataka Cultural Festival — Bengaluru</h4><p><b>20 Jan 2027</b> · audience <b>500</b> (demo scenario only) · <b>Dollu Kunitha</b> · <b>2 hours</b> · budget <b>₹40,000</b>.</p><p><b>Payment example (demo explanation):</b> ₹25,000 + ₹1,250 = ₹26,250 · advance ₹13,125 · balance ₹13,125 · simulated, no real money moves.</p><div class="sc-actions"><button type="button" class="sc-main" onclick="runJudgeFestival()">▶ Start festival demo match</button><button type="button" class="sc-alt" onclick="startJudgePath()">⏱ 5-minute judge path</button><button type="button" class="sc-alt" onclick="resetDemo();endTour()">↺ Reset demo</button></div></div>'+
+      '<div class="vj-sub" style="text-align:center;margin-top:14px">Verification badges in the demo show demo evidence states only — self-declared is not verified, and identity is mock (no Aadhaar number/OTP collected).</div>'+
       '<div id="loginMsg" aria-live="polite"></div>';
     return;
   }
@@ -8525,7 +8710,7 @@ function chooseDashboard(role){
   auditLog("user","Organiser Dashboard chosen","Opened organiser phone + OTP login (simulated OTP shown on screen; no real account).");
   renderLogin();
 }
-function loginBack(){loginStage="choice";window.__loginCode=null;renderLogin();}
+function loginBack(){loginStage="demo";window.__loginCode=null;renderLogin();}
 function enterArtistDashboard(){
   loginRole="artist";loginStage="choice";window.__loginCode=null;
   state.session={role:"artist",contact:"",via:"Artist Dashboard (demo)"};
@@ -8568,7 +8753,7 @@ function logoutDemo(){
   if(typeof setRole==="function")setRole("organiser");
   if(typeof showScreen==="function")showScreen("home",false);
   goApp("login",{root:true,nav:"home"});scrollToPhone();
-  toast("Logged out — choose Organiser or Artist Dashboard");
+  toast("Logged out — choose Real Application or Judge Demo");
 }
 function demoWalkthrough(chapter){
   if(chapter==="login"){state.session=null;loginStage="choice";saveDemo();goApp("login",{root:true,nav:"home"});}
@@ -11172,6 +11357,85 @@ function runTests(){
   return results;
 }
 
+
+/* ---------- Judge Demo scenario + 5-minute judge path ----------
+   Festival scenario is demo-only: sample artists, simulated payment.
+   The brief itself carries no audience field (removed-field guard);
+   audience 500 appears only in the scenario explanation cards. */
+function exploreJudgeDemo(){
+  if(typeof setMode==="function")setMode("main",false);
+  if(typeof showScreen==="function")showScreen("home",false);
+  loginStage="demo";window.__loginCode=null;
+  goApp("login",{root:true,nav:"home"});
+  scrollToPhone();
+  toast("Judge Demo — choose Organiser or Artist, or start the festival match");
+}
+function judgeFestivalBrief(){
+  var target=new Date(2027,0,20),today=new Date();today.setHours(0,0,0,0);
+  var off=Math.max(1,Math.round((target-today)/86400000));
+  return{eventName:"Karnataka Cultural Festival",eventType:"Cultural programme",artForm:"Folk Music",specialisation:"Dollu Kunitha",dateOff:off,dateLabel:"20 Jan 2027",city:"Bengaluru",groupSize:10,durationMins:120,language:"Kannada",budget:40000,guideNeeded:false,guideServices:[],source:"judge demo scenario"};
+}
+function runJudgeFestival(){
+  if(typeof setMode==="function")setMode("main",false);
+  if(!state.session){state.session={role:"organiser",contact:"",via:"Judge Demo festival scenario"};saveDemo();}
+  if(typeof setRole==="function")setRole("organiser");
+  if(typeof showScreen==="function")showScreen("discover",false);
+  var b=judgeFestivalBrief();
+  if(typeof syncBriefForm==="function")syncBriefForm(b);
+  auditLog("user","Judge Demo festival scenario","Karnataka Cultural Festival, Bengaluru, 20 Jan 2027, Dollu Kunitha, 2 hours, budget ₹40,000 (demo scenario; sample artists, simulated payment).");
+  runMatching(b);
+  goApp("matches",{nav:"discover"});
+  scrollToPhone();
+  toast("Festival demo match — explained scores below (sample artists)");
+  return state.matches;
+}
+function judgeDemoSwitch(role){
+  if(typeof setMode==="function")setMode("main",false);
+  if(role==="artist"){
+    if(typeof setRole==="function")setRole("artist");
+    if(typeof showScreen==="function")showScreen("bookings",false);
+    goApp("artist",{nav:"bookings"});
+    if(typeof renderArtist==="function")renderArtist();
+    toast(state.booking?"Artist view — accept or reject the same demo booking":"Artist view — no demo booking yet; start the festival match first");
+  }else{
+    if(typeof setRole==="function")setRole("organiser");
+    if(typeof showScreen==="function")showScreen("bookings",false);
+    if(state.booking){goApp("tracker",{nav:"bookings"});if(typeof renderTracker==="function")renderTracker();}
+    else{goApp("bookings",{nav:"bookings"});if(typeof renderBookings==="function")renderBookings();}
+    toast(state.booking?"Organiser view — updated status on the same booking":"Organiser view — no demo booking yet");
+  }
+  scrollToPhone();
+}
+var judgePathIdx=-1;
+var JUDGE_PATH=[
+ {t:"1 · Problem",x:"Folk artists are hard to find and often underpaid. KalaSetu: discoverable by voice, bookable with trust, designed to help artists receive their full agreed fee. Sample artists and simulated payments are labelled throughout.",a:function(){setMode("main",false);showScreen("home",false);window.scrollTo({top:0,behavior:"smooth"});hl("top");}},
+ {t:"2 · Demo match — Karnataka Cultural Festival",x:"Bengaluru, 20 Jan 2027, Dollu Kunitha for 2 hours, budget ₹40,000 (demo scenario). Matching just scored every sample artist on 8 weighted criteria — open the top card's breakdown: strengths, weakest point, honest tiers.",a:function(){runJudgeFestival();hl("phone");}},
+ {t:"3 · Quote / payment / tracker",x:"Select the top match, tick consent and approve the exact total. Payment example: ₹25,000 + ₹1,250 = ₹26,250, advance ₹13,125, balance ₹13,125 — simulated, no real money moves. The tracker then shows one status for both sides.",a:function(){setMode("main",false);if(state.booking&&(state.booking.briefSnapshot&&state.booking.briefSnapshot.source==="judge demo scenario")){goApp(state.booking.stage>=5?"tracker":"quote",{nav:"bookings"});}else if(state.matches.length){selectMatch(state.matches[0].artistId);}else{runJudgeFestival();}scrollToPhone();hl("phone");}},
+ {t:"4 · Artist / voice",x:"Same booking, other side: the artist accepts or rejects here, and the organiser status updates on the shared demo state. Artists also join by speaking Kannada — real kn-IN recognition, typed fallback (Speak in ಕನ್ನಡ on Home).",a:function(){judgeDemoSwitch("artist");hl("phone");}},
+ {t:"5 · AI honesty",x:"Six agents deployed on Lyzr SuperFlow; live run reached Matching on 12 Dec, then credits ran out. No completed live run is claimed and no credits will be bought to stage one. Proven / not-proven and the screenshot checklist (pending Sanjana) are on this screen.",a:function(){setMode("console",false);gotoSection("agentEvidence");hl("agentEvidence");}},
+ {t:"6 · Pilot close",x:"Real application is separate: real registration, database, matching and booking sync ready to connect (Supabase key + SQL + Email OTP still needed), payments need provider onboarding, and field evidence is honestly at 0. Depth is backup only if asked — Console Overview lists it.",a:function(){setMode("main",false);pilotOpen();hl("phone");}}
+];
+function syncJudgePath(){
+  document.getElementById("tourStep").textContent="5-minute judge path · Step "+(judgePathIdx+1)+" of "+JUDGE_PATH.length;
+  document.getElementById("tourTitle").textContent=JUDGE_PATH[judgePathIdx].t;
+  document.getElementById("tourText").textContent=JUDGE_PATH[judgePathIdx].x;
+  document.getElementById("tourProg").style.width=Math.round((judgePathIdx+1)/JUDGE_PATH.length*100)+"%";
+  document.getElementById("tourBack").disabled=judgePathIdx===0;
+  var nx=document.getElementById("tourNext");nx.disabled=false;
+  nx.textContent=judgePathIdx===JUDGE_PATH.length-1?"Finish ✓":"Next →";
+}
+function startJudgePath(){
+  tourIdx=-1;judgePathIdx=0;
+  document.getElementById("tourBar").classList.add("on");
+  syncJudgePath();JUDGE_PATH[0].a();syncJudgePath();
+}
+function judgePathGo(dir){
+  var n=judgePathIdx+dir;
+  if(n>=JUDGE_PATH.length){endTour();toast("5-minute judge path complete — Voice. Trust. Paid. 🎭");return;}
+  if(n<0)return;
+  judgePathIdx=n;syncJudgePath();JUDGE_PATH[judgePathIdx].a();syncJudgePath();
+}
+
 /* ---------- guided 2-minute demo ---------- */
 var tourIdx=-1,tourBusy=false;
 var TOUR=[
@@ -11212,15 +11476,16 @@ function syncTour(){
   nx.disabled=tourBusy;
   nx.textContent=tourBusy?"Working…":(tourIdx===TOUR.length-1?"Finish ✓":"Next →");
 }
-function startDemo(){if(typeof setMode==="function")setMode("main",false);setAdvanced(false,false);resetDemo();tourIdx=0;document.getElementById("tourBar").classList.add("on");syncTour();TOUR[0].a();}
+function startDemo(){if(typeof setMode==="function")setMode("main",false);setAdvanced(false,false);resetDemo();judgePathIdx=-1;tourIdx=0;document.getElementById("tourBar").classList.add("on");syncTour();TOUR[0].a();}
 function tourGo(dir){
+  if(judgePathIdx>-1){judgePathGo(dir);return;}
   if(tourBusy)return;
   var n=tourIdx+dir;
   if(n>=TOUR.length){endTour();toast("Demo complete — Voice. Trust. Paid. 🎭");return;}
   if(n<0)return;
   tourIdx=n;syncTour();TOUR[tourIdx].a();syncTour();
 }
-function endTour(){document.getElementById("tourBar").classList.remove("on");document.querySelectorAll(".tour-hl").forEach(function(e){e.classList.remove("tour-hl");});tourIdx=-1;}
+function endTour(){document.getElementById("tourBar").classList.remove("on");document.querySelectorAll(".tour-hl").forEach(function(e){e.classList.remove("tour-hl");});tourIdx=-1;judgePathIdx=-1;}
 
 /* ---------- LYZR SUPERFLOW LIVE CONNECTOR (official SuperFlow API) ----------
    Base: https://inference.studio.lyzr.ai/api
@@ -12303,7 +12568,7 @@ function ensurePhoneScreen(){
 }
 function enterRole(role){
   setRole(role);
-  if(!state.session){loginStage="choice";showScreen("home",false);goApp("login");scrollToPhone();toast("Choose Organiser Dashboard or Artist Dashboard");return;}
+  if(!state.session){loginStage="choice";showScreen("home",false);goApp("login");scrollToPhone();toast("Choose Real Application or Judge Demo first");return;}
   if(role==="artist"){showScreen("profile",false);goApp(pendingOwnArtist()?"onboard":(state.myArtistId!=null?"me":"onboard"),{root:true,nav:"profile"});scrollToPhone();toast(pendingOwnArtist()?"Artist: finish verification to get your badge":"Artist: Profile → Verification → Badge → Bookings → Earnings");}
   else{showScreen("discover",false);goApp("brief",{root:true,nav:"discover"});scrollToPhone();toast("Organiser: Event brief → Matches → Quote → Acceptance → Advance → Tracker → Balance");}
 }
@@ -12325,7 +12590,7 @@ function appGo(key){
   /* Browsing artists never hits the login gate: Discover auto-enters
      the organiser demo (see openDiscoverArtists) in fresh/reset state. */
   if(key==="discover")return openDiscoverArtists();
-  if(!state.session){showScreen("home",false);goApp("login");scrollToPhone();toast("Choose Organiser Dashboard or Artist Dashboard first");return iaScreen;}
+  if(!state.session){showScreen("home",false);goApp("login");scrollToPhone();toast("Choose Real Application or Judge Demo first");return iaScreen;}
   if(key==="earnings")key="payments";
   if(MAIN_SCREENS.indexOf(key)<0)key="home";
   showScreen(key,false);
