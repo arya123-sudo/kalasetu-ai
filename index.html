@@ -3019,7 +3019,7 @@ body.mode-main[data-screen="home"].phone-open #homeGuide{display:none!important}
             <div class="discover-chips" id="discoverCats" aria-label="Filter artists by art form"></div>
           </div>
           <div class="filter-bar" id="filterBar" aria-live="polite"></div>
-          <p style="font-size:11.5px;color:var(--mut);margin:0 18px 8px;line-height:1.5">8 demo sample artists (bookable in the demo) plus 6 ICCR public directory leads — Public Directory Lead – Not Yet Contacted, fee/availability unknown, not bookable. Matching logic is registry-size independent. Tap a demo artist to view their profile and book; tap a lead to see its source record.</p>
+          <p id="discoverCountNote" style="font-size:11.5px;color:var(--mut);margin:0 18px 8px;line-height:1.5">8 demo sample artists (bookable in the demo) plus 6 ICCR public directory leads — Public Directory Lead – Not Yet Contacted, fee/availability unknown, not bookable. Matching logic is registry-size independent. Tap a demo artist to view their profile and book; tap a lead to see its source record.</p>
           <div id="artistList"></div><p style="font-size:11px;color:var(--mut);margin:2px 18px 0">*Badges show each demo artist's demo verification state — simulated/mock checks are labelled, never real verification. Directory leads are not verified by KalaSetu.</p>
           <div style="height:18px"></div>
         </div>
@@ -3835,7 +3835,7 @@ end $$;</pre>
   <p><span class="status-pill st-plan">Planned for production</span> Auth + per-user RLS, payment-provider settlement, authorised identity provider, field validation beyond the first recorded conversation (counter 1 — early field validation, not complete) and the production Lyzr integration — explained once in Six Agents + Orchestrator → Integration status.</p>
   <p><button type="button" class="mini-btn gold" onclick="showModule('agents')">Open Six Agents + Orchestrator →</button> <button type="button" class="mini-btn" onclick="showModule('matching')">Matching Engine →</button> <button type="button" class="mini-btn" onclick="showModule('testing')">Testing &amp; Evidence →</button></p></div>
   <div class="arch-card" id="judgePathCard" style="margin-top:16px;text-align:left"><h3>Judge Demo — compact box, two 7-step journeys</h3>
-  <p>The judge-facing walkthrough is the compact Judge Demo box beside the real mobile app — two journeys, seven steps each, synchronised by the Next / Previous arrows (each step is performed automatically in the app as a labelled demo action; no phone taps required). <b>Organiser Journey:</b> Organiser Dashboard → Create Event → Discover Artists → AI Artist Matching → Artist Profile → Quotation and Booking → Booking and Payment Tracking. <b>Artist Journey:</b> Artist Dashboard → Artist Registration → Artist Profile → Portfolio and Evidence → Review and Verification → Booking Requests → Artist Dashboard and Earnings. Everything else in this console is backup detail for questions.</p>
+  <p>The judge-facing walkthrough is the compact Judge Demo box beside the real mobile app — two journeys, seven steps each, synchronised by the Next / Previous arrows (each step is performed automatically in the app as a labelled demo action; no phone taps required). <b>Organiser Journey:</b> Organiser Dashboard → Create Event → Discover Artists → AI Artist Matching → Artist Profile → Quotation and Booking → Booking and Payment Tracking. <b>Artist Journey:</b> Artist Dashboard → Artist Registration → Artist Profile → Portfolio and Evidence → Review and Verification → Booking Requests → Artist Dashboard and Earnings. Opening the demo, switching journey, Replay and Reset each start a clean demo journey (exact matching, Discover back to 14) — demo data only, pilot records untouched; Exit alone deletes nothing. Everything else in this console is backup detail for questions.</p>
   <p style="margin-top:12px"><button type="button" class="mini-btn gold" onclick="openJudgeWorkspace()">Start Judge Demo →</button> <button type="button" class="mini-btn" onclick="resetDemo();endTour()">↺ Reset demo</button></p>
   <details class="pay-detail" style="margin:12px 0 0"><summary>Technical Deep Dive — developer tour &amp; grouped technical sections</summary><div class="arch-card">
   <p>Advanced material stays here, grouped and expandable — never in the 7-step judge journey:</p>
@@ -6638,13 +6638,23 @@ function renderArtists(){
   var res=discoverArtists(q,state.cat);
   var box=document.getElementById("artistList");
   var head=document.getElementById("discoverHeading"),bar=document.getElementById("filterBar");
+  /* Count copy stays accurate in every state: baseline is
+     8 demo sample artists + 6 ICCR leads = 14; a published
+     profile created in this browser adds to the total (15)
+     and is named as such, never folded into the sample 8. */
+  var ownPub=ARTISTS.filter(function(a){return a.id>=8&&isPublishedArtist(a);}).length;
+  var note=document.getElementById("discoverCountNote");
+  if(note)note.innerHTML=(ownPub
+    ?"8 demo sample artists plus <b>your published profile</b> ("+(8+ownPub)+" bookable demo profiles) plus 6 ICCR public directory leads — "+(14+ownPub)+" results in total. "
+    :"8 demo sample artists (bookable in the demo) plus 6 ICCR public directory leads — 14 results in total. ")
+    +"Public Directory Lead – Not Yet Contacted, fee/availability unknown, not bookable. Matching logic is registry-size independent. Tap a demo artist to view their profile and book; tap a lead to see its source record.";
   if(head)head.textContent=state.cat?state.cat+" artists":(q?"Results for \u201c"+q+"\u201d":"Discover artists");
   if(bar){
     var chips="";
     if(state.cat)chips+='<button type="button" class="filter-chip" onclick="clearFilters()" aria-label="Clear '+esc(state.cat)+' filter">'+esc(state.cat)+'<span class="x" aria-hidden="true">\u00d7</span></button>';
     if(q)chips+='<button type="button" class="filter-chip" onclick="clearFilters()" aria-label="Clear search">\u201c'+esc(q)+'\u201d<span class="x" aria-hidden="true">\u00d7</span></button>';
     var leadN=res.list.filter(function(x){return isDirectoryLead(x.a);}).length,demoN=res.list.length-leadN;
-    bar.innerHTML='<span><b style="color:var(--forest)">'+res.list.length+'</b> result'+(res.list.length===1?"":"s")+(state.cat||q?" match":"")+' · '+demoN+' demo sample artist'+(demoN===1?"":"s")+' · '+leadN+' public directory lead'+(leadN===1?"":"s")+'</span>'+chips+((state.cat||q)?'<button type="button" onclick="clearFilters()" style="background:none;border:0;color:var(--terra);font-weight:700;min-height:44px;padding:0 4px">Clear filters</button>':"");
+    bar.innerHTML='<span><b style="color:var(--forest)">'+res.list.length+'</b> result'+(res.list.length===1?"":"s")+(state.cat||q?" match":"")+' · '+demoN+' bookable demo profile'+(demoN===1?"":"s")+(ownPub&&!state.cat&&!q?' (8 sample + your published profile)':"")+' · '+leadN+' public directory lead'+(leadN===1?"":"s")+'</span>'+chips+((state.cat||q)?'<button type="button" onclick="clearFilters()" style="background:none;border:0;color:var(--terra);font-weight:700;min-height:44px;padding:0 4px">Clear filters</button>':"");
   }
   if(!res.list.length){
     box.innerHTML='<div class="empty"><b>No exact match — honestly.</b><br>'+esc(res.reason)+'<br><button class="btn-outline" style="margin-top:12px;width:auto;padding:10px 22px;min-height:48px" onclick="clearFilters()">Show all demo artists &amp; directory leads</button> <button class="btn-outline" style="margin-top:12px;width:auto;padding:10px 22px;min-height:48px" onclick="goApp(\'voice\')">🎙 Try speaking in ಕನ್ನಡ</button></div>';
@@ -6660,7 +6670,7 @@ function renderArtists(){
   var cards=res.list.map(function(x){
     var a=x.a,head="";
     if(isDirectoryLead(a)&&!seenLeadHead){seenLeadHead=true;head='<div class="list-section-head leads-head" id="directoryLeadsHead">Public Directory Leads — ICCR ('+leadCount+')<span>'+esc(DIRECTORY_LEAD_LABEL)+' · fee unknown — unconfirmed · not bookable yet</span></div>';}
-    else if(!isDirectoryLead(a)&&!seenDemoHead){seenDemoHead=true;if(leadCount)head='<div class="list-section-head">Demo sample artists ('+demoCount+')<span>Bookable in the demo · sample data</span></div>';}
+    else if(!isDirectoryLead(a)&&!seenDemoHead){seenDemoHead=true;if(leadCount)head='<div class="list-section-head">'+(ownPub?"Bookable demo profiles":"Demo sample artists")+' ('+demoCount+')<span>'+(ownPub?"8 labelled sample artists + your published profile":"Bookable in the demo · sample data")+'</span></div>';}
     if(isDirectoryLead(a)){
       return head+'<article class="artist-card directory-lead" role="button" tabindex="0" aria-label="View directory lead profile of '+esc(a.name)+' — '+esc(DIRECTORY_LEAD_LABEL)+'" onclick="openProfile(\''+a.id+'\',\'discover\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openProfile(\''+a.id+'\',\'discover\');}">'+
         '<div class="ph" style="height:auto;min-height:0;background:linear-gradient(135deg,#173d32,#2c5f4d);display:grid;place-items:center;color:#ffe9bd;text-align:center;padding:44px 18px 16px"><div><b style="font-size:15px">ICCR directory lead</b><br><small style="opacity:.85">No photo in source — none shown</small></div><span class="sample-tag" style="max-width:56%;white-space:normal;line-height:1.35;text-align:left">'+esc(DIRECTORY_LEAD_LABEL)+'</span><span class="vbadge" style="background:#fff3da;color:#7a5205;max-width:40%;white-space:normal;line-height:1.35;text-align:right">Not verified by KalaSetu</span></div>'+
@@ -7802,7 +7812,7 @@ function renderMatches(){
   var briefLabel=/sample demo brief/.test(b.source||"")?"the sample demo brief":"your brief";
   var head='<div class="approval-note" style="margin:0 0 14px">🧠 <b>Matching ran on '+briefLabel+':</b> '+esc(b.artForm)+(b.specialisation?" · "+esc(b.specialisation):"")+" · "+esc(b.city)+" · "+esc(b.dateLabel)+" · "+b.groupSize+" artists · "+esc(b.language)+" · budget "+fmtINR(b.budget)+(b.guideNeeded?' · 🧭 <b>Heritage guide needed</b> ('+esc((b.guideServices||[]).join(", "))+') — Matching also shortlists guides; add one at the quote.':"")+'.</div><details class="ledger" style="margin:0 0 14px"><summary style="cursor:pointer;font-weight:700;color:var(--navy2)">⚖ Matching weights table (total 100) — every artist, every criterion</summary><table class="ops-table"><thead><tr><th>Criterion</th><th>Weight</th><th>What earns full marks</th></tr></thead><tbody>'+
     [["Art form fit",30,"Category = brief art form → 30; adjacent Dance/Folk Music → 11; other → 4 (any mismatch = hard-constraint fail)"],["Specialisation",15,"Performs the named specialisation → 15; not specified → 9; does not perform it → 0 (hard fail)"],["Group size",10,"Needed size inside troupe range → 10; within 2 → 6; else 2 (hard fail)"],["Availability",10,"Free on date → 9; within 2 days → 7; within 5 → 4; else 2; booked/unavailable → 0 (hard fail)"],["Location",10,"Same city → 9; Karnataka-wide → 7; nearby city → 6; no coverage → 2 (hard fail)"],["Budget fit",10,"Fee ≤90% budget → 10; ≤budget → 9; ≤120% → 7; ≤150% → 4; else 1 (over budget = hard fail)"],["Language",10,"Performs in requested language → 10; else 3"],["Rating / trust",5,"★ rating/5×3 (max 3) + trust/100×2 (max 2), rounded to 1 decimal; trust = ladder + endorsements + rating + experience − penalties, rounded — components shown on every card"]].map(function(r){return '<tr><td data-label="Criterion"><b>'+r[0]+'</b></td><td data-label="Weight">'+r[1]+'</td><td data-label="Full marks">'+r[2]+'</td></tr>';}).join("")+
-    '</tbody></table><p style="font-size:11.5px;color:var(--mut);margin:8px 0 0">8 demo sample artists are scored for the demo; 6 ICCR public directory leads sit separately in the dataset and are listed below as unconfirmed, never scored (fee/group/availability unknown). Matching logic is registry-size independent (same scoring for 8 or 8,000 registry entries; scale-tested under Advanced / Dev with a synthetic registry). Scores below are individual per artist with per-criterion points and a “why not higher” explanation for every rank. Every card reconciles exactly: the 8 breakdown points, plus any explicit strict-match penalty line, sum to the headline score.</p></details>'+dupNoticeHTML()+
+    '</tbody></table><p style="font-size:11.5px;color:var(--mut);margin:8px 0 0">'+state.matches.length+' published demo profile'+(state.matches.length===1?"":"s")+' scored for the demo (8 labelled sample artists'+(state.matches.length>8?' + your published profile':"")+'); 6 ICCR public directory leads sit separately in the dataset and are listed below as unconfirmed, never scored (fee/group/availability unknown). Matching logic is registry-size independent (same scoring for 8 or 8,000 registry entries; scale-tested under Advanced / Dev with a synthetic registry). Scores below are individual per artist with per-criterion points and a “why not higher” explanation for every rank. Every card reconciles exactly: the 8 breakdown points, plus any explicit strict-match penalty line, sum to the headline score.</p></details>'+dupNoticeHTML()+
     '<button class="btn-outline" style="margin-bottom:14px" onclick="goApp(\'brief\')">↺ Change brief &amp; re-run matching</button>';
   var exactMatches=state.matches.filter(function(m){return m.tier!=="alternative";});
   if(!exactMatches.length)head+='<div class="clarify" style="margin:0 0 14px" role="alert"><b>No exact match among demo sample artists for this brief.</b> Strict checks (art form, specialisation, location, date, budget, group size) found nobody who satisfies every constraint, so nothing below is presented as a match. Alternatives are labelled with the exact constraint each one fails. Relax one constraint and re-run:<div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap"><button class="btn-navy" style="width:auto;padding:11px 18px" onclick="relaxBrief(\'budget\')">Double budget &amp; re-run</button><button class="btn-outline" style="width:auto;padding:11px 18px" onclick="relaxBrief(\'art\')">Any art form &amp; re-run</button><button class="btn-outline" style="width:auto;padding:11px 18px" onclick="goApp(\'brief\')">Edit city / date / group</button></div></div>';
@@ -11651,8 +11661,17 @@ function runTests(){
       document.body.classList.remove("phone-open");
       setMode("main",false);setRole("organiser");showScreen("home",false);
       state.session=null;goApp("login");
+      /* Dirty previous run: festival date booked + published demo
+         profile (Discover 15). Opening Judge Demo must start
+         clean — booked slot and demo profile gone, Discover 14. */
+      state.bookedSlots=[{artistId:7,dateOff:judgeFestivalBrief().dateOff,id:"KS-DIRTY"}];
+      var dirtyProfile={id:8,name:"Kavya Dollu Kunitha Troupe",cat:"Dance",loc:"Mysuru",langs:["Kannada"],rating:null,events:0,fee:9000,travel:1000,food:500,img:"data:image/jpeg;base64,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",about:"dirty",dur:"45–60 mins",group:"8 artists",availOff:[9,16],badge:"x",pendingVerify:false};
+      ARTISTS.push(dirtyProfile);state.customArtists=[dirtyProfile];state.myArtistId=8;
       var heroBtn=document.querySelector(".home-entry-primary button");
       if(heroBtn)heroBtn.click();
+      var jwCleanOk=ARTISTS.length===8&&state.customArtists.length===0&&state.myArtistId===null&&
+        state.bookedSlots.length===0&&state.bookings.length===0&&
+        document.querySelectorAll("#artistList .artist-card").length===14;
       var jwText=document.getElementById("judgeWorkspace").textContent.replace(/\s+/g," ");
       var jwMainText=document.getElementById("jwMain").textContent.replace(/\s+/g," ");
       var jwStepsOk=["01 Organiser Dashboard","02 Create Event","03 Discover Artists","04 AI Artist Matching","05 Artist Profile","06 Quotation and Booking","07 Booking and Payment Tracking"].every(function(t){
@@ -11669,13 +11688,17 @@ function runTests(){
         document.getElementById("pg-home").classList.contains("on")&&
         !!state.session&&state.session.role==="organiser"&&
         /Previous/.test(jwText)&&/Replay/.test(jwText)&&/Exit/.test(jwText)&&/Next/.test(jwText);
-      /* Artist path: seven artist steps, phone on dashboard choice. */
+      /* Artist path: seven artist steps, Step 1 phone on the
+         Artist Dashboard selection screen (not registration). */
       var artPathBtn=document.getElementById("jwPathArtist");
       if(artPathBtn)artPathBtn.click();
       var jwArtText=document.getElementById("judgeWorkspace").textContent.replace(/\s+/g," ");
       var jwArtOk=!!artPathBtn&&jw.path==="artist"&&
         ["Artist Dashboard","Artist Registration","Artist Profile","Portfolio and Evidence","Review and Verification","Booking Requests","Artist Dashboard and Earnings"].every(function(t){return jwArtText.indexOf(t)>-1;})&&
-        (document.getElementById("pg-onboard").classList.contains("on")||document.getElementById("pg-me").classList.contains("on"));
+        document.getElementById("pg-login").classList.contains("on")&&
+        /Artist Dashboard/.test(document.getElementById("loginBox").textContent)&&
+        /Artist Dashboard selection/.test(jwArtText)&&
+        !document.getElementById("pg-onboard").classList.contains("on");
       var orgPathBtn=document.getElementById("jwPathOrganiser");
       if(orgPathBtn)orgPathBtn.click();
       jwDualOk=jwDualOk&&jwArtOk&&jw.path==="organiser";
@@ -11684,7 +11707,7 @@ function runTests(){
         !document.getElementById("judgeWorkspace").contains(document.getElementById("phone"))&&
         document.getElementById("app").contains(document.getElementById("phone"))&&
         document.getElementById("pg-home").classList.contains("on");
-      heroDemoOk=heroDemoOk&&jwDualOk&&jwRestoredOk;
+      heroDemoOk=heroDemoOk&&jwCleanOk&&jwDualOk&&jwRestoredOk;
       state.session=null;showScreen("home",false);goApp("login");
       var navBtn=document.querySelector('#roleNavOrganiser [data-rnav="discover"]');
       if(navBtn)navBtn.click();
@@ -12141,11 +12164,18 @@ function runTests(){
    submitForReview + simulated reviewerDecision + publishArtist,
    booking request + accept) on the one shared state. The judge
    never has to tap inside the phone. Previous navigates box +
-   phone back through the visited screens preserving journey data;
-   Replay restarts the selected journey at Step 1 (no duplicate
-   booking/profile); Exit closes the box and returns to the normal
-   application without resetting app data; the header reset clears
-   the demo only. Normal-app consent/decision gates outside the
+   phone back through the visited screens preserving journey data.
+   Opening the demo, switching journey, Replay and the header
+   Reset each start a CLEAN demo journey (jwCleanDemoJourney):
+   demo bookings/payments/booked slots/brief/matches and any
+   demo-created artist profile are cleared so festival matching
+   is the exact 89.2 top match and Discover is back to the
+   14-record baseline (8 sample + 6 ICCR leads) on every run,
+   even after a completed booking in the same browser. Only
+   demo data is cleared — Real Application pilot records, field
+   evidence and runtime connector keys are never touched, and
+   Exit alone deletes nothing: it closes the box and returns to
+   the normal application with app data as left. Normal-app consent/decision gates outside the
    demo are unchanged — inside the demo the auto-actions are
    disclosed in the box as demo actions. Sample artists; simulated
    OTP, simulated review and simulated payment labelled; matching,
@@ -12246,10 +12276,33 @@ function jwEnsureSession(){
   if(!state.session){state.session={role:"organiser",contact:"",via:"Judge Demo box"};saveDemo();}
 }
 function jwPhonePageLabel(page){
-  return{login:"dashboard choice",home:"Organiser Dashboard / Discover Artists",brief:"Create Event (Plan Your Event)",
+  /* Step-aware: when the phone is on the screen this step drives,
+     the guide names that exact screen (guide heading and phone
+     always agree); if the judge tapped elsewhere in the phone,
+     the actual screen is named instead. */
+  if(jw.path==="artist"){
+    if(jw.step===1&&page==="login")return "Artist Dashboard selection (Organiser / Artist Dashboard choice)";
+    if(jw.step===2&&page==="onboard")return "Artist Registration (Create Artist Profile)";
+    if(jw.step===3&&page==="onboard")return "Artist Profile — created, held private until review";
+    if(jw.step===4&&page==="onboard")return "Portfolio and Evidence (verification stage)";
+    if(jw.step===4&&page==="me")return "Your profile, history & videos (evidence on record)";
+    if(jw.step===5&&(page==="profile"||page==="me"))return "Review and Verification — approved profile with badge";
+    if(jw.step===6&&page==="artist")return "Booking Requests (Artist Dashboard)";
+    if(jw.step===7&&page==="artist")return "Artist Dashboard and Earnings";
+  }else{
+    if(jw.step===1&&page==="home")return "Organiser Dashboard";
+    if(jw.step===2&&page==="brief")return "Create Event (Plan Your Event)";
+    if(jw.step===3&&page==="home")return "Discover Artists (example search: Dollu Kunitha)";
+    if(jw.step===4&&page==="matches")return "AI Artist Matching";
+    if(jw.step===5&&page==="profile")return "Artist Profile";
+    if(jw.step===6&&page==="quote")return "Quotation and Booking";
+    if(jw.step===7&&page==="tracker")return "Booking and Payment Tracking";
+    if(jw.step===7&&page==="pay")return "Booking and Payment Tracking — Pay Advance (simulated)";
+  }
+  return{login:"dashboard choice (Organiser / Artist Dashboard)",home:"Organiser Dashboard / Discover Artists",brief:"Create Event (Plan Your Event)",
     matches:"AI Artist Matching",profile:"Artist Profile",quote:"Quotation and Booking",artist:"Artist Dashboard / Booking Requests",
     tracker:"Booking and Payment Tracking",bookings:"My Bookings",pay:"Pay Advance (simulated)",payments:"Payments",
-    voice:"Saathi voice",onboard:"Artist Registration / Profile / Evidence",me:"Artist Profile",pilot:"Real-World Pilot"}[page]||page;
+    voice:"Saathi voice",onboard:"Artist registration / verification",me:"Your artist profile",pilot:"Real-World Pilot"}[page]||page;
 }
 /* ---------- shared auto-actions (existing app functions only) ---------- */
 function jwTopMatch(){
@@ -12454,10 +12507,19 @@ function jwOrgDisplay(step){
 /* ---------- Artist Journey: one auto-action per step ---------- */
 function jwArtDisplay(step){
   if(typeof setRole==="function")setRole("artist");
-  if(step===1||step===2){
-    if(jwOwnPublished())goApp("me",{nav:"profile",noPhoneScroll:true});
-    else goApp("onboard",{nav:"profile",noPhoneScroll:true});
-  }else if(step===3||step===4){
+  if(step===1){
+    /* Step 1 is the Artist Dashboard SELECTION screen — the same
+       first phone screen with both dashboards — never the
+       Create Artist Profile form (that is Step 2). */
+    loginRole="artist";loginStage="demo";window.__loginCode=null;
+    if(!state.session||state.session.role!=="artist")state.session={role:"artist",contact:"",via:"Artist Demo (simulated)"};
+    goApp("login",{root:true,nav:"home",noPhoneScroll:true});
+    if(typeof renderLogin==="function")renderLogin();
+  }else if(step===2||step===3){
+    goApp("onboard",{nav:"profile",noPhoneScroll:true});
+    if(typeof renderJoinGate==="function")renderJoinGate();
+    if(typeof renderOb==="function")renderOb();
+  }else if(step===4){
     if(jwOwnPublished())goApp("me",{nav:"profile",noPhoneScroll:true});
     else{goApp("onboard",{nav:"profile",noPhoneScroll:true});if(typeof renderJoinGate==="function")renderJoinGate();}
   }else if(step===5){
@@ -12470,11 +12532,19 @@ function jwArtDisplay(step){
 }
 function jwArtAuto(step){
   if(step===1){
-    /* Artist Dashboard entry — the same function the dashboard
-       choice button calls. No profile yet: it opens registration;
-       pending profile: verification; published: own profile. */
-    enterArtistDashboard();
-    return !!(state.session&&state.session.role==="artist");
+    /* Artist Dashboard selection: show the actual dashboard-choice
+       screen in the phone (Organiser Dashboard / Artist Dashboard)
+       so the phone matches the Step 1 heading. The Artist
+       Dashboard is selected for the demo session; Next (Step 2)
+       opens registration. Clean journey state means no profile
+       exists yet at this point. */
+    if(typeof setRole==="function")setRole("artist");
+    loginRole="artist";loginStage="demo";window.__loginCode=null;
+    state.session={role:"artist",contact:"",via:"Artist Demo (simulated)"};
+    saveDemo();
+    goApp("login",{root:true,nav:"home",noPhoneScroll:true});
+    if(typeof renderLogin==="function")renderLogin();
+    return !!(state.session&&state.session.role==="artist"&&currentAppPage()==="login");
   }
   if(typeof setRole==="function")setRole("artist");
   if(step===2){
@@ -12612,19 +12682,67 @@ function jwShowBox(){
   document.getElementById("judgeWorkspace").hidden=false;
   document.body.classList.add("jw-open");
 }
+/* Clean demo journey slate. Opening the Judge Demo, switching
+   journey, Replay and Reset all call this first, so a dirty or
+   persisted browser (completed booking on the festival date,
+   published demo profile, stale brief/matches/verification)
+   can never degrade the run: matching is exact (Namma Nada
+   89.2) and Discover is the 14-record baseline every time.
+   DEMO DATA ONLY: demo bookings, payments, booked slots, brief,
+   matches, case file, session, consent, demo verification/trust
+   state and demo-created artist profiles are cleared. Real
+   Application pilot records, field evidence, audit trail and
+   runtime connector keys are never touched. Exit alone calls
+   none of this — nothing is deleted outside a fresh demo start. */
+function jwCleanDemoJourney(){
+  for(var i=ARTISTS.length-1;i>=8;i--){if(typeof SPECS!=="undefined")delete SPECS[ARTISTS[i].id];ARTISTS.splice(i,1);}
+  state.booking=null;state.bookings=[];state.payments=[];state.bookedSlots=[];
+  state.brief=null;state.matches=[];state.caseFile=null;state.exploreBrief=null;
+  state.consent={booking:false,onboard:false};state.dupNotice=null;state.matchNotice=null;
+  state.selected=0;state.cat=null;state.dateOff=null;state.profileDateOff=null;
+  state.payMode="advance";state.payMethod="UPI";state.rating=0;state.failNextPay=false;
+  state.customArtists=[];state.myArtistId=null;state.joinGate=null;state.artistExtras={};
+  state.verifyJourney={};state.verifications={};state.trustMeta={};state.verifyMeta={};
+  state.onboarded=[];state.session=null;
+  window.__obForceNew=false;window.__loginCode=null;
+  if(typeof loginStage!=="undefined")loginStage="demo";
+  var si=document.getElementById("searchInput");if(si)si.value="";
+  var bf=document.getElementById("briefForm");if(bf)bf.reset();
+  var obc=document.getElementById("obConsent");if(obc)obc.checked=false;
+  var cb=document.getElementById("bookingConsent");if(cb)cb.checked=false;
+  if(typeof obReset==="function")obReset();
+  appHist=[];
+  saveDemo();
+  if(typeof renderCats==="function")renderCats();
+  if(typeof renderArtists==="function")renderArtists();
+  if(typeof renderDashArtists==="function")renderDashArtists();
+  if(typeof renderFeaturedArtists==="function")renderFeaturedArtists();
+  if(typeof syncBriefForm==="function")syncBriefForm();
+  if(typeof renderMatches==="function")renderMatches();
+  if(typeof renderTracker==="function")renderTracker();
+  if(typeof renderBookings==="function")renderBookings();
+  if(typeof renderArtist==="function")renderArtist();
+  if(typeof renderMe==="function")renderMe();
+  if(typeof renderVerify==="function")renderVerify();
+  if(typeof renderWorkflow==="function")renderWorkflow();
+  if(typeof renderDashboardDynamic==="function")renderDashboardDynamic();
+  if(typeof renderLogin==="function")renderLogin();
+  auditLog("system","Judge Demo fresh journey","Clean demo journey started: demo bookings/payments/booked slots/brief/matches and demo-created profiles cleared so matching and Discover (14 = 8 sample + 6 ICCR leads) are at baseline. Real Application pilot records and field evidence untouched.");
+}
 function openJudgeWorkspace(path){
   if(typeof endTour==="function")endTour();
   /* Compact box left, actual phone right in its original place.
-     Opening auto-selects Step 1 and performs it in the phone —
-     from here the judge only presses Next / Previous. Existing
-     demo data is preserved (Reset is the clean-slate control). */
-  jwResetGuideState(path==="artist"?"artist":"organiser");
+     Opening starts a clean demo journey, auto-selects Step 1 and
+     performs it in the phone — from here the judge only presses
+     Next / Previous. */
+  jwCleanDemoJourney();
+  jwResetGuideState(path==="artist"?"artist":"organiser");jw.bookingId=null;
   jw.open=true;
   jwShowBox();
   jwSyncPhone(1);
   jw.msg=jw.path==="artist"
-    ?"▶ Artist Journey, Step 1 of 7 — Artist Dashboard opened in the phone automatically. Just press Next →; every step happens in the real app. Sample profile · simulated review."
-    :"▶ Organiser Journey, Step 1 of 7 — simulated OTP login completed automatically (demo auto-action, no real SMS) and the Organiser Dashboard is open in the phone. Just press Next →; every step happens in the real app. Sample data · simulated payment.";
+    ?"▶ Artist Journey, Step 1 of 7 — fresh demo journey; the Artist Dashboard selection screen is open in the phone. Just press Next → for registration; every step happens in the real app. Sample profile · simulated review."
+    :"▶ Organiser Journey, Step 1 of 7 — fresh demo journey; simulated OTP login completed automatically (demo auto-action, no real SMS) and the Organiser Dashboard is open in the phone. Just press Next →; every step happens in the real app. Sample data · simulated payment.";
   jw.msgWarn=false;
   jwRender();
   var main=document.getElementById("jwMain");if(main)main.scrollTop=0;
@@ -12645,15 +12763,17 @@ function jwClose(backHome){
   }
 }
 function jwRestart(){
-  /* Header reset: clean demo slate, then Step 1 auto-performed. */
+  /* Header Reset: clean DEMO slate only (pilot/real records and
+     field evidence untouched), then Step 1 auto-performed.
+     Discover returns to the 14-record baseline. */
   var path=jw.path;
-  resetDemo();
+  jwCleanDemoJourney();
   if(typeof endTour==="function")endTour();
   jwResetGuideState(path);jw.bookingId=null;
   jw.open=true;
   jwShowBox();
   jwSyncPhone(1);
-  jw.msg="Demo reset — fresh sample journey, Step 1 of 7 already open in the phone. Just press Next →. Real-application (pilot) records were never part of the demo data.";
+  jw.msg="Demo reset — fresh sample journey, Step 1 of 7 already open in the phone, Discover back to 14 (8 sample + 6 ICCR leads). Just press Next →. Real-application (pilot) records were never part of the demo data.";
   jw.msgWarn=false;
   jwRender();
   var main=document.getElementById("jwMain");if(main)main.scrollTop=0;
@@ -12661,15 +12781,18 @@ function jwRestart(){
 }
 function jwSetPath(path){
   path=(path==="artist")?"artist":"organiser";
-  var keepBooking=jw.bookingId,keepMatched=jw.matched,keepSel=jw.selectedId;
-  jwResetGuideState(path);
-  jw.bookingId=keepBooking;jw.matched=keepMatched;jw.selectedId=keepSel;
+  /* Switching journey starts that journey clean — e.g. Artist →
+     Organiser removes the published demo profile so Discover is
+     14 again and festival matching is exact; Organiser → Artist
+     recreates its shared booking request at Step 6. */
+  jwCleanDemoJourney();
+  jwResetGuideState(path);jw.bookingId=null;
   jw.open=true;
   jwShowBox();
   jwSyncPhone(1);
   jw.msg=path==="artist"
-    ?"▶ Artist Journey, Step 1 of 7 — Artist Dashboard open in the phone. Just press Next →: registration, profile, evidence, simulated review, booking requests, earnings."
-    :"▶ Organiser Journey, Step 1 of 7 — Organiser Dashboard open in the phone (simulated OTP login auto-completed). Just press Next →: event, Discover, AI matching, profile, quotation, payment tracking.";
+    ?"▶ Artist Journey, Step 1 of 7 — fresh demo journey; Artist Dashboard selection screen open in the phone. Just press Next →: registration, profile, evidence, simulated review, booking requests, earnings."
+    :"▶ Organiser Journey, Step 1 of 7 — fresh demo journey; Organiser Dashboard open in the phone (simulated OTP login auto-completed), Discover back to 14. Just press Next →: event, Discover, AI matching, profile, quotation, payment tracking.";
   jw.msgWarn=false;
   jwRender();
   var main=document.getElementById("jwMain");if(main)main.scrollTop=0;
@@ -12689,7 +12812,7 @@ function jwStepMsg(step,ok){
       return {5:"Review status is "+st+" (simulated reviewer) — a manual reviewer decision is never overridden by the demo. The profile stays hidden from Discover; Reset Demo restarts the journey cleanly.",
         6:"The demo booking request could not be created — press Replay to retry, or Reset Demo for a clean journey."}[step]||"That step could not complete automatically — press Replay to retry it in the phone, or Reset Demo.";
     }
-    return {1:"✓ Artist Dashboard open in the phone. Press Next → for registration.",
+    return {1:"✓ Artist Dashboard selection screen open in the phone. Press Next → for registration.",
       2:"✓ Demo auto-action: consent ticked and Saathi sample answers filled (voice ಕನ್ನಡ / typing is the real path in the app). Press Next → to create the profile.",
       3:"✓ Artist profile created from those answers — held private, hidden from Discover until review. Press Next → for portfolio & evidence.",
       4:"✓ Demo auto-action: sample evidence submitted and mock/demo verification steps completed (labelled). Press Next → for review.",
@@ -12752,13 +12875,16 @@ function jwContinue(){
   return jwGoStep(jw.step+1);
 }
 function jwReplay(){
-  /* Replay restarts the selected journey at Step 1. Shared demo
-     data is preserved and every step re-walks idempotently — no
-     duplicate booking or profile is created. */
-  jw.step=1;jw.role=jw.path;
-  if(jw.path!=="artist")jw.organiserStep=1;
+  /* Replay restarts the selected journey at Step 1 from a clean
+     demo slate — the previous run's booking, booked slot and
+     published demo profile are cleared first, so matching is
+     exact and Discover is 14 again; no duplicates. Pilot/real
+     records are never touched. */
+  var path=jw.path;
+  jwCleanDemoJourney();
+  jwResetGuideState(path);jw.bookingId=null;jw.open=true;
   jwSyncPhone(1);
-  jw.msg="↺ Replay — "+jwJourney()+" restarted at Step 1 of 7 in the phone. Same shared demo data, no duplicates. Just press Next →.";
+  jw.msg="↺ Replay — "+jwJourney()+" restarted clean at Step 1 of 7 in the phone. Previous demo booking/profile cleared, Discover back to 14 (8 sample + 6 ICCR leads), no duplicates. Just press Next →.";
   jw.msgWarn=false;
   jwRender();
   var main=document.getElementById("jwMain");if(main)main.scrollTop=0;
@@ -12851,7 +12977,7 @@ function jwSyncFromPhone(){
   if(!jw.open)return;
   var page=(typeof currentAppPage==="function")?currentAppPage():"home";
   /* Reset tapped inside the phone: guide restarts cleanly too. */
-  if(page==="login"&&!state.booking&&!state.matches.length&&jw.step!==1&&!(pendingOwnArtist()||jwOwnPublished())){
+  if(page==="login"&&!state.session&&!state.booking&&!state.matches.length&&jw.step!==1&&!(pendingOwnArtist()||jwOwnPublished())){
     var keepPath=jw.path;
     jwResetGuideState(keepPath);jw.bookingId=null;
     jwSyncPhone(1);
@@ -12970,6 +13096,7 @@ function jwStep3HTML(){
   '<div class="jw-card"><h3>What Discover shows</h3><div class="jw-rows">'+
   '<div class="jw-row"><span>Example search</span><b>Dollu Kunitha</b></div>'+
   '<div class="jw-row"><span>Sample demo artists</span><b>8 · labelled sample</b></div>'+
+  (ARTISTS.some(function(a){return a.id>=8&&isPublishedArtist(a);})?'<div class="jw-row"><span>Your published profile</span><b>+1 · created in this browser</b></div>':"")+
   '<div class="jw-row"><span>ICCR public-directory leads</span><b>6 · Not Yet Contacted</b></div>'+
   '<div class="jw-row"><span>Directory leads bookable?</span><b>No — not contacted / consented</b></div></div>'+
   '<p class="jw-note" style="margin-top:11px">Directory leads stay separate from demo artists and are never scored or quoted. Press <b>Next →</b> and AI matching ranks artists for this exact event.</p></div>';
@@ -13076,7 +13203,7 @@ function jwStep7HTML(){
     '<div class="io"><b>Input:</b> '+esc(g[2])+'<br><b>Task:</b> '+esc(g[3])+'<br><b>Output:</b> '+esc(g[4])+'<br><b>Supports next:</b> '+esc(g[5])+'</div>'+
     '<span class="jw-chip gold">'+esc(g[6])+'</span></details>';
   }).join("")+
-  '<div class="jw-card"><h3>Organiser Journey complete</h3><p class="jw-note" style="font-size:14.5px">KalaSetu AI helps organisers discover suitable folk artists, understand recommendations, coordinate bookings and manage transparent payment information. Switch to the Artist Journey above, Replay, or Exit — app data stays as you left it.</p>'+
+  '<div class="jw-card"><h3>Organiser Journey complete</h3><p class="jw-note" style="font-size:14.5px">KalaSetu AI helps organisers discover suitable folk artists, understand recommendations, coordinate bookings and manage transparent payment information. Switch to the Artist Journey above, Replay, or Exit — Exit leaves app data as you left it; reopening or Replay starts a fresh clean demo journey (pilot records untouched).</p>'+
   '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwSetPath(\'artist\')">Artist Journey →</button>'+
   '<button type="button" class="jw-secondary" onclick="jwExploreTech()">Technical Architecture</button>'+
   '<button type="button" class="jw-secondary" onclick="jwClose(true)">Exit Demo</button></div></div>';
@@ -13094,7 +13221,7 @@ function jwArtStatusHTML(){
 function jwArtStepHTML(){
   var b=jwBooking(),own=(state.myArtistId!=null)?ARTISTS[state.myArtistId]:null,g=state.joinGate||{};
   if(jw.step===1){
-    return jwHeadHTML("This is the artist side of <b>KalaSetu AI</b>: join by voice in your own language, prove your art with evidence, earn a badge only after review, and receive your full agreed fee. The <b>Artist Dashboard</b> was selected automatically in the phone"+(own?"":" — with no profile yet, it opens registration")+".")+
+    return jwHeadHTML("This is the artist side of <b>KalaSetu AI</b>: join by voice in your own language, prove your art with evidence, earn a badge only after review, and receive your full agreed fee. The phone shows the <b>Artist Dashboard selection</b> screen — both dashboards, exactly as the app opens — with the Artist Dashboard selected for this demo. Press <b>Next →</b> and registration opens.")+
     '<div class="jw-card"><h3>Artist Journey — 7 steps</h3><p class="jw-note">Registration by voice/typing → artist profile → portfolio &amp; evidence → review &amp; verification (simulated reviewer, labelled) → booking requests → dashboard &amp; earnings. Unapproved profiles stay private. Just press <b>Next →</b>.</p>'+jwArtStatusHTML()+'</div>';
   }
   if(jw.step===2){
@@ -13171,7 +13298,7 @@ function jwArtStepHTML(){
   '<div class="jw-row"><span>Notifications</span><b>🔔 bell in the phone app</b></div></div>'+
   '<div class="jw-actions"><button type="button" class="jw-secondary" onclick="goApp(\'bookings\',{nav:\'bookings\',noPhoneScroll:true});jwRender()">Optional: booking history →</button>'+
   '<button type="button" class="jw-secondary" onclick="goApp(\'me\',{nav:\'profile\',noPhoneScroll:true});jwRender()">Optional: profile &amp; videos →</button></div>'+
-  '<p class="jw-note" style="margin-top:11px">Payment is simulated — no real money moves in this prototype. Artist Journey complete: switch to the Organiser Journey above, Replay, or Exit.</p>'+
+  '<p class="jw-note" style="margin-top:11px">Payment is simulated — no real money moves in this prototype. Artist Journey complete: switch to the Organiser Journey above, Replay, or Exit. Exit deletes nothing — your published demo profile stays in Discover (15 results) until the next fresh demo start or Reset restores the 14 baseline.</p>'+
   '<div class="jw-actions"><button type="button" class="jw-primary" onclick="jwSetPath(\'organiser\')">Organiser Journey →</button>'+
   '<button type="button" class="jw-secondary" onclick="jwClose(true)">Exit Demo</button></div></div>';
 }
