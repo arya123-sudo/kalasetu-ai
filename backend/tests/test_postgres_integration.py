@@ -1,7 +1,7 @@
 import os,pytest,uuid,pathlib,concurrent.futures
 URL=os.getenv("TEST_DATABASE_URL","")
 def safe():
-    return os.getenv("ALLOW_TEST_DB")=="1" and URL and URL.rstrip("/").endswith("_test") and any(h in URL for h in ("localhost","127.0.0.1","testcontainers","postgres-test"))
+    return os.getenv("ALLOW_TEST_DB")=="1" and os.getenv("DISPOSABLE_TEST_DB_MARKER")=="kalasetu-disposable" and "supabase.co" not in URL and "amazonaws" not in URL and URL and URL.rstrip("/").endswith("_test") and any(h in URL for h in ("localhost","127.0.0.1","testcontainers","postgres-test"))
 pytestmark=pytest.mark.skipif(not safe(),reason="Real PostgreSQL SKIPPED: require ALLOW_TEST_DB=1, TEST_DATABASE_URL ending _test, disposable host")
 def conn():
     import psycopg; return psycopg.connect(URL)
@@ -25,7 +25,11 @@ def test_reservation_finalization():
     assert r.get_reservation(cid,"k1")["status"]=="completed"
 def test_duplicate_idempotency():
     from app.postgres_repository import PostgresCaseRepository
-    cid=make_case(); r=PostgresCaseRepository(url=URL); assert r.reserve(cid,"dup"); assert r.reserve(cid,"dup") is None
+    cid=make_case(); r=PostgresCaseRepository(url=URL); res=r.reserve(cid,"dup")
+    r.finalize_owned({"case_id":cid,"stage":"saathi","version":2},{"agent":"S","mode":"deterministic","status":"ok","output":{"x":1},"warnings":[]},"dup",1,res["owner"],res["fencing"])
+    assert r.reserve(cid,"dup") is None
+    stored=r.get_reservation(cid,"dup"); assert stored["status"]=="completed" and stored["result"]["output"]=={"x":1}
+    with conn() as c: assert c.execute("select count(*) from agent_runs where case_id=%s",(cid,)).fetchone()[0]==1
 def test_concurrent_reservation():
     from app.postgres_repository import PostgresCaseRepository
     cid=make_case()
@@ -54,10 +58,14 @@ def test_failure_recovery():
     cid=make_case(); r=PostgresCaseRepository(url=URL); r.reserve(cid,"k"); r.fail_reservation(cid,"k",uncertain=True)
     assert r.get_reservation(cid,"k")["status"]=="recovery_required"
 def test_transaction_rollback():
-    cid=make_case()
+    from app.postgres_repository import PostgresCaseRepository
+    cid=make_case(); r=PostgresCaseRepository(url=URL); res=r.reserve(cid,"k")
+    with pytest.raises(Exception): r.finalize_owned({"case_id":cid,"stage":"saathi","version":2},{"agent":"S","mode":"deterministic","status":"ok","output":{},"warnings":[]},"k",1,"wrong-owner",res["fencing"])
     with conn() as c:
-        rows=c.execute("select stage from cases where id=%s",(cid,)).fetchone(); assert rows[0]=="created"
+        assert c.execute("select stage,version from cases where id=%s",(cid,)).fetchone()==("created",1)
+        assert c.execute("select count(*) from agent_runs where case_id=%s",(cid,)).fetchone()[0]==0
 def test_audit_consistency():
     from app.postgres_repository import PostgresCaseRepository
     cid=make_case(); r=PostgresCaseRepository(url=URL); r.reserve(cid,"k"); r.fail_reservation(cid,"k")
-    with conn() as c: assert c.execute("select count(*) from audit_logs where case_id=%s",(cid,)).fetchone()[0]>=1
+    with conn() as c:
+        row=c.execute("select case_id,created_at from audit_logs where case_id=%s",(cid,)).fetchone(); assert row and row[1] is not None
