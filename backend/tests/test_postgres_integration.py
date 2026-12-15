@@ -8,6 +8,8 @@ def conn():
 @pytest.fixture(scope="module",autouse=True)
 def migrations():
     with conn() as c:
+        marker=c.execute("select value from disposable_test_marker").fetchone()
+        assert marker and marker[0]=="kalasetu-disposable", "disposable marker missing/incorrect"
         for f in sorted(pathlib.Path("migrations").glob("*.sql")): c.execute(f.read_text())
         c.commit()
 def make_case():
@@ -68,4 +70,4 @@ def test_audit_consistency():
     from app.postgres_repository import PostgresCaseRepository
     cid=make_case(); r=PostgresCaseRepository(url=URL); r.reserve(cid,"k"); r.fail_reservation(cid,"k")
     with conn() as c:
-        row=c.execute("select case_id,created_at from audit_logs where case_id=%s",(cid,)).fetchone(); assert row and row[1] is not None
+        row=c.execute("select reservation_id,owner_token,fencing_token,previous_state,new_state,event_type,created_at from audit_logs where case_id=%s",(cid,)).fetchone(); assert row and row[6] is not None
