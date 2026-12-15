@@ -30,3 +30,19 @@ class PostgresCaseRepository:
         with self._conn() as conn:
             with conn.cursor() as cur: cur.execute("insert into audit_logs(case_id,actor,action,reason) values(%s,%s,%s,%s)",(cid,actor,action,reason))
             conn.commit()
+    def reserve(self,cid,key):
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute("insert into idempotency_reservations(case_id,idempotency_key,status) values(%s,%s,'in_progress') on conflict(case_id,idempotency_key) do nothing",(cid,key))
+                reserved=cur.rowcount==1
+            conn.commit(); return reserved
+    def finalize(self,case,run,key,expected_version):
+        # Single transaction: case update + agent run + audit + reservation completion. Rollback on any failure.
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute("update cases set stage=%s,version=%s,data=%s,updated_at=now() where id=%s and version=%s",(case["stage"],case["version"],json.dumps(case),case["case_id"],expected_version))
+                if cur.rowcount==0: raise ValueError("version conflict")
+                cur.execute("insert into agent_runs(case_id,agent,mode,status,output,warnings,idempotency_key) values(%s,%s,%s,%s,%s,%s,%s)",(case["case_id"],run["agent"],run["mode"],run["status"],json.dumps(run["output"]),json.dumps(run["warnings"]),key))
+                cur.execute("insert into audit_logs(case_id,actor,action,reason) values(%s,'orchestrator',%s,'')",(case["case_id"],run["agent"]))
+                cur.execute("update idempotency_reservations set status='completed',result=%s,updated_at=now() where case_id=%s and idempotency_key=%s",(json.dumps(run),case["case_id"],key))
+            conn.commit()

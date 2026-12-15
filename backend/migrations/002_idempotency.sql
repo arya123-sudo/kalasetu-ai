@@ -1,0 +1,1 @@
+create table if not exists idempotency_reservations(case_id uuid references cases(id),idempotency_key text,status text check(status in ('in_progress','completed','failed')),result jsonb,created_at timestamptz default now(),updated_at timestamptz default now(),primary key(case_id,idempotency_key));
