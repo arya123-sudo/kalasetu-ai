@@ -769,6 +769,20 @@ body.adv-off .adv-only{display:none!important}
 .escrow-refunded{background:#eceff5;color:#43506b;border:1px solid #c6cede}
 .escrow-pending{background:#eef2fb;color:#43506b;border:1px solid #c9d4ee}
 .escrow-note{background:#fff8ea;border:1px solid #f3e2ba;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.6;color:#6b4e12;margin-top:12px}
+.escrow-label{background:#173D32;color:#F7F3EA;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.5;text-align:center;margin:0 0 12px}
+.escrow-status{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff8ea;border:1px solid #f3e2ba;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13px}
+.escrow-status b{color:var(--forest,#173D32)}
+.escrow-progress{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px;padding:0;list-style:none}
+.escrow-progress li{flex:1 1 30%;text-align:center;font-size:10.5px;font-weight:800;color:var(--mut);background:#f3ecdc;border:1px solid var(--line);border-radius:999px;padding:7px 3px;line-height:1.25}
+.escrow-progress li.done{background:#d9eedd;color:#0f5132;border-color:#8fc7a3}
+.escrow-progress li.on{background:var(--forest,#173D32);color:#F7F3EA;border-color:var(--forest,#173D32)}
+.escrow-progress li.bad{background:#fde8e5;color:#b42318;border-color:#f3b8b1}
+.escrow-details{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:#fffdf7;padding:0 14px}
+.escrow-details summary{cursor:pointer;font-weight:800;color:var(--forest,#173D32);padding:13px 0;min-height:44px}
+.escrow-details .earn-row{font-size:12.5px}
+.escrow-history{font-size:12px;color:var(--mut);line-height:1.65;margin:8px 0 12px;overflow-wrap:anywhere}
+.escrow-secondary{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.escrow-secondary .mini-btn{min-height:44px}
 .voice-live{display:none;margin:10px 16px 0;background:#eef6ff;border:1px solid #c9ddfb;color:var(--navy2);border-radius:14px;padding:11px 14px;font-size:13px;line-height:1.55;text-align:left}
 .voice-live.on{display:block}
 .voice-transcript{display:none;margin-top:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:12px 15px;font-size:14px;line-height:1.6;text-align:left;color:#fff}
@@ -2959,6 +2973,101 @@ body.jw-open .toast{z-index:100004}
 }
 @media(prefers-reduced-motion:reduce){.jw *{transition:none!important;animation:none!important}}
 </style>
+<style id="homepage-refinement">
+/* ===== HOMEPAGE-ONLY REFINEMENT =====
+   Scope: #top hero only. Same dark stage, gold accents, dancer image,
+   headline, problem statement, entries and handlers. The hero is
+   compacted so the complete Judge Demo card + CTA arrive earlier,
+   Judge Demo is visually primary, Use Real Application secondary,
+   and text stays on the dark, readable side of the dancer at
+   desktop, tablet and phone widths. No other screen is styled here. */
+#top.hero{display:block;min-height:0;background:#140e0b;color:#F7F3EA}
+#top.hero .hero-art{object-position:62% 22%;filter:brightness(.96) saturate(1.14) contrast(1.06)}
+#top.hero:before{background:linear-gradient(90deg,#120d0b 0%,rgba(18,13,11,.97) 36%,rgba(18,13,11,.82) 50%,rgba(18,13,11,.38) 66%,rgba(18,13,11,.08) 82%,rgba(18,13,11,.3) 100%),linear-gradient(0deg,rgba(10,7,6,.78),rgba(10,7,6,0) 32%),linear-gradient(180deg,rgba(10,7,6,.52),rgba(10,7,6,0) 24%)}
+#top.hero .hero-in{max-width:1240px;margin:0 auto;padding:30px 36px 36px;text-align:left}
+#top.hero .badge{background:rgba(18,13,11,.55);border:1px solid rgba(217,164,65,.65);border-top:2px solid #d9a441;color:#e8c87e;padding:6px 14px;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase}
+#top.hero .wordmark{color:#F7F3EA;font-size:clamp(36px,3.8vw,46px);line-height:1;margin-top:12px;text-shadow:0 3px 24px rgba(0,0,0,.55)}
+#top.hero .wordmark .ai{color:#d9a441}
+#top.hero .land-head{color:#F7F3EA;font-size:clamp(40px,4.2vw,52px);line-height:1.05;max-width:610px;margin-top:9px;text-shadow:0 3px 24px rgba(0,0,0,.55)}
+#top.hero .land-sub{color:#f0e4cf;font-size:16px;line-height:1.55;max-width:575px;margin-top:11px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+#top.hero .oc-opening{color:#f3ead6;font-size:14.5px;line-height:1.58;max-width:625px;margin-top:11px;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+#top.hero .oc-opening b{color:#ffd873}
+/* Entries: Judge Demo wider, warmer and lifted; Real Application
+   quieter ivory. Buttons share one baseline via margin-top:auto. */
+#top.hero .home-entries{grid-template-columns:1.38fr .82fr;gap:13px;max-width:745px;margin-top:19px;align-items:stretch}
+#top.hero .home-entry{min-width:0;padding:19px 20px 20px;border-radius:20px}
+#top.hero .home-entry-primary h2{font-size:32px}
+#top.hero .home-entry-secondary h2{font-size:20px;color:#3d4f46}
+#top.hero .home-entry p{font-size:14px;line-height:1.52;margin-top:6px}
+#top.hero .home-entry-primary{background:linear-gradient(145deg,#d17a52,#bd5c39);border:2px solid rgba(255,216,115,.75);box-shadow:0 20px 42px rgba(0,0,0,.42)}
+#top.hero .home-entry-primary p{color:#fff4e8}
+#top.hero .home-entry-badges{gap:6px;margin:11px 0 16px}
+#top.hero .home-entry-badges span{font-size:11.5px;padding:5px 10px;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.6);color:#fff}
+#top.hero .home-entry-secondary{background:rgba(247,243,234,.97);border:1.5px solid rgba(185,154,89,.85);box-shadow:0 14px 32px rgba(0,0,0,.3)}
+#top.hero .home-entry-secondary p{color:#3d4f46}
+#top.hero .home-entry-tag{color:#6b5636;font-size:10.5px;line-height:1.55;margin:9px 0 16px}
+#top.hero .home-entry button{margin-top:auto;width:100%;white-space:normal;line-height:1.25}
+#top.hero .home-entry-primary button{min-height:66px;padding:17px 22px;font-size:19px;font-weight:800;background:linear-gradient(180deg,#ffd873,#f5a623);color:#241a05;box-shadow:0 14px 30px rgba(90,35,10,.45)}
+#top.hero .home-entry-primary button:hover{filter:brightness(1.07)}
+#top.hero .home-entry-secondary button{min-height:46px;padding:11px 16px;font-size:14px;font-weight:600;background:transparent;border:1.5px solid #173D32;color:#173D32}
+#top.hero .home-entry-secondary button:hover{background:rgba(23,61,50,.08)}
+#top.hero .home-entry button:focus-visible,#top.hero .home-discover-btn:focus-visible,#top.hero .oc-voice-btn:focus-visible{outline:3px solid #ffd873;outline-offset:3px}
+/* Secondary hero actions stay one tidy row; the honesty note gets
+   its own full-width line instead of squeezing beside the buttons. */
+#top.hero .home-hero-actions{gap:10px;margin-top:15px;max-width:725px}
+#top.hero .home-discover-btn,#top.hero .oc-voice-btn{min-height:48px;padding:11px 20px;font-size:14.5px;line-height:1.25;white-space:normal;text-align:center}
+#top.hero .home-discover-btn{background:rgba(247,243,234,.96)}
+#top.hero .oc-voice-note{flex:1 1 100%;max-width:680px;margin:1px 0 0;color:#eadfce;font-size:12.5px;line-height:1.55;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+#top.hero .oc-voice-note b{color:#ffd873}
+/* Tablet: same dark stage, text column kept clear of the dancer. */
+@media(max-width:1023px){
+  #top.hero .hero-art{width:100%;height:min(840px,100%);left:0;right:auto;top:0;object-position:48% 18%;opacity:.95}
+  #top.hero:before{background:linear-gradient(90deg,rgba(18,13,11,.98) 0%,rgba(18,13,11,.94) 46%,rgba(18,13,11,.72) 66%,rgba(18,13,11,.34) 100%),linear-gradient(0deg,rgba(10,7,6,.82),rgba(10,7,6,0) 36%)}
+  #top.hero .hero-in{padding:26px 28px 34px}
+  #top.hero .land-head{font-size:clamp(36px,5.4vw,46px);max-width:560px}
+  #top.hero .land-sub,#top.hero .oc-opening{max-width:560px}
+  #top.hero .home-entries,#top.hero .home-hero-actions{max-width:680px}
+}
+/* Phone: stacked entries, Judge Demo first and complete as early as
+   the preserved copy allows; dancer dimmed behind a dark veil so
+   no text fights the image; every button full-width or paired. */
+@media(max-width:760px){
+  /* Dancer stays clearly visible upper-right; the veil is darkest
+     behind the text column and the cards, lightest over her. */
+  /* Landscape photo in a tall hero: cover at full height crops past
+     the dancer, so anchor her as a top band, positioned right. */
+  #top.hero .hero-art{width:100%;height:540px;left:0;right:auto;top:0;object-position:42% 14%;opacity:1;filter:brightness(1.06) saturate(1.16) contrast(1.05)}
+  #top.hero:before{background:linear-gradient(90deg,rgba(18,13,11,.88) 0%,rgba(18,13,11,.6) 52%,rgba(18,13,11,.16) 100%),linear-gradient(180deg,rgba(18,13,11,.3) 0,rgba(18,13,11,.58) 300px,rgba(10,7,6,.97) 545px)}
+  #top.hero .hero-in{padding:14px 18px 30px}
+  #top.hero .badge{font-size:9.5px;letter-spacing:.09em;padding:5px 10px;line-height:1.4}
+  #top.hero .wordmark{font-size:29px;margin-top:8px}
+  #top.hero .land-head{font-size:29.5px;line-height:1.05;max-width:none;margin-top:6px}
+  #top.hero .land-sub{font-size:13.5px;line-height:1.48;margin-top:7px}
+  #top.hero .oc-opening{font-size:12.8px;line-height:1.48;margin-top:7px}
+  #top.hero .home-entries{grid-template-columns:1fr;gap:11px;margin-top:13px}
+  #top.hero .home-entry{padding:14px 15px 15px;border-radius:18px}
+  #top.hero .home-entry h2{font-size:23px}
+  #top.hero .home-entry p{font-size:13px}
+  #top.hero .home-entry-badges{margin:9px 0 11px}
+  #top.hero .home-entry-badges span{font-size:11px;padding:4px 9px}
+  #top.hero .home-entry-tag{margin-bottom:12px}
+  #top.hero .home-entry-primary h2{font-size:27px}
+  #top.hero .home-entry-secondary h2{font-size:19px}
+  #top.hero .home-entry-primary button{min-height:60px;padding:15px 18px;font-size:17.5px}
+  #top.hero .home-entry-secondary button{min-height:46px}
+  #top.hero .home-hero-actions{gap:9px;margin-top:13px}
+  #top.hero .home-discover-btn{flex:1 1 calc(50% - 5px);min-width:0;padding:11px 10px;font-size:13.5px}
+  #top.hero .oc-voice-btn{flex:1 1 100%;justify-content:center;padding:12px 14px;font-size:14.5px}
+}
+@media(max-width:380px){
+  #top.hero .hero-in{padding:13px 15px 27px}
+  #top.hero .wordmark{font-size:28px}
+  #top.hero .land-head{font-size:28.5px}
+  #top.hero .home-entry{padding:14px}
+  #top.hero .home-discover-btn{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){#top.hero .home-entry button,#top.hero .home-discover-btn,#top.hero .oc-voice-btn{transition:none}}
+</style>
 </head>
 <body class="adv-off mode-main role-organiser" data-screen="home">
 <!-- JUDGE DEMO: reference-style presentation panel. Left: brand
@@ -3065,14 +3174,14 @@ body.jw-open .toast{z-index:100004}
     <div class="home-entries" aria-label="Choose judge demo or real application">
       <div class="home-entry home-entry-primary">
         <h2>Judge Demo</h2>
-        <p>Experience how KalaSetu connects an organiser with the right folk artist — from AI matching to booking confirmation.</p>
+        <p>Experience how KalaSetu connects an organiser with the right folk artist — from AI matching to booking confirmation. Payment tracking is demonstrated; actual money movement is simulated.</p>
         <div class="home-entry-badges" aria-label="Judge demo details"><span>5-minute guided experience</span><span>Sample data</span><span>Simulated payment</span></div>
         <button type="button" onclick="openJudgeWorkspace()">Start Judge Demo →</button>
       </div>
       <div class="home-entry home-entry-secondary">
         <h2>Use Real Application</h2>
-        <p>Discover folk artists and manage real artist-organiser bookings.</p>
-        <span class="home-entry-tag">Supabase pilot · configured &amp; previously tested 12 Dec · not currently connected without a runtime key · separate from demo</span>
+        <p>The real Supabase pilot for artist–organiser bookings. It requires runtime configuration by the team before use.</p>
+        <span class="home-entry-tag">Not currently connected · live bookings are not available until the team enters the runtime publishable key · separate from demo</span>
         <button type="button" onclick="pilotOpen()">Enter Application →</button>
       </div>
     </div>
@@ -3107,7 +3216,7 @@ body.jw-open .toast{z-index:100004}
     </button>
     <button type="button" class="home-step" onclick="appGo('payments')" aria-label="Transparent Payment Coordination — open payments">
       <span class="home-step-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span>
-      <b>4. Transparent Payment Coordination</b><small>Artist fee, service fee, advance, balance.</small>
+      <b>4. Transparent Payment Coordination</b><small>Artist fee, service fee, advance, balance — tracking demonstrated, money movement simulated.</small>
     </button>
   </div>
   <div class="home-why">
@@ -3274,7 +3383,7 @@ body.jw-open .toast{z-index:100004}
               </div>
               <div class="field"><label for="bfSpec">Specialisation (optional)</label><input id="bfSpec" type="text" value="Dollu Kunitha" placeholder="e.g. Dollu Kunitha, Yakshagana, veena"/></div>
               <div class="grid2">
-                <div class="field"><label for="bfDate">Event date (future date)</label><input id="bfDate" type="date" value="2027-01-20" onchange="state.profileDateOff=null"/><p style="font-size:11.5px;color:var(--mut);line-height:1.55;margin:6px 0 0">The Judge Demo festival event date is <b>20 Jan 2027</b> (a future demo date). Today is <b class="js-today">today</b>. Edit this for your own event — your entered date is kept as entered.</p></div>
+                <div class="field"><label for="bfDate">Event date (future date)</label><input id="bfDate" type="date" value="2027-01-20" onchange="state.profileDateOff=null"/><p style="font-size:11.5px;color:var(--mut);line-height:1.55;margin:6px 0 0">The Judge Demo festival event date is <b>20 Jan 2027</b> (a future demo date). Edit this for your own event — your entered date is kept as entered.</p></div>
                 <div class="field"><label for="bfCity">City / venue</label><input id="bfCity" type="text" value="Bengaluru" placeholder="e.g. Mysuru"/></div>
               </div>
               <div class="grid2">
@@ -4009,9 +4118,10 @@ end $$;</pre>
   </div>
   <div class="benefit-grid">
     <div class="benefit-card"><h3>₹25,000 + ₹1,250 = ₹26,250</h3><p>Artist fee <b>₹25,000</b> + buyer service fee <b>₹1,250</b> (5%, paid by the organiser, never deducted from the artist fee) = <b>₹26,250</b> total. Advance <b>₹13,125</b>, balance <b>₹13,125</b>; each tranche is ₹12,500 artist + ₹625 platform.</p></div>
-    <div class="benefit-card"><h3>Payment tracking</h3><p>Advance and balance are tracked as simulated payments here. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.</p></div>
+    <div class="benefit-card"><h3>Simulated escrow-style payment protection</h3><p><b>Simulated escrow-style payment protection — no real money is transferred.</b> Booking confirmed → Pay Advance → Advance Secured → Advance Released → Event Completed → Balance Secured → Balance Released → Payment Completed. KalaSetu does not hold real customer funds; real custody requires an authorised payment provider and regulatory approval. A dispute stops release (Dispute Under Review); cancellation follows the agreement terms with no automatic refund guarantee, and a failed payment can be retried safely.</p></div>
     <div class="benefit-card"><h3>Honest payment states</h3><p>Payments here are <b>simulated</b> and labelled — no real money moves, and KalaSetu does not hold your money; production settlement would require a payment provider's approved arrangement (proposed integration). States stay separate:</p>
-    <div class="pay-states"><span class="status-pill st-plan">Initiated</span><span class="status-pill st-plan">Provider-confirmed</span><span class="status-pill st-live">Booking confirmed</span><span class="status-pill st-sim">Payout pending</span><span class="status-pill st-live">Paid</span><span class="status-pill st-sim">Refunded</span><span class="status-pill st-sim">Failed</span></div>
+    <div class="pay-states"><span class="status-pill st-plan">Awaiting Payment</span><span class="status-pill st-sim">Advance Secured</span><span class="status-pill st-sim">Advance Released</span><span class="status-pill st-live">Event Completed</span><span class="status-pill st-sim">Balance Secured</span><span class="status-pill st-live">Payment Completed</span><span class="status-pill st-sim">Dispute Under Review</span><span class="status-pill st-sim">Refund Processing</span><span class="status-pill st-sim">Refunded</span><span class="status-pill st-sim">Payment Failed</span></div>
+    <p>Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.</p>
     <p>Cancellation, refund and dispute rules are shown on the quote before payment. A booking is confirmed only after organiser approval, artist acceptance and the advance — never on a button click alone.</p>
     <p><button class="btn-gold" style="padding:11px 22px;font-size:14px" onclick="goApp('payments');scrollToPhone()">Open payments →</button></p></div>
   </div>
@@ -4574,7 +4684,7 @@ end $$;</pre>
     <span class="flow-node">Provider / bank settlement arrangement</span><span class="flow-arrow">→</span>
     <span class="flow-node">Artist + platform settlement</span>
   </div>
-  <div class="arch-card" style="margin-bottom:16px"><h3>Summary — the public screen shows only this</h3><p>Karnataka Cultural Festival example — artist fee <b>₹25,000</b> · buyer service fee <b>₹1,250</b> (5%, organiser-paid) · total <b>₹26,250</b> · advance <b>₹13,125</b> · balance <b>₹13,125</b> · payment status tracked as simulated. <span class="status-pill st-sim">Simulated payment</span><span class="status-pill st-plan">Proposed provider integration</span><span class="status-pill st-sim">No real escrow or actual payout in the prototype</span></p><p>Everything below — early release, dispute, cancellation, recovery and settlement — is detail for judges, expandable on request.</p></div>
+  <div class="arch-card" style="margin-bottom:16px"><h3>Summary — the public screen shows only this</h3><p>Karnataka Cultural Festival example — artist fee <b>₹25,000</b> · buyer service fee <b>₹1,250</b> (5%, organiser-paid) · total <b>₹26,250</b> · advance <b>₹13,125</b> · balance <b>₹13,125</b> · payment status tracked as simulated. <span class="status-pill st-sim">Simulated payment</span><span class="status-pill st-plan">Proposed provider integration</span><span class="status-pill st-sim">No real escrow or actual payout in the prototype</span></p><p><b>Simulated escrow-style payment protection — no real money is transferred.</b> The prototype state machine is deterministic and validated: Booking confirmed → Pay Advance → Advance Secured → Advance Released (artist arrival / booking milestone confirmed) → Event Completed (organiser + artist confirm) → Balance Secured → Balance Released → Payment Completed. Dispute Under Review blocks release; cancellation moves any secured, unreleased amount to Refund Processing under the agreement terms (no automatic refund guarantee); Payment Failed never marks money secured and can be retried. Every transition is duplicate-guarded, carries a unique reference and an audit-trail entry, and the same booking record drives Booking, Payments, Artist and Organiser views after refresh. Real fund custody requires an authorised payment provider and regulatory approval — KalaSetu must not claim to hold real customer funds.</p><p>Everything below — early release, dispute, cancellation, recovery and settlement — is detail for judges, expandable on request.</p></div>
   <details class="pay-detail"><summary>Advance, balance &amp; the proposed 20% early-release rule — expand</summary>
     <div class="arch-card"><h3>Advance &amp; balance</h3><p><span class="status-pill st-sim">Simulated payment</span><span class="status-pill st-plan">Proposed provider integration</span><span class="status-pill st-plan">Provider-approved settlement required</span><span class="status-pill st-sim">No real escrow or actual payout in the prototype</span></p><p>Worked example: summary above; complete example in Main App → Payments.</p><p><b>Proposed trust-tiered settlement rule — 20% early release (the one detailed explanation; provider-dependent).</b> This is a <b>proposed provider-dependent settlement rule</b> requiring provider approval, not an already supported payment-provider feature, and no provider holding period is claimed: self-declared artists get <b>0% early release</b> — the full ₹12,500 advance share is held until the organiser confirms the performance (₹0 early + ₹12,500 held, festival example). Saathi field-checked or above (community endorsed, document checked) get <b>20% of the artist's advance share early as a travel advance</b> on booking confirmation (artist accepts + advance in payment tracking), so a field-checked village artist can fund travel/costume. Worked example assumes a <b>field-checked troupe</b>: <b>₹2,500 releases on confirmation and the remaining ₹10,000 artist share releases after performance confirmation</b> (₹2,500 + ₹10,000 = ₹12,500; balance tranche unchanged).</p><p>Under the proposed rule (provider approval required), after a <b>48-hour dispute window</b> the still-held remainder would release if no dispute is raised. Cancellation <b>refunds the still-held portion; early-released travel money follows the recovery rule</b>: if the organiser cancels after release, that travel advance is <b>non-refundable</b> (it may already be spent on travel/costume) and the still-held portion, including its platform share, is refunded; cancelling before confirmation/release refunds the still-held portion, then the whole advance. <b>Artist no-show:</b> the organiser is refunded the still-held portion, and early-released travel money is <b>recoverable from the artist's later payouts, the artist's trust level drops, and new bookings are paused until it is recovered</b> (settled through dispute, never automatically kept). If the performance happened but confirmation is withheld, the dispute window decides release vs refund. Simulated payment; proposed provider integration; provider-approved settlement required; no real money held or paid out in this prototype — production settlement is a provider-approved settlement arrangement, never money held by KalaSetu itself.</p></div>
   </details>
@@ -5202,6 +5312,7 @@ function loadDemo(){try{var d=JSON.parse(localStorage.getItem("kalasetu-demo")||
   if(state.booking){if(state.booking.briefSnapshot)state.booking.briefSnapshot=sanitizeBrief(state.booking.briefSnapshot);state.booking=scrubRemovedBriefFields(state.booking);if(!state.booking.lifecycle)state.booking.lifecycle=deriveLifecycle(state.booking);
     var cur=state.bookings.filter(function(b){return b.id===state.booking.id;})[0];
     if(cur)state.booking=cur;else state.bookings.push(state.booking);}
+  state.bookings.forEach(function(b){if(b&&ARTISTS[b.artistId])ensureEscrow(b);});
  }catch(e){}}
 function resetDemo(keepAuditNote){
   /* Atomic judge reset: every panel returns to the same deterministic
@@ -5380,8 +5491,15 @@ function bookingStatusLabel(b){
   if(lc==="cancelled")return"Cancelled";
   if(lc==="completed"||b.stage>=8)return"Completed";
   if(b.artistDecision==="declined")return"Declined by artist — rescue re-match offered";
-  if(b.stage>=5&&b.artistDecision==="accepted")return"Advance paid (simulated) · Confirmed";
-  if(b.stage>=5)return"Advance paid (simulated) — awaiting artist";
+  var escSt=(typeof escrowStatus==="function")?escrowStatus(b):null;
+  if(escSt==="dispute_under_review")return"Dispute Under Review";
+  if(escSt==="refund_processing")return"Refund Processing";
+  if(escSt==="payment_failed")return"Payment Failed — retry";
+  if(escSt==="balance_secured")return"Balance Secured";
+  if(escSt==="event_completed")return"Event Completed · Balance Pending";
+  if(escSt==="advance_released")return"Advance Released";
+  if(b.stage>=5&&b.artistDecision==="accepted")return"Advance Secured · Confirmed";
+  if(b.stage>=5)return"Advance Secured — awaiting artist";
   if(b.artistDecision==="accepted")return lc==="approved"?"Accepted — advance due":"Accepted — awaiting your approval";
   if(lc==="approved")return"Awaiting artist";
   return"Quoted";
@@ -5440,7 +5558,7 @@ function bookingConfirmation(b){
   if(lc==="completed")return{confirmed:true,label:"Completed — paid in full"+(b.artistDecision==="accepted"?", artist accepted":"")};
   if(lc==="approved"&&b.artistDecision==="declined")return{confirmed:false,label:"Awaiting artist — artist declined; rescue re-match offered, "+(b.stage>=5?"advance paid (simulated), not confirmed":"no advance taken")};
   if((lc==="approved")&&b.stage>=5&&b.artistDecision!=="accepted")return{confirmed:false,label:"Advance paid (simulated) — awaiting artist, not confirmed yet"};
-  if((lc==="approved")&&b.stage>=5)return{confirmed:true,label:"Confirmed — Artist accepted, advance paid (simulated)"};
+  if((lc==="approved")&&b.stage>=5)return{confirmed:true,label:"Booking Confirmed — Artist accepted, "+escrowLabel(b)+" (simulated)"};
   if(lc==="approved"&&b.artistDecision!=="accepted")return{confirmed:false,label:"Awaiting artist — advance unlocks after the artist accepts"};
   if(lc==="approved")return{confirmed:false,label:"Accepted — Artist accepted, advance due"};
   if(lc==="pending")return{confirmed:false,label:b.artistDecision==="accepted"?"Accepted — Artist accepted, awaiting your approval":"Quoted — awaiting your approval"};
@@ -5460,7 +5578,7 @@ function createBooking(artistId,dateOff,extra){
      (Rs25,000): the demo booking quotes that fee, while every other
      artist/brief keeps quoting the artist's own listed fee + 5%. */
   if(state.brief&&state.brief.agreedFee&&!b.revisedFee)b.revisedFee=state.brief.agreedFee;
-  syncBooking(b);state.booking=b;snapshotQuote(b);syncBooking(b);
+  syncBooking(b);state.booking=b;snapshotQuote(b);ensureEscrow(b);syncBooking(b);
   auditLog("user","Booking created (Pending)","Unique booking ID "+b.id+" issued for "+ARTISTS[artistId].name+" on "+futureLabel(dateOff)+". Lifecycle: Pending — awaiting organiser approval of the quote.",b.id);
   syncDashboard();
   return b;
@@ -6047,45 +6165,446 @@ function toggleAdvanced(){setAdvanced(document.body.classList.contains("adv-off"
 function revealAdvanced(){if(document.body.classList.contains("adv-off"))setAdvanced(true,false);}
 function initAdvanced(){var on=false;try{on=sessionStorage.getItem("kalasetu-advanced")==="1";}catch(e){}setAdvanced(on,false);}
 
+/* ---------- Simulated escrow-style payment protection ----------
+   Simple, deterministic state machine on the ONE booking record, so
+   Booking / Payments / Artist / Organiser views always agree and a
+   refresh restores the same status from the existing localStorage
+   demo store. No Lyzr or paid API is involved.
+   Simulated escrow-style payment protection — no real money is
+   transferred. KalaSetu does not hold real customer funds; real
+   custody requires an authorised payment provider and regulatory
+   approval. Amounts always derive from the actual booking quote
+   (artist fee + optional guide fee + 5% organiser-paid service fee,
+   50% advance / 50% balance; each tranche splits artist (+guide) +
+   platform, so the artist receives the full agreed fee). */
+var ESCROW_SIM_LABEL="Simulated escrow-style payment protection — no real money is transferred.";
+var ESCROW_STATUS_LABEL={
+  awaiting_payment:"Awaiting Payment",
+  advance_secured:"Advance Secured",
+  advance_released:"Advance Released",
+  event_completed:"Event Completed · Balance Pending",
+  balance_secured:"Balance Secured",
+  payment_completed:"Balance Released · Payment Completed",
+  dispute_under_review:"Dispute Under Review",
+  refund_processing:"Refund Processing",
+  refunded:"Refunded",
+  payment_failed:"Payment Failed",
+  cancelled:"Booking Cancelled"
+};
+var ESCROW_TRANSITIONS={
+  awaiting_payment:["advance_secured","payment_failed","dispute_under_review","refund_processing","cancelled"],
+  advance_secured:["advance_released","dispute_under_review","refund_processing","cancelled"],
+  advance_released:["event_completed","dispute_under_review","refund_processing","cancelled"],
+  event_completed:["balance_secured","payment_failed","dispute_under_review","refund_processing","cancelled"],
+  balance_secured:["payment_completed","dispute_under_review","refund_processing","cancelled"],
+  payment_completed:[],
+  dispute_under_review:["awaiting_payment","advance_secured","advance_released","event_completed","balance_secured","payment_failed","refund_processing","cancelled"],
+  refund_processing:["refunded"],
+  refunded:[],
+  payment_failed:["advance_secured","balance_secured","payment_failed","dispute_under_review","refund_processing","cancelled"],
+  cancelled:[]
+};
+function escrowQuote(b){
+  var a=b?ARTISTS[b.artistId]:null;
+  var fee=b?(b.revisedFee||(a?a.fee:0)):0;
+  var ag=b?activeGuide(b):null,guideFee=ag?ag.fee:0;
+  var q=quoteFor(fee+guideFee);
+  q.fee=fee;q.guideFee=guideFee;
+  q.artistPlat=Math.round(fee*0.05);q.guidePlat=Math.round(guideFee*0.05);
+  return q;
+}
+function escrowAmounts(b){
+  var q=escrowQuote(b),a=b?ARTISTS[b.artistId]:null,L=ledgerSplit(q,a);
+  return{artistFee:q.fee,guideFee:q.guideFee||0,serviceFee:q.plat,total:q.total,
+    advance:q.half,balance:q.half,artistReceives:q.fee,
+    advanceArtist:L.advance.artist,advanceGuide:L.advance.guide,advancePlatform:L.advance.platform,
+    balanceArtist:L.balance.artist,balanceGuide:L.balance.guide,balancePlatform:L.balance.platform,
+    earlyTravelRelease:L.advance.travelRelease,advanceHeld:L.advance.artistHeld};
+}
+function sanitizeEscrow(raw){
+  if(!raw||typeof raw!=="object")return null;
+  if(!ESCROW_STATUS_LABEL[raw.status])return null;
+  var cleanRef=function(v){return cleanText(v,48)||null;};
+  var conf=raw.confirmations||{};
+  var amounts=null;
+  if(raw.amounts&&typeof raw.amounts==="object"){
+    amounts={};
+    ["artistFee","guideFee","serviceFee","total","advance","balance","artistReceives","advanceArtist","advanceGuide","advancePlatform","balanceArtist","balanceGuide","balancePlatform","earlyTravelRelease","advanceHeld"].forEach(function(k){
+      amounts[k]=Math.max(0,Math.min(10000000,+raw.amounts[k]||0));
+    });
+    if(!amounts.total)amounts=null;
+  }
+  return{status:raw.status,
+    previousStatus:ESCROW_STATUS_LABEL[raw.previousStatus]?raw.previousStatus:null,
+    failedMode:["advance","balance"].indexOf(raw.failedMode)>-1?raw.failedMode:null,
+    amounts:amounts,
+    refs:{advance:cleanRef(raw.refs&&raw.refs.advance),balance:cleanRef(raw.refs&&raw.refs.balance),
+      advanceRelease:cleanRef(raw.refs&&raw.refs.advanceRelease),balanceRelease:cleanRef(raw.refs&&raw.refs.balanceRelease),
+      refund:cleanRef(raw.refs&&raw.refs.refund)},
+    confirmations:{organiser:!!conf.organiser,artist:!!conf.artist,
+      organiserAt:cleanText(conf.organiserAt,40)||null,artistAt:cleanText(conf.artistAt,40)||null},
+    milestoneAt:cleanText(raw.milestoneAt,40)||null,
+    dispute:(raw.dispute&&typeof raw.dispute==="object")?{id:cleanText(raw.dispute.id,40),reason:cleanText(raw.dispute.reason,240),
+      by:cleanText(raw.dispute.by,30),at:cleanText(raw.dispute.at,40),status:cleanText(raw.dispute.status,30),
+      outcome:cleanText(raw.dispute.outcome,160)}:null,
+    cancellation:(raw.cancellation&&typeof raw.cancellation==="object")?{by:cleanText(raw.cancellation.by,30),
+      reason:cleanText(raw.cancellation.reason,240),at:cleanText(raw.cancellation.at,40),
+      refundAmount:Math.max(0,Math.min(10000000,+raw.cancellation.refundAmount||0)),
+      note:cleanText(raw.cancellation.note,320)}:null,
+    history:(Array.isArray(raw.history)?raw.history:[]).slice(-40).map(function(h){h=h||{};
+      return{ts:cleanText(h.ts,40),actor:cleanText(h.actor,30),action:cleanText(h.action,120),
+        from:cleanText(h.from,40),to:cleanText(h.to,40),ref:cleanText(h.ref,48),
+        amount:Math.max(0,Math.min(10000000,+h.amount||0)),details:cleanText(h.details,420)};}),
+    createdAt:cleanText(raw.createdAt,40)||null,updatedAt:cleanText(raw.updatedAt,40)||null};
+}
+function escrowPaid(b,mode){
+  return (state.payments||[]).filter(function(x){return x.bookingId===(b&&b.id)&&x.mode===mode&&x.statusCode==="confirmed";})
+    .reduce(function(t,x){return t+(+x.amount||0);},0);
+}
+function ensureEscrow(b){
+  if(!b)return null;
+  if(b.escrow&&b.escrow.__clean&&ESCROW_STATUS_LABEL[b.escrow.status]){
+    if(!b.escrow.amounts||b.escrow.status==="awaiting_payment"||b.escrow.status==="payment_failed")b.escrow.amounts=escrowAmounts(b);
+    return b.escrow;
+  }
+  var existing=sanitizeEscrow(b.escrow);
+  if(existing){
+    existing.__clean=true;
+    b.escrow=existing;
+    if(!existing.amounts||existing.status==="awaiting_payment"||existing.status==="payment_failed")existing.amounts=escrowAmounts(b);
+    return existing;
+  }
+  /* Migrate a legacy booking (stage/lifecycle/payments only) into
+     the escrow state machine without changing its money or stage. */
+  var lc=lifecycleOf(b),status="awaiting_payment";
+  var refunded=(state.payments||[]).some(function(x){return x.bookingId===b.id&&x.mode==="refund"&&x.statusCode==="refunded";});
+  var advPaid=escrowPaid(b,"advance")>0||b.stage>=5;
+  var balPaid=escrowPaid(b,"balance")>0;
+  if(refunded)status="refunded";
+  else if(lc==="cancelled"||lc==="rejected")status=advPaid?"refund_processing":"cancelled";
+  else if(lc==="completed"||b.stage>=8)status="payment_completed";
+  else if(balPaid)status="balance_secured";
+  else if(b.stage>=7)status="event_completed";
+  else if(b.stage>=6)status="advance_released";
+  else if(b.stage>=5)status="advance_secured";
+  var refFor=function(mode){var hit=(state.payments||[]).filter(function(x){return x.bookingId===b.id&&x.mode===mode;})[0];return hit?hit.ref:null;};
+  b.escrow={status:status,previousStatus:null,failedMode:null,amounts:escrowAmounts(b),
+    refs:{advance:refFor("advance"),balance:refFor("balance"),advanceRelease:null,balanceRelease:null,refund:refFor("refund")},
+    confirmations:{organiser:b.stage>=7,artist:b.stage>=7,organiserAt:null,artistAt:null},
+    milestoneAt:null,dispute:null,cancellation:null,
+    history:[{ts:new Date().toISOString(),actor:"system",action:"Payment protection initialised",
+      from:"",to:status,ref:"",amount:0,
+      details:"Status derived from the existing booking stage, lifecycle and payment ledger. "+ESCROW_SIM_LABEL}],
+    createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),__clean:true};
+  return b.escrow;
+}
+function escrowStatus(b){var e=ensureEscrow(b);return e?e.status:"awaiting_payment";}
+function escrowLabel(b){return ESCROW_STATUS_LABEL[escrowStatus(b)];}
+function escrowCan(from,to){return (ESCROW_TRANSITIONS[from]||[]).indexOf(to)>-1;}
+function escrowRef(prefix,b){
+  var used={};
+  (state.payments||[]).forEach(function(x){used[x.ref]=true;});
+  (state.bookings||[]).forEach(function(x){var e=x.escrow;if(e&&e.refs)Object.keys(e.refs).forEach(function(k){if(e.refs[k])used[e.refs[k]]=true;});});
+  var ref;
+  do{ref=prefix+"-"+Date.now().toString(36).toUpperCase()+"-"+Math.floor(1000+Math.random()*9000);}while(used[ref]);
+  return ref;
+}
+function escrowRecord(b,actor,action,details,ref,amount){
+  var e=ensureEscrow(b);if(!e)return false;
+  e.history.push({ts:new Date().toISOString(),actor:actor||"system",action:action,from:e.status,to:e.status,
+    ref:ref||"",amount:amount||0,details:details||""});
+  if(e.history.length>40)e.history=e.history.slice(-40);
+  e.updatedAt=new Date().toISOString();
+  auditLog(actor||"system",action,details+(ref?" Reference "+ref+".":""),b.id,true);
+  syncBooking(b);saveDemo();
+  return true;
+}
+function escrowTransition(b,to,actor,action,details,ref,amount,opts){
+  opts=opts||{};
+  var e=ensureEscrow(b);if(!e)return false;
+  var from=e.status;
+  if(from===to){
+    if(!opts.quiet)toast("Already "+ESCROW_STATUS_LABEL[to]+" ✓ — duplicate action ignored");
+    return false;
+  }
+  if(!escrowCan(from,to)){
+    auditLog(actor||"system","Invalid payment-protection transition blocked",
+      "Booking "+b.id+": "+ESCROW_STATUS_LABEL[from]+" → "+ESCROW_STATUS_LABEL[to]+" is not allowed. State unchanged.",b.id,true);
+    if(!opts.quiet)toast("⛔ "+ESCROW_STATUS_LABEL[from]+" → "+ESCROW_STATUS_LABEL[to]+" is not allowed");
+    syncBooking(b);saveDemo();
+    return false;
+  }
+  e.status=to;e.updatedAt=new Date().toISOString();
+  e.history.push({ts:e.updatedAt,actor:actor||"system",action:action||ESCROW_STATUS_LABEL[to],
+    from:from,to:to,ref:ref||"",amount:amount||0,details:details||""});
+  if(e.history.length>40)e.history=e.history.slice(-40);
+  auditLog(actor||"system",action||ESCROW_STATUS_LABEL[to],
+    details+(ref?" Reference "+ref+".":"")+" Status: "+ESCROW_STATUS_LABEL[from]+" → "+ESCROW_STATUS_LABEL[to]+".",b.id,true);
+  syncBooking(b);saveDemo();
+  if(!opts.noRefresh){
+    refreshBookingViews();
+    if(typeof renderPay==="function"&&state.booking&&state.booking.id===b.id)renderPay();
+  }
+  return true;
+}
+function escrowSecuredUnreleased(b){
+  var e=ensureEscrow(b);if(!e)return 0;
+  var amt=e.amounts||escrowAmounts(b);
+  if(e.status==="advance_secured")return Math.min(amt.advance,escrowPaid(b,"advance")||amt.advance);
+  if(e.status==="balance_secured")return Math.min(amt.balance,escrowPaid(b,"balance")||amt.balance);
+  if(e.status==="event_completed"){
+    return (state.payments||[]).filter(function(x){return x.bookingId===b.id&&/partial/.test(x.mode)&&(x.statusCode==="partial"||x.statusCode==="confirmed");})
+      .reduce(function(t,x){return t+(+x.amount||0);},0);
+  }
+  if(e.status==="dispute_under_review"){
+    var prev=e.previousStatus;
+    if(prev==="advance_secured")return Math.min(amt.advance,escrowPaid(b,"advance")||amt.advance);
+    if(prev==="balance_secured")return Math.min(amt.balance,escrowPaid(b,"balance")||amt.balance);
+  }
+  return 0;
+}
+function escrowNextAction(b){
+  if(!b)return{key:"none",label:"Choose an artist",help:"Start with Discover to create a booking."};
+  var e=ensureEscrow(b),amt=e.amounts||escrowAmounts(b),lc=lifecycleOf(b);
+  if(e.status==="dispute_under_review")return{key:"resolve-dispute",label:"Resolve dispute (demo review)",help:"Release is stopped while the dispute is under review."};
+  if(e.status==="refund_processing")return{key:"complete-refund",label:"Complete simulated refund "+fmtINR(e.cancellation?e.cancellation.refundAmount:0),help:"Refund outcome follows the agreement terms — no automatic refund guarantee."};
+  if(e.status==="refunded")return{key:"done",label:"View booking tracker",help:"Refund completed in the simulation."};
+  if(e.status==="cancelled")return{key:"done",label:"View booking tracker",help:"This booking is cancelled; no further payment is requested."};
+  if(e.status==="payment_completed")return{key:"done",label:"View payment summary",help:"Balance released and payment completed (simulated). Artist receives "+fmtINR(amt.artistReceives)+" in full."};
+  if(e.status==="payment_failed")return{key:"retry",mode:e.failedMode||"advance",amount:e.failedMode==="balance"?amt.balance:amt.advance,
+    label:"Retry "+(e.failedMode==="balance"?"balance":"advance")+" payment",help:"The failed attempt was not secured and no money moved. Retry safely — no duplicate charge."};
+  if(e.status==="awaiting_payment"){
+    if(b.artistDecision==="declined")return{key:"rescue",label:"See rescue re-match",help:"The artist declined; no payment is requested on this booking."};
+    if(lc==="pending")return{key:"approve",label:"Approve the quote",help:"Booking confirmed needs organiser approval of the exact total and artist acceptance before payment."};
+    if(b.artistDecision!=="accepted")return{key:"artist-accept",label:"Artist to accept booking",help:"Pay Advance unlocks after the artist accepts."};
+    return{key:"pay-advance",mode:"advance",amount:amt.advance,label:"Pay Advance "+fmtINR(amt.advance),help:"After the simulated payment succeeds, the advance is shown as Advance Secured."};
+  }
+  if(e.status==="advance_secured")return{key:"release-advance",amount:amt.advance,label:"Confirm milestone & release advance",
+    help:"Confirm the artist has arrived / the booking milestone is met. The advance tranche ("+fmtINR(amt.advance)+": artist "+fmtINR(amt.advanceArtist)+(amt.advanceGuide?" + guide "+fmtINR(amt.advanceGuide):"")+" + platform "+fmtINR(amt.advancePlatform)+") is then shown as released (simulated)."};
+  if(e.status==="advance_released"){
+    if(!e.confirmations.organiser)return{key:"confirm-organiser",label:"Confirm event completed (organiser)",help:"Both organiser and artist confirm completion before the balance is requested."};
+    if(!e.confirmations.artist)return{key:"confirm-artist",label:"Confirm event completed (artist)",help:"Organiser has confirmed. Artist confirmation completes this step."};
+    return{key:"pay-balance",mode:"balance",amount:amt.balance,label:"Pay Balance "+fmtINR(amt.balance),help:"Event completed."};
+  }
+  if(e.status==="event_completed")return{key:"pay-balance",mode:"balance",amount:amt.balance,label:"Pay Balance "+fmtINR(amt.balance),
+    help:"After the simulated payment succeeds, the balance is shown as Balance Secured."};
+  if(e.status==="balance_secured")return{key:"release-balance",amount:amt.balance,label:"Release balance",
+    help:"Release the balance tranche ("+fmtINR(amt.balance)+": artist "+fmtINR(amt.balanceArtist)+(amt.balanceGuide?" + guide "+fmtINR(amt.balanceGuide):"")+" + platform "+fmtINR(amt.balancePlatform)+") in the simulation to complete payment."};
+  return{key:"done",label:"View booking tracker",help:""};
+}
+function escrowProgressHTML(b){
+  var e=ensureEscrow(b);
+  var steps=["Booking Confirmed","Advance Secured","Advance Released","Event Completed","Balance Released"];
+  var base=e.status==="dispute_under_review"||e.status==="payment_failed"?(e.previousStatus||"awaiting_payment"):e.status;
+  var doneThrough={awaiting_payment:-1,advance_secured:1,advance_released:2,event_completed:3,balance_secured:3,payment_completed:4,refund_processing:0,refunded:0,cancelled:-1}[base];
+  if(base==="awaiting_payment"&&lifecycleOf(b)==="approved"&&b.artistDecision==="accepted")doneThrough=0;
+  var bad=e.status==="dispute_under_review"||e.status==="payment_failed"||e.status==="refund_processing"||e.status==="refunded"||e.status==="cancelled";
+  return '<ol class="escrow-progress" aria-label="Payment protection progress">'+steps.map(function(label,i){
+    var cls=i<=doneThrough?"done":(i===doneThrough+1?(bad?"bad":"on"):"");
+    return '<li class="'+cls+'">'+(i<=doneThrough?"✓ ":"")+label+'</li>';
+  }).join("")+'</ol>';
+}
+function escrowActionBooking(id){
+  var b=id?(state.bookings||[]).filter(function(x){return x.id===id;})[0]:state.booking;
+  if(b){state.booking=b;state.selected=b.artistId;}
+  return b||null;
+}
+function releaseAdvance(id){
+  var b=escrowActionBooking(id);if(!b)return false;
+  var e=ensureEscrow(b);
+  if(e.status==="dispute_under_review"){toast("⛔ Dispute Under Review — release is stopped");return false;}
+  if(e.status!=="advance_secured"){toast("Advance can be released only after it is Advance Secured");return false;}
+  var amt=e.amounts||escrowAmounts(b);
+  var ref=e.refs.advanceRelease||escrowRef("REL-ADV",b);
+  e.refs.advanceRelease=ref;e.milestoneAt=new Date().toISOString();
+  b.stage=Math.max(b.stage||5,6);recordStages(b,[6]);
+  var earlyNote=amt.earlyTravelRelease>0?
+    " Includes the "+fmtINR(amt.earlyTravelRelease)+" travel-advance portion eligible on confirmation for a Saathi field-checked-or-above artist; the remaining "+fmtINR(amt.advanceHeld)+" artist share releases at this milestone.":
+    " Self-declared artist: 0% released early, so the full "+fmtINR(amt.advanceArtist)+" artist advance share releases at this milestone.";
+  if(typeof ledgerAdd==="function")ledgerAdd(ref,"advance release",amt.advance,"Simulated provider","Released (simulated escrow-style protection)",b);
+  var ok=escrowTransition(b,"advance_released","user","Advance Released",
+    "Booking milestone confirmed (artist arrival / readiness). Advance tranche "+fmtINR(amt.advance)+" released in the simulation: artist "+fmtINR(amt.advanceArtist)+(amt.advanceGuide?", guide "+fmtINR(amt.advanceGuide):"")+", platform "+fmtINR(amt.advancePlatform)+"."+earlyNote+" "+ESCROW_SIM_LABEL,ref,amt.advance);
+  if(ok){bumpCase("advance released (simulated) — event completion next");saveDemo();refreshBookingViews();toast("Advance Released ✓ "+fmtINR(amt.advance)+" (simulated) · "+ref);}
+  return ok;
+}
+function confirmEventCompletion(role,id){
+  var b=escrowActionBooking(id);if(!b)return false;
+  var e=ensureEscrow(b);
+  if(e.status==="dispute_under_review"){toast("⛔ Dispute Under Review — completion/release is stopped");return false;}
+  if(e.status!=="advance_released"){
+    toast(e.status==="advance_secured"?"Release the advance at the booking milestone first":"Event completion is confirmed after Advance Released");
+    return false;
+  }
+  role=role==="artist"?"artist":"organiser";
+  if(e.confirmations[role]){toast("Already confirmed by the "+role+" ✓ — duplicate ignored");return false;}
+  e.confirmations[role]=true;e.confirmations[role+"At"]=new Date().toISOString();
+  escrowRecord(b,role==="artist"?"artist":"user","Event completion confirmed by "+role,
+    "The "+role+" confirmed the event was completed for booking "+b.id+" (simulated workflow).");
+  if(e.confirmations.organiser&&e.confirmations.artist){
+    b.stage=Math.max(b.stage||6,7);recordStages(b,[7]);b.rescue=false;
+    var ok=escrowTransition(b,"event_completed","system","Event Completed",
+      "Organiser and artist both confirmed event completion. Balance is now pending: "+fmtINR((e.amounts||escrowAmounts(b)).balance)+".",null,(e.amounts||escrowAmounts(b)).balance);
+    if(ok){bumpCase("event completed — balance pending");if(typeof logAgent==="function")logAgent("execution","done","Event completed and confirmed by organiser + artist — balance of "+fmtINR(quote(ARTISTS[b.artistId]).half)+" now pending; reminder sent to organiser.");saveDemo();refreshBookingViews();toast("Event Completed ✓ Balance Pending");}
+    return ok;
+  }
+  saveDemo();refreshBookingViews();if(typeof renderPay==="function")renderPay();
+  toast("Confirmed by "+role+" ✓ Waiting for the "+(role==="organiser"?"artist":"organiser"));
+  return true;
+}
+function releaseBalance(id){
+  var b=escrowActionBooking(id);if(!b)return false;
+  var e=ensureEscrow(b);
+  if(e.status==="dispute_under_review"){toast("⛔ Dispute Under Review — release is stopped");return false;}
+  if(e.status!=="balance_secured"){toast("Balance can be released only after it is Balance Secured");return false;}
+  var amt=e.amounts||escrowAmounts(b);
+  var ref=e.refs.balanceRelease||escrowRef("REL-BAL",b);
+  e.refs.balanceRelease=ref;
+  if(typeof ledgerAdd==="function")ledgerAdd(ref,"balance release",amt.balance,"Simulated provider","Released (simulated escrow-style protection)",b);
+  b.stage=8;recordStages(b,[8]);b.partial=false;
+  var ok=escrowTransition(b,"payment_completed","user","Balance Released · Payment Completed",
+    "Balance tranche "+fmtINR(amt.balance)+" released in the simulation: artist "+fmtINR(amt.balanceArtist)+(amt.balanceGuide?", guide "+fmtINR(amt.balanceGuide):"")+", platform "+fmtINR(amt.balancePlatform)+". Artist receives the full agreed fee "+fmtINR(amt.artistReceives)+"; organiser total "+fmtINR(amt.total)+" = artist "+fmtINR(amt.artistFee)+(amt.guideFee?" + guide "+fmtINR(amt.guideFee):"")+" + service fee "+fmtINR(amt.serviceFee)+". "+ESCROW_SIM_LABEL,ref,amt.balance);
+  if(ok){
+    transitionBooking(b,"completed","system","Balance released — payment completed (simulated)");
+    bumpCase("payment completed — balance released (simulated)");
+    if(typeof logAgent==="function")logAgent("execution","done","Balance released (simulated) — payment completed. Artist receives full fee "+fmtINR(amt.artistReceives)+"; impact record updated.");
+    saveDemo();refreshBookingViews();toast("Payment Completed ✓ Balance Released (simulated) · "+ref);
+  }
+  return ok;
+}
+function raiseEscrowDispute(actor,reason,id){
+  var b=escrowActionBooking(id);if(!b)return false;
+  var e=ensureEscrow(b);
+  if(e.status==="dispute_under_review"){toast("Dispute already under review — duplicate ignored");return false;}
+  if(["payment_completed","refunded","cancelled","refund_processing"].indexOf(e.status)>-1){
+    toast("⛔ A dispute cannot stop release on a "+ESCROW_STATUS_LABEL[e.status]+" booking");return false;
+  }
+  actor=actor==="artist"?"artist":"organiser";
+  reason=reason||"Raised from the payment screen (demo)";
+  var d={id:"DSP-"+Math.floor(100000+Math.random()*900000),bookingId:b.id,category:"Payment protection dispute",
+    details:reason+" Raised by "+actor+". Release stopped while under review.",status:"Under review",outcome:"",
+    time:new Date().toLocaleString("en-IN")};
+  state.disputes.push(d);
+  e.previousStatus=e.status;
+  e.dispute={id:d.id,reason:reason,by:actor,at:new Date().toISOString(),status:"under_review",outcome:""};
+  var ok=escrowTransition(b,"dispute_under_review",actor==="artist"?"artist":"user","Dispute Under Review",
+    "Dispute "+d.id+" raised by the "+actor+": "+reason+". Further simulated release is blocked until the dispute is resolved.",d.id,escrowSecuredUnreleased(b));
+  if(ok)toast("Dispute Under Review — release stopped");
+  return ok;
+}
+function resolveEscrowDispute(outcome,id){
+  var b=escrowActionBooking(id);if(!b)return false;
+  var e=ensureEscrow(b);
+  if(e.status!=="dispute_under_review"){toast("No dispute under review on this booking");return false;}
+  outcome=outcome||"Resolved in demo review — release may continue";
+  var prev=e.previousStatus||"awaiting_payment";
+  if(e.dispute){e.dispute.status="resolved";e.dispute.outcome=outcome;}
+  (state.disputes||[]).forEach(function(d){if(e.dispute&&d.id===e.dispute.id){d.status="Resolved";d.outcome=outcome;}});
+  var refundAmt=/refund/i.test(outcome)?escrowSecuredUnreleased(b):0;
+  e.previousStatus=null;
+  if(refundAmt>0){
+    e.cancellation={by:"dispute review",reason:outcome,at:new Date().toISOString(),refundAmount:refundAmt,
+      note:"Secured, unreleased amount moved to refund processing after dispute review. No automatic refund guarantee — outcome follows the agreement terms."};
+    var okR=escrowTransition(b,"refund_processing","admin","Refund Processing",
+      "Dispute resolved with a refund outcome. "+fmtINR(refundAmt)+" secured and unreleased is refund processing in the simulation.",e.dispute?e.dispute.id:null,refundAmt);
+    if(okR)toast("Dispute resolved — Refund Processing (simulated)");
+    return okR;
+  }
+  var ok=escrowTransition(b,prev,"admin","Dispute resolved",
+    "Dispute resolved: "+outcome+". Payment protection returns to "+ESCROW_STATUS_LABEL[prev]+"; release may continue from there.",e.dispute?e.dispute.id:null,0);
+  if(ok)toast("Dispute resolved ✓ Back to "+ESCROW_STATUS_LABEL[prev]);
+  return ok;
+}
+function completeEscrowRefund(id){
+  var b=escrowActionBooking(id);if(!b)return false;
+  var e=ensureEscrow(b);
+  if(e.status!=="refund_processing"){toast("No refund is processing on this booking");return false;}
+  var amt=e.cancellation?e.cancellation.refundAmount:0;
+  var ref=e.refs.refund||escrowRef("REF",b);
+  e.refs.refund=ref;
+  if(amt>0&&typeof ledgerAdd==="function")ledgerAdd(ref,"refund",amt,state.payMethod,"Refunded (simulated escrow-style protection)",b);
+  var ok=escrowTransition(b,"refunded","system","Refunded",
+    "Simulated refund of "+fmtINR(amt)+" completed under the agreement terms. No real money was transferred and no automatic refund guarantee is made for production.",ref,amt);
+  if(ok)toast("Refunded ✓ "+fmtINR(amt)+" (simulated) · "+ref);
+  return ok;
+}
+function escrowPaymentFailed(b,mode,ref,amount){
+  var e=ensureEscrow(b);if(!e)return false;
+  if(e.status!=="payment_failed")e.previousStatus=e.status;
+  e.failedMode=mode;
+  return escrowTransition(b,"payment_failed","system","Payment Failed",
+    "The simulated "+mode+" payment failed at the gateway and was NOT secured. No money moved; retry the same "+mode+" payment safely with no duplicate charge.",ref,amount);
+}
+function artistCancelBooking(){
+  var b=state.booking;if(!b)return false;
+  if(lifecycleOf(b)!=="approved"){toast("Only an approved booking can be cancelled by the artist here");return false;}
+  return cancelBooking("Cancelled by artist","artist");
+}
+function escrowDetailsHTML(b,q){
+  if(!b)return"";
+  var e=ensureEscrow(b),amt=e.amounts||escrowAmounts(b),a=ARTISTS[b.artistId];
+  var split=q?ledgerSplit(q,a):null;
+  var refs=e.refs||{};
+  var refRow=function(label,ref){return ref?'<div class="earn-row"><span>'+label+'</span><span>'+esc(ref)+'</span></div>':"";};
+  var hist=(e.history||[]).slice().reverse().map(function(h){
+    return esc(h.action)+" — "+esc(ESCROW_STATUS_LABEL[h.to]||h.to||"")+(h.amount?" · "+fmtINR(h.amount):"")+(h.ref?" · "+esc(h.ref):"")+"<br><span>"+esc(h.details||"")+"</span>";
+  }).join("<br>");
+  var canDispute=["awaiting_payment","advance_secured","advance_released","event_completed","balance_secured"].indexOf(e.status)>-1;
+  var canCancel=(lifecycleOf(b)==="pending"||lifecycleOf(b)==="approved")&&e.status!=="dispute_under_review";
+  return '<details class="escrow-details"><summary>More options &amp; payment details</summary>'+
+    '<div class="escrow-secondary">'+
+    (canDispute?'<button type="button" class="mini-btn" onclick="raiseEscrowDispute(\'organiser\',\'Raised by organiser from payment screen (demo)\')">Raise dispute (organiser)</button>'+
+      '<button type="button" class="mini-btn" onclick="raiseEscrowDispute(\'artist\',\'Raised by artist from payment screen (demo)\')">Raise dispute (artist)</button>':"")+
+    (canCancel?'<button type="button" class="mini-btn" onclick="cancelBooking(\'Cancelled by organiser\',\'user\');refreshBookingViews();renderPay()">Cancel booking (organiser)</button>'+
+      (b.artistDecision==="accepted"?'<button type="button" class="mini-btn" onclick="artistCancelBooking();refreshBookingViews();renderPay()">Cancel booking (artist)</button>':""):"")+
+    ((e.status==="awaiting_payment"||e.status==="event_completed"||e.status==="payment_failed")?'<button type="button" class="mini-btn" onclick="state.failNextPay=true;toast(\'Next simulated payment will fail — then retry safely\')">Simulate payment failure next</button>':"")+
+    '</div>'+
+    '<div class="earn-row"><span>Advance tranche</span><span>'+fmtINR(amt.advance)+' = artist '+fmtINR(amt.advanceArtist)+(amt.advanceGuide?" + guide "+fmtINR(amt.advanceGuide):"")+' + platform '+fmtINR(amt.advancePlatform)+'</span></div>'+
+    '<div class="earn-row"><span>Balance tranche</span><span>'+fmtINR(amt.balance)+' = artist '+fmtINR(amt.balanceArtist)+(amt.balanceGuide?" + guide "+fmtINR(amt.balanceGuide):"")+' + platform '+fmtINR(amt.balancePlatform)+'</span></div>'+
+    (split?'<div class="earn-row"><span>Early travel release (proposed rule)</span><span>'+fmtINR(split.advance.travelRelease)+' early · '+fmtINR(split.advance.artistHeld)+' held to milestone</span></div>':"")+
+    refRow("Advance reference",refs.advance)+refRow("Advance release reference",refs.advanceRelease)+
+    refRow("Balance reference",refs.balance)+refRow("Balance release reference",refs.balanceRelease)+refRow("Refund reference",refs.refund)+
+    '<p class="escrow-history"><b>Provider note:</b> organiser pays through a simulated payment-provider interface and the amount is shown as secured in this prototype. KalaSetu does not hold real customer funds; real custody and settlement require an authorised payment provider and regulatory approval.<br><b>Audit trail:</b><br>'+hist+'</p></details>';
+}
 function escrowState(b){
+  /* Legacy coarse mapping kept for older console/test surfaces. */
   if(!b)return "pending";
-  var lc=lifecycleOf(b);
-  var refunded=(state.payments||[]).some(function(x){return x.bookingId===b.id&&x.mode==="refund";});
-  if(refunded||((lc==="cancelled"||lc==="rejected")&&b.stage>=5))return "refunded";
-  if(lc==="completed"||b.stage>=7)return "released";
-  if(b.stage>=5)return "held";
+  var st=escrowStatus(b);
+  if(st==="refunded"||st==="refund_processing")return "refunded";
+  if(st==="advance_released"||st==="event_completed"||st==="balance_secured"||st==="payment_completed")return "released";
+  if(st==="advance_secured"||st==="dispute_under_review")return "held";
   return "pending";
 }
-var ESCROW_LABEL={pending:"Payment tracking: advance tracked on payment (simulated)",held:"🔒 Payment tracking: Advance tracked (simulated)",released:"✅ Payment tracking: Released to artist (simulated)",refunded:"↩ Payment tracking: Refunded (simulated)"};
-/* Public payment summary: five things only — artist fee, buyer service fee,
-   advance, balance, payment status (amounts + simulated label). Detailed
-   early-release / dispute / cancellation / recovery / settlement rules live
-   in expandable Judge Console -> Payments sections, not on this screen. */
+var ESCROW_LABEL={pending:"Awaiting Payment",held:"Advance Secured",released:"Advance Released",refunded:"Refunded"};
+/* Public payment summary: artist fee, service fee, total, advance,
+   balance and the simple escrow-style status. Technical split,
+   references and audit trail live in the details section. */
 function paySummaryHTML(q,a,b){
   var L=ledgerSplit(q,a);
-  function tranche(label,t){
-    return '<div class="earn-row"><span>'+label+'</span><b>'+fmtINR(t.organiser)+'</b></div>'+
-      '<div class="earn-row"><span>&nbsp;&nbsp;artist share '+fmtINR(t.artist)+(t.guide?' · guide '+fmtINR(t.guide):'')+' · platform share '+fmtINR(t.platform)+'</span><span></span></div>';
-  }
   return '<div class="ledger pay-summary" style="margin-top:12px"><b>Payment summary (simulated)</b>'+
+    '<p class="escrow-label" style="margin:8px 0">'+ESCROW_SIM_LABEL+'</p>'+
     '<div class="earn-row"><span>Artist fee</span><b>'+fmtINR(q.fee)+'</b></div>'+
     (q.guideFee?'<div class="earn-row"><span>Heritage guide fee</span><b>'+fmtINR(q.guideFee)+'</b></div>':"")+
     '<div class="earn-row"><span>Buyer service fee (5%, paid by organiser)</span><b>'+fmtINR(q.plat)+'</b></div>'+
-    '<div class="earn-row"><span><b>Total</b></span><b>'+fmtINR(q.total)+'</b></div>'+
-    tranche("Advance (50%)",L.advance)+tranche("Balance (50%, after performance)",L.balance)+
-    '<div class="earn-row"><span>Payment status</span><span>'+escrowChip(b)+'</span></div>'+
-    '<p style="font-size:12px;color:var(--mut);margin:8px 0 0;line-height:1.55">Simulated payment — no real money moves in this prototype.</p></div>';
+    '<div class="earn-row"><span><b>Total organiser payment</b></span><b>'+fmtINR(q.total)+'</b></div>'+
+    '<div class="earn-row"><span>Advance (50%)</span><b>'+fmtINR(L.advance.organiser)+'</b></div>'+
+    '<div class="earn-row"><span>Balance (50%, after event completion)</span><b>'+fmtINR(L.balance.organiser)+'</b></div>'+
+    '<div class="earn-row"><span>Artist receives in full</span><b>'+fmtINR(q.fee)+'</b></div>'+
+    '<div class="earn-row"><span>Payment status</span><span>'+escrowChip(b)+'</span></div></div>';
 }
-function escrowChip(b){var st=escrowState(b);return '<span class="escrow-chip escrow-'+st+'">'+ESCROW_LABEL[st]+'</span>';}
+function escrowChip(b){
+  var st=escrowStatus(b);
+  var cls=st==="payment_completed"||st==="advance_released"?"escrow-released":
+    st==="dispute_under_review"||st==="payment_failed"?"escrow-held":
+    st==="refunded"||st==="refund_processing"||st==="cancelled"?"escrow-refunded":
+    st==="advance_secured"||st==="balance_secured"?"escrow-held":"escrow-pending";
+  return '<span class="escrow-chip '+cls+'">'+esc(ESCROW_STATUS_LABEL[st])+'</span>';
+}
 function escrowNoteHTML(b,q){
-  var st=escrowState(b);
-  var a=(b&&typeof b.artistId==="number")?ARTISTS[b.artistId]:null;
-  var line=st==="held"?"Advance tracked (simulated) — balance due after the performance.":
-    st==="released"?"Payment tracking: released to artist (simulated) after performance confirmation.":
-    st==="refunded"?"Payment tracking settled on cancellation (simulated).":
-    "Advance tracked (simulated) once paid — balance after the performance.";
-  var split=q?ledgerSplit(q,a):null;
-  return '<div class="escrow-note">🔒 <b>'+line+'</b> '+(q?"Advance "+fmtINR(split.advance.organiser)+" (artist "+fmtINR(split.advance.artist)+(split.advance.guide?" + guide "+fmtINR(split.advance.guide):"")+" + platform "+fmtINR(split.advance.platform)+") · balance "+fmtINR(split.balance.organiser)+" (artist "+fmtINR(split.balance.artist)+(split.balance.guide?" + guide "+fmtINR(split.balance.guide):"")+" + platform "+fmtINR(split.balance.platform)+"). ":"")+'<span style="color:var(--mut)">Simulated payment — no real money held or paid out. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.</span><br>'+escrowChip(b)+'</div>';
+  if(!b)return '<div class="escrow-note"><b>'+ESCROW_SIM_LABEL+'</b></div>';
+  var next=escrowNextAction(b);
+  return '<div class="escrow-note">🔒 <b>'+ESCROW_SIM_LABEL+'</b><br>Current status: '+escrowChip(b)+
+    '<br>Next: <b>'+esc(next.label)+'</b> — '+esc(next.help)+
+    '<br><span style="color:var(--mut)">KalaSetu does not hold real customer funds. Real custody requires an authorised payment provider and regulatory approval. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.</span></div>';
 }
 
 function artistEventLabel(b){
@@ -6119,10 +6638,11 @@ function renderArtist(){
   var L=ledgerSplit(q,a),er=earlyReleaseInfo(a);
   var payLine=(lc==="rejected"||lc==="cancelled"||dec==="declined")?"No payment due on this booking — "+(dec==="declined"?"you declined it; earnings from this booking are ₹0 and no payment is requested":"it is "+lc+"; earnings from this booking are ₹0"):
     b.stage>=8||lc==="completed"?"Paid in full (simulated) — "+fmtINR(q.fee)+" artist fee, no deduction · balance ₹0 due":
-    b.stage>=7?"Performance confirmed — your "+fmtINR(L.advance.artist)+" advance share released; balance tranche "+fmtINR(L.balance.organiser)+" due from organiser, of which "+fmtINR(L.balance.artist)+" is yours":
+    escrowStatus(b)==="balance_secured"?"Balance Secured — release the balance tranche "+fmtINR(L.balance.organiser)+" to complete payment; your balance share is "+fmtINR(L.balance.artist):
+    b.stage>=7?"Event Completed · Balance Pending — your "+fmtINR(L.advance.artist)+" advance share released; balance tranche "+fmtINR(L.balance.organiser)+" due from organiser, of which "+fmtINR(L.balance.artist)+" is yours":
     b.stage>=5?(er.eligible?
-      "Organiser advance tranche "+fmtINR(L.advance.organiser)+" in payment tracking (simulated) — your "+fmtINR(L.advance.travelRelease)+" travel advance (20% of your "+fmtINR(L.advance.artist)+" advance share, Saathi field-checked or above) releases on confirmation for travel/costume; the remaining "+fmtINR(L.advance.artistHeld)+" releases after the organiser confirms the performance. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.":
-      "Organiser advance tranche "+fmtINR(L.advance.organiser)+" in payment tracking (simulated) — 0% early release while you are self-declared, so your full "+fmtINR(L.advance.artist)+" advance share is held until the organiser confirms the performance; a 20% travel advance unlocks once you are Saathi field-checked"):
+      "Advance Secured — organiser advance tranche "+fmtINR(L.advance.organiser)+" shown as secured (simulated) — your "+fmtINR(L.advance.travelRelease)+" travel advance (20% of your "+fmtINR(L.advance.artist)+" advance share, Saathi field-checked or above) releases on confirmation for travel/costume; the remaining "+fmtINR(L.advance.artistHeld)+" releases after the organiser confirms the performance. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.":
+      "Advance Secured — organiser advance tranche "+fmtINR(L.advance.organiser)+" shown as secured (simulated) — 0% early release while you are self-declared, so your full "+fmtINR(L.advance.artist)+" advance share is held until the organiser confirms the performance; a 20% travel advance unlocks once you are Saathi field-checked"):
     (er.eligible?
       "Organiser advance tranche "+fmtINR(L.advance.organiser)+" will be tracked as paid in the payment tracker (simulated) once paid — on confirmation your "+fmtINR(L.advance.travelRelease)+" travel advance (20% of your advance share, Saathi field-checked or above) releases early for travel/costume, and the remaining "+fmtINR(L.advance.artistHeld)+" after the organiser confirms the performance":
       "Organiser advance tranche "+fmtINR(L.advance.organiser)+" will be tracked as paid in the payment tracker (simulated) once paid — 0% early release while you are self-declared, so your full "+fmtINR(L.advance.artist)+" advance share is held until the organiser confirms the performance; a 20% travel advance unlocks once you are Saathi field-checked");
@@ -6130,8 +6650,15 @@ function renderArtist(){
   if(dec!=="accepted"&&dec!=="declined"&&lc!=="cancelled"&&lc!=="completed"&&lc!=="rejected"){
     actions='<div style="display:flex;gap:10px;margin-top:14px"><button class="btn-gold-full" style="flex:1" onclick="artistAccept()">✓ Accept booking</button><button class="btn-outline" style="flex:1;width:auto" onclick="artistDecline()">✕ Decline</button></div>'+
       '<p style="font-size:11.5px;color:var(--mut);line-height:1.55;margin:10px 0 0">Accepting moves the booking to Accepted; it is Confirmed once the organiser pays the advance (simulated). Declining offers the organiser a rescue re-match — no penalty, no payment touched.</p>';
-  }else if(dec==="accepted"&&b.stage===4){
-    actions='<p style="font-size:12.5px;line-height:1.6;margin:14px 0 0">Waiting for the organiser to pay the '+fmtINR(q.half)+' advance as a tracked advance (simulated). <button class="mini-btn gold" onclick="goApp(\'pay\')">View organiser payment →</button></p>';
+  }else if(dec==="accepted"&&lc==="approved"){
+    var _escNext=escrowNextAction(b);
+    actions='<p style="font-size:12.5px;line-height:1.6;margin:14px 0 0"><b>Payment:</b> '+esc(escrowLabel(b))+' · <b>Next:</b> '+esc(_escNext.label)+'</p>'+
+      '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px">'+
+      (_escNext.key==="confirm-artist"?'<button class="btn-gold-full" style="flex:1" onclick="confirmEventCompletion(\'artist\')">Confirm event completed (artist)</button>':"")+
+      '<button class="mini-btn gold" onclick="goApp(\'pay\')">Payment protection →</button>'+
+      (["awaiting_payment","advance_secured","advance_released","event_completed","balance_secured"].indexOf(escrowStatus(b))>-1?'<button class="mini-btn" onclick="raiseEscrowDispute(\'artist\',\'Raised by artist from Artist view (demo)\')">Raise dispute</button>':"")+
+      '<button class="mini-btn" style="border-color:#b42318;color:#b42318" onclick="artistCancelBooking()">Cancel booking (artist)</button></div>'+
+      '<p style="font-size:11.5px;color:var(--mut);line-height:1.55;margin:8px 0 0">'+ESCROW_SIM_LABEL+' Cancellation/refund follows the agreement terms; no automatic refund guarantee.</p>';
   }else if(dec==="declined"){
     actions='<button class="btn-navy" style="margin-top:14px" onclick="goApp(\'tracker\')">See rescue re-match (organiser) →</button>';
   }
@@ -6269,10 +6796,10 @@ function sanitizeAudit(rows){
 }
 function sanitizePayments(rows,ids){
   return (Array.isArray(rows)?rows:[]).filter(function(x){return x&&ids.indexOf(x.bookingId)>-1;}).slice(-50).map(function(x){
-    return{ref:cleanText(x.ref,40),mode:cleanText(x.mode,30),
-      amount:Math.max(0,Math.min(10000000,+x.amount||0)),method:cleanText(x.method,20),
-      status:cleanText(x.status,60),statusCode:cleanText(x.statusCode,20),
-      bookingId:cleanText(x.bookingId,40),time:cleanText(x.time,40)};
+    return{ref:cleanText(x.ref,48),mode:cleanText(x.mode,30),
+      amount:Math.max(0,Math.min(10000000,+x.amount||0)),method:cleanText(x.method,30),
+      status:cleanText(x.status,80),statusCode:cleanText(x.statusCode,20),
+      bookingId:cleanText(x.bookingId,40),time:cleanText(x.time,40),ts:cleanText(x.ts,40),artist:cleanText(x.artist,80)};
   });
 }
 function sanitizeVerifyMeta(raw){
@@ -6321,7 +6848,11 @@ function applyCaseState(st,sourceLabel){
     var _st={};if(b.stageTimes&&typeof b.stageTimes==="object")Object.keys(b.stageTimes).forEach(function(k){var v=+b.stageTimes[k];if(/^[0-9]$/.test(k)&&v>0&&v<=Date.now())_st[k]=v;});
     if(!_st[0])_st[0]=b.created;b.stageTimes=_st;
     b.artistDecisionAt=cleanText(b.artistDecisionAt,40)||null;b.artistDecisionSource=cleanText(b.artistDecisionSource,60)||null;
-    b.lifecycleReason=cleanText(b.lifecycleReason,200);b.payRefs={};b.briefSnapshot=b.briefSnapshot?sanitizeBrief(b.briefSnapshot):null;
+    b.lifecycleReason=cleanText(b.lifecycleReason,200);
+    var _pr=(b.payRefs&&typeof b.payRefs==="object")?b.payRefs:{};
+    b.payRefs={advance:cleanText(_pr.advance,48)||undefined,balance:cleanText(_pr.balance,48)||undefined};
+    b.escrow=sanitizeEscrow(b.escrow);
+    b.briefSnapshot=b.briefSnapshot?sanitizeBrief(b.briefSnapshot):null;
     if(b.guide&&typeof b.guide==="object"){
       if(!guideById(b.guide.guideId))delete b.guide;
       else{b.guide.services=(Array.isArray(b.guide.services)?b.guide.services:[]).filter(function(x){return GUIDE_SERVICES.indexOf(x)>-1;});
@@ -6330,6 +6861,7 @@ function applyCaseState(st,sourceLabel){
     return b;
   };
   state.bookings=(Array.isArray(st.bookings)?st.bookings:[]).map(cleanBooking).filter(Boolean).slice(-20);
+  state.bookings.forEach(function(b){ensureEscrow(b);});
   state.booking=cleanBooking(st.booking)||state.bookings[state.bookings.length-1]||null;
   if(state.booking&&!state.bookings.some(function(b){return b.id===state.booking.id;}))state.bookings.push(state.booking);
   var ids=state.bookings.map(function(b){return b.id;});
@@ -6657,11 +7189,12 @@ function goApp(page,ctx){
   var c=typeof ctx==="string"?{nav:ctx}:(ctx||{});
   if(page!=="login"&&page!=="pilot"&&!state.session){state.session={role:"organiser",contact:"",via:"desktop demo entry"};saveDemo();}
   if(page==="pay"){
-    if(state.booking&&["rejected","cancelled","completed"].indexOf(lifecycleOf(state.booking))>-1){toast("Booking "+state.booking.id+" is "+LIFE_LABEL[lifecycleOf(state.booking)]+" — payment is closed");page="tracker";}
+    /* Payment Protection screen serves every escrow state (release,
+       dispute, refund, completed summary); renderPay shows the one
+       next action and doPay validates the tranche. Only a rejected
+       booking or an unapproved quote is redirected. */
+    if(state.booking&&lifecycleOf(state.booking)==="rejected"){toast("Booking "+state.booking.id+" is Rejected — payment is closed");page="tracker";}
     else if(!state.booking||state.booking.stage<4){toast("First agree the quote — then pay the advance");page="quote";}
-    else if(state.payMode==="advance"&&state.booking.stage>=5){toast("Advance paid (simulated) · Confirmed ✓");page="tracker";}
-    else if(state.payMode==="balance"&&state.booking.stage<7){toast("Balance is due after the performance");page="tracker";}
-    else if(state.payMode==="balance"&&state.booking.stage>=8){toast("Completed ✓ Artist paid in full");page="tracker";}
   }
   var prevPage=currentAppPage(),prevNav=currentNavKey();
   if(c.root)appHist=[];
@@ -7044,7 +7577,7 @@ function artistDashSummaryHTML(a){
   var trust=(typeof trustScore==="function")?trustScore(a):0;
   return '<p style="font-size:12.5px;line-height:1.55;color:var(--mut);margin:0 0 10px"><b style="color:var(--navy2)">'+esc(a.name)+' — own-profile dashboard.</b> The four cards below count only bookings for this profile.</p>'+
     '<div class="adash-grid" aria-label="Artist dashboard summary for '+esc(a.name)+' (own profile)">'+
-    '<div class="adash-card"><div class="k">Upcoming (own profile)</div><div class="v">'+(upcoming?futureLabel(upcoming.dateOff):"No upcoming booking")+'</div><div class="s">'+(upcoming?esc(bookingStatusLabel(upcoming))+" \u00b7 "+esc(upcoming.id):"Requests you accept will appear here.")+'</div></div>'+
+    '<div class="adash-card"><div class="k">Upcoming (own profile)</div><div class="v">'+(upcoming?futureLabel(upcoming.dateOff):"No upcoming booking")+'</div><div class="s">'+(upcoming?esc(bookingStatusLabel(upcoming))+" \u00b7 "+esc(escrowLabel(upcoming))+" \u00b7 "+esc(upcoming.id):"Requests you accept will appear here.")+'</div></div>'+
     '<div class="adash-card"><div class="k">Booking requests (own profile)</div><div class="v">'+requests+' awaiting you</div><div class="s">'+(requests?"Accept or decline below \u2014 the advance unlocks only after you accept.":"New organiser requests land here first.")+'</div></div>'+
     '<div class="adash-card"><div class="k">Earnings — own profile (simulated)</div><div class="v">'+fmtINR(bookedFees)+' booked</div><div class="s">'+fmtINR(paidFees)+' paid in full \u00b7 your full fee, 5% paid by organiser. No real payout in this prototype.</div></div>'+
     '<div class="adash-card"><div class="k">Verification</div><div class="v">'+esc(verifyBadgeLabel(a))+'</div><div class="vj-progress" aria-hidden="true"><i style="width:'+Math.max(0,Math.min(100,trust))+'%"></i></div><div class="s">'+esc(trustLabel(a))+' \u00b7 badge only when its check has passed (mock/demo labelled).</div></div>'+
@@ -7144,23 +7677,40 @@ function rejectBooking(){
 }
 function cancelBooking(reason,actor){
   var b=state.booking;if(!b)return false;
-  reason=reason||"Cancelled by organiser";
+  actor=actor||"user";
+  reason=reason||(actor==="artist"?"Cancelled by artist":"Cancelled by organiser");
+  var e=ensureEscrow(b),amt=e.amounts||escrowAmounts(b);
+  if(e.status==="dispute_under_review"){toast("⛔ Dispute Under Review — resolve the dispute before cancellation/refund");return false;}
+  if(e.status==="payment_completed"){toast("⛔ Payment Completed — this booking cannot be cancelled");return false;}
+  var securedBefore=escrowSecuredUnreleased(b);
   var paidBefore=(typeof reconciliationCalc==="function")?reconciliationCalc(b,state.payments).grossPaid:0;
-  /* Travel advance (20% only for Saathi field-checked-or-above artists;
-     ₹0 while self-declared): non-refundable only when the organiser
-     cancels after confirmation (artist accepted + advance in payment tracking,
-     stage>=5). Cancellation refunds the still-held portion. */
-  var travelKept=((actor||"user")==="user"&&b.artistDecision==="accepted"&&b.stage>=5&&paidBefore>0)
-    ?Math.min(paidBefore,ledgerSplit(quote(ARTISTS[b.artistId]),ARTISTS[b.artistId]).advance.travelRelease):0;
-  var refundAmt=Math.max(0,paidBefore-travelKept);
-  if(!transitionBooking(b,"cancelled",actor||"user",reason))return false;
-  if(refundAmt>0&&typeof ledgerAdd==="function"){
-    var ref="REF-"+Date.now().toString(36).toUpperCase()+"-"+Math.floor(1000+Math.random()*9000);
-    ledgerAdd(ref,"refund",refundAmt,state.payMethod,"Refunded (simulated gateway)");
-    auditLog("system","Refund tracked (simulated)","Cancellation of "+b.id+" after payment: still-held portion "+fmtINR(refundAmt)+" refunded via simulated gateway ("+ref+")"+(travelKept>0?"; "+fmtINR(travelKept)+" travel advance already released is non-refundable because the organiser cancelled after confirmation":"; net paid reconciles to ₹0")+".",b.id);
+  /* Still-held portion only: an amount already released at the
+     milestone is not silently refunded. The early travel portion
+     (20% only for Saathi field-checked-or-above; ₹0 self-declared)
+     follows the agreement: non-refundable when the organiser cancels
+     after confirmation, recoverable-from-later-payouts review when
+     the artist cancels / does not show. No automatic refund
+     guarantee is made. */
+  var earlyPortion=(e.status==="advance_secured"&&b.artistDecision==="accepted")?Math.min(securedBefore,amt.earlyTravelRelease):0;
+  var refundAmt=Math.max(0,securedBefore-earlyPortion);
+  var releasedNote=e.status==="advance_released"||e.status==="event_completed"||e.status==="balance_secured"?
+    " The advance had already been released at the booking milestone, so it is not part of the still-held refund amount; any recovery follows the agreement/dispute process.":
+    earlyPortion>0?(actor==="artist"||actor==="admin"?
+      " The "+fmtINR(earlyPortion)+" early travel portion is subject to recovery review from later payouts under the proposed rule.":
+      " The "+fmtINR(earlyPortion)+" early travel advance already eligible on confirmation is non-refundable because the organiser cancelled after confirmation."):"";
+  if(!transitionBooking(b,"cancelled",actor,reason))return false;
+  e.cancellation={by:actor==="artist"?"artist":actor==="admin"?"admin":"organiser",reason:reason,
+    at:new Date().toISOString(),refundAmount:refundAmt,
+    note:(refundAmt>0?"Secured, unreleased amount moved to Refund Processing under the agreement terms.":"No secured, unreleased amount to refund.")+releasedNote+" No automatic refund guarantee."};
+  if(refundAmt>0){
+    escrowTransition(b,"refund_processing",actor,"Refund Processing",
+      "Booking cancelled by the "+e.cancellation.by+": "+reason+". Still-held secured amount "+fmtINR(refundAmt)+" is refund processing in the simulation."+releasedNote+" No automatic refund guarantee; outcome follows the agreement terms.",null,refundAmt);
+  }else{
+    escrowTransition(b,"cancelled",actor,"Booking Cancelled",
+      "Booking cancelled by the "+e.cancellation.by+": "+reason+". No secured, unreleased amount to refund."+releasedNote,null,0);
   }
-  if(typeof logAgent==="function")logAgent("execution","wait","Booking "+b.id+" CANCELLED — "+reason+"."+(paidBefore>0?" Refund of the still-held portion "+fmtINR(refundAmt)+" issued (simulated)"+(travelKept>0?"; "+fmtINR(travelKept)+" travel advance retained by artist (organiser cancelled after confirmation)":"")+"; artist date released on the calendar.":" No payment had been taken; nothing to refund."));
-  wfCancelDraft="Namaste, booking "+b.id+" ("+ARTISTS[b.artistId].name+", "+futureLabel(b.dateOff)+") has been cancelled. Reason: "+reason+"."+(paidBefore>0?" A refund of the still-held portion "+fmtINR(refundAmt)+" has been issued (simulated)"+(travelKept>0?"; the "+fmtINR(travelKept)+" travel advance already released is non-refundable under the agreed terms":"")+".":" No payment was taken.")+" — KalaSetu AI (demo draft, simulated)";
+  if(typeof logAgent==="function")logAgent("execution","wait","Booking "+b.id+" CANCELLED by "+e.cancellation.by+" — "+reason+"."+(refundAmt>0?" Refund Processing for the still-held secured portion "+fmtINR(refundAmt)+" (simulated); artist date released on the calendar.":" No secured amount to refund; artist date released on the calendar."));
+  wfCancelDraft="Namaste, booking "+b.id+" ("+ARTISTS[b.artistId].name+", "+futureLabel(b.dateOff)+") has been cancelled. Reason: "+reason+"."+(refundAmt>0?" A simulated refund of the still-held secured portion "+fmtINR(refundAmt)+" is processing under the agreement terms (no automatic refund guarantee).":" No secured amount was held for refund.")+" — KalaSetu AI (demo draft, simulated)";
   b.rescue=false;syncBooking(b);saveDemo();
   refreshBookingViews();
   return true;
@@ -7168,39 +7718,83 @@ function cancelBooking(reason,actor){
 function cancelFromTracker(){
   var sel=document.getElementById("cancelReason");
   var reason=sel?sel.value:"Cancelled by organiser";
-  if(cancelBooking(reason,"user")){renderTracker();toast("Booking cancelled"+(state.payments.some(function(x){return x.mode==="refund";})?" — refund issued (simulated)":""));}
+  if(cancelBooking(reason,"user")){renderTracker();var e=state.booking?ensureEscrow(state.booking):null;toast("Booking cancelled"+(e&&e.status==="refund_processing"?" — Refund Processing (simulated)":""));}
 }
 
 /* pay */
 function renderPay(){
-  var a=ARTISTS[state.booking?state.booking.artistId:state.selected],q=quote(a);
-  var isAdv=state.payMode==="advance";
-  var due=state.booking?paymentDue(state.booking,state.payMode):q.half;
-  var st=state.booking?state.booking.stage:0;
-  var advPaid=st>=5,balPaid=st>=8;
-  document.getElementById("payTitle").textContent=isAdv?"Pay Advance":"Pay Balance";
-  document.getElementById("payBox").innerHTML=
-    '<div class="flow-steps" aria-label="Payment steps"><span class="done">✓ Quote</span><span class="'+(isAdv?"on":"done")+'">'+(isAdv?"2 · Pay advance":"✓ Advance paid")+'</span><span class="'+(isAdv?"":"on")+'">'+(isAdv?"3 · Tracker":"3 · Pay balance")+'</span></div>'+
-    '<p style="font-size:13.5px;margin:0 0 12px;text-align:center"><b>'+esc(a.name)+'</b> · Booking <span class="bid">'+esc(state.booking?state.booking.id:"—")+'</span></p>'+
+  var box=document.getElementById("payBox");if(!box)return;
+  var b=state.booking;
+  if(!b){
+    document.getElementById("payTitle").textContent="Payment Protection";
+    box.innerHTML='<p class="escrow-label">'+ESCROW_SIM_LABEL+'</p>'+
+      '<div class="empty" style="margin:10px 0">No booking yet.<br>Discover an artist and agree a quote — advance and balance protection will appear here.<br><button class="btn-navy" style="margin-top:16px" onclick="appGo(\'discover\')">Discover Artists</button></div>';
+    return;
+  }
+  var a=ARTISTS[b.artistId],q=escrowQuote(b),e=ensureEscrow(b),amt=e.amounts||escrowAmounts(b);
+  var brief=bookingBrief(b)||{};
+  var eventName=brief.eventName||brief.eventType||"Cultural programme";
+  var next=escrowNextAction(b);
+  var isPayAction=next.key==="pay-advance"||next.key==="pay-balance"||next.key==="retry";
+  if(isPayAction)state.payMode=next.mode;
+  var due=isPayAction?paymentDue(b,next.mode):0;
+  document.getElementById("payTitle").textContent=
+    next.key==="pay-advance"||(next.key==="retry"&&next.mode==="advance")?"Pay Advance":
+    next.key==="pay-balance"||(next.key==="retry"&&next.mode==="balance")?"Pay Balance":"Payment Protection";
+  var advStatus=["advance_secured","advance_released","event_completed","balance_secured","payment_completed"].indexOf(e.status)>-1?"✓ Secured / released (simulated)":
+    e.status==="payment_failed"&&e.failedMode==="advance"?"Payment Failed — retry":"Awaiting Payment";
+  var balStatus=e.status==="payment_completed"?"✓ Released (simulated)":
+    e.status==="balance_secured"?"✓ Secured (simulated)":
+    e.status==="event_completed"?"Balance Pending — due now":
+    e.status==="payment_failed"&&e.failedMode==="balance"?"Payment Failed — retry":"Balance Pending — after event completion";
+  var actionHTML="";
+  if(isPayAction){
+    actionHTML='<div class="field"><label>Pay via (simulated payment provider)</label><div class="pay-methods">'+
+      ['UPI','Card','NetBanking'].map(function(m){return '<button class="pay-m'+(state.payMethod===m?' sel':'')+'" onclick="pickPay(this,\''+m+'\')">'+m+'</button>';}).join("")+'</div></div>'+
+      '<div id="payFields"></div><div class="field-error" id="payError" role="alert"></div>'+
+      '<button class="btn-gold-full" id="payBtn" style="margin-top:18px;min-height:60px;font-size:18px" onclick="doPay()">'+esc(next.label)+' →</button>';
+  }else if(next.key==="release-advance"){
+    actionHTML='<button class="btn-gold-full" style="margin-top:6px;min-height:60px;font-size:17px" onclick="releaseAdvance()">'+esc(next.label)+' →</button>';
+  }else if(next.key==="confirm-organiser"){
+    actionHTML='<button class="btn-gold-full" style="margin-top:6px;min-height:60px;font-size:17px" onclick="confirmEventCompletion(\'organiser\')">'+esc(next.label)+' →</button>';
+  }else if(next.key==="confirm-artist"){
+    actionHTML='<button class="btn-gold-full" style="margin-top:6px;min-height:60px;font-size:17px" onclick="confirmEventCompletion(\'artist\')">'+esc(next.label)+' →</button>';
+  }else if(next.key==="release-balance"){
+    actionHTML='<button class="btn-gold-full" style="margin-top:6px;min-height:60px;font-size:17px" onclick="releaseBalance()">'+esc(next.label)+' '+fmtINR(amt.balance)+' →</button>';
+  }else if(next.key==="resolve-dispute"){
+    actionHTML='<button class="btn-gold-full" style="margin-top:6px;min-height:60px;font-size:17px" onclick="resolveEscrowDispute()">'+esc(next.label)+' →</button>';
+  }else if(next.key==="complete-refund"){
+    actionHTML='<button class="btn-gold-full" style="margin-top:6px;min-height:60px;font-size:17px" onclick="completeEscrowRefund()">'+esc(next.label)+' →</button>';
+  }else if(next.key==="artist-accept"){
+    actionHTML='<button class="btn-gold-full" style="margin-top:6px;min-height:60px;font-size:17px" onclick="goApp(\'artist\')">Open Artist view to accept →</button>';
+  }else if(next.key==="approve"){
+    actionHTML='<button class="btn-gold-full" style="margin-top:6px;min-height:60px;font-size:17px" onclick="goApp(\'quote\')">View quote &amp; approve →</button>';
+  }else if(next.key==="rescue"){
+    actionHTML='<button class="btn-gold-full" style="margin-top:6px;min-height:60px;font-size:17px" onclick="goApp(\'tracker\')">See rescue re-match →</button>';
+  }else{
+    actionHTML='<button class="btn-navy" style="margin-top:6px;min-height:56px" onclick="goApp(\'tracker\')">View booking tracker →</button>';
+  }
+  box.innerHTML=
+    '<p class="escrow-label">'+ESCROW_SIM_LABEL+'</p>'+
+    '<p style="font-size:14px;margin:0 0 4px;text-align:center"><b>'+esc(a.name)+'</b></p>'+
+    '<p style="font-size:12.5px;color:var(--mut);margin:0 0 12px;text-align:center">'+esc(eventName)+' · Event date: '+esc(bookingEventText(b))+'<br>Booking <span class="bid">'+esc(b.id)+'</span></p>'+
+    escrowProgressHTML(b)+
+    '<div class="escrow-status"><span>Current status</span><b>'+esc(ESCROW_STATUS_LABEL[e.status])+'</b></div>'+
     '<div class="pay-simple">'+
-      '<div class="due-label">'+(isAdv?"Advance to pay now (50%)":"Balance to pay now (50%)")+'</div>'+
-      '<div class="due-amt">'+fmtINR(due)+'</div>'+
-      '<div class="pay-row"><span>Artist performance fee</span><b>'+fmtINR(q.fee)+'</b></div>'+
-      (q.guideFee?'<div class="pay-row"><span>Heritage guide fee</span><b>'+fmtINR(q.guideFee)+'</b></div>':"")+
-      '<div class="pay-row"><span>KalaSetu service fee (5%, paid by organiser)</span><b>'+fmtINR(q.plat)+'</b></div>'+
-      '<div class="pay-row"><span>Quote total</span><b>'+fmtINR(q.total)+'</b></div>'+
-      '<div class="pay-row"><span>Advance (50%)</span><span><b>'+fmtINR(q.half)+'</b> · <span class="st '+(advPaid?"paid":"due")+'">'+(advPaid?"✓ Paid (simulated)":isAdv?"Due now":"Not yet due")+'</span></span></div>'+
-      '<div class="pay-row"><span>Balance (50%, after performance)</span><span><b>'+fmtINR(q.half)+'</b> · <span class="st '+(balPaid?"paid":"due")+'">'+(balPaid?"✓ Paid (simulated)":isAdv?"Later":"Due now")+'</span></span></div>'+
-      '<div class="pay-row"><span>Artist receives in full</span><b>'+fmtINR(q.fee)+'</b></div>'+
-      '<div class="pay-row"><span>Payment status</span><span class="st due">Simulated — no real payment</span></div>'+
+      (isPayAction?'<div class="due-label">'+(next.mode==="advance"?"Advance to pay now (50%)":"Balance to pay now (50%)")+'</div><div class="due-amt">'+fmtINR(due)+'</div>':"")+
+      '<div class="pay-row"><span>Artist fee</span><b>'+fmtINR(amt.artistFee)+'</b></div>'+
+      (amt.guideFee?'<div class="pay-row"><span>Heritage guide fee</span><b>'+fmtINR(amt.guideFee)+'</b></div>':"")+
+      '<div class="pay-row"><span>KalaSetu service fee (5%, paid by organiser)</span><b>'+fmtINR(amt.serviceFee)+'</b></div>'+
+      '<div class="pay-row"><span><b>Total organiser payment</b></span><b>'+fmtINR(amt.total)+'</b></div>'+
+      '<div class="pay-row"><span>Advance (50%)</span><span><b>'+fmtINR(amt.advance)+'</b> · '+advStatus+'</span></div>'+
+      '<div class="pay-row"><span>Remaining balance (50%)</span><span><b>'+fmtINR(amt.balance)+'</b> · '+balStatus+'</span></div>'+
+      '<div class="pay-row"><span>Artist receives in full</span><b>'+fmtINR(amt.artistReceives)+'</b></div>'+
     '</div>'+
-    (isAdv&&state.booking&&state.booking.artistDecision!=="accepted"?'<div class="dup-notice" role="alert" style="margin:0 0 12px"><b>⏸ Artist acceptance pending.</b> Payment unlocks after the artist accepts — nothing is charged before that. <button class="mini-btn gold" onclick="goApp(\'artist\')">Open Artist view to accept →</button></div>':"")+
-    '<div class="field"><label>Pay via (simulated)</label><div class="pay-methods">'+
-    ['UPI','Card','NetBanking'].map(function(m){return '<button class="pay-m'+(state.payMethod===m?' sel':'')+'" onclick="pickPay(this,\''+m+'\')">'+m+'</button>';}).join("")+'</div></div>'+
-    '<div id="payFields"></div><div class="field-error" id="payError" role="alert"></div>'+
-    '<button class="btn-gold-full" id="payBtn" style="margin-top:18px;min-height:60px;font-size:18px" onclick="doPay()">Pay '+fmtINR(due)+' →</button>'+
-    '<p style="font-size:12px;color:var(--mut);text-align:center;line-height:1.6;margin-top:12px">Simulated payment — no real money moves in this prototype.<br>After payment you land on the booking tracker.</p>';
-  renderPayFields();
+    '<p style="font-size:13px;line-height:1.6;margin:0 0 10px"><b>Next:</b> '+esc(next.help)+'</p>'+
+    actionHTML+
+    '<p style="font-size:12px;color:var(--mut);text-align:center;line-height:1.6;margin-top:12px">KalaSetu does not hold real customer funds. Real custody requires an authorised payment provider and regulatory approval.</p>'+
+    escrowDetailsHTML(b,q);
+  if(isPayAction)renderPayFields();
 }
 var payDraft={};
 function capturePayDraft(){["upiId","cardNum","cardExp","cardCvv","bankSel"].forEach(function(id){var e=document.getElementById(id);if(e)payDraft[id]=e.value;});return payDraft;}
@@ -7232,40 +7826,66 @@ function validatePay(){
 var paying=false;
 function doPay(){
   if(paying){toast("Payment already processing — double-tap ignored (idempotent)");return;}
-  if(state.booking&&["rejected","cancelled","completed"].indexOf(lifecycleOf(state.booking))>-1){toast("⛔ Booking is "+LIFE_LABEL[lifecycleOf(state.booking)]+" — payment closed");goApp("tracker");return;}
-  if(!state.booking||state.booking.stage<4){toast("First agree the quote — then pay");goApp("quote");return;}
-  if(state.payMode==="advance"&&state.booking.artistDecision!=="accepted"){toast(state.booking.artistDecision==="declined"?"⛔ Artist declined — see rescue re-match in tracker":"⏸ Artist acceptance pending — advance unlocks after the artist accepts");goApp(state.booking.artistDecision==="declined"?"tracker":"artist");return;}
-  if(state.payMode==="balance"&&state.booking.artistDecision!=="accepted"){toast("⛔ Artist acceptance was not recorded — balance is blocked until acceptance is recorded");goApp("artist");return;}
-  if(state.payMode==="advance"&&state.booking.guide&&state.booking.guide.decision==="pending"){toast("🧭 Guide acceptance pending — guide accepts in Artist / Provider tab first");goApp("artist");return;}
-  if(state.payMode==="advance"&&state.booking.stage>=5){toast("Advance already paid ✓");goApp("tracker");return;}
-  if(state.payMode==="balance"&&state.booking.stage!==7){toast(state.booking.stage>=8?"Balance already paid ✓":"Balance is due after the performance");goApp("tracker");return;}
+  if(!state.booking){toast("First agree the quote — then pay");goApp("quote");return;}
+  var b=state.booking,e=ensureEscrow(b),next=escrowNextAction(b);
+  if(["rejected","cancelled","completed"].indexOf(lifecycleOf(b))>-1||["payment_completed","refunded","cancelled","refund_processing"].indexOf(e.status)>-1){
+    toast("⛔ Booking is "+escrowLabel(b)+" — payment closed");goApp("tracker");return;}
+  if(e.status==="dispute_under_review"){toast("⛔ Dispute Under Review — payment/release is stopped");renderPay();return;}
+  if(b.stage<4||lifecycleOf(b)!=="approved"){toast("First agree the quote — then pay");goApp("quote");return;}
+  if(b.artistDecision!=="accepted"){toast(b.artistDecision==="declined"?"⛔ Artist declined — see rescue re-match in tracker":"⏸ Artist acceptance pending — payment unlocks after the artist accepts");goApp(b.artistDecision==="declined"?"tracker":"artist");return;}
+  if(state.payMode==="advance"&&b.guide&&b.guide.decision==="pending"){toast("🧭 Guide acceptance pending — guide accepts in Artist / Provider tab first");goApp("artist");return;}
+  var expectedMode=e.status==="awaiting_payment"?"advance":
+    e.status==="event_completed"?"balance":
+    e.status==="payment_failed"?e.failedMode:null;
+  if(!expectedMode){
+    toast("Next step: "+next.label+" — no payment is due right now");renderPay();return;
+  }
+  if(state.payMode!==expectedMode){
+    toast("⛔ "+(expectedMode==="advance"?"Advance":"Balance")+" is the payment due now — the other tranche cannot be paid out of order");
+    state.payMode=expectedMode;renderPay();return;
+  }
   if(!validatePay())return;
-  var already=state.payments.filter(function(x){return x.bookingId===state.booking.id&&x.mode===state.payMode&&x.statusCode==="confirmed";})[0];
-  if(already){toast("Already paid ✓ "+already.ref+" — no double charge");auditLog("system","Duplicate payment blocked",state.payMode+" for "+state.booking.id+" already confirmed as "+already.ref+"; second attempt ignored (idempotency).");goApp("tracker");return;}
+  var already=state.payments.filter(function(x){return x.bookingId===b.id&&x.mode===state.payMode&&x.statusCode==="confirmed";})[0];
+  if(already){toast("Already secured ✓ "+already.ref+" — no double charge");auditLog("system","Duplicate payment blocked",state.payMode+" for "+b.id+" already confirmed as "+already.ref+"; second attempt ignored (idempotency).",b.id);goApp("tracker");return;}
   paying=true;
   var btn=document.getElementById("payBtn");
-  state.booking.payRefs=state.booking.payRefs||{};
-  var ref=state.booking.payRefs[state.payMode]||("PAY-"+Date.now().toString(36).toUpperCase()+"-"+Math.floor(1000+Math.random()*9000));
-  state.booking.payRefs[state.payMode]=ref;syncBooking(state.booking);
-  var amt=paymentDue(state.booking,state.payMode);
-  if(amt<=0){paying=false;toast("Nothing due on this tranche ✓ — overpayment blocked");auditLog("system","Overpayment blocked",state.payMode+" for "+state.booking.id+" already fully paid; no further charge taken.");goApp("tracker");return;}
-  if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Initiated");
-  btn.innerHTML='<span class="spinner"></span>Initiated · '+ref+' — processing simulated '+state.payMethod+' gateway…';btn.disabled=true;if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Processing (simulated gateway)");
-  var payBooking=state.booking;
+  b.payRefs=b.payRefs||{};
+  var ref=b.payRefs[state.payMode]||escrowRef("PAY",b);
+  b.payRefs[state.payMode]=ref;syncBooking(b);
+  var amt=paymentDue(b,state.payMode);
+  if(amt<=0){paying=false;toast("Nothing due on this tranche ✓ — overpayment blocked");auditLog("system","Overpayment blocked",state.payMode+" for "+b.id+" already fully paid; no further charge taken.",b.id);goApp("tracker");return;}
+  var mode=state.payMode,method=state.payMethod;
+  ledgerAdd(ref,mode,amt,method,"Initiated",b);
+  if(btn){btn.innerHTML='<span class="spinner"></span>Initiated · '+ref+' — processing simulated '+method+' gateway…';btn.disabled=true;}
+  ledgerAdd(ref,mode,amt,method,"Processing (simulated gateway)",b);
+  var payBooking=b;
   setTimeout(function(){
     paying=false;
     /* Demo Replay/Reset (or a fresh booking) during the simulated
        gateway window replaces state.booking — never settle a payment
        onto a cleared/replaced booking. */
     if(state.booking!==payBooking)return;
-    if(state.failNextPay){state.failNextPay=false;if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Failed — gateway timeout (simulated)");if(typeof logAgent==="function")logAgent("execution","wait","Payment "+ref+" FAILED at simulated gateway — booking NOT confirmed, no money moved. Organiser can retry safely; matching untouched.");saveDemo();renderPay();toast("Payment failed (simulated) — your entered details are kept, please retry");return;}
-    if(typeof ledgerAdd==="function")ledgerAdd(ref,state.payMode,amt,state.payMethod,"Confirmed (simulated gateway)");
-    if(state.payMode==="advance"){state.booking.stage=5;recordStages(state.booking,[5]);auditLog("system","Payment tracking: advance tracked (simulated)","Advance "+fmtINR(amt)+" for "+state.booking.id+" tracked as paid in the payment tracker (simulated) — "+earlyReleaseText(ARTISTS[state.booking.artistId])+"; still-held remainder after performance confirmation. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.",state.booking.id);toast(earlyReleaseInfo(ARTISTS[state.booking.artistId]).eligible?"Advance paid ✓ Tracked in payment tracking (simulated) — 20% travel advance releases on confirmation (field-checked or above)":"Advance paid ✓ Tracked in payment tracking (simulated) — 0% early release while self-declared, full share held until performance");}
-    else{state.booking.stage=8;recordStages(state.booking,[8]);state.booking.partial=false;transitionBooking(state.booking,"completed","system","Balance confirmed — artist paid in full");toast("Completed ✓ Balance paid (simulated) — artist paid in full");}
-    if(typeof onPayment==="function")onPayment(state.payMode);
-    bumpCase(state.payMode==="balance"?"completed — balance paid, artist paid in full (simulated)":"advance paid (simulated) — confirmed");
-    syncBooking(state.booking);
-    payDraft={};clearPayError();saveDemo();refreshBookingViews();goApp("tracker");
+    if(state.failNextPay){
+      state.failNextPay=false;
+      ledgerAdd(ref,mode,amt,method,"Failed — gateway timeout (simulated)",b);
+      escrowPaymentFailed(b,mode,ref,amt);
+      if(typeof logAgent==="function")logAgent("execution","wait","Payment "+ref+" FAILED at simulated gateway — "+mode+" was NOT secured, no money moved. Organiser can retry safely; matching untouched.");
+      saveDemo();refreshBookingViews();renderPay();
+      toast("Payment Failed (simulated) — not secured; your entered details are kept, please retry");
+      return;
+    }
+    var securedLabel=mode==="advance"?"Advance Secured":"Balance Secured";
+    ledgerAdd(ref,mode,amt,method,"Confirmed — "+securedLabel+" (simulated gateway)",b);
+    var ee=ensureEscrow(b);ee.refs[mode]=ref;
+    if(mode==="advance"){b.stage=5;recordStages(b,[5]);}
+    escrowTransition(b,mode==="advance"?"advance_secured":"balance_secured","system",securedLabel,
+      (mode==="advance"?"Advance":"Balance")+" "+fmtINR(amt)+" paid through the simulated payment-provider interface and shown as secured in the prototype for booking "+b.id+". "+ESCROW_SIM_LABEL,ref,amt);
+    if(typeof onPayment==="function")onPayment(mode);
+    bumpCase(mode==="advance"?"advance secured (simulated) — booking confirmed":"balance secured (simulated) — release next");
+    syncBooking(b);
+    payDraft={};clearPayError();saveDemo();refreshBookingViews();
+    toast(securedLabel+" ✓ "+fmtINR(amt)+" (simulated) · "+ref);
+    goApp("tracker");
   },1300);
 }
 
@@ -7287,15 +7907,20 @@ function renderTracker(){
     box.innerHTML='<div class="empty" style="margin:10px 0">No booking yet.<br>Discover an artist and tap <b>Book Now</b> to start the tracker.<br><button class="btn-navy" style="margin-top:16px" onclick="appGo(\'discover\')">Discover Artists</button></div>';
     return;
   }
-  var a=ARTISTS[state.booking.artistId],q=quote(a),st=state.booking.stage;
-  var lc=lifecycleOf(state.booking);
+  var a=ARTISTS[state.booking.artistId],q=escrowQuote(state.booking),st=state.booking.stage;
+  var lc=lifecycleOf(state.booking),escState=ensureEscrow(state.booking),escNext=escrowNextAction(state.booking);
   var banner="";
   if(lc==="rejected")banner='<div class="confirm-banner" style="background:#fde8e5"><div class="ck" style="background:#b42318">✕</div><div><b style="color:#b42318">Rejected</b><span style="color:#7a271a">'+esc(state.booking.lifecycleReason||"Quote rejected before approval")+' · No payment requested.</span></div></div>';
   else if(lc==="cancelled")banner='<div class="confirm-banner" style="background:#eceff5"><div class="ck" style="background:#43506b">✕</div><div><b style="color:#43506b">Cancelled</b><span style="color:#43506b">'+esc(state.booking.lifecycleReason||"Cancelled")+' · See reconciliation for any refund.</span></div></div>';
-  else if(lc==="completed")banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Completed — artist paid '+fmtINR(q.fee)+' in full</b><span>Simulated payment · balance paid</span></div></div>';
-  else if(st>=8)banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Completed — artist paid '+fmtINR(q.fee)+' in full</b><span>Simulated payment · balance paid</span></div></div>';
+  else if(escState.status==="dispute_under_review")banner='<div class="confirm-banner" style="background:#fde8e5"><div class="ck" style="background:#b42318">!</div><div><b style="color:#b42318">Dispute Under Review</b><span style="color:#7a271a">Release is stopped until the dispute is resolved. '+ESCROW_SIM_LABEL+'</span></div></div>';
+  else if(escState.status==="refund_processing")banner='<div class="confirm-banner" style="background:#fff3da"><div class="ck" style="background:var(--gold)">…</div><div><b style="color:#96650a">Refund Processing</b><span style="color:#96650a">'+esc(state.booking.lifecycleReason||"Cancelled")+' · simulated refund under agreement terms, no automatic guarantee.</span></div></div>';
+  else if(escState.status==="payment_failed")banner='<div class="confirm-banner" style="background:#fde8e5"><div class="ck" style="background:#b42318">!</div><div><b style="color:#b42318">Payment Failed</b><span style="color:#7a271a">The failed attempt was not secured and no money moved. Retry safely.</span></div></div>';
+  else if(lc==="completed"||escState.status==="payment_completed")banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Payment Completed — artist receives '+fmtINR(q.fee)+' in full</b><span>Balance Released (simulated) · balance ₹0 due</span></div></div>';
+  else if(escState.status==="balance_secured")banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Balance Secured</b><span>Release the balance to complete payment (simulated).</span></div></div>';
+  else if(escState.status==="event_completed")banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Event Completed · Balance Pending</b><span>Organiser and artist confirmed completion. Pay the balance next (simulated).</span></div></div>';
+  else if(escState.status==="advance_released")banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Advance Released</b><span>Confirm event completion next — organiser and artist both confirm.</span></div></div>';
   else if(st>=5&&state.booking.artistDecision!=="accepted")banner='<div class="confirm-banner" style="background:#fff3da"><div class="ck" style="background:var(--gold)">…</div><div><b style="color:#96650a">Advance paid (simulated) — awaiting artist</b><span style="color:#96650a">Not confirmed yet: performance is blocked until the artist accepts.</span></div></div>';
-  else if(st>=5)banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Confirmed — advance paid (simulated)</b><span>Artist accepted · your event is all set — '+bookingDate()+', '+esc(a.loc)+'</span></div></div>';
+  else if(st>=5)banner='<div class="confirm-banner"><div class="ck">✓</div><div><b>Booking Confirmed · Advance Secured</b><span>Artist accepted · your event is all set — '+bookingDate()+', '+esc(a.loc)+'</span></div></div>';
   else banner='<div class="confirm-banner" style="background:#fff3da"><div class="ck" style="background:var(--gold)">…</div><div><b style="color:#96650a">'+esc(bookingStatusLabel(state.booking))+'</b><span style="color:#96650a">'+esc(a.name)+' · '+bookingDate()+'</span></div></div>';
   var vocabSteps=["Quoted","Awaiting artist","Accepted","Advance paid (simulated)","Confirmed","Completed"];
   var vocabIdx=lc==="completed"||st>=8?5:st>=5?4:(state.booking.artistDecision==="accepted"?2:lc==="approved"?1:0);
@@ -7303,8 +7928,8 @@ function renderTracker(){
     vocabSteps.map(function(x,i){return (i?'<span class="arr">→</span>':"")+'<span class="life-step'+(i===vocabIdx?" on":"")+'">'+x+'</span>';}).join("")+
     ((lc==="rejected"||lc==="cancelled")?'<span class="arr">·</span><span class="life-step bad">'+bookingStatusLabel(state.booking)+'</span>':"")+'</div>'+
     '<p style="font-size:12.5px;margin:8px 0 0"><b>Event date:</b> '+esc(bookingEventText(state.booking))+' · <b>Booked on:</b> '+esc(bookedOnText(state.booking))+' · <b>Today:</b> '+esc(todayText())+'</p>'+'<p style="font-size:12.5px;margin:8px 0 0"><b>Status:</b> '+esc(bookingConfirmation(state.booking).label)+(state.booking.quoteSnapshot?' · Quoted total <b>'+fmtINR(state.booking.quoteSnapshot.total)+'</b>':"")+'</p>'+
-    '<p style="font-size:12.5px;margin:10px 0 0;line-height:1.6">'+contactHTML(a)+'</p>'+escrowNoteHTML(state.booking,q)+'</div>';
-  var tlLabels=["Quoted","Quoted","Quoted","Awaiting artist","Accepted","Advance paid (simulated) · Confirmed","Confirmed — performed","Confirmed — balance due","Completed","Completed — reviewed"];
+    '<p style="font-size:12.5px;margin:10px 0 0;line-height:1.6">'+contactHTML(a)+'</p>'+escrowProgressHTML(state.booking)+escrowNoteHTML(state.booking,q)+'</div>';
+  var tlLabels=["Quoted","Quoted","Quoted","Awaiting artist","Booking Confirmed · Awaiting Payment","Advance Secured","Advance Released","Event Completed · Balance Pending","Balance Released · Payment Completed","Completed — reviewed"];
   var tl='<div class="timeline">'+tlLabels.map(function(s,i){
     var cls=i<st||(st===9&&i===9)?"done":(i===st?"now":"");
     if(st===9)cls="done";
@@ -7319,8 +7944,13 @@ function renderTracker(){
   else if(st===4&&state.booking.artistDecision!=="accepted")actions='<button class="btn-gold-full" onclick="goApp(\'artist\')">⏸ Artist acceptance pending — open Artist view to accept</button><p style="font-size:12px;color:var(--mut);line-height:1.55;margin:8px 0 0">The '+fmtINR(paymentDue(state.booking,"advance"))+' advance unlocks only after the artist accepts. Nothing has been charged.</p>';
   else if(st===4)actions='<button class="btn-gold-full" onclick="state.payMode=\'advance\';goApp(\'pay\')">Pay Advance '+fmtINR(paymentDue(state.booking,"advance"))+'</button>';
   else if(st===5&&state.booking.artistDecision!=="accepted")actions='<button class="btn-gold-full" onclick="goApp(\'artist\')">⏸ Artist acceptance pending — open Artist view</button>';
-  else if(st===5)actions='<button class="btn-navy" onclick="markPerformed()">🎭 Mark Event Performed</button>';
-  else if(st===7)actions='<button class="btn-gold-full" onclick="state.payMode=\'balance\';goApp(\'pay\')">Pay Balance '+fmtINR(paymentDue(state.booking,"balance"))+'</button>';
+  else if(escNext.key==="release-advance")actions='<button class="btn-gold-full" onclick="goApp(\'pay\')">Confirm milestone &amp; release advance →</button>';
+  else if(escNext.key==="confirm-organiser")actions='<button class="btn-navy" onclick="markPerformed()">🎭 Confirm event completed (organiser)</button>';
+  else if(escNext.key==="confirm-artist")actions='<button class="btn-gold-full" onclick="confirmEventCompletion(\'artist\')">Confirm event completed (artist)</button>';
+  else if(escNext.key==="pay-balance"||escNext.key==="retry")actions='<button class="btn-gold-full" onclick="state.payMode=\''+(escNext.mode||"balance")+'\';goApp(\'pay\')">'+esc(escNext.label)+' →</button>';
+  else if(escNext.key==="release-balance")actions='<button class="btn-gold-full" onclick="releaseBalance()">Release balance '+fmtINR(q.half)+' →</button>';
+  else if(escNext.key==="resolve-dispute")actions='<button class="btn-gold-full" onclick="resolveEscrowDispute()">Resolve dispute (demo review) →</button>';
+  else if(escNext.key==="complete-refund")actions='<button class="btn-gold-full" onclick="completeEscrowRefund()">'+esc(escNext.label)+' →</button>';
   else if(st===8&&state.booking.artistDecision!=="accepted")actions='<button class="btn-gold-full" onclick="goApp(\'artist\')">⏸ Artist acceptance not recorded — review locked</button>';
   else if(st===8)actions='<div style="text-align:center"><b style="color:var(--navy2)">How was the performance?</b><div class="stars" id="stars">'+[1,2,3,4,5].map(function(n){return '<button onclick="rate('+n+')" aria-label="'+n+' stars">★</button>';}).join("")+'</div></div>';
   else if(st===9)actions='<div class="artist-gets" style="margin:0"><span style="font-size:22px">🎉</span><div><b>Journey complete — Voice. Trust. Paid.</b><span>You rated '+esc(a.name)+' '+state.booking.rating+' ★. The artist received the full '+fmtINR(q.fee)+'.</span></div></div>';
@@ -7333,18 +7963,25 @@ function renderTracker(){
     rescue='<div class="rescue-card"><b>💳 Payment escalation (Execution agent):</b> a partial balance payment was flagged — <b>'+fmtINR(q.half-1000)+' still outstanding</b> of '+fmtINR(q.half)+'. Matching is not restarted; the organiser and artist both get the exact outstanding summary.</div>';
   }
   var ledger=(typeof ledgerHTML==="function")?ledgerHTML():"";
-  var reminder=(lc==="approved"&&st>=5&&st<8)?'<div class="reminder"><span style="font-size:19px">🔔</span><span><b>Payment Reminder</b><br>Balance of '+fmtINR(q.half)+' due after event completion.</span></div>':"";
+  var reminder=(escState.status==="event_completed")?'<div class="reminder"><span style="font-size:19px">🔔</span><span><b>Payment Reminder</b><br>Balance of '+fmtINR(paymentDue(state.booking,"balance"))+' is pending after event completion.</span></div>':"";
   box.innerHTML=banner+lifeFlow+ledger+(typeof reconciliationHTML==="function"?reconciliationHTML(state.booking):"")+tl+rescue+reminder+
     '<div class="tracker-actions">'+actions+
     (st>=5?'<button class="btn-outline" onclick="downloadReceipt()">⬇ Download Receipt / Invoice</button>':"")+
-    ((lc==="pending"||lc==="approved")?'<div class="field" style="text-align:left"><label for="cancelReason">Cancel this booking — reason</label><select id="cancelReason"><option>Event cancelled by organiser</option><option>Date changed</option><option>Budget changed</option><option>Artist unavailable</option><option>Other reason</option></select></div><button class="btn-outline" style="border-color:#b42318;color:#b42318" onclick="cancelFromTracker()">Cancel booking'+(st>=5?" + simulated refund of amount paid":"")+'</button>':"")+
+    ((lc==="pending"||lc==="approved")?'<div class="field" style="text-align:left"><label for="cancelReason">Cancel this booking — reason</label><select id="cancelReason"><option>Event cancelled by organiser</option><option>Date changed</option><option>Budget changed</option><option>Artist unavailable</option><option>Other reason</option></select></div><button class="btn-outline" style="border-color:#b42318;color:#b42318" onclick="cancelFromTracker()">Cancel booking'+(st>=5?" + refund processing for secured amount":"")+'</button>':"")+
     '<button class="btn-outline" onclick="appGo(\'discover\')">Book Another Artist</button></div>';
 }
-function markPerformed(){if(lifecycleOf(state.booking)!=="approved"){toast("⛔ Only an Approved booking can be marked performed");return;}if(state.booking.artistDecision!=="accepted"){toast("⏸ Artist acceptance pending — performance is blocked until the artist accepts");goApp("artist");return;}state.booking.stage=7;recordStages(state.booking,[6,7]);bumpCase("performance confirmed — balance due");auditLog("user","Performance confirmed — payment tracking updated (simulated)","Booking "+state.booking.id+" performed and confirmed by organiser; held advance released to artist (simulated payment tracking), balance now due.");state.booking.rescue=false;if(typeof logAgent==="function")logAgent("execution","done","Performance marked complete — balance of "+fmtINR(quote(ARTISTS[state.booking.artistId]).half)+" now due; reminder sent to organiser.");saveDemo();syncBooking(state.booking);refreshBookingViews();toast("Performed 🎭 Payment tracking updated — balance due");}
+function markPerformed(){
+  if(!state.booking)return;
+  if(lifecycleOf(state.booking)!=="approved"){toast("⛔ Only an Approved booking can be marked performed");return;}
+  if(state.booking.artistDecision!=="accepted"){toast("⏸ Artist acceptance pending — performance is blocked until the artist accepts");goApp("artist");return;}
+  var e=ensureEscrow(state.booking);
+  if(e.status==="advance_secured"){toast("Confirm the booking milestone and release the advance first");goApp("pay");return;}
+  confirmEventCompletion("organiser");
+}
 function simulateDecline(){state.booking.rescue=true;state.booking.artistDecision="declined";state.booking.artistDecisionAt=new Date().toISOString();state.booking.artistDecisionSource="simulated decline (demo)";bumpCase("artist declined (simulated) — rescue started");auditLog("agent","Artist declined — rescue started","Matching re-runs on the same case "+state.booking.id+"; lifecycle stays Approved while a replacement is offered.");if(typeof logAgent==="function")logAgent("matching","wait","Artist declined — Matching re-ran on the same case brief to find a replacement; any fee change is shown before the organiser accepts.");saveDemo();syncBooking(state.booking);refreshBookingViews();toast("Artist declined — rescue plan generated");}
 function acceptRescue(id){auditLog("user","Rescue re-match accepted","Booking "+state.booking.id+" artist changed to "+ARTISTS[id].name+".");state.booking.artistId=id;state.selected=id;state.booking.rescue=false;state.booking.artistDecision="pending";state.booking.artistDecisionAt=null;state.booking.artistDecisionSource="replacement artist — acceptance requested";state.booking.revisedFee=null;snapshotQuote(state.booking);bumpCase("rescue re-match chosen — replacement acceptance pending");if(typeof onRematch==="function")onRematch(id);saveDemo();syncBooking(state.booking);refreshBookingViews();toast("Re-match chosen ✓ "+ARTISTS[id].name+" — replacement acceptance pending in Artist view");}
 function declineRescue(){state.booking.rescue=false;bumpCase("rescue declined — original artist kept");saveDemo();refreshBookingViews();toast("Original artist kept");}
-function simulatePartial(){if(!state.booking||state.booking.artistDecision!=="accepted"||state.booking.stage!==7){toast("⛔ Partial-payment demo needs an accepted booking with balance due");return;}if(state.booking.partial){toast("Partial payment already flagged — no duplicate ledger entry");return;}state.booking.partial=true;auditLog("system","Partial payment flagged","Booking "+state.booking.id+": ₹1,000 received toward balance; exact outstanding escalated.");if(typeof ledgerAdd==="function")ledgerAdd("PAY-PARTIAL-"+Math.floor(1000+Math.random()*9000),"balance (partial)",1000,state.payMethod,"Partial — "+fmtINR(quote(ARTISTS[state.booking.artistId]).half-1000)+" outstanding");if(typeof logAgent==="function")logAgent("execution","wait","Partial balance flagged — exact outstanding amount escalated to organiser + artist; matching NOT restarted.");saveDemo();renderTracker();toast("Partial payment flagged — escalation summary created");}
+function simulatePartial(){if(!state.booking||state.booking.artistDecision!=="accepted"||escrowStatus(state.booking)!=="event_completed"){toast("⛔ Partial-payment demo needs Event Completed with balance pending");return;}if(state.booking.partial){toast("Partial payment already flagged — no duplicate ledger entry");return;}state.booking.partial=true;auditLog("system","Partial payment flagged","Booking "+state.booking.id+": ₹1,000 received toward balance; exact outstanding escalated.");if(typeof ledgerAdd==="function")ledgerAdd(escrowRef("PAY-PARTIAL",state.booking),"balance (partial)",1000,state.payMethod,"Partial — "+fmtINR(quote(ARTISTS[state.booking.artistId]).half-1000)+" outstanding");if(typeof logAgent==="function")logAgent("execution","wait","Partial balance flagged — exact outstanding amount escalated to organiser + artist; matching NOT restarted.");saveDemo();renderTracker();toast("Partial payment flagged — escalation summary created");}
 function rate(n){
   if(!state.booking||state.booking.stage!==8||state.booking.artistDecision!=="accepted"){toast("⛔ Review unlocks only after artist acceptance, performance and balance payment");return;}
   state.booking.rating=n;state.booking.stage=9;recordStages(state.booking,[9]);auditLog("user","Review submitted","Organiser rated booking "+state.booking.id+" "+n+" stars.");if(typeof onReviewed==="function")onReviewed(n);saveDemo();
@@ -7353,7 +7990,7 @@ function rate(n){
 }
 function receiptText(b){
   var bk=b||state.booking;
-  var a=ARTISTS[bk.artistId],q=quote(a);
+  var a=ARTISTS[bk.artistId],q=escrowQuote(bk);
   var paid=(typeof reconciliationCalc==="function")?reconciliationCalc(bk,state.payments).grossPaid:(bk.stage>=8?q.total:q.half);
   var txt="KalaSetu AI — Booking Receipt (PROTOTYPE / SIMULATED PAYMENT)\n"+
     "------------------------------------------------------------\n"+
@@ -7366,10 +8003,15 @@ function receiptText(b){
     "Advance tranche: organiser pays "+fmtINR(ledgerSplit(q,a).advance.organiser)+" → artist "+fmtINR(ledgerSplit(q,a).advance.artist)+" ("+fmtINR(ledgerSplit(q,a).advance.travelRelease)+" travel advance on confirmation at "+earlyReleaseInfo(a).pct+"% early release — "+earlyReleaseInfo(a).tierLabel+" + "+fmtINR(ledgerSplit(q,a).advance.artistHeld)+" held until performance confirmed)"+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q,a).advance.guide):"")+" + platform "+fmtINR(ledgerSplit(q,a).advance.platform)+"\n"+
     "Balance tranche: organiser pays "+fmtINR(ledgerSplit(q,a).balance.organiser)+" → artist "+fmtINR(ledgerSplit(q,a).balance.artist)+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q,a).balance.guide):"")+" + platform "+fmtINR(ledgerSplit(q,a).balance.platform)+"\n"+
     "Check         : artist "+fmtINR(q.fee)+(q.guideFee?" + guide "+fmtINR(q.guideFee):"")+" + platform "+fmtINR(q.plat)+" = organiser "+fmtINR(q.total)+"\n"+
-    "Payment-tracking rules: advance tracked here (simulated); in production, provider-approved settlement only, never money held by KalaSetu itself; "+earlyReleaseText(a)+"; the still-held remainder releases when the organiser confirms the performance. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.\n"+
+    ESCROW_SIM_LABEL+"\n"+
+    "Journey: Booking Confirmed → Advance Secured → Advance Released → Event Completed → Balance Secured → Balance Released → Payment Completed.\n"+
+    "KalaSetu does not hold real customer funds; real custody requires an authorised payment provider and regulatory approval — provider-approved settlement required. "+earlyReleaseText(a)+".\n"+
     "Paid so far   : "+fmtINR(paid)+"\n"+
     "Stage         : "+STAGES[bk.stage]+"\n"+
-    "Lifecycle     : "+LIFE_LABEL[lifecycleOf(bk)]+"\n"+"Payment       : "+ESCROW_LABEL[escrowState(bk)]+" — advance in payment tracking (simulated); "+earlyReleaseText(a)+". Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments. Production: payment provider, never KalaSetu itself.\n"+
+    "Lifecycle     : "+LIFE_LABEL[lifecycleOf(bk)]+"\n"+
+    "Payment status: "+escrowLabel(bk)+"\n"+
+    "Next action   : "+escrowNextAction(bk).label+"\n"+
+    "References    : "+[ensureEscrow(bk).refs.advance,ensureEscrow(bk).refs.advanceRelease,ensureEscrow(bk).refs.balance,ensureEscrow(bk).refs.balanceRelease,ensureEscrow(bk).refs.refund].filter(Boolean).join(" · ")+"\n"+
     (typeof reconciliationText==="function"?reconciliationText(bk):"")+
     "Audit trail   : "+state.audit.filter(function(x){return x.bookingId===bk.id;}).length+" recorded actions for this booking (see Audit panel)\n"+
     "Case          : "+(bk.id||"—")+" (demo)\n"+
@@ -7400,13 +8042,13 @@ function renderBookings(){
   }
   box.innerHTML=ownStripHTML()+dupNoticeHTML()+state.bookings.slice().reverse().map(function(b){
     var a=ARTISTS[b.artistId];if(!a)return"";
-    var fee=b.revisedFee||a.fee,ag2=activeGuide(b),qq=quoteFor(fee+(ag2?ag2.fee:0));
+    var qq=escrowQuote(b),escNext=escrowNextAction(b);
     var lc=lifecycleOf(b);
-    var actions='<div class="bk-actions"><button class="btn-outline" onclick="viewBooking(\''+esc(b.id)+'\')">View tracker</button>'+
+    var actions='<div class="bk-actions"><button class="btn-outline" onclick="viewBooking(\''+esc(b.id)+'\')">View tracker</button><button class="btn-outline" onclick="viewBookingPay(\''+esc(b.id)+'\',\'advance\')">Payment protection</button>'+
       (lc==="pending"?'<button class="btn-outline" style="border-color:#b42318;color:#b42318" onclick="cancelQuotedBooking(\''+esc(b.id)+'\')">Cancel quote</button><button class="btn-outline" onclick="removeBooking(\''+esc(b.id)+'\')">Remove</button>':"")+
       ((lc==="cancelled"||lc==="rejected")?'<button class="btn-outline" onclick="removeBooking(\''+esc(b.id)+'\')">Remove from list</button>':"")+'</div>';
     return '<div class="booking-card"><button type="button" class="bk-main" onclick="viewBooking(\''+esc(b.id)+'\')"><span class="status-chip">'+esc(bookingStatusLabel(b))+'</span><b>'+esc(a.name)+'</b>'+
-      '<div style="font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.7"><span class="bid">'+esc(b.id)+'</span><br>📅 Event date: '+esc(bookingEventText(b))+' · Booked on '+esc(bookedOnText(b))+' · 📍 '+esc(a.loc)+'<br>Total '+fmtINR(qq.total)+' · Artist receives '+fmtINR(qq.fee)+'</div></button>'+actions+'</div>';
+      '<div style="font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.7"><span class="bid">'+esc(b.id)+'</span><br>📅 Event date: '+esc(bookingEventText(b))+' · Booked on '+esc(bookedOnText(b))+' · 📍 '+esc(a.loc)+'<br>Total '+fmtINR(qq.total)+' · Artist receives '+fmtINR(qq.fee)+' in full<br>Payment: <b>'+esc(escrowLabel(b))+'</b> · Next: '+esc(escNext.label)+'</div></button>'+actions+'</div>';
   }).join("")+'<img src="data:image/jpeg;base64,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" alt="Festival crowd" style="width:100%;height:104px;object-fit:cover;border-radius:14px;margin:4px 0 12px"/><button class="btn-outline" onclick="appGo(\'discover\')">+ Book Another Artist</button>';
 }
 function cancelQuotedBooking(id){
@@ -7435,26 +8077,25 @@ function renderPaymentsList(){
     box.innerHTML=ownStripHTML()+'<div class="empty" style="margin:10px 0">No payments yet.<br>When you book an artist, the advance and balance for each booking will be listed here (simulated).<br><button class="btn-navy" style="margin-top:16px" onclick="appGo(\'discover\')">Find an artist</button></div>';
     return;
   }
-  box.innerHTML=ownStripHTML()+'<p style="font-size:12.5px;color:var(--mut);line-height:1.6;margin:2px 0 14px">Advance and balance per booking. Payments are <b>simulated</b> in this prototype — no real money moves.</p>'+
+  box.innerHTML=ownStripHTML()+'<p class="escrow-label">'+ESCROW_SIM_LABEL+'</p><p style="font-size:12.5px;color:var(--mut);line-height:1.6;margin:2px 0 14px">Advance and balance per booking, with one clear next action. KalaSetu does not hold real customer funds.</p>'+
   state.bookings.slice().reverse().map(function(b){
     var a=ARTISTS[b.artistId];if(!a)return"";
-    var fee=b.revisedFee||a.fee,ag2=activeGuide(b),qq=quoteFor(fee+(ag2?ag2.fee:0));
+    var qq=escrowQuote(b),escState=ensureEscrow(b),escNext=escrowNextAction(b);
     var lc=lifecycleOf(b);
-    var advPaid=b.stage>=5,balPaid=b.stage>=8;
-    var advStatus=advPaid?"Paid (simulated)":b.artistDecision==="declined"?"Not requested — artist declined":(lc==="cancelled"||lc==="rejected")?"Not taken":(b.stage>=4&&b.artistDecision==="accepted")?"Due now":"Not yet due";
-    var balStatus=balPaid||lc==="completed"?"Paid (simulated) · ₹0 due":b.artistDecision==="declined"?"Not requested — artist declined":(lc==="cancelled"||lc==="rejected")?"Not taken":b.stage>=7?"Due now":"Due after performance";
+    var advPaid=["advance_secured","advance_released","event_completed","balance_secured","payment_completed"].indexOf(escState.status)>-1;
+    var balPaid=escState.status==="payment_completed";
+    var advStatus=advPaid?escrowLabel(b):b.artistDecision==="declined"?"Not requested — artist declined":(lc==="cancelled"||lc==="rejected")?"Not taken":escState.status==="payment_failed"&&escState.failedMode==="advance"?"Payment Failed — retry":(b.stage>=4&&b.artistDecision==="accepted")?"Awaiting Payment — due now":"Awaiting Payment";
+    var balStatus=balPaid?"Balance Released · ₹0 due":escState.status==="balance_secured"?"Balance Secured — release next":b.artistDecision==="declined"?"Not requested — artist declined":(lc==="cancelled"||lc==="rejected")?"Not taken":escState.status==="payment_failed"&&escState.failedMode==="balance"?"Payment Failed — retry":escState.status==="event_completed"?"Balance Pending — due now":"Balance Pending — after event completion";
     var hist=(state.payments||[]).filter(function(x){return x.bookingId===b.id;});
     var histHTML=hist.length?'<div class="pay-hist"><b style="color:var(--forest)">History</b><br>'+hist.slice().reverse().map(function(x){
       return esc(x.ref)+' · '+esc(x.mode)+' · '+fmtINR(x.amount)+' · '+esc(x.method||"")+' · '+esc(x.status||"");
     }).join("<br>")+'</div>':'<div class="pay-hist">No payment attempts yet for this booking.</div>';
-    var payBtn="";
-    if(!advPaid&&b.stage>=4&&b.artistDecision==="accepted"&&lc==="approved")payBtn='<button class="btn-gold-full" onclick="viewBookingPay(\''+esc(b.id)+'\',\'advance\')">Pay advance '+fmtINR(qq.half)+'</button>';
-    else if(!balPaid&&b.stage>=7&&lc==="approved")payBtn='<button class="btn-gold-full" onclick="viewBookingPay(\''+esc(b.id)+'\',\'balance\')">Pay balance '+fmtINR(qq.half)+'</button>';
+    var payBtn='<button class="btn-gold-full" onclick="viewBookingPay(\''+esc(b.id)+'\',\''+(escNext.mode||"advance")+'\')">'+esc(escNext.label)+' →</button>';
     return '<div class="booking-card"><span class="status-chip">'+esc(bookingStatusLabel(b))+'</span><b>'+esc(a.name)+'</b>'+
       '<div style="font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.7"><span class="bid">'+esc(b.id)+'</span> · 📅 Event date: '+esc(bookingEventText(b))+' · Booked on '+esc(bookedOnText(b))+'<br>Total '+fmtINR(qq.total)+' · Artist receives '+fmtINR(qq.fee)+' in full</div>'+
-      '<div class="earn-row" style="margin-top:8px"><span>Artist fee + KalaSetu service fee (5%)</span><span>'+fmtINR(qq.fee+(qq.guideFee||0))+' + '+fmtINR(qq.plat)+'</span></div>'+
-      '<div class="earn-row"><span>Advance (50%)</span><span><b>'+fmtINR(qq.half)+'</b> · '+advStatus+'</span></div>'+
-      '<div class="earn-row"><span>Balance (50%)</span><span><b>'+fmtINR(qq.half)+'</b> · '+balStatus+'</span></div>'+histHTML+
+      '<div class="earn-row" style="margin-top:8px"><span>Payment status</span><span>'+escrowChip(b)+'</span></div>'+escrowProgressHTML(b)+'<div class="earn-row"><span>Artist fee'+(qq.guideFee?' + guide fee':'')+' + KalaSetu service fee (5%)</span><span>'+fmtINR(qq.fee+(qq.guideFee||0))+' + '+fmtINR(qq.plat)+' = '+fmtINR(qq.total)+'</span></div>'+
+      '<div class="earn-row"><span>Advance (50%)</span><span><b>'+fmtINR(qq.half)+'</b> · '+esc(advStatus)+'</span></div>'+
+      '<div class="earn-row"><span>Remaining balance (50%)</span><span><b>'+fmtINR(qq.half)+'</b> · '+esc(balStatus)+'</span></div>'+histHTML+
       '<div class="bk-actions">'+payBtn+'<button class="btn-outline" onclick="viewBooking(\''+esc(b.id)+'\')">View tracker</button>'+
       (advPaid?'<button class="btn-outline" onclick="state.booking=state.bookings.filter(function(x){return x.id===\''+esc(b.id)+'\';})[0];downloadReceipt()">Receipt</button>':"")+'</div></div>';
   }).join("");
@@ -8300,7 +8941,7 @@ function ensureCase(src){
     var _ls=ledgerSplit(q,a);
     var _tranche=function(x,isAdv){var o={organiserPays:x.organiser,artistShare:x.artist,guideShare:x.guide,platformFeePerTranche:x.platform};if(isAdv){o.travelRelease=x.travelRelease;o.artistHeld=x.artistHeld;o.earlyReleasePct=x.earlyReleasePct;}return o;};
     c.quotation={artistFee:q.fee,guideFee:q.guideFee,platformFeeTotal:q.plat,platformFeePerTranche:_ls.advance.platform,platformFeeNote:"5% buyer-paid; platformFeeTotal is across both tranches, platformFeePerTranche is the share inside each tranche (e.g. total 750 = 375 + 375)",total:q.total,advanceTranche:_tranche(_ls.advance,true),balanceTranche:_tranche(_ls.balance,false),artistReceives:q.fee,earlyTravelRelease:earlyReleaseInfo(a),paymentTracking:'simulated payment tracking; production provider-approved settlement, never money held by KalaSetu itself; '+earlyReleaseText(a)+'; still-held remainder after performance confirmation. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.'};
-    c.execution={bookingId:state.booking.id,lifecycle:LIFE_LABEL[lifecycleOf(state.booking)],stage:STAGES[state.booking.stage],artistDecision:state.booking.artistDecision||"pending",artistDecisionLabel:artistDecisionLabel(state.booking),artistDecisionAt:state.booking.artistDecisionAt||null,stageTimes:state.booking.stageTimes||{},advancePaid:state.booking.stage>=5,balancePaid:state.booking.stage>=8,payment:"simulated",duplicateProtection:"unique ID + artist/date/organiser conflict check"};
+    c.execution={bookingId:state.booking.id,lifecycle:LIFE_LABEL[lifecycleOf(state.booking)],stage:STAGES[state.booking.stage],artistDecision:state.booking.artistDecision||"pending",artistDecisionLabel:artistDecisionLabel(state.booking),artistDecisionAt:state.booking.artistDecisionAt||null,stageTimes:state.booking.stageTimes||{},advancePaid:state.booking.stage>=5,balancePaid:state.booking.stage>=8,paymentProtection:escrowLabel(state.booking),payment:"simulated escrow-style payment protection — no real money transferred",duplicateProtection:"unique ID + artist/date/organiser conflict check"};
     c.impact={artistIncome:q.fee,platformFeeTotal:q.plat,platformFeePerTranche:_ls.advance.platform,status:STAGES[state.booking.stage]};
     c.approval={organiserApproved:state.booking.stage>=4,artistDecision:state.booking.artistDecision||"pending",consent:!!state.booking.consent,gate:"organiser approves exact total, then artist accepts; advance unlocks only after both; contact shared only after approval + acceptance"};
   }
@@ -8362,14 +9003,14 @@ function onApproval(){
   renderDashboardDynamic();
 }
 function onPayment(mode){
-  ensureCase("pay");bumpCase(mode==="advance"?"advance paid (simulated) — booking confirmed":"balance paid (simulated) — completed");
+  ensureCase("pay");bumpCase(mode==="advance"?"advance secured (simulated) — booking confirmed":"balance secured (simulated) — release next");
   var a=ARTISTS[state.booking.artistId],q=quote(a);
   if(mode==="advance"){
-    logAgent("execution","done","Advance "+fmtINR(q.half)+" confirmed (simulated) — booking CONFIRMED for "+bookingDate()+". Tracker + dashboard updated from the same case file.");
+    logAgent("execution","done","Advance Secured: "+fmtINR(q.half)+" shown as secured (simulated escrow-style payment protection) — booking CONFIRMED for "+bookingDate()+". Tracker + dashboard updated from the same case file.");
     logAgent("execution","wait","Impact record opened (Execution & Impact Tracking): "+a.name+" to receive full "+fmtINR(q.fee)+"; platform fee "+fmtINR(q.plat)+" buyer-paid.");
   }else{
-    logAgent("execution","done","Balance "+fmtINR(q.half)+" confirmed (simulated) — artist paid in full: "+fmtINR(q.fee)+".");
-    logAgent("execution","done","Booking completed → Impact Tracking updated: artist income "+fmtINR(q.fee)+", platform fee "+fmtINR(q.plat)+", dashboard revenue +"+fmtINR(q.total)+" (this session).");
+    logAgent("execution","done","Balance Secured: "+fmtINR(q.half)+" shown as secured (simulated). Release the balance to complete payment; artist then receives the full fee "+fmtINR(q.fee)+".");
+    logAgent("execution","wait","Impact record stays open until Balance Released → Payment Completed (simulated).");
   }
   saveDemo();renderWorkflow();renderDashboardDynamic();
 }
@@ -8417,9 +9058,12 @@ function pipeStatus(key){
   if(key==="execution"){
     if(bk&&bk.stage>=9)return["done","Reviewed · paid in full · impact recorded ✓"];
     if(bk&&bk.stage>=8)return["done","Paid in full · impact recorded ✓"];
-    if(bk&&bk.stage>=7)return["now","Performed · balance due"];
-    if(bk&&bk.stage>=5&&bk.artistDecision!=="accepted")return["now","⏸ Advance held — artist acceptance pending"];
-    if(bk&&bk.stage>=5)return["now","Confirmed — artist accepted"];
+    if(bk&&escrowStatus(bk)==="dispute_under_review")return["now","⏸ Dispute Under Review — release stopped"];
+    if(bk&&escrowStatus(bk)==="balance_secured")return["now","Balance Secured — release next"];
+    if(bk&&bk.stage>=7)return["now","Event Completed · Balance Pending"];
+    if(bk&&bk.stage>=6)return["now","Advance Released — confirm event completion"];
+    if(bk&&bk.stage>=5&&bk.artistDecision!=="accepted")return["now","⏸ Advance Secured — artist acceptance pending"];
+    if(bk&&bk.stage>=5)return["now","Advance Secured · Booking Confirmed"];
     if(bk&&bk.stage>=4&&bk.artistDecision!=="accepted")return["now","⏸ Awaiting artist acceptance — advance locked"];
     if(bk&&bk.stage>=4)return["now","⏸ Advance pending"];
     return["","Waiting for approval + artist acceptance"];
@@ -10291,23 +10935,25 @@ function paymentStatusCode(status){
   if(/^Confirmed/.test(status))return"confirmed";
   if(/^Failed/.test(status))return"failed";
   if(/^Refunded/.test(status))return"refunded";
+  if(/^Released/.test(status))return"released";
   if(/^Partial/.test(status))return"partial";
   if(/^Processing/.test(status))return"processing";
   return"initiated";
 }
-function ledgerAdd(ref,mode,amount,method,status){
+function ledgerAdd(ref,mode,amount,method,status,booking){
   var code=paymentStatusCode(status);
+  var bk=booking||state.booking;
   var existing=state.payments.filter(function(x){return x.ref===ref;})[0];
   var entry={ref:ref,mode:mode,amount:amount,method:method,status:status,statusCode:code,
     time:new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",second:"2-digit"}),
-    ts:new Date().toISOString(),bookingId:state.booking?state.booking.id:null,
-    artist:state.booking?ARTISTS[state.booking.artistId].name:""};
+    ts:new Date().toISOString(),bookingId:bk?bk.id:null,
+    artist:bk&&ARTISTS[bk.artistId]?ARTISTS[bk.artistId].name:""};
   if(existing){for(var k in entry)existing[k]=entry[k];}
   else state.payments.push(entry);
   auditLog("system","Payment "+code+" (simulated)",ref+" · "+mode+" · "+fmtINR(amount)+" · "+method+" · "+status+".",entry.bookingId,true);
-  if(code==="confirmed"&&state.booking&&mode==="advance"){
-    if(!state.bookedSlots.some(function(x){return x.id===state.booking.id;}))
-      state.bookedSlots.push({artistId:state.booking.artistId,dateOff:state.booking.dateOff,id:state.booking.id});
+  if(code==="confirmed"&&bk&&mode==="advance"){
+    if(!state.bookedSlots.some(function(x){return x.id===bk.id;}))
+      state.bookedSlots.push({artistId:bk.artistId,dateOff:bk.dateOff,id:bk.id});
   }
   saveDemo();renderDashboardDynamic();
   if(typeof renderOperations==="function")renderOperations();
@@ -10623,12 +11269,14 @@ function reconciliationHTML(b){
     '<br>Paid: advance '+fmtINR(r.advancePaid)+' · balance '+fmtINR(r.balancePaid)+(r.partialPaid?" · partial "+fmtINR(r.partialPaid):"")+' · gross '+fmtINR(r.grossPaid)+
     '<br>Refunded: '+fmtINR(r.refunded)+' · Net paid: '+fmtINR(r.netPaid)+' · Outstanding: <b>'+fmtINR(r.outstanding)+'</b>'+
     '<br>Three-party split per tranche: advance organiser '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.organiser)+' = artist '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.guide):"")+' + platform '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.platform)+'; balance organiser '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.organiser)+' = artist '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.artist)+(q.guideFee?' + guide '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.guide):"")+' + platform '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.platform)+
-    '<br>Totals: artist receives full fee '+fmtINR(q.fee)+(q.guideFee?' · guide receives full fee '+fmtINR(q.guideFee):"")+' · platform 5% buyer-paid '+fmtINR(q.plat)+' · organiser '+fmtINR(q.total)+'<br>'+escrowChip(b)+' advance in payment tracking (simulated; production: regulated payment provider, never KalaSetu itself); '+esc(earlyReleaseText(ARTISTS[b.artistId]))+': '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.travelRelease)+' travel advance on confirmation, '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artistHeld)+' held until performance confirmed. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.'+
+    '<br>Totals: artist receives full fee '+fmtINR(q.fee)+(q.guideFee?' · guide receives full fee '+fmtINR(q.guideFee):"")+' · platform 5% buyer-paid '+fmtINR(q.plat)+' · organiser '+fmtINR(q.total)+'<br>'+escrowChip(b)+' <b>'+ESCROW_SIM_LABEL+'</b> Next: '+esc(escrowNextAction(b).label)+'. Release entries are settlement records only and are not counted again as organiser payments, so the ledger reconciles without double-counting. Production: authorised payment provider + regulatory approval, never KalaSetu holding real funds; '+esc(earlyReleaseText(ARTISTS[b.artistId]))+': '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.travelRelease)+' travel advance on confirmation, '+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artistHeld)+' held until performance confirmed. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.'+
     '<br>'+(r.reconciled?'<span class="recon-ok">✓ Reconciled — every rupee accounted for (simulated gateway).</span>':'<span class="recon-bad">⚠ Not reconciled — investigate before proceeding.</span>')+'</div>';
 }
 function reconciliationText(b){
   var r=reconciliationCalc(b,state.payments),q=r.quote;
-  var lines="Reconciliation (simulated gateway):\n"+
+  var lines="Payment protection: "+escrowLabel(b)+" — "+ESCROW_SIM_LABEL+"\n"+
+    "  Next: "+escrowNextAction(b).label+"\n"+
+    "Reconciliation (simulated gateway; release entries excluded from organiser-paid totals to avoid double-counting):\n"+
     "  Quoted "+fmtINR(q.total)+" = advance "+fmtINR(r.advanceDue)+" + balance "+fmtINR(r.balanceDue)+"\n"+
     "  Per-tranche split: advance artist "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artist)+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.guide):"")+" + platform "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.platform)+"; balance artist "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.artist)+(q.guideFee?" + guide "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.guide):"")+" + platform "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).balance.platform)+"\n"+
     "  "+earlyReleaseText(ARTISTS[b.artistId])+" — travel advance "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.travelRelease)+" on confirmation, "+fmtINR(ledgerSplit(q,ARTISTS[b.artistId]).advance.artistHeld)+" held until performance confirmed. Proposed settlement rule — provider-dependent; explained once in Technical Console → Payments.\n"+
@@ -10664,7 +11312,7 @@ function renderAdmin(){
       '<td data-label="Lifecycle">'+lifeChip(b)+'<br><span style="color:var(--mut)">'+STAGES[b.stage]+'</span></td>'+
       '<td data-label="Amount">'+fmtINR(qq.total)+'<br><span style="color:var(--mut)">paid '+fmtINR(r.grossPaid)+' · out '+fmtINR(r.outstanding)+(r.refunded?" · refunded "+fmtINR(r.refunded):"")+'</span></td>'+
       '<td data-label="Actions"><button class="mini-btn" onclick="viewBooking(\''+b.id+'\');scrollToPhone()">View</button>'+
-      ((lifecycleOf(b)==="pending"||lifecycleOf(b)==="approved")?'<button class="mini-btn danger" onclick="adminCancel(\''+b.id+'\')">Cancel + refund</button>':"")+
+      ((lifecycleOf(b)==="pending"||lifecycleOf(b)==="approved")?'<button class="mini-btn danger" onclick="adminCancel(\''+b.id+'\')">Cancel + refund processing</button>':"")+
       (lifecycleOf(b)==="approved"?'<button class="mini-btn" onclick="adminComplete(\''+b.id+'\')">Mark completed</button>':"")+
       '<button class="mini-btn" onclick="document.getElementById(\'disputeBooking\').value=\''+b.id+'\';document.getElementById(\'disputeDetails\').focus()">Dispute</button></td></tr>';
   }).join(""):'<tr><td data-label="Bookings">No session bookings yet — book on the phone and monitoring starts here.</td></tr>';
@@ -10726,6 +11374,7 @@ function adminComplete(id){
   var b=state.bookings.filter(function(x){return x.id===id;})[0];if(!b)return;
   if(b.artistDecision!=="accepted"){toast("⛔ Cannot complete — artist acceptance was never recorded");auditLog("admin","Completion blocked — no artist acceptance","Booking "+id+" cannot complete before artist acceptance.",id);return;}
   var r=reconciliationCalc(b,state.payments);
+  if(escrowStatus(b)!=="payment_completed"){toast("⛔ Cannot complete — payment status is "+escrowLabel(b)+"; next: "+escrowNextAction(b).label);auditLog("admin","Completion blocked — payment not completed","Booking "+id+" payment status "+escrowLabel(b)+"; lifecycle unchanged.",id);return;}
   if(r.outstanding>0){toast("⛔ Cannot complete — "+fmtINR(r.outstanding)+" still outstanding");auditLog("admin","Completion blocked — outstanding balance","Booking "+id+" has "+fmtINR(r.outstanding)+" outstanding; lifecycle unchanged.",id);return;}
   if(transitionBooking(b,"completed","admin","Marked completed from admin console after full payment")){
     b.stage=Math.max(b.stage,8);syncBooking(b);saveDemo();renderOperations();
@@ -10740,12 +11389,18 @@ function raiseDispute(ev){
   var det=document.getElementById("disputeDetails").value.trim();
   if(!bid){toast("Book first — a dispute needs a booking ID");return false;}
   if(!det){toast("Describe what happened so Saathi can review");return false;}
-  var d={id:"DSP-"+Math.floor(100000+Math.random()*900000),bookingId:bid,category:cat,details:det,status:"Under review",outcome:"",time:new Date().toLocaleString("en-IN")};
-  state.disputes.push(d);
-  auditLog("user","Dispute raised",d.id+" ("+cat+") on booking "+bid+": "+det,bid);
-  auditLog("admin","Dispute under review",d.id+" assigned to Saathi/admin queue (demo).",bid);
-  saveDemo();renderOperations();
-  toast("Dispute "+d.id+" raised — under review");
+  var bk=state.bookings.filter(function(x){return x.id===bid;})[0];
+  if(bk){
+    state.booking=bk;state.selected=bk.artistId;
+    if(raiseEscrowDispute("organiser",cat+": "+det,bid)){
+      var ed=ensureEscrow(bk).dispute;
+      if(ed)(state.disputes||[]).forEach(function(x){if(x.id===ed.id)x.category=cat;});
+      auditLog("admin","Dispute under review",(ed?ed.id:"Dispute")+" assigned to Saathi/admin queue (demo); simulated release stopped.",bid);
+      saveDemo();renderOperations();
+      return false;
+    }
+  }
+  toast("⛔ Dispute cannot be raised on this booking state");
   return false;
 }
 function resolveDispute(id){
@@ -10754,10 +11409,14 @@ function resolveDispute(id){
   d.outcome=sel?sel.value:"Resolved";
   d.status="Resolved";
   auditLog("admin","Dispute resolved",id+" on booking "+d.bookingId+" — outcome: "+d.outcome+".",d.bookingId);
-  if(/Refund issued/.test(d.outcome)){
-    var b=state.bookings.filter(function(x){return x.id===d.bookingId;})[0];
-    if(b){state.booking=b;var r=reconciliationCalc(b,state.payments);
-      if(r.netPaid>0)ledgerAdd("REF-"+Date.now().toString(36).toUpperCase(),"refund",r.netPaid,state.payMethod,"Refunded (simulated gateway)");}
+  var b=state.bookings.filter(function(x){return x.id===d.bookingId;})[0];
+  if(b&&escrowStatus(b)==="dispute_under_review"){
+    state.booking=b;state.selected=b.artistId;
+    /* resolveEscrowDispute re-marks the dispute resolved and, for a
+       refund outcome, moves only the secured unreleased amount to
+       Refund Processing (no automatic refund guarantee). */
+    d.status="Under review";
+    resolveEscrowDispute(d.outcome,b.id);
   }
   saveDemo();renderOperations();
   toast("Dispute "+id+" resolved ✓");
@@ -11233,17 +11892,20 @@ function runTests(){
     return{pass:p1.cat==="Dance"&&p1.spec==="Dollu Kunitha"&&p1.city==="Mysuru"&&p2.spec==="Yakshagana"&&p2.city==="Udupi"&&p3.cat==="Storytelling"&&p3.city==="Haveri"&&fee==="9000"&&grp==="8"&&art==="Dance"&&reg==="Mysuru"&&langs==="Kannada, English"&&LANGCODE.kn==="kn-IN",
       detail:"“ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತ ಬೇಕು” → Dance/Dollu Kunitha/Mysuru; onboarding “ಒಂಬತ್ತು ಸಾವಿರ” → ₹9,000, “ಎಂಟು ಜನ” → 8, “ಡೊಳ್ಳು ಕುಣಿತ” → Dance. Recognition itself is the browser's (kn-IN); this checks parsing/extraction on a mocked transcript — no fake transcript is ever shown to users."};
   });
-  check("15 · Payment-tracking lifecycle Held → Released / Refunded (simulated)",function(){
-    var held=escrowState({stage:5,lifecycle:"approved",id:"KS-TEST-ESC1"});
-    var rel=escrowState({stage:7,lifecycle:"approved",id:"KS-TEST-ESC2"});
-    var done=escrowState({stage:8,lifecycle:"completed",id:"KS-TEST-ESC3"});
-    var pend=escrowState({stage:4,lifecycle:"approved",id:"KS-TEST-ESC4"});
-    return{pass:held==="held"&&rel==="released"&&done==="released"&&pend==="pending"&&/Advance tracked \(simulated\)/i.test(escrowNoteHTML({stage:5,lifecycle:"approved",id:"KS-TEST-ESC1"},quoteFor(15000))),
-      detail:"advance paid → Held; organiser confirms performance → Released; completed → Released; before payment → pending. Cancel-after-payment refund is covered by check 7. Simulated payment tracking — production uses a payment provider."};
+  check("15 · Simulated escrow-style payment protection lifecycle (simulated)",function(){
+    var held=escrowStatus({stage:5,lifecycle:"approved",artistId:0,id:"KS-TEST-ESC1"});
+    var rel=escrowStatus({stage:6,lifecycle:"approved",artistId:0,id:"KS-TEST-ESC2"});
+    var ev=escrowStatus({stage:7,lifecycle:"approved",artistId:0,id:"KS-TEST-ESC2B"});
+    var done=escrowStatus({stage:8,lifecycle:"completed",artistId:0,id:"KS-TEST-ESC3"});
+    var pend=escrowStatus({stage:4,lifecycle:"approved",artistId:0,id:"KS-TEST-ESC4"});
+    var note=escrowNoteHTML({stage:5,lifecycle:"approved",artistId:0,artistDecision:"accepted",id:"KS-TEST-ESC1"},quoteFor(15000));
+    return{pass:held==="advance_secured"&&rel==="advance_released"&&ev==="event_completed"&&done==="payment_completed"&&pend==="awaiting_payment"&&
+      note.indexOf(ESCROW_SIM_LABEL)>-1&&/Advance Secured/.test(note)&&/does not hold real customer funds/.test(note),
+      detail:"Awaiting Payment → Advance Secured → Advance Released → Event Completed · Balance Pending → Balance Secured → Balance Released · Payment Completed; legacy stage fixtures migrate into the same state machine. Exact label shown: "+ESCROW_SIM_LABEL+" KalaSetu does not hold real customer funds; real custody requires an authorised provider and regulatory approval."};
   });
   check("16 · Artist accept/decline wiring (state, audit, rescue)",function(){
     var srcOk=typeof artistAccept==="function"&&typeof artistDecline==="function"&&typeof renderArtist==="function";
-    var chipOk=escrowChip({stage:5,lifecycle:"approved",id:"KS-TEST-ART"}).indexOf("Advance tracked")>-1;
+    var chipOk=escrowChip({stage:5,lifecycle:"approved",artistId:0,id:"KS-TEST-ART"}).indexOf("Advance Secured")>-1;
     return{pass:srcOk&&chipOk,
       detail:"Artist view renders incoming request + full-fee earnings + payment-tracking status; Accept sets artistDecision, moves Pending→Approved (with organiser consent) / confirms an Approved booking, audit-logs and syncs dashboard; Decline sets rescue re-match with payment tracking untouched. Verified live in the phone Artist tab."};
   });
@@ -12145,9 +12807,9 @@ function runTests(){
     var pay=document.getElementById("paymentsInfo").textContent;
     var ok=/Designed to help artists receive/.test(pay)&&/full agreed fee/.test(pay)&&/₹25,000 \+ ₹1,250 = ₹26,250/.test(pay)&&/Advance ₹13,125, balance ₹13,125/.test(pay)&&/buyer service fee/.test(pay)&&
       !/Government Verified|Community Verified|Local Verified/.test((function(){var c=document.body.cloneNode(true);c.querySelectorAll("script,style").forEach(function(n){n.remove();});return c.textContent;})())&&/Document-checked \+ identity mock/.test(document.getElementById("trustRoadmap").textContent)&&
-      /explained once in Technical Console/.test(pay)&&!/recoverable from/.test(pay)&&
+      pay.indexOf(ESCROW_SIM_LABEL)>-1&&/does not hold real customer funds/.test(pay)&&!/recoverable from/.test(pay)&&
       /simulated/.test(pay)&&/never on a button click alone/.test(pay)&&
-      /Initiated/.test(pay)&&/Provider-confirmed/.test(pay)&&/Payout pending/.test(pay)&&/Refunded/.test(pay)&&
+      /Awaiting Payment/.test(pay)&&/Advance Secured/.test(pay)&&/Advance Released/.test(pay)&&/Event Completed/.test(pay)&&/Balance Secured/.test(pay)&&/Payment Completed/.test(pay)&&/Dispute Under Review/.test(pay)&&/Refund Processing/.test(pay)&&/Refunded/.test(pay)&&/Payment Failed/.test(pay)&&
       /self-declared/.test(document.getElementById("artistHome").textContent);
     return{pass:ok,detail:"Main App payments section reconciles the Karnataka Cultural Festival example ₹25,000 + ₹1,250 = ₹26,250 with ₹13,125/₹13,125 tranches, verification labels never claim government/community/local verification (document-checked + identity mock, demo evidence only), amounts plus a one-line pointer to the detailed proposed settlement rule in Console → Payments (no early-release detail in Main App), simulated labelling, separate initiated/provider-confirmed/booking-confirmed/payout-pending/paid/refunded states, and self-declared sample artists with no unearned badge."};
   });
@@ -12332,7 +12994,7 @@ function runTests(){
     var hist=document.getElementById("lyzrExecutionHistory"),stat=document.getElementById("lyzrIntegrationStatus");
     var cfg=document.getElementById("lyzrConfigDetails"),contract=document.getElementById("lyzrContractDetails");
     var dash=document.getElementById("dashboard").textContent;
-    var ok=!/escrow/i.test(mainText)&&/payment tracker|payment tracking/i.test(mainText)&&
+    var ok=mainText.indexOf(ESCROW_SIM_LABEL)>-1&&/does not hold real customer funds/.test(mainText)&&!/KalaSetu holds (your|real|customer)/i.test(mainText)&&
       /proposed provider-dependent/.test(mainText+document.body.textContent)&&
       !document.getElementById("coreLoop")&&!document.getElementById("journey")&&
       !!hist&&!!stat&&/reached Matching, then workspace credits were exhausted \(402\)/.test(hist.textContent)&&
@@ -12380,10 +13042,10 @@ function runTests(){
       !/paid in full/i.test(homeText)&&!/paid their full fee/i.test(homeText);
     var sumHtml=paySummaryHTML(quoteFor(25000),ARTISTS[0],{id:"KS-TEST-SUM",artistId:0,dateOff:4,stage:5,lifecycle:"approved"});
     var sumOk=/Artist fee/.test(sumHtml)&&/₹25,000/.test(sumHtml)&&/Buyer service fee/.test(sumHtml)&&/₹1,250/.test(sumHtml)&&
-      /Advance \(50%\)/.test(sumHtml)&&/Balance \(50%/.test(sumHtml)&&/₹13,125/.test(sumHtml)&&/artist share ₹12,500/.test(sumHtml)&&
-      /platform share ₹625/.test(sumHtml)&&/Payment status/.test(sumHtml)&&/Advance tracked \(simulated\)/.test(sumHtml)&&
-      /no real money moves/.test(sumHtml)&&!/recoverable|dispute window|early release/.test(sumHtml);
-    var paySrcOk=renderPay.toString().indexOf("Quote total")>-1&&renderPay.toString().indexOf("Advance (50%)")>-1&&renderPay.toString().indexOf("Balance (50%")>-1&&renderPay.toString().indexOf("paySummaryHTML")===-1&&renderPay.toString().indexOf("ledgerSplit")===-1&&renderPay.toString().indexOf("ledgerSplitHTML")===-1&&
+      /Advance \(50%\)/.test(sumHtml)&&/Balance \(50%/.test(sumHtml)&&/₹13,125/.test(sumHtml)&&/Artist receives in full/.test(sumHtml)&&/₹25,000/.test(sumHtml)&&
+      /Payment status/.test(sumHtml)&&/Advance Secured/.test(sumHtml)&&sumHtml.indexOf(ESCROW_SIM_LABEL)>-1&&
+      !/recoverable|dispute window|early release|artist share|platform share/.test(sumHtml);
+    var paySrcOk=renderPay.toString().indexOf("Total organiser payment")>-1&&renderPay.toString().indexOf("Advance (50%)")>-1&&renderPay.toString().indexOf("Remaining balance (50%)")>-1&&renderPay.toString().indexOf("escrowProgressHTML")>-1&&renderPay.toString().indexOf("ESCROW_SIM_LABEL")>-1&&renderPay.toString().indexOf("paySummaryHTML")===-1&&renderPay.toString().indexOf("ledgerSplit")===-1&&renderPay.toString().indexOf("ledgerSplitHTML")===-1&&
       renderQuote.toString().indexOf("paySummaryHTML")>-1&&renderQuote.toString().indexOf("ledgerSplitHTML")===-1&&
       renderQuote.toString().indexOf("full agreed fee")>-1;
     var payDetails=document.querySelectorAll("#consolePay details.pay-detail");
@@ -12400,10 +13062,10 @@ function runTests(){
       /not counted in the six/.test(document.getElementById("hexGrid").textContent)&&
       /answered once below in Integration status/.test(document.getElementById("agents").textContent)&&!/402/.test(document.getElementById("agents").textContent)&&
       !/Orchestrated sequence/.test(document.getElementById("consoleOrchestrator").innerHTML);
-    var generatedOk=!/escrow/i.test(genText)&&
-      genText.indexOf("✅ Payment tracking: Released to artist (simulated)")>-1&&
-      /Payment tracking: Advance tracked \(simulated\)/.test(genText)&&
-      /Payment tracking: Refunded \(simulated\)/.test(genText);
+    var generatedOk=genText.indexOf(ESCROW_SIM_LABEL)>-1&&/does not hold real customer funds/.test(genText)&&
+      /Balance Released · Payment Completed/.test(genText)&&
+      /Advance Secured/.test(genText)&&
+      /Refund Processing|Refunded/.test(genText);
     /* 5:45 PM QC: research-stat labels at every appearance + Lyzr four states + no misleading voice title */
     var qcText=clone.textContent;
     var qcLabelCount=(qcText.match(/preliminary team research estimate/g)||[]).length;
@@ -12453,7 +13115,7 @@ function runTests(){
       /Trust & verification/.test(caps.textContent)&&/Booking \+ payment tracking/.test(caps.textContent)&&
       !!document.getElementById("dashSecondary")&&/Artist opportunities/.test(document.getElementById("dashboard").textContent)&&
       !document.getElementById("bfAudience")&&!/\b(?:guests?|audience)\b/i.test(document.getElementById("briefForm").textContent+" "+document.getElementById("demoPresets").textContent);
-    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk&&simpleOk,detail:"parts simplification="+simpleOk+" release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" navFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainNoEscrow="+!/escrow/i.test(mainText)+" generatedNoEscrow="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses payment-tracking language, including generated tracker reconciliation, receipt and payment-tracking note/chip checked from fixtures in pending/held/released/refunded states (escrow concepts explained only in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the Connecting India's Folk Artists headline with the exact supporting line and no paid-in-full claim; public quote renders the five-item payment summary and the pay screen is simple end-to-end (quote total, advance, balance, artist-receives-full-fee, one Pay button, simulated label, then tracker — no tranche-split text wall or early-release/dispute/recovery detail); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. Micro-fix: the three unsupported statistics are removed from prominent homepage/dashboard displays (homepage sentence, dashboard stat cards + footnote), with no substitute statistic; remaining labelled preliminary-estimate discussion stays only in technical/business expandables and the voice reply (no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures no longer appear as prominent homepage/dashboard statistics, with no invented citation; the five-destination role navigation and the restored in-phone bottom nav (inside the phone frame) are both visible, and Home/Discover/Bookings/Payments/Profile each activate their screen with the active destination highlighted in both navs; Evidence Kit counter reads 1 recorded real conversation (Vijay, Mallakamba artist, 13 Dec 2026) as early field validation, not complete, transcript/quote pending. Final simplification: main nav is exactly Home | Discover Artists | Bookings | Payments | Profile; homepage first screen carries KalaSetu AI, headline, short description, one cultural visual, one primary Judge Demo entry and Use Real Application secondary with the demo button visible, then four steps, Why KalaSetu AI three reasons and one final demo CTA (art forms + four core capabilities + field-evidence audio kept in Field Evidence, artist dashboard to Profile, footer to Discover/Console, nothing deleted); dashboard leads with upcoming/requests/payment status/artist opportunities and secondary separation/income collapsed; Judge Console is six areas with Lyzr, Code Explorer and roadmap consolidated into expandables, implemented/simulated/tested/planned distinguished; Heritage stays optional; no removed brief field. Correction 3: System Overview leads with a 30-second judge summary (what / how the six agents + Orchestrator work together / works / simulated / planned) and carries no 402 or backend-scaffold repetition; the Lyzr four states, deterministic browser execution, deployment, 12 Dec partial/402 history and planned production backend/proxy are explained once in Six Agents + Orchestrator (Integration status + Execution history), with one-line pointers in Overview, Orchestrator, workflow log, Code Explorer, Testing report, roadmap and production plan; workflow diagram + separate Orchestrator unchanged; Advanced/Dev API configuration and contract remain collapsed details, evidence preserved."};
+    return{pass:ok&&generatedOk&&heritageOk&&dashOk&&supaOk&&firstOk&&ptrOk&&homeOk&&sumOk&&paySrcOk&&detailOk&&wfOk&&qcOk&&releaseOk&&simpleOk,detail:"parts simplification="+simpleOk+" release556="+(releaseOk+"(backend="+backendOk+" unsupportedStats="+unsupportedOk+" navFiveDestinations="+navReleaseOk+" evidence0="+evidenceOk+")")+" qc545="+(qcOk+"(labels="+qcLabelCount+")")+" homeWording="+homeOk+" paySummary="+sumOk+" paySrc="+paySrcOk+" consolePayExpandables="+detailOk+" oneDiagram="+wfOk+" ptrOnly="+ptrOk+" mainEscrowLabel="+(mainText.indexOf(ESCROW_SIM_LABEL)>-1)+" generatedEscrowLabel="+generatedOk+" heritage="+heritageOk+" dash="+dashOk+" supaWarn="+supaOk+" consoleFirst="+firstOk+". Main App uses the exact simulated escrow-style payment protection label with no claim that KalaSetu holds real funds, including generated tracker reconciliation, receipt and status note/chip checked from fixtures in awaiting/secured/released/completed/refunded states (settlement detail in Console Payments); duplicated core-loop/journey sections removed; Heritage is independent/optional (Destinations → Guides → Experiences → Optional Booking, guide tick optional); dashboard leads with actual demo bookings/payment status, then separation, pilot targets, then sample/illustrative; Home slimmed (no duplicated journey lines); detailed 20% rule only in Console Payments with Main App pointers; Code Explorer distinguishes real index.html functions and the backend/lyzr_client.py client scaffold from planned production architecture; roadmap shows Implemented/Simulated/Proposed/Planned statuses, no readiness percentages; one Lyzr Integration status + one Execution history (402 record once), API configuration/payloads collapsed on request; Supabase demo anonymous-policy warning visible in the card; Console Overview leads with the clean six-agent + Orchestrator workflow. 5:28 PM polish: homepage uses the Connecting India's Folk Artists headline with the exact supporting line and no paid-in-full claim; public quote renders the simple payment summary and the pay screen is simple end-to-end (artist/event, artist fee, service fee, total, advance, remaining balance, current status, progress, one next action, exact simulated label — tranche split, references and audit trail only in the details section); that detail sits in closed expandable Console Payments sections under a visible summary; one authoritative diagram (Orchestrator bar + six numbered agents in sequence) with tap-to-expand input/processing/output/failure handling, repeated sequence removed from Overview/Orchestrator. Micro-fix: the three unsupported statistics are removed from prominent homepage/dashboard displays (homepage sentence, dashboard stat cards + footnote), with no substitute statistic; remaining labelled preliminary-estimate discussion stays only in technical/business expandables and the voice reply (no bare team-research or cited-in-deck label, no invented citation); Lyzr four states listed once in Integration status (deterministic browser / deployed SuperFlow / partial live 12 Dec 402 / production server proxy required, no completed live six-agent claim); guided-tour voice title no longer implies typing is unavailable. 5:56 PM release check: backend/lyzr_client.py is labelled an existing client scaffold only, while the deployed production backend/proxy is planned, not implemented (Integration status, connector warning, network-error text and Code Explorer agree; old implemented-proxy wording absent); unsupported figures no longer appear as prominent homepage/dashboard statistics, with no invented citation; the five-destination role navigation and the restored in-phone bottom nav (inside the phone frame) are both visible, and Home/Discover/Bookings/Payments/Profile each activate their screen with the active destination highlighted in both navs; Evidence Kit counter reads 1 recorded real conversation (Vijay, Mallakamba artist, 13 Dec 2026) as early field validation, not complete, transcript/quote pending. Final simplification: main nav is exactly Home | Discover Artists | Bookings | Payments | Profile; homepage first screen carries KalaSetu AI, headline, short description, one cultural visual, one primary Judge Demo entry and Use Real Application secondary with the demo button visible, then four steps, Why KalaSetu AI three reasons and one final demo CTA (art forms + four core capabilities + field-evidence audio kept in Field Evidence, artist dashboard to Profile, footer to Discover/Console, nothing deleted); dashboard leads with upcoming/requests/payment status/artist opportunities and secondary separation/income collapsed; Judge Console is six areas with Lyzr, Code Explorer and roadmap consolidated into expandables, implemented/simulated/tested/planned distinguished; Heritage stays optional; no removed brief field. Correction 3: System Overview leads with a 30-second judge summary (what / how the six agents + Orchestrator work together / works / simulated / planned) and carries no 402 or backend-scaffold repetition; the Lyzr four states, deterministic browser execution, deployment, 12 Dec partial/402 history and planned production backend/proxy are explained once in Six Agents + Orchestrator (Integration status + Execution history), with one-line pointers in Overview, Orchestrator, workflow log, Code Explorer, Testing report, roadmap and production plan; workflow diagram + separate Orchestrator unchanged; Advanced/Dev API configuration and contract remain collapsed details, evidence preserved."};
   });
 
   check("63 · Regression (judge audit Fix 1) — rejection/completion state consistency",function(){
@@ -12536,6 +13198,119 @@ function runTests(){
     return{pass:sideOk&&navOk,
       detail:"desktop sidebar is the single desktop nav (5 destinations with active state, plus Plan Event, Artist View, Judge Demo, Six Agents and Console; the duplicate top role-nav is hidden at desktop widths only, mobile nav unchanged); Payments opens the Payments screen even in Artist role (was Artist View), Artist View is a separate destination, and role-nav Payments agrees (payments="+payPage+", artist="+artPage+", rolePayments="+rolePayPage+")."};
   });
+  check("67 · Escrow-style protection happy path — secured → released → completed, ledger reconciles",function(){
+    var b={id:"KS-TEST-ESC-HAPPY",artistId:0,dateOff:4,eventDateISO:inputDateForOffset(4),created:Date.now(),stage:4,lifecycle:"approved",artistDecision:"accepted",consent:true,revisedFee:25000,rating:0,payRefs:{},briefSnapshot:{eventName:"Karnataka Cultural Festival",eventType:"Cultural programme",city:"Bengaluru",source:"test"}};
+    state.booking=b;state.bookings=[b];state.payments=[];ensureEscrow(b);
+    var amt=ensureEscrow(b).amounts;
+    var amountsOk=amt.artistFee===25000&&amt.serviceFee===1250&&amt.total===26250&&amt.advance===13125&&amt.balance===13125&&amt.artistReceives===25000&&
+      amt.advanceArtist===12500&&amt.advancePlatform===625&&amt.balanceArtist===12500&&amt.balancePlatform===625;
+    var nextOk=escrowNextAction(b).key==="pay-advance"&&escrowNextAction(b).amount===13125;
+    ledgerAdd("PAY-TEST-ESC-A","advance",13125,"UPI","Confirmed — Advance Secured (simulated gateway)",b);
+    b.stage=5;ensureEscrow(b).refs.advance="PAY-TEST-ESC-A";
+    var secured=escrowTransition(b,"advance_secured","system","Advance Secured","test advance secured","PAY-TEST-ESC-A",13125);
+    var released=releaseAdvance();
+    var dupRelease=!releaseAdvance()&&state.payments.filter(function(x){return x.mode==="advance release";}).length===1;
+    var orgFirst=confirmEventCompletion("organiser")&&escrowStatus(b)==="advance_released";
+    var dupConfirm=!confirmEventCompletion("organiser");
+    var completed=confirmEventCompletion("artist")&&escrowStatus(b)==="event_completed"&&b.stage===7;
+    ledgerAdd("PAY-TEST-ESC-B","balance",13125,"UPI","Confirmed — Balance Secured (simulated gateway)",b);
+    ensureEscrow(b).refs.balance="PAY-TEST-ESC-B";
+    var balSecured=escrowTransition(b,"balance_secured","system","Balance Secured","test balance secured","PAY-TEST-ESC-B",13125);
+    var balReleased=releaseBalance()&&escrowStatus(b)==="payment_completed"&&lifecycleOf(b)==="completed"&&b.stage===8;
+    var dupBal=!releaseBalance()&&state.payments.filter(function(x){return x.mode==="balance release";}).length===1;
+    var invalid=!escrowTransition(b,"advance_secured","system","Invalid","must be blocked",null,0,{quiet:true});
+    var rec=reconciliationCalc(b,state.payments);
+    var refs=[ensureEscrow(b).refs.advance,ensureEscrow(b).refs.advanceRelease,ensureEscrow(b).refs.balance,ensureEscrow(b).refs.balanceRelease];
+    var refsOk=refs.every(Boolean)&&new Set(refs).size===4;
+    var auditOk=ensureEscrow(b).history.length>=6;
+    state.booking=null;state.bookings=[];state.payments=[];
+    return{pass:amountsOk&&nextOk&&secured&&released&&dupRelease&&orgFirst&&dupConfirm&&completed&&balSecured&&balReleased&&dupBal&&invalid&&refsOk&&auditOk&&
+      rec.grossPaid===26250&&rec.outstanding===0&&rec.reconciled,
+      detail:"festival booking calculated from actual values: ₹25,000 + ₹1,250 = ₹26,250, advance/balance ₹13,125 each (artist ₹12,500 + platform ₹625 per tranche, artist receives full ₹25,000). Booking Confirmed → Advance Secured → Advance Released → organiser+artist Event Completed → Balance Secured → Balance Released · Payment Completed. Duplicate release/confirmation blocked, invalid Payment Completed → Advance Secured blocked, four unique references, audit history recorded, organiser-paid ledger ₹26,250 with release entries excluded from paid totals (no double-counting), outstanding ₹0 reconciled."};
+  });
+  check("68 · Escrow-style protection payment failure — never secured, safe retry",function(){
+    var b={id:"KS-TEST-ESC-FAIL",artistId:0,dateOff:4,created:Date.now(),stage:4,lifecycle:"approved",artistDecision:"accepted",consent:true,revisedFee:25000,payRefs:{},briefSnapshot:{eventName:"Festival",city:"Bengaluru"}};
+    state.booking=b;state.bookings=[b];state.payments=[];ensureEscrow(b);
+    ledgerAdd("PAY-TEST-ESC-F","advance",13125,"UPI","Failed — gateway timeout (simulated)",b);
+    var failed=escrowPaymentFailed(b,"advance","PAY-TEST-ESC-F",13125);
+    var notSecured=escrowStatus(b)==="payment_failed"&&escrowPaid(b,"advance")===0&&escrowNextAction(b).key==="retry";
+    ledgerAdd("PAY-TEST-ESC-F","advance",13125,"UPI","Confirmed — Advance Secured (simulated gateway)",b);
+    b.stage=5;
+    var retried=escrowTransition(b,"advance_secured","system","Advance Secured","retry succeeded","PAY-TEST-ESC-F",13125);
+    var oneRef=state.payments.filter(function(x){return x.ref==="PAY-TEST-ESC-F";}).length===1;
+    state.booking=null;state.bookings=[];state.payments=[];
+    return{pass:failed&&notSecured&&retried&&oneRef&&escrowStatus(b)==="advance_secured",
+      detail:"simulated gateway failure moves the booking to Payment Failed with ₹0 secured and a Retry advance next action; the retry succeeds on the same reference to Advance Secured with one ledger entry (no duplicate charge)."};
+  });
+  check("69 · Escrow-style protection dispute stops release, resolution resumes",function(){
+    var savedDisputes=state.disputes;state.disputes=[];
+    try{
+      var b={id:"KS-TEST-ESC-DISPUTE",artistId:0,dateOff:4,created:Date.now(),stage:5,lifecycle:"approved",artistDecision:"accepted",consent:true,revisedFee:25000,payRefs:{},briefSnapshot:{eventName:"Festival",city:"Bengaluru"}};
+      state.booking=b;state.bookings=[b];
+      state.payments=[{ref:"PAY-TEST-ESC-D",mode:"advance",amount:13125,method:"UPI",status:"Confirmed — Advance Secured (simulated gateway)",statusCode:"confirmed",bookingId:b.id}];
+      ensureEscrow(b);
+      var raised=raiseEscrowDispute("organiser","Test dispute — release must stop",b.id);
+      var blocked=escrowStatus(b)==="dispute_under_review"&&!releaseAdvance()&&escrowStatus(b)==="dispute_under_review";
+      var resolved=resolveEscrowDispute("Resolved in demo review — release may continue",b.id)&&escrowStatus(b)==="advance_secured";
+      var released=releaseAdvance()&&escrowStatus(b)==="advance_released";
+      return{pass:raised&&blocked&&resolved&&released&&state.disputes.length===1&&state.disputes[0].status==="Resolved",
+        detail:"raising a dispute shows Dispute Under Review and releaseAdvance is blocked with state unchanged; demo-review resolution returns the booking to Advance Secured and the milestone release then succeeds. The console dispute record and payment status stay in sync."};
+    }finally{state.disputes=savedDisputes;state.booking=null;state.bookings=[];state.payments=[];}
+  });
+  check("70 · Escrow-style protection organiser cancellation — refund processing → refunded",function(){
+    var b={id:"KS-TEST-ESC-CANCEL",artistId:0,dateOff:4,created:Date.now(),stage:5,lifecycle:"approved",artistDecision:"accepted",consent:true,revisedFee:25000,payRefs:{},briefSnapshot:{eventName:"Festival",city:"Bengaluru"}};
+    state.booking=b;state.bookings=[b];
+    state.payments=[{ref:"PAY-TEST-ESC-C",mode:"advance",amount:13125,method:"UPI",status:"Confirmed — Advance Secured (simulated gateway)",statusCode:"confirmed",bookingId:b.id}];
+    ensureEscrow(b);
+    var cancelled=cancelBooking("Event cancelled by organiser","user");
+    var processing=escrowStatus(b)==="refund_processing"&&ensureEscrow(b).cancellation.refundAmount===13125&&/no automatic refund guarantee/i.test(ensureEscrow(b).cancellation.note);
+    var refunded=completeEscrowRefund()&&escrowStatus(b)==="refunded";
+    var dup=!completeEscrowRefund();
+    var rec=reconciliationCalc(b,state.payments);
+    state.booking=null;state.bookings=[];state.payments=[];
+    return{pass:cancelled&&processing&&refunded&&dup&&rec.netPaid===0&&rec.reconciled,
+      detail:"organiser cancels after Advance Secured (self-declared artist, 0% early): still-held ₹13,125 moves to Refund Processing under the agreement terms with no automatic refund guarantee, then Refunded in the simulation; duplicate refund completion blocked and net paid reconciles to ₹0."};
+  });
+  check("71 · Escrow-style protection artist cancellation + released amount not re-refunded",function(){
+    var b={id:"KS-TEST-ESC-ARTCANCEL",artistId:0,dateOff:4,created:Date.now(),stage:5,lifecycle:"approved",artistDecision:"accepted",consent:true,revisedFee:25000,payRefs:{},briefSnapshot:{eventName:"Festival",city:"Bengaluru"}};
+    state.booking=b;state.bookings=[b];
+    state.payments=[{ref:"PAY-TEST-ESC-AC",mode:"advance",amount:13125,method:"UPI",status:"Confirmed — Advance Secured (simulated gateway)",statusCode:"confirmed",bookingId:b.id}];
+    ensureEscrow(b);
+    var artistCancelled=artistCancelBooking()&&escrowStatus(b)==="refund_processing"&&ensureEscrow(b).cancellation.by==="artist";
+    var b2={id:"KS-TEST-ESC-BALCANCEL",artistId:0,dateOff:7,created:Date.now(),stage:7,lifecycle:"approved",artistDecision:"accepted",consent:true,revisedFee:25000,payRefs:{},briefSnapshot:{eventName:"Festival",city:"Bengaluru"}};
+    state.booking=b2;state.bookings=[b2];
+    state.payments=[
+      {ref:"PAY-TEST-ESC-BA",mode:"advance",amount:13125,method:"UPI",status:"Confirmed — Advance Secured (simulated gateway)",statusCode:"confirmed",bookingId:b2.id},
+      {ref:"REL-TEST-ESC-BA",mode:"advance release",amount:13125,method:"Simulated provider",status:"Released (simulated escrow-style protection)",statusCode:"released",bookingId:b2.id},
+      {ref:"PAY-TEST-ESC-BB",mode:"balance",amount:13125,method:"UPI",status:"Confirmed — Balance Secured (simulated gateway)",statusCode:"confirmed",bookingId:b2.id}];
+    ensureEscrow(b2);ensureEscrow(b2).status="balance_secured";
+    var balCancel=cancelBooking("Cancelled by organiser after balance secured","user");
+    var onlyBalance=escrowStatus(b2)==="refund_processing"&&ensureEscrow(b2).cancellation.refundAmount===13125;
+    state.booking=null;state.bookings=[];state.payments=[];
+    return{pass:artistCancelled&&balCancel&&onlyBalance,
+      detail:"artist cancellation after Advance Secured moves the secured amount to Refund Processing recorded as cancelled by artist. Cancelling after Balance Secured refunds only the still-held balance tranche (₹13,125) — the already-released advance is not refunded again or double-counted."};
+  });
+  check("72 · Escrow-style protection persistence, actual-fee maths and cross-view consistency",function(){
+    var b={id:"KS-TEST-ESC-PERSIST",artistId:4,dateOff:7,created:Date.now(),stage:6,lifecycle:"approved",artistDecision:"accepted",consent:true,payRefs:{advance:"PAY-TEST-ESC-P"},briefSnapshot:{eventName:"Coastal Festival",city:"Udupi"}};
+    state.booking=b;state.bookings=[b];
+    state.payments=[{ref:"PAY-TEST-ESC-P",mode:"advance",amount:escrowQuote(b).half,method:"UPI",status:"Confirmed — Advance Secured (simulated gateway)",statusCode:"confirmed",bookingId:b.id}];
+    ensureEscrow(b);ensureEscrow(b).refs.advanceRelease="REL-TEST-ESC-P";
+    var amt=ensureEscrow(b).amounts;
+    var actualOk=amt.artistFee===ARTISTS[4].fee&&amt.serviceFee===Math.round(ARTISTS[4].fee*0.05)&&amt.total===amt.artistFee+amt.serviceFee&&amt.advance===amt.total/2;
+    var roundTrip=sanitizeEscrow(JSON.parse(JSON.stringify(ensureEscrow(b))));
+    var persistOk=roundTrip&&roundTrip.status==="advance_released"&&roundTrip.refs.advanceRelease==="REL-TEST-ESC-P"&&roundTrip.history.length>=1;
+    renderPay();renderPaymentsList();renderBookings();renderArtist();
+    var payHtml=document.getElementById("payBox").innerHTML;
+    var viewsOk=payHtml.indexOf(ESCROW_SIM_LABEL)>-1&&/Advance Released/.test(payHtml)&&/Confirm event completed \(organiser\)/.test(payHtml)&&
+      /Advance Released/.test(document.getElementById("paymentsBox").innerHTML)&&
+      /Advance Released/.test(document.getElementById("bookingsBox").innerHTML)&&
+      /Advance Released/.test(document.getElementById("artistBox").innerHTML);
+    var onePrimary=(payHtml.match(/btn-gold-full/g)||[]).length===1;
+    var detailsOk=/More options &amp; payment details/.test(payHtml)&&/REL-TEST-ESC-P/.test(payHtml)&&/Audit trail/.test(payHtml)&&/authorised payment provider/.test(payHtml);
+    state.booking=null;state.bookings=[];state.payments=[];
+    return{pass:actualOk&&persistOk&&viewsOk&&onePrimary&&detailsOk,
+      detail:"a non-festival booking calculates from that artist's actual fee ("+fmtINR(amt.artistFee)+" + "+fmtINR(amt.serviceFee)+" = "+fmtINR(amt.total)+", split "+fmtINR(amt.advance)+"/"+fmtINR(amt.balance)+"), never the festival example. Escrow status, references and audit history survive a JSON storage round-trip (refresh-safe in the existing demo store), and Payment, Payments list, Bookings and Artist views all show Advance Released with the same next action. The mobile payment screen has one primary action; references, split and audit trail sit in the details section."};
+  });
   state.bookedSlots=savedBookedSlots;state.verifications=savedVerifications;state.trustMeta=savedTrustMeta;state.verifyJourney=savedJourney;state.myArtistId=savedMyArtist;state.customArtists=savedCustomArtists;state.session=savedSession;savedRegistryArtists.forEach(function(x){if(!ARTISTS.some(function(y){return y.id===x.id;}))ARTISTS.push(x);});
   state.bookings=savedSessionBookings;state.booking=savedSessionBooking;state.payments=savedSessionPayments;
   state.selected=savedSelected;state.brief=savedBrief;state.matches=savedMatches;state.caseFile=savedCaseFile;
@@ -12557,7 +13332,7 @@ function runTests(){
       return '<div class="test-row"><span class="test-badge '+(r.pass?"test-pass":"test-fail")+'">'+(r.pass?"✓ PASS":"✕ FAIL")+'</span><div><b>'+esc(r.name)+'</b><br><span style="color:var(--mut)">'+esc(r.detail)+'</span></div></div>';
     }).join("");
   var tc=document.getElementById("testsCard");if(tc&&typeof gotoSection==="function")gotoSection("testsCard");
-  auditLog("system","End-to-end tests run",passed+"/"+results.length+" scenarios passed (quote maths, matching + score-breakdown reconciliation, dashboard count/activity/collected-revenue consistency + real quote-selection dashboard sync and four-way sample/target/session/field separation, projection costs disclosed (gateway/support/facilitator/operating), three-party payment ledger + trust-tiered early release (0% self-declared / 20% Saathi field-checked-or-above, no-show recovery rule, matching/provider eligibility, sync rehearsal wake/Plan-B/mobile-data checklist), matching tiers/hard-constraint gating, case isolation + atomic reset with in-page dashboard clearing, agent/Lyzr + dashboard claims honesty, overpayment + receipt accuracy, hard eligibility gates (budget/group/availability/language), manual correction + onboarding validation + case-file consistency + no false verification, duplicate, calendar, payment retry, partial, refund, lifecycle, sandbox isolation, Kannada voice parsing, payment tracking, artist accept/decline, registry scale, judge-first view, heritage guides interface wiring, unit-economics calculator, trust ladder gates + duplicate identity, Supabase REST shape (mocked), case-link round-trip, field-kit counters, canonical-journey/Advanced layout, Lyzr contract payload (preferred_language/contact_information.email/required_specialisations, future-only brief) + waiting_for_approval + list-form approval schema resolve + 402 credits diagnosis + agent-chat chaining on mocked responses).");
+  auditLog("system","End-to-end tests run",passed+"/"+results.length+" scenarios passed (quote maths, matching + score-breakdown reconciliation, dashboard count/activity/collected-revenue consistency + real quote-selection dashboard sync and four-way sample/target/session/field separation, projection costs disclosed (gateway/support/facilitator/operating), three-party payment ledger + trust-tiered early release (0% self-declared / 20% Saathi field-checked-or-above, no-show recovery rule, matching/provider eligibility, sync rehearsal wake/Plan-B/mobile-data checklist), matching tiers/hard-constraint gating, case isolation + atomic reset with in-page dashboard clearing, agent/Lyzr + dashboard claims honesty, simulated escrow-style payment protection (secured/released/completed, failure-retry, dispute block, organiser/artist cancellation refund processing, persistence + cross-view consistency), overpayment + receipt accuracy, hard eligibility gates (budget/group/availability/language), manual correction + onboarding validation + case-file consistency + no false verification, duplicate, calendar, payment retry, partial, refund, lifecycle, sandbox isolation, Kannada voice parsing, payment tracking, artist accept/decline, registry scale, judge-first view, heritage guides interface wiring, unit-economics calculator, trust ladder gates + duplicate identity, Supabase REST shape (mocked), case-link round-trip, field-kit counters, canonical-journey/Advanced layout, Lyzr contract payload (preferred_language/contact_information.email/required_specialisations, future-only brief) + waiting_for_approval + list-form approval schema resolve + 402 credits diagnosis + agent-chat chaining on mocked responses).");
   toast("Tests: "+passed+"/"+results.length+" passed");
   return results;
 }
@@ -12973,7 +13748,7 @@ function jwOrgAuto(step){
       var bb=jwBooking();
       if(bb&&bb.stage>=5){
         jw.confirmationViewed=true;
-        jw.msg="✓ Artist accepted and the simulated advance of "+fmtINR(jwBookingQuote(bb).half)+" is tracked as paid — booking "+bb.id+" confirmed on the same record at "+fmtINR(jwBookingQuote(bb).total)+" total. No real money moved.";
+        jw.msg="✓ Artist accepted and the simulated advance of "+fmtINR(jwBookingQuote(bb).half)+" is Advance Secured — booking "+bb.id+" confirmed on the same record at "+fmtINR(jwBookingQuote(bb).total)+" total. No real money moved.";
         jw.msgWarn=false;
       }else{
         jw.msg="The simulated advance did not complete (gateway failure is simulated in this prototype) — press Replay to retry the same payment safely; no duplicate charge is created.";
@@ -13495,7 +14270,7 @@ function jwRefreshMsg(){
     jw.msgWarn=false;return;
   }
   if(b&&b.artistDecision==="accepted"&&b.stage>=5&&/being tracked|watch the phone/.test(jw.msg)){
-    jw.msg="✓ Artist accepted and the simulated advance of "+fmtINR(jwBookingQuote(b).half)+" is tracked as paid — booking "+b.id+" confirmed on the same record at "+fmtINR(jwBookingQuote(b).total)+" total. No real money moved.";
+    jw.msg="✓ Artist accepted and the simulated advance of "+fmtINR(jwBookingQuote(b).half)+" is Advance Secured — booking "+b.id+" confirmed on the same record at "+fmtINR(jwBookingQuote(b).total)+" total. No real money moved.";
     jw.msgWarn=false;return;
   }
   if(b&&(b.artistDecision==="accepted"||b.artistDecision==="declined")&&/has not responded|awaiting artist/i.test(jw.msg)){
@@ -13767,20 +14542,21 @@ function jwStep7HTML(){
     dec==="declined"?'<div class="jw-status bad"><b>✕ Not confirmed — the artist rejected booking '+esc(b.id)+'.</b> No payment is requested and earnings from this booking are ₹0.</div>':
     (lifecycleOf(b)==="completed"||b.stage>=8)?'<div class="jw-status ok"><b>✅ Completed — artist paid in full (simulated).</b> Booking '+esc(b.id)+' · total '+fmtINR(q.total)+counterNote+' · balance ₹0 due.</div>':
     (lifecycleOf(b)==="cancelled"||lifecycleOf(b)==="rejected")?'<div class="jw-status bad"><b>✕ '+esc(bookingStatusLabel(b))+' — booking '+esc(b.id)+'.</b> No further payment is requested.</div>':
-    (dec==="accepted"&&b.stage>=5)?'<div class="jw-status ok"><b>✅ Confirmed — artist accepted and simulated advance tracked as paid.</b> Booking '+esc(b.id)+' · total '+fmtINR(q.total)+counterNote+' · balance '+fmtINR(q.half)+' after the performance (simulated).</div>':
+    (dec==="accepted"&&b.stage>=5)?'<div class="jw-status ok"><b>✅ Confirmed — artist accepted and simulated advance Advance Secured.</b> Booking '+esc(b.id)+' · total '+fmtINR(q.total)+counterNote+' · balance '+fmtINR(q.half)+' after the performance (simulated).</div>':
     dec==="accepted"?'<div class="jw-status wait"><b>⏳ Artist accepted — simulated advance processing in the phone…</b> The tracker opens automatically; no real money moves.</div>':
     '<div class="jw-status wait"><b>⏳ Awaiting artist response</b> on booking '+esc(b.id)+'.</div>';
   return head+banner+'<div class="jw-card"><h3>Booking &amp; payment tracking</h3>'+
   (b?'<ul class="jw-timeline">'+
   li(true,"Request submitted — booking "+esc(b.id)+" at "+fmtINR(q.total)+counterNote+" (simulated)")+
   li(dec==="accepted",dec==="accepted"?"Artist accepted":dec==="declined"?"Artist rejected — not confirmed, no payment requested":"Artist acceptance pending",dec==="declined")+
-  li(b.stage>=5,b.stage>=5?"Advance "+fmtINR(q.half)+" tracked as paid (simulated)":"Advance "+fmtINR(q.half)+" — simulated payment")+
+  li(b.stage>=5,b.stage>=5?"Advance "+fmtINR(q.half)+" Advance Secured (simulated)":"Advance "+fmtINR(q.half)+" — simulated payment")+
   li(dec==="accepted"&&b.stage>=5,dec==="accepted"&&b.stage>=5?"Confirmed":"Confirmed — after acceptance + simulated advance")+
   li(b.stage>=8||lifecycleOf(b)==="completed",(b.stage>=8||lifecycleOf(b)==="completed")?"Completed":"Completed — after performance and simulated balance")+
   '</ul>':"")+jwQuoteHTML()+
   '<div class="jw-sim">SIMULATED PAYMENT — NO REAL MONEY TRANSFERRED<small>KalaSetu does not hold funds or make payouts in this prototype. Production requires an authorised payment provider with provider-approved settlement.</small></div>'+
   '<div class="jw-rows"><div class="jw-row"><span>Advance status</span><b>'+(b&&b.stage>=5?"Paid (simulated) ✓":dec==="declined"?"Not requested — booking rejected":b&&(lifecycleOf(b)==="cancelled"||lifecycleOf(b)==="rejected")?"Not taken — booking "+lifecycleOf(b):"Processing / due — simulated")+'</b></div>'+
-  '<div class="jw-row"><span>Balance status</span><b>'+(b&&(lifecycleOf(b)==="completed"||b.stage>=8)?"Paid (simulated) ✓ · ₹0 due":dec==="declined"?"Not requested — booking rejected":b&&(lifecycleOf(b)==="cancelled"||lifecycleOf(b)==="rejected")?"Not taken — booking "+lifecycleOf(b):fmtINR(q.half)+" after performance — simulated")+'</b></div>'+
+  '<div class="jw-row"><span>Payment protection</span><b>'+(b?esc(escrowLabel(b))+" · Next: "+esc(escrowNextAction(b).label):"Awaiting Payment")+'</b></div>'+
+  '<div class="jw-row"><span>Balance status</span><b>'+(b&&escrowStatus(b)==="payment_completed"?"Balance Released (simulated) ✓ · ₹0 due":b&&escrowStatus(b)==="balance_secured"?"Balance Secured — release next":dec==="declined"?"Not requested — booking rejected":b&&(lifecycleOf(b)==="cancelled"||lifecycleOf(b)==="rejected")?"Not taken — booking "+lifecycleOf(b):fmtINR(q.half)+" Balance Pending after event completion — simulated")+'</b></div>'+
   '<div class="jw-row"><span>Booking</span><b>'+(b?esc(b.id)+" · "+esc(bookingStatusLabel(b)):"No demo booking yet")+'</b></div></div></div>'+
   '<div class="jw-card"><h3>Live vs browser vs simulated</h3><div class="jw-rows">'+
   '<div class="jw-row"><span>Live agent execution</span><b>Lyzr SuperFlow: 3 agents executed 12 Dec, reached Matching</b></div>'+
