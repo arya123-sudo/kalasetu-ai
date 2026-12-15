@@ -9,4 +9,4 @@ def test_db_reserve_before_finalize_no_cases():
     assert r.calls==["get","reserve","finalize"]; assert CASES==before; assert out["version"]==2
 class DupRepo(FakeRepo):
     def reserve(self,cid,key): return False
-def test_duplicate_no_execute(): assert run_step_db("c1","saathi",{"text":"hi"},DupRepo(),"k1")["status"]=="duplicate_or_in_progress"
+def test_duplicate_no_execute(): assert run_step_db("c1","saathi",{"text":"hi"},DupRepo(),"k1")["status"]=="in_progress"
