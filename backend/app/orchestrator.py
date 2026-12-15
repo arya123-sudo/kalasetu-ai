@@ -4,7 +4,7 @@ LOCK=threading.RLock()
 from .schemas import *
 from .agents.modules import saathi,profile,event,matching,quotation,execution
 import os
-CASES={}; STORAGE_MODE="database" if os.getenv("DATABASE_URL") else "in-memory" ORDER=["saathi","profile","event","matching","quotation","execution"]
+CASES={}; STORAGE_MODE="database" if os.getenv("DATABASE_URL") else "in-memory"; ORDER=["saathi","profile","event","matching","quotation","execution"]
 def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def create_case():
     cid=str(uuid.uuid4()); CASES[cid]={"case_id":cid,"version":1,"stage":"created","agent_runs":[],"approvals":[],"warnings":[],"idempotency_keys":[]}; return CASES[cid]
