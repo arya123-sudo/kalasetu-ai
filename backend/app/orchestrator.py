@@ -32,9 +32,13 @@ def run_step_db(cid,step,payload,repository,key):
     case=repository.get_case(cid)
     if not case: raise ValueError("case not found")
     if case.get("stage")=="rejected": raise ValueError("case rejected: downstream execution blocked")
-    if not repository.reserve(cid,key): return {"status":"duplicate_or_in_progress","case_id":cid}
-    expected=ORDER[len(case.get("agent_runs",[]))]
+    expected=ORDER[len(case.get("agent_runs",[]))] if len(case.get("agent_runs",[]))<len(ORDER) else None
     if step!=expected: raise ValueError(f"invalid transition: expected {expected}, got {step}")
+    existing=repository.get_reservation(cid,key) if hasattr(repository,"get_reservation") else None
+    if existing and existing.get("status")=="completed": return existing.get("result")
+    if existing and existing.get("status") in ("in_progress","reserved"): return {"status":"in_progress","case_id":cid}
+    if existing and existing.get("status")=="recovery_required": return {"status":"recovery_required","case_id":cid}
+    if not repository.reserve(cid,key): return {"status":"in_progress","case_id":cid}
     fn={"saathi":lambda:saathi(SaathiInput(**payload)),"profile":lambda:profile(ProfileInput(**payload)),"event":lambda:event(EventInput(**payload)),"matching":lambda:matching(MatchingInput(**payload)),"quotation":lambda:quotation(QuotationInput(**payload)),"execution":lambda:execution(ExecutionInput(**payload))}[step]
     r=fn(); run={"agent":r.agent,"mode":r.mode,"status":r.status,"output":r.output,"warnings":r.warnings}
     old=case["version"]; case["agent_runs"]=case.get("agent_runs",[])+[run]; case["stage"]=step; case["version"]=old+1
