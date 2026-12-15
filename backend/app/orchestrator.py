@@ -1,0 +1,21 @@
+import uuid,datetime
+from .schemas import *
+from .agents.modules import saathi,profile,event,matching,quotation,execution
+CASES={}
+ORDER=["saathi","profile","event","matching","quotation","execution"]
+def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def create_case():
+    cid=str(uuid.uuid4()); CASES[cid]={"case_id":cid,"version":1,"stage":"created","agent_runs":[],"approvals":[],"warnings":[],"idempotency_keys":[]}; return CASES[cid]
+def run_step(cid,step,payload,key=None):
+    c=CASES[cid]
+    if key and key in c["idempotency_keys"]: return c
+    expected=ORDER[len(c["agent_runs"])] if len(c["agent_runs"])<len(ORDER) else None
+    if step!=expected: raise ValueError(f"invalid transition: expected {expected}, got {step}")
+    fn={"saathi":lambda:saathi(SaathiInput(**payload)),"profile":lambda:profile(ProfileInput(**payload)),"event":lambda:event(EventInput(**payload)),"matching":lambda:matching(MatchingInput(**payload)),"quotation":lambda:quotation(QuotationInput(**payload)),"execution":lambda:execution(ExecutionInput(**payload))}[step]
+    r=fn(); c["agent_runs"].append({"agent":r.agent,"mode":r.mode,"status":r.status,"output":r.output,"warnings":r.warnings,"finished_at":now()})
+    c["warnings"]+=r.warnings; c["stage"]=step; c["version"]+=1
+    if key: c["idempotency_keys"].append(key)
+    return c
+def approve(cid,actor,decision):
+    c=CASES[cid]; c["approvals"].append({"actor":actor,"decision":decision,"at":now()})
+    c["stage"]="approved" if decision=="approve" else "rejected"; c["version"]+=1; return c
