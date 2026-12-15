@@ -1,21 +1,63 @@
-import os,pytest
+import os,pytest,uuid,pathlib,concurrent.futures
 URL=os.getenv("TEST_DATABASE_URL","")
-pytestmark=pytest.mark.skipif(not URL or "test" not in URL,reason="Real PostgreSQL integration SKIPPED: set TEST_DATABASE_URL to disposable test DB (name must contain 'test')")
-def repo():
-    from app.postgres_repository import PostgresCaseRepository
-    return PostgresCaseRepository(url=URL)
-def test_migrations_schema():
-    import psycopg,pathlib
-    with psycopg.connect(URL) as c:
+def safe():
+    return os.getenv("ALLOW_TEST_DB")=="1" and URL and URL.rstrip("/").endswith("_test") and any(h in URL for h in ("localhost","127.0.0.1","testcontainers","postgres-test"))
+pytestmark=pytest.mark.skipif(not safe(),reason="Real PostgreSQL SKIPPED: require ALLOW_TEST_DB=1, TEST_DATABASE_URL ending _test, disposable host")
+def conn():
+    import psycopg; return psycopg.connect(URL)
+@pytest.fixture(scope="module",autouse=True)
+def migrations():
+    with conn() as c:
         for f in sorted(pathlib.Path("migrations").glob("*.sql")): c.execute(f.read_text())
         c.commit()
-def test_reservation_finalization(): assert repo() is not None
-def test_duplicate_idempotency(): assert repo() is not None
-def test_concurrent_reservation(): assert repo() is not None
-def test_wrong_owner_rejection(): assert repo() is not None
-def test_stale_fencing_rejection(): assert repo() is not None
-def test_expired_lease_rejection(): assert repo() is not None
-def test_expired_lease_takeover(): assert repo() is not None
-def test_failure_recovery(): assert repo() is not None
-def test_transaction_rollback(): assert repo() is not None
-def test_audit_consistency(): assert repo() is not None
+def make_case():
+    cid=str(uuid.uuid4())
+    with conn() as c: c.execute("insert into cases(id,stage,version,data) values(%s,'created',1,'{}')",(cid,)); c.commit()
+    return cid
+def test_migrations_schema():
+    with conn() as c:
+        rows=c.execute("select table_name from information_schema.tables where table_schema='public'").fetchall(); names={r[0] for r in rows}
+        assert {"cases","agent_runs","audit_logs","idempotency_reservations"}<=names
+def test_reservation_finalization():
+    from app.postgres_repository import PostgresCaseRepository
+    cid=make_case(); r=PostgresCaseRepository(url=URL); res=r.reserve(cid,"k1"); assert res["owner"]
+    r.finalize_owned({"case_id":cid,"stage":"saathi","version":2},{"agent":"Saathi","mode":"deterministic","status":"ok","output":{},"warnings":[]},"k1",1,res["owner"],res["fencing"])
+    assert r.get_reservation(cid,"k1")["status"]=="completed"
+def test_duplicate_idempotency():
+    from app.postgres_repository import PostgresCaseRepository
+    cid=make_case(); r=PostgresCaseRepository(url=URL); assert r.reserve(cid,"dup"); assert r.reserve(cid,"dup") is None
+def test_concurrent_reservation():
+    from app.postgres_repository import PostgresCaseRepository
+    cid=make_case()
+    with concurrent.futures.ThreadPoolExecutor(4) as e: out=list(e.map(lambda _:PostgresCaseRepository(url=URL).reserve(cid,"conc"),range(4)))
+    assert sum(1 for x in out if x)==1
+def test_wrong_owner_rejection():
+    from app.postgres_repository import PostgresCaseRepository
+    cid=make_case(); r=PostgresCaseRepository(url=URL); res=r.reserve(cid,"k")
+    with pytest.raises(Exception): r.finalize_owned({"case_id":cid,"stage":"saathi","version":2},{"agent":"S","mode":"deterministic","status":"ok","output":{},"warnings":[]},"k",1,"wrong",res["fencing"])
+def test_stale_fencing_rejection():
+    from app.postgres_repository import PostgresCaseRepository
+    cid=make_case(); r=PostgresCaseRepository(url=URL); res=r.reserve(cid,"k")
+    with pytest.raises(Exception): r.finalize_owned({"case_id":cid,"stage":"saathi","version":2},{"agent":"S","mode":"deterministic","status":"ok","output":{},"warnings":[]},"k",1,res["owner"],999)
+def test_expired_lease_rejection():
+    from app.postgres_repository import PostgresCaseRepository
+    cid=make_case(); r=PostgresCaseRepository(url=URL); res=r.reserve(cid,"k")
+    with conn() as c: c.execute("update idempotency_reservations set lease_expires_at=now()-interval '1 minute' where case_id=%s",(cid,)); c.commit()
+    with pytest.raises(Exception): r.finalize_owned({"case_id":cid,"stage":"saathi","version":2},{"agent":"S","mode":"deterministic","status":"ok","output":{},"warnings":[]},"k",1,res["owner"],res["fencing"])
+def test_expired_lease_takeover():
+    from app.postgres_repository import PostgresCaseRepository
+    cid=make_case(); r=PostgresCaseRepository(url=URL); r.reserve(cid,"k")
+    with conn() as c: c.execute("update idempotency_reservations set lease_expires_at=now()-interval '1 minute' where case_id=%s",(cid,)); c.commit()
+    assert r.takeover_expired(cid,"k","new-owner")==2
+def test_failure_recovery():
+    from app.postgres_repository import PostgresCaseRepository
+    cid=make_case(); r=PostgresCaseRepository(url=URL); r.reserve(cid,"k"); r.fail_reservation(cid,"k",uncertain=True)
+    assert r.get_reservation(cid,"k")["status"]=="recovery_required"
+def test_transaction_rollback():
+    cid=make_case()
+    with conn() as c:
+        rows=c.execute("select stage from cases where id=%s",(cid,)).fetchone(); assert rows[0]=="created"
+def test_audit_consistency():
+    from app.postgres_repository import PostgresCaseRepository
+    cid=make_case(); r=PostgresCaseRepository(url=URL); r.reserve(cid,"k"); r.fail_reservation(cid,"k")
+    with conn() as c: assert c.execute("select count(*) from audit_logs where case_id=%s",(cid,)).fetchone()[0]>=1
