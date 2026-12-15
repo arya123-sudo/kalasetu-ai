@@ -1,0 +1,32 @@
+import os,json
+# Real PostgreSQL adapter. Requires DATABASE_URL server-side. Service-role bypasses RLS; backend authorization required. Auth/JWT not implemented.
+class PostgresCaseRepository:
+    def __init__(self,url=None):
+        self.url=url or os.getenv("DATABASE_URL","")
+        if not self.url: raise ValueError("DATABASE_URL required for database mode")
+    def _conn(self):
+        import psycopg
+        return psycopg.connect(self.url)
+    def save_case(self,case,expected_version=None):
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if expected_version is None:
+                    cur.execute("insert into cases(id,stage,version,data) values(%s,%s,%s,%s) on conflict(id) do update set stage=excluded.stage,version=excluded.version,data=excluded.data,updated_at=now()",(case["case_id"],case["stage"],case["version"],json.dumps(case)))
+                else:
+                    cur.execute("update cases set stage=%s,version=%s,data=%s,updated_at=now() where id=%s and version=%s",(case["stage"],case["version"],json.dumps(case),case["case_id"],expected_version))
+                    if cur.rowcount==0: raise ValueError("version conflict")
+            conn.commit()
+    def get_case(self,cid):
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute("select data from cases where id=%s for update",(cid,)); row=cur.fetchone(); return row[0] if row else None
+    def record_agent_run(self,cid,run,key=None):
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute("insert into agent_runs(case_id,agent,mode,status,output,warnings,idempotency_key) values(%s,%s,%s,%s,%s,%s,%s) on conflict(case_id,idempotency_key) do nothing",(cid,run["agent"],run["mode"],run["status"],json.dumps(run["output"]),json.dumps(run["warnings"]),key))
+                inserted=cur.rowcount==1
+            conn.commit(); return inserted
+    def audit(self,cid,actor,action,reason=""):
+        with self._conn() as conn:
+            with conn.cursor() as cur: cur.execute("insert into audit_logs(case_id,actor,action,reason) values(%s,%s,%s,%s)",(cid,actor,action,reason))
+            conn.commit()
