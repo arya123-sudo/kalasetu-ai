@@ -26,3 +26,17 @@ def approve(cid,actor,decision,reason=""):
         if c["stage"]=="rejected": raise ValueError("rejected case cannot be approved or reset")
         c["approvals"].append({"actor":actor,"decision":decision,"reason":reason,"at":now()})
         c["stage"]="approved" if decision=="approve" else "rejected"; c["version"]+=1; return c
+
+# Stage 4A.4 database-backed execution path. Exactly-once limited: reservation prevents duplicate agent execution in DB mode; external side effects still need provider idempotency.
+def run_step_db(cid,step,payload,repository,key):
+    case=repository.get_case(cid)
+    if not case: raise ValueError("case not found")
+    if case.get("stage")=="rejected": raise ValueError("case rejected: downstream execution blocked")
+    if not repository.reserve(cid,key): return {"status":"duplicate_or_in_progress","case_id":cid}
+    expected=ORDER[len(case.get("agent_runs",[]))]
+    if step!=expected: raise ValueError(f"invalid transition: expected {expected}, got {step}")
+    fn={"saathi":lambda:saathi(SaathiInput(**payload)),"profile":lambda:profile(ProfileInput(**payload)),"event":lambda:event(EventInput(**payload)),"matching":lambda:matching(MatchingInput(**payload)),"quotation":lambda:quotation(QuotationInput(**payload)),"execution":lambda:execution(ExecutionInput(**payload))}[step]
+    r=fn(); run={"agent":r.agent,"mode":r.mode,"status":r.status,"output":r.output,"warnings":r.warnings}
+    old=case["version"]; case["agent_runs"]=case.get("agent_runs",[])+[run]; case["stage"]=step; case["version"]=old+1
+    repository.finalize(case,run,key,old)
+    return case
