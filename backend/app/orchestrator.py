@@ -47,5 +47,5 @@ def run_step_db(cid,step,payload,repository,key):
         raise
     run={"agent":r.agent,"mode":r.mode,"status":r.status,"output":r.output,"warnings":r.warnings}
     old=case["version"]; case["agent_runs"]=case.get("agent_runs",[])+[run]; case["stage"]=step; case["version"]=old+1
-    repository.finalize(case,run,key,old)
+    repository.finalize_owned(case,run,key,old,owner=getattr(repository,"owner","orchestrator"),fencing=getattr(repository,"fencing",1)) if hasattr(repository,"finalize_owned") else repository.finalize(case,run,key,old)
     return case

@@ -75,7 +75,7 @@ class PostgresCaseRepository:
     def finalize_owned(self,case,run,key,expected_version,owner,fencing):
         with self._conn() as conn:
             with conn.cursor() as cur:
-                cur.execute("update idempotency_reservations set status='completed',result=%s,updated_at=now() where case_id=%s and idempotency_key=%s and owner_token=%s and fencing_token=%s and status in ('reserved','in_progress')",(json.dumps(run),case["case_id"],key,owner,fencing))
+                cur.execute("update idempotency_reservations set status='completed',result=%s,updated_at=now() where case_id=%s and idempotency_key=%s and owner_token=%s and fencing_token=%s and status in ('reserved','in_progress') and lease_expires_at>now()",(json.dumps(run),case["case_id"],key,owner,fencing))
                 if cur.rowcount==0: raise ValueError("stale owner/fencing rejected")
                 cur.execute("update cases set stage=%s,version=%s,data=%s,updated_at=now() where id=%s and version=%s",(case["stage"],case["version"],json.dumps(case),case["case_id"],expected_version))
                 if cur.rowcount==0: raise ValueError("version conflict")
