@@ -66,3 +66,19 @@ class PostgresCaseRepository:
                 cur.execute("update idempotency_reservations set owner_token=%s,fencing_token=fencing_token+1,status='in_progress',lease_expires_at=now()+interval '60 seconds',updated_at=now() where case_id=%s and idempotency_key=%s and lease_expires_at<now() and status in ('reserved','in_progress') returning fencing_token",(new_owner,cid,key))
                 row=cur.fetchone()
             conn.commit(); return row[0] if row else None
+    def renew_lease(self,cid,key,owner,fencing):
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute("update idempotency_reservations set lease_expires_at=now()+interval '60 seconds',updated_at=now() where case_id=%s and idempotency_key=%s and owner_token=%s and fencing_token=%s and lease_expires_at>now()",(cid,key,owner,fencing))
+                ok=cur.rowcount==1
+            conn.commit(); return ok
+    def finalize_owned(self,case,run,key,expected_version,owner,fencing):
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute("update idempotency_reservations set status='completed',result=%s,updated_at=now() where case_id=%s and idempotency_key=%s and owner_token=%s and fencing_token=%s and status in ('reserved','in_progress')",(json.dumps(run),case["case_id"],key,owner,fencing))
+                if cur.rowcount==0: raise ValueError("stale owner/fencing rejected")
+                cur.execute("update cases set stage=%s,version=%s,data=%s,updated_at=now() where id=%s and version=%s",(case["stage"],case["version"],json.dumps(case),case["case_id"],expected_version))
+                if cur.rowcount==0: raise ValueError("version conflict")
+                cur.execute("insert into agent_runs(case_id,agent,mode,status,output,warnings,idempotency_key) values(%s,%s,%s,%s,%s,%s,%s)",(case["case_id"],run["agent"],run["mode"],run["status"],json.dumps(run["output"]),json.dumps(run["warnings"]),key))
+                cur.execute("insert into audit_logs(case_id,actor,action,reason) values(%s,%s,'completed',%s)",(case["case_id"],owner,json.dumps({"reservation":key,"fencing":fencing,"previous":"in_progress","new":"completed"})))
+            conn.commit()
