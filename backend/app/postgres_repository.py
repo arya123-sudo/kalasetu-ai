@@ -46,3 +46,13 @@ class PostgresCaseRepository:
                 cur.execute("insert into audit_logs(case_id,actor,action,reason) values(%s,'orchestrator',%s,'')",(case["case_id"],run["agent"]))
                 cur.execute("update idempotency_reservations set status='completed',result=%s,updated_at=now() where case_id=%s and idempotency_key=%s",(json.dumps(run),case["case_id"],key))
             conn.commit()
+    def get_reservation(self,cid,key):
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute("select status,result,owner_token,fencing_token,lease_expires_at from idempotency_reservations where case_id=%s and idempotency_key=%s",(cid,key)); row=cur.fetchone()
+                return {"status":row[0],"result":row[1],"owner_token":row[2],"fencing_token":row[3],"lease_expires_at":str(row[4])} if row else None
+    def fail_reservation(self,cid,key,uncertain=False):
+        status="recovery_required" if uncertain else "failed"
+        with self._conn() as conn:
+            with conn.cursor() as cur: cur.execute("update idempotency_reservations set status=%s,updated_at=now() where case_id=%s and idempotency_key=%s and status in ('reserved','in_progress')",(status,cid,key))
+            conn.commit()

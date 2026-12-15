@@ -40,7 +40,12 @@ def run_step_db(cid,step,payload,repository,key):
     if existing and existing.get("status")=="recovery_required": return {"status":"recovery_required","case_id":cid}
     if not repository.reserve(cid,key): return {"status":"in_progress","case_id":cid}
     fn={"saathi":lambda:saathi(SaathiInput(**payload)),"profile":lambda:profile(ProfileInput(**payload)),"event":lambda:event(EventInput(**payload)),"matching":lambda:matching(MatchingInput(**payload)),"quotation":lambda:quotation(QuotationInput(**payload)),"execution":lambda:execution(ExecutionInput(**payload))}[step]
-    r=fn(); run={"agent":r.agent,"mode":r.mode,"status":r.status,"output":r.output,"warnings":r.warnings}
+    try:
+        r=fn()
+    except Exception:
+        if hasattr(repository,"fail_reservation"): repository.fail_reservation(cid,key,uncertain=False)
+        raise
+    run={"agent":r.agent,"mode":r.mode,"status":r.status,"output":r.output,"warnings":r.warnings}
     old=case["version"]; case["agent_runs"]=case.get("agent_runs",[])+[run]; case["stage"]=step; case["version"]=old+1
     repository.finalize(case,run,key,old)
     return case
