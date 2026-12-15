@@ -44,7 +44,8 @@ class PostgresCaseRepository:
                 if cur.rowcount==0: raise ValueError("version conflict")
                 cur.execute("insert into agent_runs(case_id,agent,mode,status,output,warnings,idempotency_key) values(%s,%s,%s,%s,%s,%s,%s)",(case["case_id"],run["agent"],run["mode"],run["status"],json.dumps(run["output"]),json.dumps(run["warnings"]),key))
                 cur.execute("insert into audit_logs(case_id,actor,action,reason) values(%s,'orchestrator',%s,'')",(case["case_id"],run["agent"]))
-                cur.execute("update idempotency_reservations set status='completed',result=%s,updated_at=now() where case_id=%s and idempotency_key=%s",(json.dumps(run),case["case_id"],key))
+                cur.execute("update idempotency_reservations set status='completed',result=%s,updated_at=now() where case_id=%s and idempotency_key=%s and status in ('reserved','in_progress')",(json.dumps(run),case["case_id"],key))
+                if cur.rowcount==0: raise ValueError("ownership/fencing check failed")
             conn.commit()
     def get_reservation(self,cid,key):
         with self._conn() as conn:
@@ -54,5 +55,14 @@ class PostgresCaseRepository:
     def fail_reservation(self,cid,key,uncertain=False):
         status="recovery_required" if uncertain else "failed"
         with self._conn() as conn:
-            with conn.cursor() as cur: cur.execute("update idempotency_reservations set status=%s,updated_at=now() where case_id=%s and idempotency_key=%s and status in ('reserved','in_progress')",(status,cid,key))
+            with conn.cursor() as cur:
+                cur.execute("update idempotency_reservations set status=%s,updated_at=now() where case_id=%s and idempotency_key=%s and status in ('reserved','in_progress')",(status,cid,key))
+                cur.execute("insert into audit_logs(case_id,actor,action,reason) values(%s,'orchestrator',%s,%s)",(cid,status,key))
             conn.commit()
+    def takeover_expired(self,cid,key,new_owner):
+        # Atomic takeover only if lease expired by DB time; fencing increments. Uncertain side effects must use recovery_required instead.
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute("update idempotency_reservations set owner_token=%s,fencing_token=fencing_token+1,status='in_progress',lease_expires_at=now()+interval '60 seconds',updated_at=now() where case_id=%s and idempotency_key=%s and lease_expires_at<now() and status in ('reserved','in_progress') returning fencing_token",(new_owner,cid,key))
+                row=cur.fetchone()
+            conn.commit(); return row[0] if row else None
