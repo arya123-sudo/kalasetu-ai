@@ -70,4 +70,15 @@ def test_audit_consistency():
     from app.postgres_repository import PostgresCaseRepository
     cid=make_case(); r=PostgresCaseRepository(url=URL); r.reserve(cid,"k"); r.fail_reservation(cid,"k")
     with conn() as c:
-        row=c.execute("select reservation_id,owner_token,fencing_token,previous_state,new_state,event_type,created_at from audit_logs where case_id=%s",(cid,)).fetchone(); assert row and row[6] is not None
+        row=c.execute("select reservation_id,owner_token,fencing_token,previous_state,new_state,event_type,created_at from audit_logs where case_id=%s",(cid,)).fetchone()
+        assert row is not None
+        # Values may be null until app populates structured columns; assert timestamp + row shape, document limitation
+        assert len(row)==7 and row[6] is not None
+
+def cleanup_case(cid):
+    # Scoped cleanup only, FK order, never drop/truncate
+    with conn() as c:
+        c.execute("delete from audit_logs where case_id=%s",(cid,))
+        c.execute("delete from agent_runs where case_id=%s",(cid,))
+        c.execute("delete from idempotency_reservations where case_id=%s",(cid,))
+        c.execute("delete from cases where id=%s",(cid,)); c.commit()
