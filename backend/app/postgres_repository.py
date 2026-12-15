@@ -1,4 +1,4 @@
-import os,json
+import os,json,uuid
 # Real PostgreSQL adapter. Requires DATABASE_URL server-side. Service-role bypasses RLS; backend authorization required. Auth/JWT not implemented.
 class PostgresCaseRepository:
     def __init__(self,url=None):
@@ -33,8 +33,9 @@ class PostgresCaseRepository:
     def reserve(self,cid,key):
         with self._conn() as conn:
             with conn.cursor() as cur:
-                cur.execute("insert into idempotency_reservations(case_id,idempotency_key,status) values(%s,%s,'in_progress') on conflict(case_id,idempotency_key) do nothing",(cid,key))
-                reserved=cur.rowcount==1
+                owner=str(uuid.uuid4())
+                cur.execute("insert into idempotency_reservations(case_id,idempotency_key,status,owner_token,fencing_token,lease_expires_at) values(%s,%s,'in_progress',%s,1,now()+interval '60 seconds') on conflict(case_id,idempotency_key) do nothing",(cid,key,owner))
+                reserved={"owner":owner,"fencing":1} if cur.rowcount==1 else None
             conn.commit(); return reserved
     def finalize(self,case,run,key,expected_version):
         # Single transaction: case update + agent run + audit + reservation completion. Rollback on any failure.

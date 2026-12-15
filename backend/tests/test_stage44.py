@@ -2,7 +2,7 @@ from app.orchestrator import run_step_db,CASES
 class FakeRepo:
     def __init__(self): self.calls=[]; self.case={"case_id":"c1","version":1,"stage":"created","agent_runs":[]}
     def get_case(self,cid): self.calls.append("get"); return self.case
-    def reserve(self,cid,key): self.calls.append("reserve"); return True
+    def reserve(self,cid,key): self.calls.append("reserve"); return {"owner":"owner-uuid","fencing":1}
     def finalize(self,case,run,key,old): self.calls.append("unsafe_finalize")
     def finalize_owned(self,case,run,key,old,owner=None,fencing=None): self.calls.append("finalize")
 def test_db_reserve_before_finalize_no_cases():
